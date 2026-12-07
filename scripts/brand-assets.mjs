@@ -9,8 +9,9 @@ const pub = path.join(root, 'public');
 
 const mark = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <rect x="1.5" y="1.5" width="29" height="29" rx="7" fill="#0b0f15" stroke="#3a4250"/>
-  <rect x="6" y="6" width="9" height="9" rx="2" fill="#5bd95b"/>
-  <rect x="17" y="6" width="9" height="9" rx="2" fill="#4cc9f0"/>
+  <rect x="6" y="6" width="5.6" height="9" rx="1.6" fill="#5bd95b"/>
+  <rect x="13.2" y="6" width="5.6" height="9" rx="1.6" fill="#4cc9f0"/>
+  <rect x="20.4" y="6" width="5.6" height="9" rx="1.6" fill="#ff6b5e"/>
   <rect x="6" y="17" width="9" height="9" rx="2" fill="#3ee8a3"/>
   <rect x="17" y="17" width="9" height="9" rx="2" fill="#6e8bff"/>
 </svg>
@@ -41,32 +42,36 @@ await writeFile(
   ) + '\n',
 );
 
-// Home OG image: the four official banners, each letterboxed (never cropped),
-// under a title band.
+// Home OG image: the five official banners, each letterboxed (never cropped),
+// in a 3 + 2 grid under a title band.
 const W = 1200, H = 630, PAD = 28, GAP = 14, TOP = 170;
-const cellW = (W - PAD * 2 - GAP) / 2;
-const cellH = (H - TOP - PAD - GAP) / 2;
-const slugs = ['x360-native', 'ps2-native', 'xone-native', 'ps3-native'];
+const rowH = (H - TOP - PAD - GAP) / 2;
+const layout = [
+  { slug: 'x360-native', cols: 3, col: 0, row: 0 },
+  { slug: 'ps2-native', cols: 3, col: 1, row: 0 },
+  { slug: 'megadrive-native', cols: 3, col: 2, row: 0 },
+  { slug: 'xone-native', cols: 2, col: 0, row: 1 },
+  { slug: 'ps3-native', cols: 2, col: 1, row: 1 },
+].map((t) => {
+  const w = (W - PAD * 2 - GAP * (t.cols - 1)) / t.cols;
+  return { ...t, w, left: PAD + t.col * (w + GAP), top: TOP + t.row * (rowH + GAP) };
+});
 const tiles = await Promise.all(
-  slugs.map((s) =>
-    sharp(path.join(pub, 'media', s, 'banner.webp'))
-      .resize({ width: Math.round(cellW), height: Math.round(cellH), fit: 'contain', background: '#030405' })
+  layout.map((t) =>
+    sharp(path.join(pub, 'media', t.slug, 'banner.webp'))
+      .resize({ width: Math.round(t.w), height: Math.round(rowH), fit: 'contain', background: '#030405' })
       .png()
       .toBuffer(),
   ),
 );
 const title = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${TOP}">
   <text x="${PAD}" y="62" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" letter-spacing="4" fill="#8693a3">NATIVE PROJECTS</text>
-  <text x="${PAD}" y="124" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="700" font-size="54" fill="#e9eef4">Four consoles. One native vision.</text>
+  <text x="${PAD}" y="124" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="700" font-size="54" fill="#e9eef4">Five consoles. One native vision.</text>
 </svg>`);
 await sharp({ create: { width: W, height: H, channels: 3, background: '#05070a' } })
   .composite([
     { input: title, top: 0, left: 0 },
-    ...tiles.map((input, i) => ({
-      input,
-      left: Math.round(PAD + (i % 2) * (cellW + GAP)),
-      top: Math.round(TOP + Math.floor(i / 2) * (cellH + GAP)),
-    })),
+    ...tiles.map((input, i) => ({ input, left: Math.round(layout[i].left), top: Math.round(layout[i].top) })),
   ])
   .jpeg({ quality: 86, mozjpeg: true })
   .toFile(path.join(pub, 'og-image.jpg'));

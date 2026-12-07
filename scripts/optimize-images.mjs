@@ -52,6 +52,7 @@ const sources = {
     banner: 'docs/assets/ps3-native-banner.png',
     shots: { 'angry-birds-clear': 'docs/assets/angry-birds-trilogy-level-cleared.png' },
   },
+  'megadrive-native': { banner: 'docs/assets/megadrive-native-banner.webp', shots: {} },
 };
 
 const manifest = {};

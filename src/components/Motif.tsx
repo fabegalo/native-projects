@@ -67,6 +67,29 @@ export function Motif({ slug }: { slug: Slug }) {
           })}
         </g>
       )}
+      {slug === 'megadrive-native' && (
+        // 68000 main CPU and Z80 sound CPU sharing one bus with the VDP and FM/PSG,
+        // over an 8x8 tile grid.
+        <g>
+          {Array.from({ length: 7 }, (_, r) =>
+            Array.from({ length: 6 }, (_, c) => (
+              <rect key={`${r}-${c}`} x={560 + c * 34} y={60 + r * 52} width="26" height="26" rx="3" className="motif__part" style={{ animationDelay: `${((r + c) % 6) * 0.5}s` }} />
+            )),
+          )}
+          <rect x="400" y="150" width="110" height="64" rx="10" className="motif__node" />
+          <text x="455" y="188" textAnchor="middle" className="motif__label">68000</text>
+          <rect x="400" y="270" width="110" height="64" rx="10" className="motif__node" />
+          <text x="455" y="308" textAnchor="middle" className="motif__label">Z80</text>
+          {[
+            { y: 182, to: 140, label: 'VDP' },
+            { y: 302, to: 340, label: 'FM / PSG' },
+          ].map((l, i) => (
+            <path key={l.label} d={`M510 ${l.y} C540 ${l.y} 530 ${l.to} 560 ${l.to}`} className="motif__lane" style={{ animationDelay: `${i * 0.6}s` }} />
+          ))}
+          <path d="M455 214V270" className="motif__lane" />
+          <text x="770" y="40" textAnchor="end" className="motif__label motif__label--sm">VDP · 8×8 TILES</text>
+        </g>
+      )}
     </svg>
   );
 }

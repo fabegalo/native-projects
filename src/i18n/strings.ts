@@ -3,18 +3,18 @@
 const en = {
   meta: {
     siteName: 'Native Projects',
-    homeTitle: 'Native Projects — Four consoles. One native vision.',
+    homeTitle: 'Native Projects — Five consoles. One native vision.',
     homeDescription:
-      'x360-native, ps2-native, xone-native and ps3-native: open, experimental research projects for native recompilation and compatibility of original console software on modern computers.',
+      'x360-native, ps2-native, xone-native, ps3-native and megadrive-native: open, experimental research projects for native recompilation and compatibility of original console software on modern computers.',
     projectTitle: (name: string, consoleName: string) => `${name} — ${consoleName} native research`,
     aboutTitle: 'About the projects',
-    aboutDescription: 'The shared philosophy behind the four native console projects: authenticity, honest evidence and preservation.',
+    aboutDescription: 'The shared philosophy behind the five native console projects: authenticity, honest evidence and preservation.',
     contributeTitle: 'Contribute',
-    contributeDescription: 'How to report issues, add evidence, write tests and contribute code to the four native console projects.',
+    contributeDescription: 'How to report issues, add evidence, write tests and contribute code to the five native console projects.',
     faqTitle: 'FAQ',
     tutorialsTitle: 'Getting started',
-    tutorialsDescription: 'Step-by-step guides for x360-native, ps2-native, xone-native and ps3-native, taken from each repository’s documentation.',
-    faqDescription: 'Frequently asked questions about x360-native, ps2-native, xone-native and ps3-native.',
+    tutorialsDescription: 'Step-by-step guides for x360-native, ps2-native, xone-native, ps3-native and megadrive-native, taken from each repository’s documentation.',
+    faqDescription: 'Frequently asked questions about x360-native, ps2-native, xone-native, ps3-native and megadrive-native.',
     notFoundTitle: 'Page not found',
   },
   a11y: {
@@ -41,13 +41,13 @@ const en = {
   },
   hero: {
     eyebrow: 'Open-source console preservation research',
-    title1: 'Four consoles.',
+    title1: 'Five consoles.',
     title2: 'One native vision.',
     subtitle:
-      'We build experimental native recompilation and compatibility projects that aim to run original console software — including the consoles’ own system interfaces — on modern computers. Four architectures, four honest roadmaps, one shared standard of evidence.',
+      'We build experimental native recompilation and compatibility projects that aim to run original console software — including the consoles’ own system interfaces — on modern computers. Five architectures, five honest roadmaps, one shared standard of evidence.',
     explore: 'Explore projects',
     github: 'View on GitHub',
-    dieCaption: 'Four instruction sets, four execution strategies',
+    dieCaption: 'Five instruction sets, five execution strategies',
   },
   stats: {
     projects: 'Research projects',
@@ -70,19 +70,19 @@ const en = {
     updated: (d: string) => `Updated ${d}`,
   },
   vision: {
-    heading: 'One vision, four different machines',
+    heading: 'One vision, five different machines',
     intro:
       'The projects are independent. What they share is a direction: preserve original software, run it natively where that is technically sound, and prove every claim with evidence.',
     pillars: [
       { title: 'Preservation of original software', body: 'Original games and system software are the subject — never replaced by mock-ups. Users bring their own legally obtained files; nothing proprietary is distributed.' },
-      { title: 'Static AOT where it applies', body: 'Xbox 360, PlayStation 2 and PlayStation 3 code is recompiled ahead of time. Xbox One already uses x86-64, so xone-native researches direct execution instead.' },
+      { title: 'Static AOT where it applies', body: 'Xbox 360, PlayStation 2, PlayStation 3 and Mega Drive code is recompiled ahead of time. Xbox One already uses x86-64, so xone-native researches direct execution instead.' },
       { title: 'Native execution + compatibility layers', body: 'Translated or native code still needs console services, kernels, storage, input and audio. Each project builds the compatibility layer its console actually requires.' },
       { title: 'Original console interfaces', body: 'The Xbox 360 dashboard, the PS2 Browser, the Xbox One SystemOS and the PS3 XMB are goals in their own right. Launchers manage content — they do not imitate the system.' },
-      { title: 'Graphics and hardware fidelity', body: 'Xenos, GS, D3D11.X and RSX work is translated to modern GPU APIs, with correctness first and measured enhancements second.' },
+      { title: 'Graphics and hardware fidelity', body: 'Xenos, GS, D3D11.X, RSX and VDP work is translated to modern GPU APIs, with correctness first and measured enhancements second.' },
       { title: 'Modular, multi-platform architecture', body: 'Shared C++ cores with isolated host adapters. CI builds on several platforms, but runtime support is only claimed where it has been demonstrated.' },
       { title: 'Open-source development', body: 'Permissive BSD-3-Clause project code, with dependency licenses respected and documented per project. Evidence, reports and tests are public.' },
     ],
-    note: 'Not one engine: x360-native, ps2-native and ps3-native use static recompilation with project-specific runtimes; xone-native focuses on x86-64 execution and Xbox service compatibility.',
+    note: 'Not one engine: x360-native, ps2-native, ps3-native and megadrive-native use static recompilation with project-specific runtimes; xone-native focuses on x86-64 execution and Xbox service compatibility.',
   },
   arch: {
     heading: 'Different silicon, different strategies',
@@ -91,6 +91,7 @@ const en = {
       'ps2-native': 'EE → C++20 AOT via PS2Recomp, VU1 on PCSX2 microVU, paraLLEl-GS on Vulkan',
       'xone-native': 'x86-64 ERA execution, KernelX / Xbox WinRT compatibility, D3D11.X → D3D12',
       'ps3-native': 'PPU / SPU AOT via ps3recomp, LV2/HLE services, RSX → D3D12',
+      'megadrive-native': '68000 / Z80 offline AOT, ares hardware runtime, software VDP',
     },
   },
   cta: {
@@ -104,7 +105,7 @@ const en = {
     tutorial: 'Getting started guide',
     experimentalTitle: 'Experimental research software',
     experimentalBody:
-      'This project is under active, experimental development. Nothing on this page certifies a game or system interface as playable or fully functional. The repository’s STATUS and documentation are the authoritative record.',
+      'This project is under active, experimental development. Nothing on this page certifies a game or system interface as playable or fully functional. The repository’s own status records and documentation are the authoritative source.',
     conceptBanner: 'Official project banner — concept art, not a screenshot.',
     overview: 'Overview',
     goals: 'Objectives',
@@ -175,20 +176,20 @@ const en = {
   },
   about: {
     title: 'About the projects',
-    lead: 'Four independent research projects with one philosophy: run original console software on modern machines without pretending, imitating or overclaiming.',
+    lead: 'Five independent research projects with one philosophy: run original console software on modern machines without pretending, imitating or overclaiming.',
     sections: [
       { title: 'Authenticity over imitation', body: 'The goal is the original dashboard, Browser, SystemOS or XMB — never a look-alike presented as the real system. Where a project draws its own interface, like xone-native’s local dashboard, it is labelled as a recreation everywhere.' },
       { title: 'Honest evidence', body: 'Identified, compiled, boots, renders, in-game, playable and fully functional are different states. Each project records dated evidence and distinguishes what was reached from what is certified. Compiling a game does not make it playable, and a CI package does not prove a platform works.' },
       { title: 'Correctness first, then performance', body: 'Static recompilation removes interpreters from the main path, but fidelity comes first: no fake-success stubs, no silent fallbacks, no per-game hacks in shared code. Enhancements must not change game logic or timing.' },
       { title: 'Exact version isolation', body: 'Each dashboard, firmware or game revision keeps its own matching modules and resources, identified by hash. Components are never mixed across versions to make something appear to work.' },
       { title: 'Respect for rights holders', body: 'No games, firmware, BIOS, keys, fonts or proprietary generated code are distributed or accepted. Users supply their own lawfully obtained files. The projects are not affiliated with or endorsed by Microsoft or Sony.' },
-      { title: 'Built on open work', body: 'The projects stand on open-source foundations — ReXGlue and Xenia, PS2Recomp, ps3recomp — and on public research, credited in each repository.' },
+      { title: 'Built on open work', body: 'The projects stand on open-source foundations — ReXGlue and Xenia, PS2Recomp, ps3recomp, ares — and on public research, credited in each repository.' },
     ],
     maintainer: 'Maintained by',
   },
   contribute: {
     title: 'Contribute',
-    lead: 'Contributions are welcome in all four projects. Accuracy matters more than volume: a precise, reproducible report can unblock weeks of work.',
+    lead: 'Contributions are welcome in all five projects. Accuracy matters more than volume: a precise, reproducible report can unblock weeks of work.',
     waysTitle: 'Ways to help',
     ways: [
       { title: 'Reproducible bug reports', body: 'Include the exact content version or hash, project revision, platform, steps and sanitized logs.' },
@@ -211,7 +212,7 @@ const en = {
   tutorials: {
     eyebrow: 'Tutorials',
     title: 'Getting started',
-    intro: 'One guide per project, written only from what each repository documents. x360-native has a download for end users; the other three are build-from-source guides for developers and researchers.',
+    intro: 'One guide per project, written only from what each repository documents. x360-native has a download for end users; the other four are build-from-source guides for developers and researchers.',
     jump: 'Choose a project',
     users: 'For users · official release',
     developers: 'For developers · build from source',
@@ -232,13 +233,13 @@ const en = {
     title: 'Frequently asked questions',
     items: [
       { q: 'Are these emulators?', a: 'Not in the classic sense, but they are not “no emulation” either. x360-native, ps2-native and ps3-native recompile original code ahead of time into native programs, yet still need compatibility runtimes for console services and graphics. xone-native researches direct x86-64 execution with an Xbox service compatibility layer.' },
-      { q: 'Can I play games with them today?', a: 'Partly, and only on Windows x64. ps2-native runs God of War, Shadow of the Colossus and Super Bust-A-Move natively, and ps3-native has completed a level of Angry Birds Trilogy. x360-native documents several titles reaching menus or gameplay states, and xone-native has reached original title screens. Compatibility is narrow, and no game is certified as playable or fully functional.' },
-      { q: 'Where can I download them?', a: 'Only x360-native currently publishes official releases on GitHub. ps2-native, xone-native and ps3-native have no public releases; their source archives are not playable applications.' },
+      { q: 'Can I play games with them today?', a: 'Partly, and only on Windows x64. ps2-native runs God of War, Shadow of the Colossus and Super Bust-A-Move natively, ps3-native has completed a level of Angry Birds Trilogy, and megadrive-native runs Golden Axe through offline AOT. x360-native documents several titles reaching menus or gameplay states, and xone-native has reached original title screens. Compatibility is narrow, and no game is certified as playable or fully functional.' },
+      { q: 'Where can I download them?', a: 'Only x360-native currently publishes official releases on GitHub. ps2-native, xone-native, ps3-native and megadrive-native have no public releases; their source archives are not playable applications.' },
       { q: 'Do the projects include games, firmware or BIOS files?', a: 'No. You must supply your own legally obtained files. The projects never distribute, and never accept in contributions, proprietary content, keys or code generated from proprietary binaries.' },
-      { q: 'Do all four projects use the same engine?', a: 'No. Each console has a different processor architecture and system design, so each project uses its own approach: PowerPC AOT with ReXGlue, EE AOT with PS2Recomp, x86-64 ERA execution, and PPU/SPU AOT with ps3recomp.' },
+      { q: 'Do all five projects use the same engine?', a: 'No. Each console has a different processor architecture and system design, so each project uses its own approach: PowerPC AOT with ReXGlue, EE AOT with PS2Recomp, x86-64 ERA execution, PPU/SPU AOT with ps3recomp, and 68000/Z80 AOT with ares hardware.' },
       { q: 'Which operating systems are supported?', a: 'End-to-end evidence exists mainly on Windows x64. Several projects build packages or run CI on Windows ARM64, Linux (including Steam Deck) and macOS, but a successful build is not proof that the software works there.' },
       { q: 'Is the xone-native dashboard the real Xbox One dashboard?', a: 'No. It is a locally recreated dashboard inspired by the 2015 New Xbox One Experience, drawn by the project. Running the original SystemOS dashboard is a future goal that has not been achieved.' },
-      { q: 'Are the projects affiliated with Microsoft or Sony?', a: 'No. They are independent and not affiliated with, sponsored or endorsed by Microsoft or Sony. Xbox and PlayStation names and marks belong to their owners.' },
+      { q: 'Are the projects affiliated with Microsoft, Sony or Sega?', a: 'No. They are independent and not affiliated with, sponsored or endorsed by Microsoft, Sony or Sega. Xbox, PlayStation and Mega Drive names and marks belong to their owners.' },
       { q: 'How is the data on this site updated?', a: 'Stars, releases and update dates come from the public GitHub API when the site is built, and are stored as a static snapshot. The snapshot date is shown in the footer. If GitHub is unavailable, the site keeps the last known data.' },
       { q: 'How can I help?', a: 'See the Contribute page: reproducible reports, compatibility evidence, synthetic tests, documentation and focused fixes are all welcome.' },
     ],
@@ -258,7 +259,7 @@ const en = {
     sourceSite: 'Source of this site',
     youtube: 'YouTube channel',
     legal:
-      'Xbox, Xbox 360 and Xbox One are trademarks of Microsoft. PlayStation is a trademark of Sony Interactive Entertainment. These projects are independent and not affiliated with or endorsed by either company. Game and system imagery belongs to its respective owners; banners and captures come from the project repositories.',
+      'Xbox, Xbox 360 and Xbox One are trademarks of Microsoft. PlayStation is a trademark of Sony Interactive Entertainment. Sega and Mega Drive are trademarks of Sega Corporation. These projects are independent and not affiliated with or endorsed by any of these companies. Game and system imagery belongs to its respective owners; banners and captures come from the project repositories.',
     license: 'Each project is licensed individually; see its repository for details.',
   },
 };
@@ -268,18 +269,18 @@ export type Strings = typeof en;
 const pt: Strings = {
   meta: {
     siteName: 'Native Projects',
-    homeTitle: 'Native Projects — Quatro consoles. Uma visão nativa.',
+    homeTitle: 'Native Projects — Cinco consoles. Uma visão nativa.',
     homeDescription:
-      'x360-native, ps2-native, xone-native e ps3-native: projetos de pesquisa abertos e experimentais de recompilação nativa e compatibilidade para software original de consoles em computadores modernos.',
+      'x360-native, ps2-native, xone-native, ps3-native e megadrive-native: projetos de pesquisa abertos e experimentais de recompilação nativa e compatibilidade para software original de consoles em computadores modernos.',
     projectTitle: (name: string, consoleName: string) => `${name} — pesquisa nativa de ${consoleName}`,
     aboutTitle: 'Sobre os projetos',
-    aboutDescription: 'A filosofia compartilhada pelos quatro projetos nativos de consoles: autenticidade, evidências honestas e preservação.',
+    aboutDescription: 'A filosofia compartilhada pelos cinco projetos nativos de consoles: autenticidade, evidências honestas e preservação.',
     contributeTitle: 'Contribua',
-    contributeDescription: 'Como relatar problemas, adicionar evidências, escrever testes e contribuir com código nos quatro projetos nativos de consoles.',
+    contributeDescription: 'Como relatar problemas, adicionar evidências, escrever testes e contribuir com código nos cinco projetos nativos de consoles.',
     faqTitle: 'Perguntas frequentes',
     tutorialsTitle: 'Primeiros passos',
-    tutorialsDescription: 'Guias passo a passo para x360-native, ps2-native, xone-native e ps3-native, baseados na documentação de cada repositório.',
-    faqDescription: 'Perguntas frequentes sobre x360-native, ps2-native, xone-native e ps3-native.',
+    tutorialsDescription: 'Guias passo a passo para x360-native, ps2-native, xone-native, ps3-native e megadrive-native, baseados na documentação de cada repositório.',
+    faqDescription: 'Perguntas frequentes sobre x360-native, ps2-native, xone-native, ps3-native e megadrive-native.',
     notFoundTitle: 'Página não encontrada',
   },
   a11y: {
@@ -306,13 +307,13 @@ const pt: Strings = {
   },
   hero: {
     eyebrow: 'Pesquisa open-source de preservação de consoles',
-    title1: 'Quatro consoles.',
+    title1: 'Cinco consoles.',
     title2: 'Uma visão nativa.',
     subtitle:
-      'Desenvolvemos projetos experimentais de recompilação nativa e compatibilidade com o objetivo de executar softwares originais de consoles — incluindo as próprias interfaces de sistema — em computadores modernos. Quatro arquiteturas, quatro roadmaps honestos, um mesmo padrão de evidências.',
+      'Desenvolvemos projetos experimentais de recompilação nativa e compatibilidade com o objetivo de executar softwares originais de consoles — incluindo as próprias interfaces de sistema — em computadores modernos. Cinco arquiteturas, cinco roadmaps honestos, um mesmo padrão de evidências.',
     explore: 'Explorar projetos',
     github: 'Ver no GitHub',
-    dieCaption: 'Quatro conjuntos de instruções, quatro estratégias de execução',
+    dieCaption: 'Cinco conjuntos de instruções, cinco estratégias de execução',
   },
   stats: {
     projects: 'Projetos de pesquisa',
@@ -335,19 +336,19 @@ const pt: Strings = {
     updated: (d: string) => `Atualizado em ${d}`,
   },
   vision: {
-    heading: 'Uma visão, quatro máquinas diferentes',
+    heading: 'Uma visão, cinco máquinas diferentes',
     intro:
       'Os projetos são independentes. O que eles compartilham é uma direção: preservar o software original, executá-lo nativamente onde isso for tecnicamente sólido e comprovar cada afirmação com evidências.',
     pillars: [
       { title: 'Preservação do software original', body: 'Jogos e softwares de sistema originais são o objeto de estudo — nunca substituídos por imitações. Cada usuário fornece os próprios arquivos obtidos legalmente; nada proprietário é distribuído.' },
-      { title: 'AOT estático onde se aplica', body: 'O código de Xbox 360, PlayStation 2 e PlayStation 3 é recompilado antecipadamente. O Xbox One já usa x86-64, então o xone-native pesquisa execução direta.' },
+      { title: 'AOT estático onde se aplica', body: 'O código de Xbox 360, PlayStation 2, PlayStation 3 e Mega Drive é recompilado antecipadamente. O Xbox One já usa x86-64, então o xone-native pesquisa execução direta.' },
       { title: 'Execução nativa + camadas de compatibilidade', body: 'Código traduzido ou nativo ainda precisa de serviços do console, kernels, armazenamento, entrada e áudio. Cada projeto constrói a camada de compatibilidade que o seu console realmente exige.' },
       { title: 'Interfaces originais dos consoles', body: 'A dashboard do Xbox 360, o Browser do PS2, o SystemOS do Xbox One e o XMB do PS3 são objetivos próprios. Os launchers gerenciam conteúdo — não imitam o sistema.' },
-      { title: 'Fidelidade gráfica e de hardware', body: 'O trabalho de Xenos, GS, D3D11.X e RSX é traduzido para APIs modernas de GPU, com correção em primeiro lugar e melhorias medidas em segundo.' },
+      { title: 'Fidelidade gráfica e de hardware', body: 'O trabalho de Xenos, GS, D3D11.X, RSX e VDP é traduzido para APIs modernas de GPU, com correção em primeiro lugar e melhorias medidas em segundo.' },
       { title: 'Arquitetura modular e multiplataforma', body: 'Núcleos C++ compartilhados com adaptadores de host isolados. A CI compila em várias plataformas, mas suporte de execução só é afirmado onde foi demonstrado.' },
       { title: 'Desenvolvimento open-source', body: 'Código dos projetos sob a licença permissiva BSD-3-Clause, com as licenças das dependências respeitadas e documentadas em cada projeto. Evidências, relatórios e testes são públicos.' },
     ],
-    note: 'Não é um único motor: x360-native, ps2-native e ps3-native usam recompilação estática com runtimes próprios de cada projeto; o xone-native foca em execução x86-64 e compatibilidade com os serviços do Xbox.',
+    note: 'Não é um único motor: x360-native, ps2-native, ps3-native e megadrive-native usam recompilação estática com runtimes próprios de cada projeto; o xone-native foca em execução x86-64 e compatibilidade com os serviços do Xbox.',
   },
   arch: {
     heading: 'Silício diferente, estratégias diferentes',
@@ -356,6 +357,7 @@ const pt: Strings = {
       'ps2-native': 'AOT de EE → C++20 via PS2Recomp, VU1 no microVU do PCSX2, paraLLEl-GS no Vulkan',
       'xone-native': 'Execução ERA x86-64, compatibilidade KernelX / Xbox WinRT, D3D11.X → D3D12',
       'ps3-native': 'AOT de PPU / SPU via ps3recomp, serviços LV2/HLE, RSX → D3D12',
+      'megadrive-native': 'AOT offline de 68000 / Z80, runtime de hardware do ares, VDP em software',
     },
   },
   cta: {
@@ -369,7 +371,7 @@ const pt: Strings = {
     tutorial: 'Guia de primeiros passos',
     experimentalTitle: 'Software experimental de pesquisa',
     experimentalBody:
-      'Este projeto está em desenvolvimento ativo e experimental. Nada nesta página certifica que um jogo ou interface de sistema seja jogável ou totalmente funcional. O STATUS e a documentação do repositório são o registro oficial.',
+      'Este projeto está em desenvolvimento ativo e experimental. Nada nesta página certifica que um jogo ou interface de sistema seja jogável ou totalmente funcional. Os registros de status e a documentação do próprio repositório são a fonte oficial.',
     conceptBanner: 'Banner oficial do projeto — arte conceitual, não é uma captura de tela.',
     overview: 'Visão geral',
     goals: 'Objetivos',
@@ -440,20 +442,20 @@ const pt: Strings = {
   },
   about: {
     title: 'Sobre os projetos',
-    lead: 'Quatro projetos de pesquisa independentes com uma só filosofia: executar software original de consoles em máquinas modernas sem fingir, imitar ou exagerar.',
+    lead: 'Cinco projetos de pesquisa independentes com uma só filosofia: executar software original de consoles em máquinas modernas sem fingir, imitar ou exagerar.',
     sections: [
       { title: 'Autenticidade em vez de imitação', body: 'O objetivo é a dashboard, o Browser, o SystemOS ou o XMB originais — nunca uma imitação apresentada como o sistema real. Quando um projeto desenha a própria interface, como a dashboard local do xone-native, ela é identificada como recriação em todos os lugares.' },
       { title: 'Evidências honestas', body: 'Identificado, compilado, inicializa, renderiza, em jogo, jogável e totalmente funcional são estados diferentes. Cada projeto registra evidências datadas e separa o que foi alcançado do que é certificado. Compilar um jogo não o torna jogável, e um pacote gerado pela CI não prova que uma plataforma funciona.' },
       { title: 'Correção primeiro, depois desempenho', body: 'A recompilação estática tira interpretadores do caminho principal, mas a fidelidade vem primeiro: sem stubs de sucesso falso, sem fallbacks silenciosos, sem hacks por jogo no código compartilhado. Melhorias não podem alterar a lógica ou a temporização dos jogos.' },
       { title: 'Isolamento exato de versões', body: 'Cada revisão de dashboard, firmware ou jogo mantém seus próprios módulos e recursos correspondentes, identificados por hash. Componentes nunca são misturados entre versões para fazer algo parecer funcionar.' },
       { title: 'Respeito aos detentores de direitos', body: 'Nenhum jogo, firmware, BIOS, chave, fonte ou código proprietário gerado é distribuído ou aceito. Os usuários fornecem os próprios arquivos obtidos legalmente. Os projetos não são afiliados nem endossados pela Microsoft ou pela Sony.' },
-      { title: 'Construído sobre trabalho aberto', body: 'Os projetos se apoiam em bases open-source — ReXGlue e Xenia, PS2Recomp, ps3recomp — e em pesquisa pública, creditadas em cada repositório.' },
+      { title: 'Construído sobre trabalho aberto', body: 'Os projetos se apoiam em bases open-source — ReXGlue e Xenia, PS2Recomp, ps3recomp, ares — e em pesquisa pública, creditadas em cada repositório.' },
     ],
     maintainer: 'Mantido por',
   },
   contribute: {
     title: 'Contribua',
-    lead: 'Contribuições são bem-vindas nos quatro projetos. Precisão importa mais que volume: um relatório preciso e reproduzível pode destravar semanas de trabalho.',
+    lead: 'Contribuições são bem-vindas nos cinco projetos. Precisão importa mais que volume: um relatório preciso e reproduzível pode destravar semanas de trabalho.',
     waysTitle: 'Formas de ajudar',
     ways: [
       { title: 'Relatórios de bugs reproduzíveis', body: 'Inclua a versão ou hash exato do conteúdo, a revisão do projeto, a plataforma, os passos e logs sanitizados.' },
@@ -476,7 +478,7 @@ const pt: Strings = {
   tutorials: {
     eyebrow: 'Tutoriais',
     title: 'Primeiros passos',
-    intro: 'Um guia por projeto, escrito apenas com o que cada repositório documenta. O x360-native tem download para usuários finais; os outros três são guias de compilação a partir do código para desenvolvedores e pesquisadores.',
+    intro: 'Um guia por projeto, escrito apenas com o que cada repositório documenta. O x360-native tem download para usuários finais; os outros quatro são guias de compilação a partir do código para desenvolvedores e pesquisadores.',
     jump: 'Escolha um projeto',
     users: 'Para usuários · release oficial',
     developers: 'Para desenvolvedores · compilação a partir do código',
@@ -497,13 +499,13 @@ const pt: Strings = {
     title: 'Perguntas frequentes',
     items: [
       { q: 'Eles são emuladores?', a: 'Não no sentido clássico, mas também não são “sem emulação”. x360-native, ps2-native e ps3-native recompilam antecipadamente o código original em programas nativos, mas ainda precisam de runtimes de compatibilidade para serviços do console e gráficos. O xone-native pesquisa execução direta de x86-64 com uma camada de compatibilidade para os serviços do Xbox.' },
-      { q: 'Já consigo jogar com eles?', a: 'Em parte, e só no Windows x64. O ps2-native roda God of War, Shadow of the Colossus e Super Bust-A-Move nativamente, e o ps3-native completou uma fase de Angry Birds Trilogy. O x360-native documenta vários títulos chegando a menus ou estados de gameplay, e o xone-native alcançou telas de título originais. A compatibilidade é restrita, e nenhum jogo é certificado como jogável ou totalmente funcional.' },
-      { q: 'Onde posso baixá-los?', a: 'Somente o x360-native publica releases oficiais no GitHub atualmente. ps2-native, xone-native e ps3-native não têm releases públicas; os arquivos de código-fonte deles não são aplicativos jogáveis.' },
+      { q: 'Já consigo jogar com eles?', a: 'Em parte, e só no Windows x64. O ps2-native roda God of War, Shadow of the Colossus e Super Bust-A-Move nativamente, o ps3-native completou uma fase de Angry Birds Trilogy, e o megadrive-native roda Golden Axe por AOT offline. O x360-native documenta vários títulos chegando a menus ou estados de gameplay, e o xone-native alcançou telas de título originais. A compatibilidade é restrita, e nenhum jogo é certificado como jogável ou totalmente funcional.' },
+      { q: 'Onde posso baixá-los?', a: 'Somente o x360-native publica releases oficiais no GitHub atualmente. ps2-native, xone-native, ps3-native e megadrive-native não têm releases públicas; os arquivos de código-fonte deles não são aplicativos jogáveis.' },
       { q: 'Os projetos incluem jogos, firmware ou BIOS?', a: 'Não. Você precisa fornecer os próprios arquivos obtidos legalmente. Os projetos nunca distribuem, e nunca aceitam em contribuições, conteúdo proprietário, chaves ou código gerado a partir de binários proprietários.' },
-      { q: 'Os quatro projetos usam o mesmo motor?', a: 'Não. Cada console tem uma arquitetura de processador e um projeto de sistema diferentes, então cada projeto usa sua própria abordagem: AOT de PowerPC com ReXGlue, AOT do EE com PS2Recomp, execução ERA x86-64 e AOT de PPU/SPU com ps3recomp.' },
+      { q: 'Os cinco projetos usam o mesmo motor?', a: 'Não. Cada console tem uma arquitetura de processador e um projeto de sistema diferentes, então cada projeto usa sua própria abordagem: AOT de PowerPC com ReXGlue, AOT do EE com PS2Recomp, execução ERA x86-64, AOT de PPU/SPU com ps3recomp e AOT de 68000/Z80 com o hardware do ares.' },
       { q: 'Quais sistemas operacionais são suportados?', a: 'Evidências ponta a ponta existem principalmente no Windows x64. Vários projetos geram pacotes ou rodam CI no Windows ARM64, Linux (incluindo Steam Deck) e macOS, mas um build bem-sucedido não prova que o software funciona nessas plataformas.' },
       { q: 'A dashboard do xone-native é a dashboard real do Xbox One?', a: 'Não. É uma dashboard recriada localmente, inspirada na New Xbox One Experience de 2015 e desenhada pelo projeto. Executar a dashboard original do SystemOS é um objetivo futuro que ainda não foi alcançado.' },
-      { q: 'Os projetos são afiliados à Microsoft ou à Sony?', a: 'Não. Eles são independentes e não são afiliados, patrocinados ou endossados pela Microsoft ou pela Sony. Os nomes e marcas Xbox e PlayStation pertencem aos seus donos.' },
+      { q: 'Os projetos são afiliados à Microsoft, à Sony ou à Sega?', a: 'Não. Eles são independentes e não são afiliados, patrocinados ou endossados pela Microsoft, pela Sony ou pela Sega. Os nomes e marcas Xbox, PlayStation e Mega Drive pertencem aos seus donos.' },
       { q: 'Como os dados deste site são atualizados?', a: 'Estrelas, releases e datas de atualização vêm da API pública do GitHub no momento do build do site e são armazenados como um snapshot estático. A data do snapshot aparece no rodapé. Se o GitHub estiver indisponível, o site mantém os últimos dados conhecidos.' },
       { q: 'Como posso ajudar?', a: 'Veja a página Contribua: relatórios reproduzíveis, evidências de compatibilidade, testes sintéticos, documentação e correções focadas são todos bem-vindos.' },
     ],
@@ -523,7 +525,7 @@ const pt: Strings = {
     sourceSite: 'Código-fonte deste site',
     youtube: 'Canal no YouTube',
     legal:
-      'Xbox, Xbox 360 e Xbox One são marcas da Microsoft. PlayStation é marca da Sony Interactive Entertainment. Estes projetos são independentes e não são afiliados nem endossados por nenhuma das duas empresas. As imagens de jogos e sistemas pertencem aos respectivos donos; banners e capturas vêm dos repositórios dos projetos.',
+      'Xbox, Xbox 360 e Xbox One são marcas da Microsoft. PlayStation é marca da Sony Interactive Entertainment. Sega e Mega Drive são marcas da Sega Corporation. Estes projetos são independentes e não são afiliados nem endossados por nenhuma dessas empresas. As imagens de jogos e sistemas pertencem aos respectivos donos; banners e capturas vêm dos repositórios dos projetos.',
     license: 'Cada projeto tem licença própria; veja os detalhes no respectivo repositório.',
   },
 };

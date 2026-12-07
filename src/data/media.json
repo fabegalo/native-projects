@@ -104,5 +104,13 @@
         "source": "docs/assets/angry-birds-trilogy-level-cleared.png"
       }
     }
+  },
+  "megadrive-native": {
+    "banner": {
+      "width": 1599,
+      "height": 900,
+      "source": "docs/assets/megadrive-native-banner.webp"
+    },
+    "shots": {}
   }
 }

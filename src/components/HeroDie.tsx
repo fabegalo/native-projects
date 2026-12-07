@@ -2,16 +2,18 @@ import type { CSSProperties } from 'react';
 import { projects } from '../data/projects';
 
 /**
- * Hero artwork: an abstract four-core die. Each quadrant carries the
- * instruction-set family of one project. It is an illustration, not a diagram
+ * Hero artwork: an abstract five-core die (three narrow cores over two wide
+ * ones). Each core carries the instruction-set family of one project. It is an illustration, not a diagram
  * of any real chip, and is hidden from assistive technology.
  */
-const cells = [
-  { x: 40, y: 40 },
-  { x: 220, y: 40 },
-  { x: 40, y: 220 },
-  { x: 220, y: 220 },
-];
+const cells: Record<string, { x: number; y: number; w: number }> = {
+  'x360-native': { x: 34, y: 34, w: 104 },
+  'ps2-native': { x: 148, y: 34, w: 104 },
+  'megadrive-native': { x: 262, y: 34, w: 104 },
+  'xone-native': { x: 34, y: 208, w: 159 },
+  'ps3-native': { x: 207, y: 208, w: 159 },
+};
+const H = 158;
 const pins = Array.from({ length: 14 }, (_, i) => 41 + i * 24.5);
 
 export function HeroDie({ caption }: { caption: string }) {
@@ -40,23 +42,27 @@ export function HeroDie({ caption }: { caption: string }) {
         <rect x="18" y="18" width="364" height="364" rx="22" fill="url(#die-body)" stroke="rgba(255,255,255,.12)" />
         <rect x="18" y="18" width="364" height="364" rx="22" fill="url(#die-fine)" />
         <g className="die__bus">
-          <path d="M200 30V370M30 200H370" />
-          <circle cx="200" cy="200" r="24" />
+          <path d="M30 200H370M143 30V200M257 30V200M200 200V370" />
+          <rect x="174" y="191" width="52" height="18" rx="9" />
         </g>
         {projects.map((p, i) => {
-          const c = cells[i];
-          const style = { '--accent': p.accent, '--delay': `${i * 1.1}s` } as CSSProperties;
+          const c = cells[p.slug];
+          if (!c) return null;
+          const narrow = c.w < 140;
+          const pad = narrow ? 13 : 22;
+          const count = Math.floor((c.w - pad * 2 + 8) / 24);
+          const style = { '--accent': p.accent, '--delay': `${i * 0.9}s` } as CSSProperties;
           return (
-            <g key={p.slug} className="die__core" style={style}>
-              <rect x={c.x} y={c.y} width="140" height="140" rx="14" className="die__core-body" />
-              <rect x={c.x + 12} y={c.y + 12} width="116" height="116" rx="9" className="die__core-inner" />
-              {[0, 1, 2, 3].map((k) => (
-                <rect key={k} x={c.x + 24 + k * 24} y={c.y + 88} width="16" height="24" rx="3" className="die__cell" />
+            <g key={p.slug} className={`die__core${narrow ? ' die__core--narrow' : ''}`} style={style}>
+              <rect x={c.x} y={c.y} width={c.w} height={H} rx="14" className="die__core-body" />
+              <rect x={c.x + 9} y={c.y + 9} width={c.w - 18} height={H - 18} rx="9" className="die__core-inner" />
+              {Array.from({ length: count }, (_, k) => (
+                <rect key={k} x={c.x + pad + k * 24} y={c.y + 102} width="16" height="26" rx="3" className="die__cell" />
               ))}
-              <text x={c.x + 24} y={c.y + 50} className="die__isa">
+              <text x={c.x + pad} y={c.y + 54} className="die__isa">
                 {p.isa}
               </text>
-              <text x={c.x + 24} y={c.y + 70} className="die__name">
+              <text x={c.x + pad} y={c.y + 76} className="die__name">
                 {p.console.toUpperCase()}
               </text>
             </g>

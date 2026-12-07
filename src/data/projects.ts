@@ -9,7 +9,7 @@
 import media from './media.json';
 
 export type L = { en: string; pt: string };
-export type Slug = 'x360-native' | 'ps2-native' | 'xone-native' | 'ps3-native';
+export type Slug = 'x360-native' | 'ps2-native' | 'xone-native' | 'ps3-native' | 'megadrive-native';
 
 export type PlatformState = 'evidence' | 'package' | 'ci' | 'planned';
 
@@ -33,7 +33,7 @@ export interface Project {
   slug: Slug;
   name: string;
   console: string;
-  maker: 'Microsoft' | 'Sony';
+  maker: 'Microsoft' | 'Sony' | 'Sega';
   year: number;
   silicon: string;
   /** Short code shown on the hero die (architecture family). */
@@ -740,6 +740,130 @@ export const projects: Project[] = [
       'Construído sobre o ps3recomp, de Ned Heller (sp00nznet). O RPCS3 é apenas uma referência técnica; sua implementação GPL não é copiada para o projeto.',
     ),
   },
+
+  {
+    slug: 'megadrive-native',
+    name: 'megadrive-native',
+    console: 'Mega Drive',
+    maker: 'Sega',
+    year: 1988,
+    silicon: 'Motorola 68000 · Zilog Z80 · VDP · YM2612 / PSG',
+    isa: 'M68K',
+    accent: '#ff6b5e',
+    accentSoft: '#7a2620',
+    tagline: both(
+      '16-bit code, native future: offline 68000 and Z80 recompilation with one integrated hardware runtime for the Mega Drive / Genesis family.',
+      'Código de 16 bits, futuro nativo: recompilação offline de 68000 e Z80 com um único runtime de hardware integrado para a família Mega Drive / Genesis.',
+    ),
+    summary: both(
+      'Translates original cartridge code for the 68000 and Z80 ahead of time and runs it in a C++20 native machine with one shared hardware state, using pinned ISC-licensed ares devices for VDP, FM/PSG, buses, controllers and timing. Golden Axe has been observed running on Windows x64.',
+      'Traduz antecipadamente o código original dos cartuchos para 68000 e Z80 e o executa em uma máquina nativa em C++20 com um único estado de hardware, usando dispositivos do ares (licença ISC) em versão fixada para VDP, FM/PSG, barramentos, controles e temporização. Golden Axe já foi observado rodando no Windows x64.',
+    ),
+    tech: both('68000/Z80 AOT · ares hardware · software VDP', 'AOT 68000/Z80 · hardware do ares · VDP em software'),
+    status: { label: both('Experimental · first game running · no release', 'Experimental · primeiro jogo rodando · sem release'), tone: 'research' },
+    intro: [
+      both(
+        'megadrive-native is static ahead-of-time recompilation plus an integrated hardware runtime for the classic Sega Mega Drive / Genesis family. A C++20/CMake native machine runs offline-translated original cartridge code with one shared hardware state. The management CLI imports and prepares content; it does not imitate a console dashboard.',
+        'O megadrive-native é recompilação estática antecipada mais um runtime de hardware integrado para a família clássica Sega Mega Drive / Genesis. Uma máquina nativa em C++20/CMake executa o código original dos cartuchos traduzido offline, com um único estado de hardware compartilhado. A CLI de gerenciamento importa e prepara o conteúdo; ela não imita uma dashboard de console.',
+      ),
+      both(
+        'The 68000 and Z80 run prepared native operations — a missing translation stops explicitly, with no interpreter or JIT fallback. It is experimental research, not general game compatibility: Golden Axe boots and renders its original game, while Mega-CD and 32X are planned, not implemented.',
+        'O 68000 e o Z80 executam operações nativas preparadas — uma tradução ausente para explicitamente, sem fallback para interpretador ou JIT. É pesquisa experimental, não compatibilidade geral de jogos: Golden Axe inicia e renderiza seu jogo original, enquanto Mega-CD e 32X estão planejados, não implementados.',
+      ),
+    ],
+    goals: [
+      both('More commercial titles, a full campaign and physical-hardware pixel, audio and timing comparisons.', 'Mais títulos comerciais, uma campanha completa e comparações de pixel, áudio e temporização com o hardware real.'),
+      both('SRAM/EEPROM persistence, native banked-code preparation and more board and region profiles.', 'Persistência de SRAM/EEPROM, preparação nativa de código em bancos e mais perfis de placa e região.'),
+      both('SVP, Mega-CD, 32X and CD+32X sharing the same devices and clocks, with the original Mega-CD BIOS running original code.', 'SVP, Mega-CD, 32X e CD+32X compartilhando os mesmos dispositivos e clocks, com a BIOS original do Mega-CD executando código original.'),
+      both('A Native/Enhanced graphics path next to the original software VDP.', 'Um caminho gráfico Native/Enhanced ao lado do VDP original em software.'),
+      both('Linux x64 and macOS Apple Silicon interactive adapters.', 'Adaptadores interativos para Linux x64 e macOS Apple Silicon.'),
+    ],
+    pipeline: [
+      {
+        title: both('Import your cartridge', 'Importe seu cartucho'),
+        body: both('Raw .md, .gen or .bin dumps with a SEGA header are validated and identified by SHA-256. Originals stay read-only.', 'Dumps brutos .md, .gen ou .bin com cabeçalho SEGA são validados e identificados por SHA-256. Os originais continuam somente leitura.'),
+      },
+      {
+        title: both('Prepare every address offline', 'Preparação offline de cada endereço'),
+        body: both('The 68000 compiler prepares every aligned ROM address, sharing identical native operations; Z80 code is prepared by its own generator. No per-title seeds.', 'O compilador de 68000 prepara cada endereço alinhado da ROM, compartilhando operações nativas idênticas; o código Z80 é preparado pelo seu próprio gerador. Sem sementes por título.'),
+      },
+      {
+        title: both('One integrated machine', 'Uma máquina integrada'),
+        body: both('Native code runs with ares VDP, FM/PSG, buses, controllers and timing in one session, with prefetch, wait states, IRQs and DMA routed through the same hardware.', 'O código nativo roda com VDP, FM/PSG, barramentos, controles e temporização do ares em uma única sessão, com prefetch, wait states, IRQs e DMA passando pelo mesmo hardware.'),
+      },
+      {
+        title: both('Explicit misses', 'Ausências explícitas'),
+        body: both('Code loaded into RAM that was not prepared stops the machine and is saved locally for a later offline preparation. The running session never invokes a compiler.', 'Código carregado na RAM que não foi preparado para a máquina e é salvo localmente para uma preparação offline posterior. A sessão em execução nunca chama um compilador.'),
+      },
+    ],
+    matrix: [
+      {
+        area: both('Golden Axe (World) (Rev A)', 'Golden Axe (World) (Rev A)'),
+        done: both('Original title/menu and first-stage graphics in the native window; keyboard controls and sound confirmed by the maintainer; 7,200-frame interactive session with normal exit', 'Título/menu original e gráficos da primeira fase na janela nativa; controles pelo teclado e som confirmados pelo mantenedor; sessão interativa de 7.200 frames com saída normal'),
+        next: both('Full campaign, physical XInput pads, hardware conformance', 'Campanha completa, controles XInput físicos, conformidade com o hardware'),
+      },
+      {
+        area: both('68000 / Z80', '68000 / Z80'),
+        done: both('Offline native operations for every aligned ROM address; RAM code variants prepared after explicit stops', 'Operações nativas offline para cada endereço alinhado da ROM; variantes de código na RAM preparadas após paradas explícitas'),
+        next: both('Native banked-code preparation; combining native basic blocks', 'Preparação nativa de código em bancos; combinação de blocos básicos nativos'),
+      },
+      {
+        area: both('Video, audio and input', 'Vídeo, áudio e entrada'),
+        done: both('Software VDP, FM/PSG at 48 kHz stereo, keyboard and XInput controller 1 on Windows', 'VDP em software, FM/PSG em 48 kHz estéreo, teclado e controle XInput 1 no Windows'),
+        next: both('Native/Enhanced graphics; physical-device validation', 'Gráficos Native/Enhanced; validação com dispositivos físicos'),
+      },
+      {
+        area: both('Profiles', 'Perfis'),
+        done: both('Base NTSC-U non-TMSS cartridge machine', 'Máquina base de cartucho NTSC-U sem TMSS'),
+        next: both('PAL, TMSS, regional/model revisions, SRAM/EEPROM persistence', 'PAL, TMSS, revisões regionais/de modelo, persistência de SRAM/EEPROM'),
+      },
+      {
+        area: both('Expansions', 'Expansões'),
+        done: both('Storage folders and architecture plan only', 'Apenas pastas de armazenamento e plano de arquitetura'),
+        next: both('SVP, Mega-CD, 32X, CD+32X, Mega-Tech/Mega Play', 'SVP, Mega-CD, 32X, CD+32X, Mega-Tech/Mega Play'),
+      },
+    ],
+    highlights: [
+      {
+        date: '2026-12-07',
+        text: both('Golden Axe (World) (Rev A) runs through offline AOT on Windows x64: original title/menu and first-stage graphics, keyboard controls and sound confirmed by the maintainer.', 'Golden Axe (World) (Rev A) roda por AOT offline no Windows x64: título/menu original e gráficos da primeira fase, com controles pelo teclado e som confirmados pelo mantenedor.'),
+      },
+      {
+        date: '2026-12-07',
+        text: both('600 headless frames without an AOT miss: 6,844,428 native 68000 and 3,297,455 native Z80 instructions, 479,730 stereo PCM frames, reproducing the same frame and audio bytes.', '600 frames headless sem nenhuma ausência de AOT: 6.844.428 instruções nativas de 68000 e 3.297.455 de Z80, 479.730 frames de PCM estéreo, reproduzindo os mesmos bytes de imagem e áudio.'),
+      },
+      {
+        date: '2026-12-07',
+        text: both('Repository published with the native AOT execution pipeline, bilingual READMEs and its architecture plan.', 'Repositório publicado com o pipeline de execução AOT nativa, READMEs bilíngues e o plano de arquitetura.'),
+      },
+    ],
+    platforms: [
+      { name: 'Windows x64', state: 'evidence', note: both('Golden Axe observed running; first exposed profile', 'Golden Axe observado rodando; primeiro perfil disponível') },
+      { name: 'Linux x64', state: 'planned', note: both('Goal; interactive adapter not implemented', 'Objetivo; adaptador interativo não implementado') },
+      { name: 'macOS Apple Silicon', state: 'planned', note: both('Goal; interactive adapter not implemented', 'Objetivo; adaptador interativo não implementado') },
+    ],
+    shots: [],
+    videos: [],
+    bannerAlt: both('Official megadrive-native banner: concept art of a stylized 16-bit console and 68000 chip linked by circuit traces to a modern monitor; not a game screenshot.', 'Banner oficial do megadrive-native: arte conceitual de um console estilizado de 16 bits e um chip 68000 ligados por trilhas de circuito a um monitor moderno; não é uma captura de jogo.'),
+    bannerIsConcept: true,
+    docs: [
+      { label: both('Current scope', 'Escopo atual'), path: '#current-scope' },
+      { label: both('Build and use', 'Build e uso'), path: '#build-and-use' },
+      { label: both('Architecture', 'Arquitetura'), path: 'blob/main/docs/architecture.md' },
+      { label: both('Third-party notices', 'Avisos de terceiros'), path: 'blob/main/THIRD_PARTY_NOTICES.md' },
+      { label: both('Maintenance rules', 'Regras de manutenção'), path: 'blob/main/AGENTS.md' },
+    ],
+    contributing: null,
+    license: both(
+      'Original megadrive-native code is BSD-3-Clause. The pinned ares hardware is ISC; dependencies with noncommercial restrictions are excluded, and no redistributable binary package is produced yet.',
+      'O código original do megadrive-native é BSD-3-Clause. O hardware do ares, em versão fixada, é ISC; dependências com restrições não comerciais são excluídas, e ainda não existe pacote binário redistribuível.',
+    ),
+    credits: both(
+      'Hardware devices from ares (Near et al. and the ares team). PicoDrive, Genesis Plus GX, segagenesisrecomp, genrecomp and Musashi are technical references only — none of their restricted code is integrated.',
+      'Dispositivos de hardware do ares (Near et al. e equipe do ares). PicoDrive, Genesis Plus GX, segagenesisrecomp, genrecomp e Musashi são apenas referências técnicas — nenhum código restrito deles é integrado.',
+    ),
+  },
+
 ];
 
 export const projectBySlug = (slug: string) => projects.find((p) => p.slug === slug);

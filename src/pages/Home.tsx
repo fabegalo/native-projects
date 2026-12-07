@@ -12,7 +12,7 @@ export function Home() {
   const { t, to } = useI18n();
   const stats = [
     { value: String(projects.length), label: t.stats.projects },
-    { value: '4', label: t.stats.architectures },
+    { value: String(new Set(projects.map((p) => p.isa)).size), label: t.stats.architectures },
     { value: String(totalStars), label: t.stats.stars },
     { value: `${projectsWithReleases}/${projects.length}`, label: t.stats.releases },
   ];

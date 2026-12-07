@@ -407,6 +407,9 @@ h1.section-title { font-size: clamp(2rem, 5vw, 3.4rem); }
 .die__cell { fill: color-mix(in srgb, var(--accent) 30%, #0b0f15); }
 .die__isa { fill: var(--accent); font-family: var(--font-display); font-weight: 700; font-size: 22px; letter-spacing: -0.02em; }
 .die__name { fill: var(--muted); font-family: var(--font-mono); font-size: 9.5px; letter-spacing: 0.14em; }
+.die__core--narrow .die__isa { font-size: 19px; }
+.die__core--narrow .die__name { font-size: 8.5px; letter-spacing: 0.06em; }
+.die__bus rect { fill: #0b0f15; stroke: rgba(255, 255, 255, 0.2); }
 .motion-ok .die__core .die__cell { animation: cell 4.4s var(--ease) infinite; animation-delay: var(--delay); }
 .motion-ok .die__core .die__cell:nth-child(4) { animation-delay: calc(var(--delay) + 0.12s); }
 .motion-ok .die__core .die__cell:nth-child(5) { animation-delay: calc(var(--delay) + 0.24s); }
@@ -443,6 +446,7 @@ h1.section-title { font-size: clamp(2rem, 5vw, 3.4rem); }
    ========================================================================== */
 .pgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); }
 .pgrid > li { display: flex; min-width: 0; }
+.pgrid > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
 @media (max-width: 819px) { .pgrid { grid-template-columns: minmax(0, 1fr); } }
 .pcard {
   --mx: 50%;

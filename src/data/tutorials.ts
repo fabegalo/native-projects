@@ -265,4 +265,50 @@ export const tutorials: Tutorial[] = [
       { label: both('Third-party notices', 'Avisos de terceiros'), path: 'blob/main/THIRD_PARTY_NOTICES.md' },
     ],
   },
+  {
+    slug: 'megadrive-native',
+    audience: 'developers',
+    platform: both('Build from source · Windows x64', 'Compilação a partir do código · Windows x64'),
+    requirements: [
+      both('Git, CMake 3.24+, Clang with C++20 support and Python 3.10+, plus the Windows SDK/MSVC libraries. Use an x64 C++ developer shell with Clang, CMake and Ninja on PATH; nothing is installed automatically.', 'Git, CMake 3.24+, Clang com suporte a C++20 e Python 3.10+, além das bibliotecas do Windows SDK/MSVC. Use um shell de desenvolvedor C++ x64 com Clang, CMake e Ninja no PATH; nada é instalado automaticamente.'),
+      both('Your own raw cartridge dump (.md, .gen or .bin, 512 bytes to 4 MiB, with a SEGA header). Archives, SMD files, discs and expansion hardware are not supported yet.', 'Seu próprio dump bruto de cartucho (.md, .gen ou .bin, de 512 bytes a 4 MiB, com cabeçalho SEGA). Arquivos compactados, SMD, discos e hardware de expansão ainda não são suportados.'),
+    ],
+    steps: [
+      {
+        title: both('Clone and build', 'Clone e compile'),
+        body: both('The ares hardware revision is pinned as a submodule.', 'A revisão do hardware do ares é fixada como submódulo.'),
+        code: [
+          {
+            label: 'Windows · PowerShell',
+            text: 'git clone --recurse-submodules https://github.com/fabegalo/megadrive-native.git\ncd megadrive-native\ncmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=clang-cl -DCMAKE_CXX_COMPILER=clang-cl\ncmake --build build --target mdn-codegen --parallel 4\nctest --test-dir build --output-on-failure',
+          },
+        ],
+      },
+      {
+        title: both('Place your cartridge', 'Coloque seu cartucho'),
+        body: both('Create content/roms/mega-drive/ after cloning and put your dump there. Folders for 32X, Mega-CD discs and BIOS exist for organization only; they do not mean that hardware is supported.', 'Crie content/roms/mega-drive/ depois de clonar e coloque seu dump lá. As pastas para 32X, discos de Mega-CD e BIOS servem só para organização; não significam que esse hardware é suportado.'),
+        code: [{ label: 'layout', text: 'content/roms/mega-drive/your-game.md' }],
+      },
+      {
+        title: both('Import and play', 'Importe e jogue'),
+        body: both('play prepares the native code and opens the window; close it or press Escape to stop. Keyboard: arrows, Z/X/C = A/B/C, Enter = Start. XInput controller 1 is supported by the Windows adapter.', 'O play prepara o código nativo e abre a janela; feche-a ou pressione Esc para parar. Teclado: setas, Z/X/C = A/B/C, Enter = Start. O controle XInput 1 é suportado pelo adaptador do Windows.'),
+        code: [{ label: 'shell', text: 'python scripts/megadrive.py import "content/roms/mega-drive/your-game.md"\npython scripts/megadrive.py play "content/roms/mega-drive/your-game.md"' }],
+      },
+      {
+        title: both('If it stops with AOT_MISS', 'Se parar com AOT_MISS'),
+        body: both('Exit code 3 means code was found that was not prepared. The stopped RAM image is saved in .local/discovery/<ROM SHA-256>/; prepare again, then launch again. Use prepare to compile without starting, or --headless --frames 600 for a bounded run.', 'O código de saída 3 indica que foi encontrado código não preparado. A imagem de RAM parada é salva em .local/discovery/<SHA-256 da ROM>/; prepare de novo e inicie outra vez. Use prepare para compilar sem iniciar, ou --headless --frames 600 para uma execução limitada.'),
+        code: [{ label: 'shell', text: 'python scripts/megadrive.py prepare "content/roms/mega-drive/your-game.md"\npython scripts/megadrive.py play "content/roms/mega-drive/your-game.md" --headless --frames 600' }],
+      },
+    ],
+    expect: [
+      both('Golden Axe (World) (Rev A) is the only title observed running. Other games, a full campaign and physical-hardware fidelity are not certified, and repeated preparation does not guarantee unknown banks or unsupported hardware get resolved.', 'Golden Axe (World) (Rev A) é o único título observado rodando. Outros jogos, campanha completa e fidelidade ao hardware real não são certificados, e preparar de novo não garante resolver bancos desconhecidos ou hardware não suportado.'),
+      both('SRAM/EEPROM saves are not persisted yet. Catalog, AOT output and diagnostics (last-frame.ppm, last-audio.wav, session-result.json) stay under the ignored .local/ folder.', 'Saves em SRAM/EEPROM ainda não são persistidos. Catálogo, saída do AOT e diagnósticos (last-frame.ppm, last-audio.wav, session-result.json) ficam na pasta ignorada .local/.'),
+      both('No game, BIOS or firmware is distributed, and there is no binary release yet.', 'Nenhum jogo, BIOS ou firmware é distribuído, e ainda não há release binária.'),
+    ],
+    docs: [
+      { label: both('Build and use (README)', 'Build e uso (README)'), path: '#build-and-use' },
+      { label: both('Architecture', 'Arquitetura'), path: 'blob/main/docs/architecture.md' },
+      { label: both('Third-party notices', 'Avisos de terceiros'), path: 'blob/main/THIRD_PARTY_NOTICES.md' },
+    ],
+  },
 ];

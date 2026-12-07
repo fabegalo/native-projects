@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T02:57:08.469Z",
+  "generatedAt": "2026-12-07T04:04:46.542Z",
   "repos": {
     "x360-native": {
       "name": "x360-native",
@@ -170,8 +170,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-06T18:08:45Z",
-      "lastCommitAt": "2026-12-06T18:00:15Z",
+      "pushedAt": "2026-12-07T03:51:06Z",
+      "lastCommitAt": "2026-12-07T03:24:55Z",
       "releases": [],
       "stale": false
     },
@@ -226,8 +226,26 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-07T01:48:35Z",
-      "lastCommitAt": "2026-12-07T01:48:32Z",
+      "pushedAt": "2026-12-07T03:05:55Z",
+      "lastCommitAt": "2026-12-07T03:05:38Z",
+      "releases": [],
+      "stale": false
+    },
+    "megadrive-native": {
+      "name": "megadrive-native",
+      "url": "https://github.com/fabegalo/megadrive-native",
+      "description": "Static AOT recompilation and integrated hardware runtime for the classic Sega Mega Drive family. BSD-3-Clause; no proprietary content.",
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "language": "C++",
+      "license": "BSD-3-Clause",
+      "topics": [],
+      "hasIssues": true,
+      "hasDiscussions": false,
+      "defaultBranch": "main",
+      "pushedAt": "2026-12-07T03:59:30Z",
+      "lastCommitAt": "2026-12-07T03:59:28Z",
       "releases": [],
       "stale": false
     }
