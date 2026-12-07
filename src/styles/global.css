@@ -481,8 +481,8 @@ h1.section-title { font-size: clamp(2rem, 5vw, 3.4rem); }
 .pcard:hover { box-shadow: 0 30px 80px -30px color-mix(in srgb, var(--accent) 40%, transparent); }
 .motion-ok .pcard:hover { transform: translateY(-4px); }
 .pcard__media { position: relative; background: #030405; border-bottom: 1px solid var(--line); overflow: hidden; }
-.pcard__media .banner { width: 100%; transition: transform 1.2s var(--ease); }
-.motion-ok .pcard:hover .pcard__media .banner { transform: scale(1.025); }
+.pcard__media .banner-frame { transition: transform 1.2s var(--ease); }
+.motion-ok .pcard:hover .pcard__media .banner-frame { transform: scale(1.025); }
 .pcard__index {
   position: absolute;
   left: 14px;
@@ -654,10 +654,13 @@ h1.section-title { font-size: clamp(2rem, 5vw, 3.4rem); }
 .facts dt { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
 .facts dd { margin-top: 4px; font-size: 0.93rem; display: flex; align-items: center; gap: 6px; overflow-wrap: anywhere; }
 .facts dd svg { color: var(--warn); }
+.banner-frame { position: relative; display: block; width: 100%; aspect-ratio: 3 / 1; overflow: hidden; background: #030405; }
+.banner-frame__fill { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(28px) saturate(1.2) brightness(0.45); transform: scale(1.2); }
+.banner-frame .banner { position: relative; display: block; width: 100%; height: 100%; object-fit: contain; }
 .phero__banner { margin: clamp(28px, 4vw, 48px) 0 0; }
-.phero__banner .banner {
-  width: 100%;
+.phero__banner .banner-frame {
   border-radius: 20px;
+  overflow: hidden;
   border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
   box-shadow: 0 40px 120px -40px color-mix(in srgb, var(--accent) 45%, transparent);
   background: #030405;

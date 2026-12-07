@@ -22,19 +22,24 @@ export function Banner({
 }) {
   const { l } = useI18n();
   const m = mediaFor(project.slug).banner;
+  // Every banner sits in the same 3:1 frame. Banners carry logos and text, so
+  // they are letterboxed (never cropped); a blurred copy fills the spare room.
   return (
-    <img
-      className={`banner ${className}`}
-      src={asset(`media/${project.slug}/banner-960.webp`)}
-      srcSet={`${asset(`media/${project.slug}/banner-960.webp`)} 960w, ${asset(`media/${project.slug}/banner.webp`)} ${m.width}w`}
-      sizes={sizes}
-      width={m.width}
-      height={m.height}
-      alt={l(project.bannerAlt)}
-      loading={eager ? 'eager' : 'lazy'}
-      decoding="async"
-      {...(eager ? { fetchpriority: 'high' } : {})}
-    />
+    <span className={`banner-frame ${className}`}>
+      <img className="banner-frame__fill" src={asset(`media/${project.slug}/banner-960.webp`)} alt="" aria-hidden="true" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+      <img
+        className="banner"
+        src={asset(`media/${project.slug}/banner-960.webp`)}
+        srcSet={`${asset(`media/${project.slug}/banner-960.webp`)} 960w, ${asset(`media/${project.slug}/banner.webp`)} ${m.width}w`}
+        sizes={sizes}
+        width={m.width}
+        height={m.height}
+        alt={l(project.bannerAlt)}
+        loading={eager ? 'eager' : 'lazy'}
+        decoding="async"
+        {...(eager ? { fetchpriority: 'high' } : {})}
+      />
+    </span>
   );
 }
 
