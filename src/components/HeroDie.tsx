@@ -2,8 +2,8 @@ import type { CSSProperties } from 'react';
 import { projects } from '../data/projects';
 
 /**
- * Hero artwork: an abstract seven-core die (three narrow cores over two rows
- * of two wide ones). Each core carries the instruction-set family of one project. It is an illustration, not a diagram
+ * Hero artwork: an abstract eight-core die (three narrow cores, two wide ones,
+ * then three narrow ones). Each core carries the instruction-set family of one project. It is an illustration, not a diagram
  * of any real chip, and is hidden from assistive technology.
  */
 const cells: Record<string, { x: number; y: number; w: number }> = {
@@ -12,8 +12,9 @@ const cells: Record<string, { x: number; y: number; w: number }> = {
   'megadrive-native': { x: 262, y: 34, w: 104 },
   'xone-native': { x: 34, y: 150, w: 159 },
   'ps3-native': { x: 207, y: 150, w: 159 },
-  'snes-native': { x: 34, y: 266, w: 159 },
-  'psp-native': { x: 207, y: 266, w: 159 },
+  'snes-native': { x: 34, y: 266, w: 104 },
+  'psp-native': { x: 148, y: 266, w: 104 },
+  'psvita-native': { x: 262, y: 266, w: 104 },
 };
 const H = 100;
 const pins = Array.from({ length: 14 }, (_, i) => 41 + i * 24.5);
@@ -44,7 +45,7 @@ export function HeroDie({ caption }: { caption: string }) {
         <rect x="18" y="18" width="364" height="364" rx="22" fill="url(#die-body)" stroke="rgba(255,255,255,.12)" />
         <rect x="18" y="18" width="364" height="364" rx="22" fill="url(#die-fine)" />
         <g className="die__bus">
-          <path d="M30 142H370M30 258H370M143 30V142M257 30V142M200 142V370" />
+          <path d="M30 142H370M30 258H370M143 30V142M257 30V142M200 142V258M143 258V370M257 258V370" />
           <rect x="174" y="133" width="52" height="18" rx="9" />
         </g>
         {projects.map((p, i) => {

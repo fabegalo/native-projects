@@ -39,7 +39,7 @@ export const Expand = ({ size }: P) => (
   <svg {...base(size)} {...stroke}><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>
 );
 
-/** Site mark: a seven-core die, one core per project accent. */
+/** Site mark: an eight-core die, one core per project accent. */
 export const Mark = ({ size = 28 }: P) => (
   <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
     <rect x="1.5" y="1.5" width="29" height="29" rx="7" fill="#0b0f15" stroke="rgba(255,255,255,.18)" />
@@ -48,8 +48,9 @@ export const Mark = ({ size = 28 }: P) => (
     <rect x="20.4" y="6" width="5.6" height="6" rx="1.4" fill="#ff6b5e" />
     <rect x="6" y="13" width="9" height="6" rx="1.4" fill="#3ee8a3" />
     <rect x="17" y="13" width="9" height="6" rx="1.4" fill="#6e8bff" />
-    <rect x="6" y="20" width="9" height="6" rx="1.4" fill="#c084fc" />
-    <rect x="17" y="20" width="9" height="6" rx="1.4" fill="#f472b6" />
+    <rect x="6" y="20" width="5.6" height="6" rx="1.4" fill="#c084fc" />
+    <rect x="13.2" y="20" width="5.6" height="6" rx="1.4" fill="#f472b6" />
+    <rect x="20.4" y="20" width="5.6" height="6" rx="1.4" fill="#fbbf24" />
   </svg>
 );
 export const Copy = ({ size }: P) => (

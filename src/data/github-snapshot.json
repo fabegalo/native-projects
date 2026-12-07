@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T05:39:43.488Z",
+  "generatedAt": "2026-12-07T06:29:08.449Z",
   "repos": {
     "x360-native": {
       "name": "x360-native",
@@ -274,14 +274,32 @@
       "stars": 0,
       "forks": 0,
       "openIssues": 0,
-      "language": null,
+      "language": "PowerShell",
       "license": "BSD-3-Clause",
       "topics": [],
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-07T05:29:28Z",
-      "lastCommitAt": "2026-12-07T05:29:26Z",
+      "pushedAt": "2026-12-07T05:54:40Z",
+      "lastCommitAt": "2026-12-07T05:54:35Z",
+      "releases": [],
+      "stale": false
+    },
+    "psvita-native": {
+      "name": "psvita-native",
+      "url": "https://github.com/fabegalo/psvita-native",
+      "description": "Research into generic offline PS Vita AOT, one integrated runtime and original LiveArea; reference audit and architecture proposals.",
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "language": "Python",
+      "license": "BSD-3-Clause",
+      "topics": [],
+      "hasIssues": true,
+      "hasDiscussions": false,
+      "defaultBranch": "main",
+      "pushedAt": "2026-12-07T06:25:53Z",
+      "lastCommitAt": "2026-12-07T06:25:53Z",
       "releases": [],
       "stale": false
     }

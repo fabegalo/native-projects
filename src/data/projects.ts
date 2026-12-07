@@ -9,7 +9,7 @@
 import media from './media.json';
 
 export type L = { en: string; pt: string };
-export type Slug = 'x360-native' | 'ps2-native' | 'xone-native' | 'ps3-native' | 'megadrive-native' | 'snes-native' | 'psp-native';
+export type Slug = 'x360-native' | 'ps2-native' | 'xone-native' | 'ps3-native' | 'megadrive-native' | 'snes-native' | 'psp-native' | 'psvita-native';
 
 export type PlatformState = 'evidence' | 'package' | 'ci' | 'planned';
 
@@ -1111,6 +1111,122 @@ export const projects: Project[] = [
     credits: both(
       'Audited as references only: Jessica PSPRecomp (MIT), sp00nznet psprecomp (MIT), PSPSDK, PPSSPP (GPL v2) and hrydgard pspautotests.',
       'Auditados apenas como referência: Jessica PSPRecomp (MIT), sp00nznet psprecomp (MIT), PSPSDK, PPSSPP (GPL v2) e hrydgard pspautotests.',
+    ),
+  },
+
+  {
+    slug: 'psvita-native',
+    name: 'psvita-native',
+    console: 'PS Vita',
+    maker: 'Sony',
+    year: 2011,
+    silicon: 'Cortex-A9 ×4 (ARMv7-A) · SGX543MP4+ · GXM / USSE',
+    isa: 'ARMv7',
+    accent: '#fbbf24',
+    accentSoft: '#6b4a0c',
+    tagline: both(
+      'The research stage of a native PS Vita runtime: generic offline ARM recompilation with the original firmware and LiveArea as the goal.',
+      'A fase de pesquisa de um runtime nativo de PS Vita: recompilação ARM offline genérica com o firmware e a LiveArea originais como objetivo.',
+    ),
+    summary: both(
+      'Research toward a single C++20/CMake runtime for PS Vita 1000, PS Vita 2000 and PlayStation TV. Today it holds a reference audit and architecture proposals only — no recompiler, runtime, launcher or original software execution exists yet, and no model, firmware or game is certified.',
+      'Pesquisa rumo a um único runtime em C++20/CMake para PS Vita 1000, PS Vita 2000 e PlayStation TV. Hoje contém apenas uma auditoria de referências e propostas de arquitetura — ainda não existe recompilador, runtime, launcher nem execução de software original, e nenhum modelo, firmware ou jogo é certificado.',
+    ),
+    tech: both('ARM/Thumb-2 AOT (planned) · original LiveArea goal', 'AOT ARM/Thumb-2 (planejado) · LiveArea original como meta'),
+    status: { label: both('Architecture audit · no runtime yet', 'Auditoria de arquitetura · ainda sem runtime'), tone: 'research' },
+    intro: [
+      both(
+        'psvita-native aims to run original PlayStation Vita software through generic offline native recompilation inside one compatibility runtime, booting the user’s own firmware into the original LiveArea. The management launcher imports and prepares content; it must not recreate LiveArea.',
+        'O psvita-native busca executar software original de PlayStation Vita por recompilação nativa offline genérica dentro de um único runtime de compatibilidade, iniciando o firmware do próprio usuário até a LiveArea original. O launcher de gerenciamento importa e prepara o conteúdo; ele não pode recriar a LiveArea.',
+      ),
+      both(
+        'Current status: reference audit and architecture proposals. No Vita software has executed in psvita-native, and decisions D1–D6 await maintainer approval. There is no Vita build or run command yet; the only check validates repository links and audit metadata.',
+        'Status atual: auditoria de referências e propostas de arquitetura. Nenhum software de Vita foi executado no psvita-native, e as decisões D1–D6 aguardam aprovação do mantenedor. Ainda não há comando de build ou execução de Vita; a única verificação valida links e metadados da auditoria.',
+      ),
+    ],
+    goals: [
+      both('Required experience: POWER ON → original firmware → original LiveArea → game → PS button → LiveArea → resume or close.', 'Experiência exigida: POWER ON → firmware original → LiveArea original → jogo → botão PS → LiveArea → retomar ou fechar.'),
+      both('First functional path: authorized homebrew with guest-produced video and audio and working input.', 'Primeiro caminho funcional: homebrew autorizado com vídeo e áudio produzidos pelo guest e entrada funcionando.'),
+      both('Original and Native/Enhanced GPU paths sharing the same guest state, preserving original effects and timing.', 'Caminhos de GPU Original e Native/Enhanced compartilhando o mesmo estado do guest, preservando efeitos e temporização originais.'),
+      both('Distinct profiles for PCH-1000 OLED, PCH-2000 Slim and PlayStation TV.', 'Perfis distintos para PCH-1000 OLED, PCH-2000 Slim e PlayStation TV.'),
+      both('Windows x64 first, then Linux x64 and macOS Apple Silicon.', 'Windows x64 primeiro, depois Linux x64 e macOS Apple Silicon.'),
+    ],
+    pipeline: [
+      {
+        title: both('Audit references', 'Auditar referências'),
+        body: both('Vita3K, vitarecomp, Project Nativ, VitaRT and VitaSDK are audited at pinned revisions. None is integrated; their results are not compatibility evidence here.', 'Vita3K, vitarecomp, Project Nativ, VitaRT e VitaSDK são auditados em revisões fixadas. Nenhum é integrado; os resultados deles não são evidência de compatibilidade aqui.'),
+      },
+      {
+        title: both('Approve D1–D6', 'Aprovar D1–D6'),
+        body: both('Six concrete proposals — translator reuse, firmware/HLE boundary, GXM/USSE graphics, scheduling, dynamic code and first corpus — await maintainer approval.', 'Seis propostas concretas — reaproveitamento do tradutor, fronteira firmware/HLE, gráficos GXM/USSE, escalonamento, código dinâmico e primeiro corpus — aguardam aprovação do mantenedor.'),
+      },
+      {
+        title: both('Prepare offline (planned)', 'Preparação offline (planejado)'),
+        body: both('ARM/Thumb and VFP/NEON code, relocations and imports are to be prepared and compiled ahead of time. No JIT or silent interpreter fallback; unknown variants stop.', 'Código ARM/Thumb e VFP/NEON, relocações e imports serão preparados e compilados antecipadamente. Sem JIT nem fallback silencioso para interpretador; variantes desconhecidas param.'),
+      },
+      {
+        title: both('Homebrew, then LiveArea (planned)', 'Homebrew, depois LiveArea (planejado)'),
+        body: both('Authorized homebrew drawing, playing audio and reacting to input comes first; original LiveArea → app → PS → LiveArea follows on the same contracts.', 'Homebrew autorizado desenhando, tocando áudio e reagindo à entrada vem primeiro; LiveArea original → app → PS → LiveArea vem depois, sobre os mesmos contratos.'),
+      },
+    ],
+    matrix: [
+      {
+        area: both('ARM / Thumb-2 / VFP / NEON', 'ARM / Thumb-2 / VFP / NEON'),
+        done: both('Reference audit and proposal D1', 'Auditoria de referências e proposta D1'),
+        next: both('Offline AOT after approval', 'AOT offline após aprovação'),
+      },
+      {
+        area: both('SGX543MP4+ / GXM / USSE', 'SGX543MP4+ / GXM / USSE'),
+        done: both('Proposal D3; not implemented', 'Proposta D3; não implementado'),
+        next: both('Original graphics with offline-prepared shaders', 'Gráficos originais com shaders preparados offline'),
+      },
+      {
+        area: both('Homebrew corpus', 'Corpus de homebrew'),
+        done: both('VitaSDK sources reviewed as candidates; nothing imported or prepared', 'Fontes do VitaSDK revisadas como candidatas; nada importado ou preparado'),
+        next: both('Video, audible audio and input from authorized homebrew', 'Vídeo, áudio audível e entrada a partir de homebrew autorizado'),
+      },
+      {
+        area: both('Firmware and LiveArea', 'Firmware e LiveArea'),
+        done: both('Required experience defined; no firmware supplied or modules inventoried', 'Experiência exigida definida; nenhum firmware fornecido nem módulos inventariados'),
+        next: both('Original LiveArea → app → PS → resume/close', 'LiveArea original → app → PS → retomar/fechar'),
+      },
+      {
+        area: both('Hardware profiles', 'Perfis de hardware'),
+        done: both('Profile matrix documented; no models certified', 'Matriz de perfis documentada; nenhum modelo certificado'),
+        next: both('PCH-1000, PCH-2000 and PlayStation TV', 'PCH-1000, PCH-2000 e PlayStation TV'),
+      },
+    ],
+    highlights: [
+      {
+        date: '2026-12-07',
+        text: both('Repository published with a Vita reference audit, architecture proposals D1–D6 and bilingual READMEs. No Vita software has executed yet.', 'Repositório publicado com uma auditoria de referências de Vita, as propostas de arquitetura D1–D6 e READMEs bilíngues. Nenhum software de Vita foi executado ainda.'),
+      },
+    ],
+    platforms: [
+      { name: 'Windows x64', state: 'planned', note: both('Initial target; no executable yet', 'Alvo inicial; ainda sem executável') },
+      { name: 'Linux x64', state: 'planned', note: both('Future target', 'Alvo futuro') },
+      { name: 'macOS Apple Silicon', state: 'planned', note: both('Future target', 'Alvo futuro') },
+    ],
+    shots: [],
+    videos: [],
+    bannerAlt: both('Official psvita-native banner: concept art of a PS Vita handheld, an ARM chip and an offline AOT flow; not a screenshot of firmware, LiveArea or a game.', 'Banner oficial do psvita-native: arte conceitual de um portátil PS Vita, um chip ARM e um fluxo de AOT offline; não é uma captura de firmware, LiveArea ou jogo.'),
+    bannerIsConcept: true,
+    docs: [
+      { label: both('Architecture', 'Arquitetura'), path: 'blob/main/docs/architecture.md' },
+      { label: both('Decisions awaiting approval', 'Decisões aguardando aprovação'), path: 'blob/main/docs/architecture.md#decisions-awaiting-approval' },
+      { label: both('Compatibility and blockers', 'Compatibilidade e bloqueios'), path: 'blob/main/docs/compatibility.md' },
+      { label: both('Reference audit', 'Auditoria de referências'), path: 'blob/main/docs/reference-audit.md' },
+      { label: both('Testing', 'Testes'), path: 'blob/main/docs/testing.md' },
+      { label: both('Third-party notices', 'Avisos de terceiros'), path: 'blob/main/THIRD_PARTY_NOTICES.md' },
+    ],
+    contributing: 'blob/main/CONTRIBUTING.md',
+    license: both(
+      'Original psvita-native code and documentation are BSD-3-Clause. No third-party dependency is integrated; no firmware, games or keys are distributed.',
+      'O código e a documentação originais do psvita-native são BSD-3-Clause. Nenhuma dependência de terceiros é integrada; nenhum firmware, jogo ou chave é distribuído.',
+    ),
+    credits: both(
+      'Audited as references only: Vita3K (GPL v2), sp00nznet vitarecomp (MIT), Project Nativ (GPL v2), the God of War HD Collection / VitaRT proof of concept (license unconfirmed) and VitaSDK.',
+      'Auditados apenas como referência: Vita3K (GPL v2), sp00nznet vitarecomp (MIT), Project Nativ (GPL v2), a prova de conceito God of War HD Collection / VitaRT (licença não confirmada) e VitaSDK.',
     ),
   },
 

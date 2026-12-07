@@ -134,5 +134,13 @@
       "source": "docs/assets/psp-native-banner.webp"
     },
     "shots": {}
+  },
+  "psvita-native": {
+    "banner": {
+      "width": 1672,
+      "height": 941,
+      "source": "docs/assets/psvita-native-banner.webp"
+    },
+    "shots": {}
   }
 }

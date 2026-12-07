@@ -128,6 +128,23 @@ export function Motif({ slug }: { slug: Slug }) {
           <text x="770" y="350" textAnchor="end" className="motif__label motif__label--sm">VFPU · 480×272</text>
         </g>
       )}
+      {slug === 'psvita-native' && (
+        // Quad Cortex-A9 cluster feeding the SGX543MP4+ over a 960x544 frame.
+        <g>
+          <rect x="470" y="170" width="300" height="170" rx="40" className="motif__part" />
+          {Array.from({ length: 4 }, (_, i) => (
+            <rect key={i} x={400 + (i % 2) * 64} y={50 + Math.floor(i / 2) * 56} width="54" height="46" rx="8" className="motif__node" style={{ animationDelay: `${i * 0.5}s` }} />
+          ))}
+          <text x="459" y="160" textAnchor="middle" className="motif__label motif__label--sm">CORTEX-A9 ×4</text>
+          <rect x="600" y="60" width="170" height="70" rx="10" className="motif__node" />
+          <text x="685" y="101" textAnchor="middle" className="motif__label">SGX543MP4+</text>
+          <path d="M518 96H600M685 130V170" className="motif__lane" />
+          {Array.from({ length: 4 }, (_, i) => (
+            <circle key={`c${i}`} cx={540 + i * 54} cy="255" r="18" className="motif__part" style={{ animationDelay: `${i * 0.4}s` }} />
+          ))}
+          <text x="770" y="370" textAnchor="end" className="motif__label motif__label--sm">GXM · USSE · 960×544</text>
+        </g>
+      )}
     </svg>
   );
 }
