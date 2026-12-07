@@ -2,14 +2,14 @@
  * Project content.
  *
  * Every statement below is taken from the projects' own README, STATUS and
- * docs on `main` (reviewed 6 Dec 2026). Do not add compatibility, gameplay,
+ * docs on `main` (reviewed 7 Dec 2026). Do not add compatibility, gameplay,
  * FPS or platform claims that those documents do not make. Live numbers
  * (stars, releases, dates) come from the build-time GitHub snapshot instead.
  */
 import media from './media.json';
 
 export type L = { en: string; pt: string };
-export type Slug = 'x360-native' | 'ps2-native' | 'xone-native' | 'ps3-native' | 'megadrive-native';
+export type Slug = 'x360-native' | 'ps2-native' | 'xone-native' | 'ps3-native' | 'megadrive-native' | 'snes-native' | 'psp-native';
 
 export type PlatformState = 'evidence' | 'package' | 'ci' | 'planned';
 
@@ -33,7 +33,7 @@ export interface Project {
   slug: Slug;
   name: string;
   console: string;
-  maker: 'Microsoft' | 'Sony' | 'Sega';
+  maker: 'Microsoft' | 'Sony' | 'Sega' | 'Nintendo';
   year: number;
   silicon: string;
   /** Short code shown on the hero die (architecture family). */
@@ -861,6 +861,256 @@ export const projects: Project[] = [
     credits: both(
       'Hardware devices from ares (Near et al. and the ares team). PicoDrive, Genesis Plus GX, segagenesisrecomp, genrecomp and Musashi are technical references only — none of their restricted code is integrated.',
       'Dispositivos de hardware do ares (Near et al. e equipe do ares). PicoDrive, Genesis Plus GX, segagenesisrecomp, genrecomp e Musashi são apenas referências técnicas — nenhum código restrito deles é integrado.',
+    ),
+  },
+
+  {
+    slug: 'snes-native',
+    name: 'snes-native',
+    console: 'Super Nintendo',
+    maker: 'Nintendo',
+    year: 1990,
+    silicon: 'Ricoh 5A22 (65C816) · SPC700 / S-DSP · PPU1 / PPU2',
+    isa: '65C816',
+    accent: '#c084fc',
+    accentSoft: '#4c2a73',
+    tagline: both(
+      'Offline 65C816 and SPC700 recompilation with one integrated hardware runtime for the Super Nintendo / Super Famicom.',
+      'Recompilação offline de 65C816 e SPC700 com um único runtime de hardware integrado para o Super Nintendo / Super Famicom.',
+    ),
+    summary: both(
+      'Prepares address-bound 65C816 and SPC700 operations ahead of time and runs them with one pinned ares hardware state: buses, clocks, DMA/HDMA, interrupts, PPU1/PPU2, memories and S-DSP. Homebrew Gothicvania runs; Super Mario World boots and produces output. No commercial game is certified playable.',
+      'Prepara antecipadamente operações de 65C816 e SPC700 ligadas a endereços e as executa com um único estado de hardware do ares em versão fixada: barramentos, clocks, DMA/HDMA, interrupções, PPU1/PPU2, memórias e S-DSP. O homebrew Gothicvania roda; Super Mario World inicia e produz saída. Nenhum jogo comercial é certificado como jogável.',
+    ),
+    tech: both('65C816/SPC700 AOT · ares hardware · software PPU', 'AOT 65C816/SPC700 · hardware do ares · PPU em software'),
+    status: { label: both('Experimental · first boots · no release', 'Experimental · primeiros boots · sem release'), tone: 'research' },
+    intro: [
+      both(
+        'snes-native is an experimental C++20/CMake project for the Super Nintendo / Super Famicom. Original cartridge code is translated offline into native operations for the 65C816 and SPC700 and runs against one integrated hardware state taken from a pinned ares revision. The command-line tool imports and prepares content; no console dashboard is invented.',
+        'O snes-native é um projeto experimental em C++20/CMake para o Super Nintendo / Super Famicom. O código original dos cartuchos é traduzido offline em operações nativas para o 65C816 e o SPC700 e roda sobre um único estado de hardware integrado, vindo de uma revisão fixada do ares. A ferramenta de linha de comando importa e prepara o conteúdo; nenhuma dashboard de console é inventada.',
+      ),
+      both(
+        'There is no interpreter or JIT: an address that was not prepared stops the run with an explicit AOT miss. The current scope is standard cartridges without enhancement chips (LoROM, HiROM and ExHiROM recognized) on Windows x64, with a software PPU.',
+        'Não há interpretador nem JIT: um endereço que não foi preparado interrompe a execução com uma ausência de AOT explícita. O escopo atual são cartuchos padrão sem chips de expansão (LoROM, HiROM e ExHiROM reconhecidos) no Windows x64, com PPU em software.',
+      ),
+    ],
+    goals: [
+      both('Commercial gameplay evidence beyond boot and output, with human-confirmed audio and physical input.', 'Evidência de gameplay comercial além de boot e saída, com áudio e entrada física confirmados por humanos.'),
+      both('Certified in-game saves on top of the existing SRAM persistence contract.', 'Saves dentro do jogo certificados, sobre o contrato de persistência de SRAM já existente.'),
+      both('Enhancement chips: Super FX, SA-1, DSP-n, CX4, S-DD1, SPC7110 and others.', 'Chips de expansão: Super FX, SA-1, DSP-n, CX4, S-DD1, SPC7110 e outros.'),
+      both('Super Game Boy, Satellaview (BS-X) and Sufami Turbo.', 'Super Game Boy, Satellaview (BS-X) e Sufami Turbo.'),
+      both('A Native/Enhanced graphics path; Linux x64 and macOS Apple Silicon.', 'Um caminho gráfico Native/Enhanced; Linux x64 e macOS Apple Silicon.'),
+    ],
+    pipeline: [
+      {
+        title: both('Import your cartridge', 'Importe seu cartucho'),
+        body: both('Your own .sfc dump is validated, its mapping (LoROM, HiROM or ExHiROM) recognized and identified by SHA-256.', 'Seu próprio dump .sfc é validado, seu mapeamento (LoROM, HiROM ou ExHiROM) reconhecido e identificado por SHA-256.'),
+      },
+      {
+        title: both('Prepare offline', 'Preparação offline'),
+        body: both('65C816 and SPC700 code is translated ahead of time into address-bound native operations. The 64-byte SPC700 IPL ROM you supply is required.', 'O código de 65C816 e SPC700 é traduzido antecipadamente em operações nativas ligadas a endereços. A IPL ROM de 64 bytes do SPC700, fornecida por você, é obrigatória.'),
+      },
+      {
+        title: both('One hardware state', 'Um estado de hardware'),
+        body: both('Native code runs with pinned ares buses, clocks, DMA/HDMA, NMI/IRQ, PPU1/PPU2, memories and S-DSP in one session.', 'O código nativo roda com barramentos, clocks, DMA/HDMA, NMI/IRQ, PPU1/PPU2, memórias e S-DSP do ares, em versão fixada, numa única sessão.'),
+      },
+      {
+        title: both('Explicit misses', 'Ausências explícitas'),
+        body: both('An unprepared address exits with code 3 (AOT_MISS); running the preparation again covers it. Nothing falls back to interpretation.', 'Um endereço não preparado encerra com código 3 (AOT_MISS); rodar a preparação de novo o cobre. Nada recai em interpretação.'),
+      },
+    ],
+    matrix: [
+      {
+        area: both('Gothicvania (homebrew)', 'Gothicvania (homebrew)'),
+        done: both('600 frames with no fallback: 331,201 native 65C816 and 2,357,323 SPC700 operations; with recorded input, level graphics, jump/attack and Game Over observed; Windows window/audio session', '600 frames sem fallback: 331.201 operações nativas de 65C816 e 2.357.323 de SPC700; com entrada gravada, gráficos da fase, pulo/ataque e Game Over observados; sessão com janela/áudio no Windows'),
+        next: both('Human-confirmed audio and physical input', 'Áudio e entrada física confirmados por humanos'),
+      },
+      {
+        area: both('Super Mario World (USA)', 'Super Mario World (USA)'),
+        done: both('After preparation, 600 frames with 8,109,513 native 65C816 and 2,651,437 SPC700 operations — boot/output evidence', 'Após a preparação, 600 frames com 8.109.513 operações nativas de 65C816 e 2.651.437 de SPC700 — evidência de boot/saída'),
+        next: both('Gameplay evidence; not certified playable', 'Evidência de gameplay; não certificado como jogável'),
+      },
+      {
+        area: both('Saves and reset', 'Saves e reset'),
+        done: both('SRAM persistence contract check (2,048 bytes); hardware Reset path', 'Verificação do contrato de persistência de SRAM (2.048 bytes); caminho de Reset do hardware'),
+        next: both('Certified in-game saves', 'Saves dentro do jogo certificados'),
+      },
+      {
+        area: both('Cartridges', 'Cartuchos'),
+        done: both('Standard cartridges without enhancement chips; LoROM, HiROM and ExHiROM', 'Cartuchos padrão sem chips de expansão; LoROM, HiROM e ExHiROM'),
+        next: both('Super FX, SA-1, DSP-n, CX4, S-DD1, SPC7110, SGB, BS-X, Sufami Turbo', 'Super FX, SA-1, DSP-n, CX4, S-DD1, SPC7110, SGB, BS-X, Sufami Turbo'),
+      },
+      {
+        area: both('Video', 'Vídeo'),
+        done: both('Software PPU', 'PPU em software'),
+        next: both('Native/Enhanced graphics', 'Gráficos Native/Enhanced'),
+      },
+    ],
+    highlights: [
+      {
+        date: '2026-12-07',
+        text: both('Homebrew Gothicvania runs 600 frames through offline AOT with no fallback; with recorded input, jump/attack and Game Over are observed.', 'O homebrew Gothicvania roda 600 frames por AOT offline sem fallback; com entrada gravada, pulo/ataque e Game Over são observados.'),
+      },
+      {
+        date: '2026-12-07',
+        text: both('Super Mario World (USA) boots and produces output for 600 frames after preparation — boot evidence, not gameplay.', 'Super Mario World (USA) inicia e produz saída por 600 frames após a preparação — evidência de boot, não de gameplay.'),
+      },
+      {
+        date: '2026-12-07',
+        text: both('Repository published with offline SNES AOT execution on a shared hardware runtime and bilingual READMEs.', 'Repositório publicado com execução AOT offline de SNES sobre um runtime de hardware compartilhado e READMEs bilíngues.'),
+      },
+    ],
+    platforms: [
+      { name: 'Windows x64', state: 'evidence', note: both('Homebrew and boot evidence; first target', 'Evidência com homebrew e de boot; primeiro alvo') },
+      { name: 'Linux x64', state: 'planned', note: both('Target; not implemented', 'Alvo; não implementado') },
+      { name: 'macOS Apple Silicon', state: 'planned', note: both('Target; not implemented', 'Alvo; não implementado') },
+    ],
+    shots: [
+      {
+        id: 'gothicvania',
+        kind: 'capture',
+        title: both('Gothicvania (homebrew)', 'Gothicvania (homebrew)'),
+        caption: both(
+          'Frame 180 of Gothicvania v1.0.0, a homebrew by Tom D with CC0 art adapted from ansimuz, running through snes-native. Not a commercial game.',
+          'Frame 180 do Gothicvania v1.0.0, um homebrew de Tom D com arte CC0 adaptada de ansimuz, rodando pelo snes-native. Não é um jogo comercial.',
+        ),
+      },
+    ],
+    videos: [],
+    bannerAlt: both('Official snes-native banner: concept art of a Super Nintendo console and controller with chip labels; not a game screenshot.', 'Banner oficial do snes-native: arte conceitual de um console e controle Super Nintendo com rótulos de chips; não é uma captura de jogo.'),
+    bannerIsConcept: true,
+    docs: [
+      { label: both('Build and use', 'Build e uso'), path: '#build-and-use' },
+      { label: both('Scope', 'Escopo'), path: '#scope' },
+      { label: both('Architecture', 'Arquitetura'), path: 'blob/main/docs/architecture.md' },
+      { label: both('Evidence', 'Evidências'), path: 'blob/main/docs/evidence.md' },
+      { label: both('Third-party notices', 'Avisos de terceiros'), path: 'blob/main/THIRD_PARTY_NOTICES.md' },
+      { label: both('Maintenance rules', 'Regras de manutenção'), path: 'blob/main/AGENTS.md' },
+    ],
+    contributing: null,
+    license: both(
+      'Original snes-native code is BSD-3-Clause. The pinned ares hardware is ISC. No redistributable binary package is produced yet.',
+      'O código original do snes-native é BSD-3-Clause. O hardware do ares, em versão fixada, é ISC. Ainda não existe pacote binário redistribuível.',
+    ),
+    credits: both(
+      'Hardware from ares (Near et al. and the ares team). bsnes, sp00nznet/snesrecomp, RetroPortingToolKit/snesrecomp and MAME are technical references only. Gothicvania homebrew by Tom D, with CC0 art adapted from ansimuz.',
+      'Hardware do ares (Near et al. e equipe do ares). bsnes, sp00nznet/snesrecomp, RetroPortingToolKit/snesrecomp e MAME são apenas referências técnicas. Homebrew Gothicvania de Tom D, com arte CC0 adaptada de ansimuz.',
+    ),
+  },
+
+  {
+    slug: 'psp-native',
+    name: 'psp-native',
+    console: 'PSP',
+    maker: 'Sony',
+    year: 2004,
+    silicon: 'Allegrex (MIPS32) + VFPU · Media Engine · GE',
+    isa: 'MIPS',
+    accent: '#f472b6',
+    accentSoft: '#6e2450',
+    tagline: both(
+      'The research stage of a native PSP runtime: offline Allegrex/VFPU recompilation and the original firmware and XMB as the goal.',
+      'A fase de pesquisa de um runtime nativo de PSP: recompilação offline de Allegrex/VFPU e o firmware e a XMB originais como objetivo.',
+    ),
+    summary: both(
+      'A research project targeting one integrated PlayStation Portable runtime, generic offline Allegrex/VFPU AOT and the original firmware/XMB. Today it holds a reference audit and architecture proposals only — no runtime, recompiler, launcher, build target, firmware boot or gameplay exists yet.',
+      'Um projeto de pesquisa que mira um único runtime integrado de PlayStation Portable, AOT offline genérico de Allegrex/VFPU e o firmware/XMB originais. Hoje contém apenas uma auditoria de referências e propostas de arquitetura — ainda não existe runtime, recompilador, launcher, alvo de build, boot de firmware nem gameplay.',
+    ),
+    tech: both('Allegrex/VFPU AOT (planned) · original XMB goal', 'AOT Allegrex/VFPU (planejado) · XMB original como meta'),
+    status: { label: both('Architecture audit · no runtime yet', 'Auditoria de arquitetura · ainda sem runtime'), tone: 'research' },
+    intro: [
+      both(
+        'psp-native aims to run original PlayStation Portable software through static ahead-of-time recompilation inside one integrated runtime, booting the user’s own firmware into the original XMB/VSH — no recreated shell.',
+        'O psp-native busca executar software original de PlayStation Portable por recompilação estática antecipada dentro de um único runtime integrado, iniciando o firmware do próprio usuário até a XMB/VSH original — sem shell recriado.',
+      ),
+      both(
+        'Current status: reference audit and architecture proposals only. Nothing has been implemented or validated, no models are certified, and the implementation choices await maintainer approval. There are no build or run commands because no executable exists.',
+        'Status atual: apenas auditoria de referências e propostas de arquitetura. Nada foi implementado ou validado, nenhum modelo é certificado e as escolhas de implementação aguardam aprovação do mantenedor. Não há comandos de build ou execução porque não existe executável.',
+      ),
+    ],
+    goals: [
+      both('Required experience: POWER ON → original firmware → original XMB/VSH → native game → HOME → original XMB.', 'Experiência exigida: POWER ON → firmware original → XMB/VSH original → jogo nativo → HOME → XMB original.'),
+      both('First milestone: original software progressing with guest-produced video, audible audio and working input.', 'Primeiro marco: software original progredindo com vídeo produzido pelo guest, áudio audível e entrada funcionando.'),
+      both('Next milestone: original XMB → prepared game → HOME → original XMB, with persistent saves.', 'Marco seguinte: XMB original → jogo preparado → HOME → XMB original, com saves persistentes.'),
+      both('Distinct hardware profiles for PSP-1000, PSP-2000, PSP-3000, PSP Go and PSP Street.', 'Perfis de hardware distintos para PSP-1000, PSP-2000, PSP-3000, PSP Go e PSP Street.'),
+      both('Windows x64 first, then Linux x64 and macOS Apple Silicon.', 'Windows x64 primeiro, depois Linux x64 e macOS Apple Silicon.'),
+    ],
+    pipeline: [
+      {
+        title: both('Audit references', 'Auditar referências'),
+        body: both('PSPRecomp, psprecomp, PSPSDK, PPSSPP and pspautotests are audited as references; none is integrated, and PPSSPP is not the execution engine.', 'PSPRecomp, psprecomp, PSPSDK, PPSSPP e pspautotests são auditados como referências; nenhum é integrado, e o PPSSPP não é o motor de execução.'),
+      },
+      {
+        title: both('Approve the architecture', 'Aprovar a arquitetura'),
+        body: both('Concrete proposals await maintainer approval before any runtime integration; an empty build target would not establish functionality.', 'Propostas concretas aguardam aprovação do mantenedor antes de qualquer integração de runtime; um alvo de build vazio não estabeleceria funcionalidade.'),
+      },
+      {
+        title: both('Prepare modules offline (planned)', 'Preparar módulos offline (planejado)'),
+        body: both('Original modules are to be compiled into native artifacts ahead of time, with no JIT or silent interpreter fallback; unknown code variants stop explicitly.', 'Módulos originais serão compilados em artefatos nativos antecipadamente, sem JIT nem fallback silencioso para interpretador; variantes de código desconhecidas param explicitamente.'),
+      },
+      {
+        title: both('Original firmware and XMB (planned)', 'Firmware e XMB originais (planejado)'),
+        body: both('The user’s own firmware code and resources run the original XMB; direct boot uses the same machine, service and storage contracts.', 'O código e os recursos do firmware do próprio usuário executam a XMB original; o boot direto usa os mesmos contratos de máquina, serviços e armazenamento.'),
+      },
+    ],
+    matrix: [
+      {
+        area: both('Allegrex / VFPU', 'Allegrex / VFPU'),
+        done: both('Reference audit and architecture proposal', 'Auditoria de referências e proposta de arquitetura'),
+        next: both('Offline AOT after approval', 'AOT offline após aprovação'),
+      },
+      {
+        area: both('Media Engine, GE / display', 'Media Engine, GE / display'),
+        done: both('Listed as required components; not implemented', 'Listados como componentes exigidos; não implementados'),
+        next: both('Integrated hardware runtime', 'Runtime de hardware integrado'),
+      },
+      {
+        area: both('Kernel, threads, PRX / NIDs', 'Kernel, threads, PRX / NIDs'),
+        done: both('Listed as required components; not implemented', 'Listados como componentes exigidos; não implementados'),
+        next: both('Services shared by XMB and direct boot', 'Serviços compartilhados entre XMB e boot direto'),
+      },
+      {
+        area: both('Firmware and XMB', 'Firmware e XMB'),
+        done: both('Required experience defined; no boot', 'Experiência exigida definida; sem boot'),
+        next: both('Original firmware → original XMB → game → HOME', 'Firmware original → XMB original → jogo → HOME'),
+      },
+      {
+        area: both('Hardware profiles', 'Perfis de hardware'),
+        done: both('Profile matrix documented; no models certified', 'Matriz de perfis documentada; nenhum modelo certificado'),
+        next: both('PSP-1000, 2000, 3000, Go and Street', 'PSP-1000, 2000, 3000, Go e Street'),
+      },
+    ],
+    highlights: [
+      {
+        date: '2026-12-07',
+        text: both('Repository published with a PSP reference audit, a proposed native architecture and bilingual READMEs. No runtime yet.', 'Repositório publicado com uma auditoria de referências de PSP, uma proposta de arquitetura nativa e READMEs bilíngues. Ainda sem runtime.'),
+      },
+    ],
+    platforms: [
+      { name: 'Windows x64', state: 'planned', note: both('First target; no executable yet', 'Primeiro alvo; ainda sem executável') },
+      { name: 'Linux x64', state: 'planned', note: both('Follows Windows', 'Depois do Windows') },
+      { name: 'macOS Apple Silicon', state: 'planned', note: both('Follows Windows', 'Depois do Windows') },
+    ],
+    shots: [],
+    videos: [],
+    bannerAlt: both('Official psp-native banner: concept art of a PSP handheld with an XMB-style screen; not a screenshot from psp-native.', 'Banner oficial do psp-native: arte conceitual de um portátil PSP com tela no estilo XMB; não é uma captura do psp-native.'),
+    bannerIsConcept: true,
+    docs: [
+      { label: both('Architecture', 'Arquitetura'), path: 'blob/main/docs/architecture.md' },
+      { label: both('Hardware profiles', 'Perfis de hardware'), path: 'blob/main/docs/architecture.md#hardware-profiles' },
+      { label: both('Decisions awaiting approval', 'Decisões aguardando aprovação'), path: 'blob/main/docs/architecture.md#decisions-awaiting-approval' },
+      { label: both('Reference audit', 'Auditoria de referências'), path: 'blob/main/docs/reference-audit.md' },
+      { label: both('Validation', 'Validação'), path: 'blob/main/docs/testing.md' },
+      { label: both('Third-party notices', 'Avisos de terceiros'), path: 'blob/main/THIRD_PARTY_NOTICES.md' },
+    ],
+    contributing: null,
+    license: both(
+      'Own psp-native code and documentation are BSD-3-Clause. No third-party dependency is integrated yet; no firmware, games, keys or dumps are distributed.',
+      'O código e a documentação próprios do psp-native são BSD-3-Clause. Nenhuma dependência de terceiros foi integrada ainda; nenhum firmware, jogo, chave ou dump é distribuído.',
+    ),
+    credits: both(
+      'Audited as references only: Jessica PSPRecomp (MIT), sp00nznet psprecomp (MIT), PSPSDK, PPSSPP (GPL v2) and hrydgard pspautotests.',
+      'Auditados apenas como referência: Jessica PSPRecomp (MIT), sp00nznet psprecomp (MIT), PSPSDK, PPSSPP (GPL v2) e hrydgard pspautotests.',
     ),
   },
 

@@ -6,6 +6,7 @@ import { Motif } from '../components/Motif';
 import { Banner, Notice, Reveal, SectionHeader, StatusBadge, accentStyle } from '../components/ui';
 import { assetLabel, latestRelease, repo } from '../data/github';
 import { projectBySlug, projects, repoLink, repoUrl, type Project } from '../data/projects';
+import { tutorials } from '../data/tutorials';
 import { useI18n } from '../i18n/context';
 import { NotFound } from './NotFound';
 
@@ -117,6 +118,7 @@ export function ProjectPage() {
   const data = repo(project.slug);
   const release = latestRelease(project.slug);
   const url = repoUrl(project.slug);
+  const hasTutorial = tutorials.some((tu) => tu.slug === project.slug);
   const idx = projects.indexOf(project);
   const next = projects[(idx + 1) % projects.length];
 
@@ -148,9 +150,11 @@ export function ProjectPage() {
                     <Download size={16} /> {t.cards.download(release.tag)}
                   </a>
                 )}
-                <Link to={to(`/tutorials/#${project.slug}`)} className="btn btn--ghost">
-                  {t.project.tutorial}
-                </Link>
+                {hasTutorial && (
+                  <Link to={to(`/tutorials/#${project.slug}`)} className="btn btn--ghost">
+                    {t.project.tutorial}
+                  </Link>
+                )}
               </div>
             </div>
             <dl className="facts">
@@ -285,7 +289,7 @@ export function ProjectPage() {
             <SectionHeader id="resources" title={t.project.resources} />
             <h3 className="h4">{t.project.documentation}</h3>
             <ul className="linklist">
-              <li><Link to={to(`/tutorials/#${project.slug}`)}>{t.project.tutorial} →</Link></li>
+              {hasTutorial && <li><Link to={to(`/tutorials/#${project.slug}`)}>{t.project.tutorial} →</Link></li>}
               {project.docs.map((d) => (
                 <li key={d.path}>
                   <a href={repoLink(project.slug, d.path)} target="_blank" rel="noopener">

@@ -2,18 +2,20 @@ import type { CSSProperties } from 'react';
 import { projects } from '../data/projects';
 
 /**
- * Hero artwork: an abstract five-core die (three narrow cores over two wide
- * ones). Each core carries the instruction-set family of one project. It is an illustration, not a diagram
+ * Hero artwork: an abstract seven-core die (three narrow cores over two rows
+ * of two wide ones). Each core carries the instruction-set family of one project. It is an illustration, not a diagram
  * of any real chip, and is hidden from assistive technology.
  */
 const cells: Record<string, { x: number; y: number; w: number }> = {
   'x360-native': { x: 34, y: 34, w: 104 },
   'ps2-native': { x: 148, y: 34, w: 104 },
   'megadrive-native': { x: 262, y: 34, w: 104 },
-  'xone-native': { x: 34, y: 208, w: 159 },
-  'ps3-native': { x: 207, y: 208, w: 159 },
+  'xone-native': { x: 34, y: 150, w: 159 },
+  'ps3-native': { x: 207, y: 150, w: 159 },
+  'snes-native': { x: 34, y: 266, w: 159 },
+  'psp-native': { x: 207, y: 266, w: 159 },
 };
-const H = 158;
+const H = 100;
 const pins = Array.from({ length: 14 }, (_, i) => 41 + i * 24.5);
 
 export function HeroDie({ caption }: { caption: string }) {
@@ -42,8 +44,8 @@ export function HeroDie({ caption }: { caption: string }) {
         <rect x="18" y="18" width="364" height="364" rx="22" fill="url(#die-body)" stroke="rgba(255,255,255,.12)" />
         <rect x="18" y="18" width="364" height="364" rx="22" fill="url(#die-fine)" />
         <g className="die__bus">
-          <path d="M30 200H370M143 30V200M257 30V200M200 200V370" />
-          <rect x="174" y="191" width="52" height="18" rx="9" />
+          <path d="M30 142H370M30 258H370M143 30V142M257 30V142M200 142V370" />
+          <rect x="174" y="133" width="52" height="18" rx="9" />
         </g>
         {projects.map((p, i) => {
           const c = cells[p.slug];
@@ -57,18 +59,18 @@ export function HeroDie({ caption }: { caption: string }) {
               <rect x={c.x} y={c.y} width={c.w} height={H} rx="14" className="die__core-body" />
               <rect x={c.x + 9} y={c.y + 9} width={c.w - 18} height={H - 18} rx="9" className="die__core-inner" />
               {Array.from({ length: count }, (_, k) => (
-                <rect key={k} x={c.x + pad + k * 24} y={c.y + 102} width="16" height="26" rx="3" className="die__cell" />
+                <rect key={k} x={c.x + pad + k * 24} y={c.y + 66} width="16" height="20" rx="3" className="die__cell" />
               ))}
-              <text x={c.x + pad} y={c.y + 54} className="die__isa">
+              <text x={c.x + pad} y={c.y + 38} className="die__isa">
                 {p.isa}
               </text>
-              <text x={c.x + pad} y={c.y + 76} className="die__name">
+              <text x={c.x + pad} y={c.y + 56} className="die__name">
                 {p.console.toUpperCase()}
               </text>
             </g>
           );
         })}
-        <text x="200" y="204" textAnchor="middle" className="die__hub">
+        <text x="200" y="146" textAnchor="middle" className="die__hub">
           AOT
         </text>
       </svg>

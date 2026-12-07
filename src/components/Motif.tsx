@@ -90,6 +90,44 @@ export function Motif({ slug }: { slug: Slug }) {
           <text x="770" y="40" textAnchor="end" className="motif__label motif__label--sm">VDP · 8×8 TILES</text>
         </g>
       )}
+      {slug === 'snes-native' && (
+        // 65C816 main CPU and SPC700 sound CPU over a perspective plane that
+        // recalls the PPU's rotation/scaling background mode.
+        <g>
+          {Array.from({ length: 7 }, (_, i) => {
+            const t = (i + 1) / 7;
+            const y = 170 + 270 * t * t;
+            return <path key={`h${i}`} d={`M${640 - 60 - 260 * t} ${y}H${640 + 60 + 260 * t}`} className="motif__part" style={{ animationDelay: `${i * 0.4}s` }} />;
+          })}
+          {Array.from({ length: 9 }, (_, i) => {
+            const xb = 400 + i * 60;
+            return <path key={`v${i}`} d={`M${640 + (xb - 640) * 0.15} 180L${xb} 440`} className="motif__lane" />;
+          })}
+          <rect x="400" y="50" width="120" height="60" rx="10" className="motif__node" />
+          <text x="460" y="86" textAnchor="middle" className="motif__label">65C816</text>
+          <rect x="560" y="50" width="120" height="60" rx="10" className="motif__node" />
+          <text x="620" y="86" textAnchor="middle" className="motif__label">SPC700</text>
+          <path d="M520 80H560" className="motif__lane" />
+          <text x="770" y="40" textAnchor="end" className="motif__label motif__label--sm">PPU1 · PPU2 · S-DSP</text>
+        </g>
+      )}
+      {slug === 'psp-native' && (
+        // Allegrex/VFPU, Media Engine and GE around a 480x272 widescreen frame.
+        <g>
+          <rect x="470" y="150" width="300" height="170" rx="14" className="motif__part" />
+          {Array.from({ length: 5 }, (_, i) => (
+            <rect key={i} x={500 + i * 50} y="215" width="34" height="34" rx="8" className="motif__part" style={{ animationDelay: `${i * 0.5}s` }} />
+          ))}
+          <rect x="390" y="60" width="140" height="56" rx="10" className="motif__node" />
+          <text x="460" y="94" textAnchor="middle" className="motif__label">ALLEGREX</text>
+          <rect x="560" y="60" width="96" height="56" rx="10" className="motif__node" />
+          <text x="608" y="94" textAnchor="middle" className="motif__label">ME</text>
+          <rect x="680" y="60" width="90" height="56" rx="10" className="motif__node" />
+          <text x="725" y="94" textAnchor="middle" className="motif__label">GE</text>
+          <path d="M460 116V150M725 116V150M530 88H560M656 88H680" className="motif__lane" />
+          <text x="770" y="350" textAnchor="end" className="motif__label motif__label--sm">VFPU · 480×272</text>
+        </g>
+      )}
     </svg>
   );
 }

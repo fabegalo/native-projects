@@ -112,5 +112,27 @@
       "source": "docs/assets/megadrive-native-banner.webp"
     },
     "shots": {}
+  },
+  "snes-native": {
+    "banner": {
+      "width": 2000,
+      "height": 329,
+      "source": "docs/assets/snes-native-banner.webp"
+    },
+    "shots": {
+      "gothicvania": {
+        "width": 564,
+        "height": 242,
+        "source": "docs/gothicvania-native.png"
+      }
+    }
+  },
+  "psp-native": {
+    "banner": {
+      "width": 2000,
+      "height": 332,
+      "source": "docs/assets/psp-native-banner.webp"
+    },
+    "shots": {}
   }
 }

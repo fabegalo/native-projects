@@ -53,6 +53,8 @@ const sources = {
     shots: { 'angry-birds-clear': 'docs/assets/angry-birds-trilogy-level-cleared.png' },
   },
   'megadrive-native': { banner: 'docs/assets/megadrive-native-banner.webp', shots: {} },
+  'snes-native': { banner: 'docs/assets/snes-native-banner.webp', shots: { gothicvania: 'docs/gothicvania-native.png' } },
+  'psp-native': { banner: 'docs/assets/psp-native-banner.webp', shots: {} },
 };
 
 const manifest = {};

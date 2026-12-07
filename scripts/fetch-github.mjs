@@ -1,6 +1,6 @@
 // Build-time GitHub snapshot.
 //
-// Fetches public repository metadata and releases for the five projects and
+// Fetches public repository metadata and releases for the seven projects and
 // writes src/data/github-snapshot.json. The browser never talks to the GitHub
 // API and never sees a token: GITHUB_TOKEN (optional, provided by Actions) is
 // used only here, in Node, to raise the rate limit.
@@ -12,7 +12,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const OWNER = 'fabegalo';
-const REPOS = ['x360-native', 'ps2-native', 'xone-native', 'ps3-native', 'megadrive-native'];
+const REPOS = ['x360-native', 'ps2-native', 'xone-native', 'ps3-native', 'megadrive-native', 'snes-native', 'psp-native'];
 const file = path.resolve(import.meta.dirname, '..', 'src', 'data', 'github-snapshot.json');
 const TIMEOUT_MS = 15_000;
 

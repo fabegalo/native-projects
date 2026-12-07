@@ -1,6 +1,6 @@
 /**
  * Getting-started tutorials. Every step and command comes from the project's
- * own README on `main` (reviewed 6 Dec 2026). Do not add steps, platforms or
+ * own README on `main` (reviewed 7 Dec 2026). Do not add steps, platforms or
  * expectations the repositories do not document.
  */
 import type { L, Slug } from './projects';
@@ -309,6 +309,63 @@ export const tutorials: Tutorial[] = [
       { label: both('Build and use (README)', 'Build e uso (README)'), path: '#build-and-use' },
       { label: both('Architecture', 'Arquitetura'), path: 'blob/main/docs/architecture.md' },
       { label: both('Third-party notices', 'Avisos de terceiros'), path: 'blob/main/THIRD_PARTY_NOTICES.md' },
+    ],
+  },
+  {
+    slug: 'snes-native',
+    audience: 'developers',
+    platform: both('Build from source · Windows x64', 'Compilação a partir do código · Windows x64'),
+    requirements: [
+      both('Git, Python 3.10+, CMake 3.24+, Ninja and Clang with C++20 support, plus the MSVC/Windows SDK libraries.', 'Git, Python 3.10+, CMake 3.24+, Ninja e Clang com suporte a C++20, além das bibliotecas do MSVC/Windows SDK.'),
+      both('Your own standard cartridge dump (.sfc) without an enhancement chip, and your own 64-byte SPC700 IPL ROM. Nothing is distributed.', 'Seu próprio dump de cartucho padrão (.sfc) sem chip de expansão, e sua própria IPL ROM do SPC700 de 64 bytes. Nada é distribuído.'),
+    ],
+    steps: [
+      {
+        title: both('Clone, build and test', 'Clone, compile e teste'),
+        body: both('The ares hardware revision is pinned as a submodule.', 'A revisão do hardware do ares é fixada como submódulo.'),
+        code: [
+          {
+            label: 'Windows · PowerShell',
+            text: 'git clone --recurse-submodules https://github.com/fabegalo/snes-native.git\ncd snes-native\ncmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=clang-cl -DCMAKE_CXX_COMPILER=clang-cl\ncmake --build build --parallel 3\nctest --test-dir build --output-on-failure',
+          },
+        ],
+      },
+      {
+        title: both('Place your files', 'Coloque seus arquivos'),
+        body: both('The IPL ROM is required. Folders for Satellaview and Super Game Boy exist for organization only; that hardware is not supported yet.', 'A IPL ROM é obrigatória. As pastas de Satellaview e Super Game Boy servem só para organização; esse hardware ainda não é suportado.'),
+        code: [{ label: 'layout', text: 'content/roms/snes/your-game.sfc\ncontent/firmware/spc700/ipl.rom' }],
+      },
+      {
+        title: both('Import, prepare and play', 'Importe, prepare e jogue'),
+        body: both('Add --headless --frames 600 for a bounded run without a window.', 'Adicione --headless --frames 600 para uma execução limitada sem janela.'),
+        code: [{ label: 'shell', text: 'python scripts/snes.py import "content/roms/snes/your-game.sfc"\npython scripts/snes.py prepare "content/roms/snes/your-game.sfc"\npython scripts/snes.py play "content/roms/snes/your-game.sfc"' }],
+      },
+      {
+        title: both('If it stops with AOT_MISS', 'Se parar com AOT_MISS'),
+        body: both('Exit code 3 means an address was reached that was not prepared. Run prepare again, then play again. There is no interpreter or JIT fallback.', 'O código de saída 3 indica que foi atingido um endereço não preparado. Rode prepare de novo e depois play outra vez. Não há fallback para interpretador ou JIT.'),
+      },
+    ],
+    expect: [
+      both('Homebrew Gothicvania runs and Super Mario World (USA) boots with output. No commercial game is certified playable, and audio and physical input still need human confirmation.', 'O homebrew Gothicvania roda e Super Mario World (USA) inicia com saída. Nenhum jogo comercial é certificado como jogável, e áudio e entrada física ainda precisam de confirmação humana.'),
+      both('Cartridge SRAM is kept in .local/state/<ROM SHA-256>/save.ram; the persistence contract is checked, but in-game saves are not certified. Enhancement chips are not supported.', 'A SRAM do cartucho fica em .local/state/<SHA-256 da ROM>/save.ram; o contrato de persistência é verificado, mas saves dentro do jogo não são certificados. Chips de expansão não são suportados.'),
+      both('No game or firmware is distributed, and there is no binary release yet.', 'Nenhum jogo ou firmware é distribuído, e ainda não há release binária.'),
+    ],
+    extra: {
+      title: both('Controls', 'Controles'),
+      rows: [
+        { key: '← ↑ → ↓', value: both('D-pad', 'Direcional') },
+        { key: 'Z / X', value: both('B / A', 'B / A') },
+        { key: 'A / S', value: both('Y / X', 'Y / X') },
+        { key: 'Q / W', value: both('L / R', 'L / R') },
+        { key: 'Shift / Enter', value: both('Select / Start', 'Select / Start') },
+        { key: 'F1', value: both('Reset', 'Reset') },
+        { key: 'Esc', value: both('Exit', 'Sair') },
+      ],
+    },
+    docs: [
+      { label: both('Build and use (README)', 'Build e uso (README)'), path: '#build-and-use' },
+      { label: both('Evidence', 'Evidências'), path: 'blob/main/docs/evidence.md' },
+      { label: both('Architecture', 'Arquitetura'), path: 'blob/main/docs/architecture.md' },
     ],
   },
 ];

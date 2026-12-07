@@ -1,6 +1,6 @@
 # Native Projects
 
-Official site for five experimental, open-source console research projects:
+Official site for seven experimental, open-source console research projects:
 
 | Project | Console | Approach |
 |---|---|---|
@@ -9,6 +9,8 @@ Official site for five experimental, open-source console research projects:
 | [xone-native](https://github.com/fabegalo/xone-native) | Xbox One | x86-64 ERA execution, KernelX/WinRT, local dashboard + SystemOS goal |
 | [ps3-native](https://github.com/fabegalo/ps3-native) | PlayStation 3 | PPU/SPU AOT via ps3recomp, RSX, original VSH/XMB goal |
 | [megadrive-native](https://github.com/fabegalo/megadrive-native) | Mega Drive / Genesis | 68000/Z80 offline AOT with an integrated ares hardware runtime |
+| [snes-native](https://github.com/fabegalo/snes-native) | Super Nintendo / Super Famicom | 65C816/SPC700 offline AOT with an integrated ares hardware runtime |
+| [psp-native](https://github.com/fabegalo/psp-native) | PlayStation Portable | Reference audit and architecture proposals; no runtime yet |
 
 **Live site:** https://fabegalo.github.io/native-projects/ (English) · https://fabegalo.github.io/native-projects/pt-br/ (Português)
 
