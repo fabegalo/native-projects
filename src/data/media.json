@@ -44,7 +44,28 @@
       "height": 533,
       "source": "docs/assets/ps2-native-banner.webp"
     },
-    "shots": {}
+    "shots": {
+      "god-of-war-title": {
+        "width": 640,
+        "height": 448,
+        "source": "docs/assets/screens/god-of-war-title.png"
+      },
+      "god-of-war-intro": {
+        "width": 640,
+        "height": 448,
+        "source": "docs/assets/screens/god-of-war-intro.png"
+      },
+      "shadow-of-the-colossus": {
+        "width": 640,
+        "height": 448,
+        "source": "docs/assets/screens/shadow-of-the-colossus.png"
+      },
+      "super-bust-a-move": {
+        "width": 640,
+        "height": 448,
+        "source": "docs/assets/screens/super-bust-a-move.png"
+      }
+    }
   },
   "xone-native": {
     "banner": {
@@ -76,6 +97,12 @@
       "height": 667,
       "source": "docs/assets/ps3-native-banner.png"
     },
-    "shots": {}
+    "shots": {
+      "angry-birds-clear": {
+        "width": 1280,
+        "height": 720,
+        "source": "docs/assets/angry-birds-trilogy-level-cleared.png"
+      }
+    }
   }
 }

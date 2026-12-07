@@ -31,7 +31,15 @@ const sources = {
       'minecraft-tutorial-world': 'docs/assets/screenshots/minecraft-tutorial-world.jpg',
     },
   },
-  'ps2-native': { banner: 'docs/assets/ps2-native-banner.webp', shots: {} },
+  'ps2-native': {
+    banner: 'docs/assets/ps2-native-banner.webp',
+    shots: {
+      'god-of-war-title': 'docs/assets/screens/god-of-war-title.png',
+      'god-of-war-intro': 'docs/assets/screens/god-of-war-intro.png',
+      'shadow-of-the-colossus': 'docs/assets/screens/shadow-of-the-colossus.png',
+      'super-bust-a-move': 'docs/assets/screens/super-bust-a-move.png',
+    },
+  },
   'xone-native': {
     banner: 'docs/assets/xone-native-banner.webp',
     shots: {
@@ -40,7 +48,10 @@ const sources = {
       'forza-horizon-2-title': 'docs/assets/screenshots/forza-horizon-2-title.webp',
     },
   },
-  'ps3-native': { banner: 'docs/assets/ps3-native-banner.png', shots: {} },
+  'ps3-native': {
+    banner: 'docs/assets/ps3-native-banner.png',
+    shots: { 'angry-birds-clear': 'docs/assets/angry-birds-trilogy-level-cleared.png' },
+  },
 };
 
 const manifest = {};

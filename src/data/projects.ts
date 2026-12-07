@@ -2,7 +2,7 @@
  * Project content.
  *
  * Every statement below is taken from the projects' own README, STATUS and
- * docs on `main` (reviewed 15 Nov 2026). Do not add compatibility, gameplay,
+ * docs on `main` (reviewed 6 Dec 2026). Do not add compatibility, gameplay,
  * FPS or platform claims that those documents do not make. Live numbers
  * (stars, releases, dates) come from the build-time GitHub snapshot instead.
  */
@@ -85,8 +85,8 @@ export const projects: Project[] = [
     status: { label: both('Experimental · public releases', 'Experimental · releases públicas'), tone: 'release' },
     intro: [
       both(
-        'x360-native is an open research platform for running Xbox 360 software through static PowerPC recompilation. No JIT or instruction interpreter runs in the main path; a compatibility runtime built on ReXGlue still recreates console services and translates Xenos graphics work to the host GPU.',
-        'O x360-native é uma plataforma aberta de pesquisa para executar software de Xbox 360 por meio de recompilação estática de PowerPC. Nenhum JIT ou interpretador de instruções roda no caminho principal; um runtime de compatibilidade baseado no ReXGlue ainda recria os serviços do console e traduz o trabalho gráfico do Xenos para a GPU do host.',
+        'x360-native is an open research platform for running Xbox 360 software through static PowerPC recompilation. No JIT or instruction interpreter runs in the main path; a compatibility runtime built on ReXGlue v0.13.1 still recreates console services and translates Xenos graphics work to the host GPU.',
+        'O x360-native é uma plataforma aberta de pesquisa para executar software de Xbox 360 por meio de recompilação estática de PowerPC. Nenhum JIT ou interpretador de instruções roda no caminho principal; um runtime de compatibilidade baseado no ReXGlue v0.13.1 ainda recria os serviços do console e traduz o trabalho gráfico do Xenos para a GPU do host.',
       ),
       both(
         'The original Xbox 360 dashboard is a target in its own right. Boot, navigation, My Games, launching a prepared game and returning to the dashboard are tracked as compatibility flows. The desktop app imports and prepares your local content; it does not replace the dashboard.',
@@ -155,6 +155,11 @@ export const projects: Project[] = [
         next: both('XNA initialization, rendering, gameplay', 'Inicialização do XNA, renderização, gameplay'),
       },
       {
+        area: both('Other original dashboards', 'Outras dashboards originais'),
+        done: both('Isolated preparation and diagnostics for Retail 6770, 7357, 9199, 13604 and 15574; historical sessions showed Blades on 6770, Kinect/NXE panels on 13604 and Metro panels on 15574', 'Preparação e diagnósticos isolados para as Retail 6770, 7357, 9199, 13604 e 15574; sessões históricas mostraram a Blades na 6770, painéis Kinect/NXE na 13604 e painéis Metro na 15574'),
+        next: both('7357 and 9199 did not reach Home; complete support is not established', '7357 e 9199 não chegaram à Home; suporte completo não estabelecido'),
+      },
+      {
         area: both('Dashboard 6717 (Blades)', 'Dashboard 6717 (Blades)'),
         done: both('Builds; historical navigation', 'Compila; navegação histórica'),
         next: both('Matching font/resource missing; diagnostic only', 'Falta a fonte/recurso correspondente; apenas diagnóstico'),
@@ -167,20 +172,24 @@ export const projects: Project[] = [
     ],
     highlights: [
       {
-        date: '2026-11-09',
-        text: both('Original Avatar MiniCreator compiled AOT on Dashboard 17559: the chosen avatar and gamerpic are saved to the local profile (scripted-input session).', 'Avatar MiniCreator original compilado via AOT na Dashboard 17559: o avatar e a gamerpic escolhidos são gravados no perfil local (sessão com entrada por script).'),
+        date: '2026-12-06',
+        text: both('Release 1.52.6 moves to stable ReXGlue v0.13.1 and adds launcher storage management, portable user backups, verified optical-disc swaps and persistent shader caches.', 'A release 1.52.6 passa para o ReXGlue v0.13.1 estável e adiciona gerenciamento de armazenamento no launcher, backups portáteis de usuário, troca verificada de discos ópticos e caches persistentes de shaders.'),
+      },
+      {
+        date: '2026-12-04',
+        text: both('Isolated diagnostics for Retail dashboards 6770, 7357, 9199, 13604 and 15574, and original 1888 profile, Guide resources and gamer pictures restored.', 'Diagnósticos isolados para as dashboards Retail 6770, 7357, 9199, 13604 e 15574, e restauração do perfil, dos recursos do Guide e das gamer pictures originais da 1888.'),
+      },
+      {
+        date: '2026-12-01',
+        text: both('The maintainer confirmed the original 17559 avatar editor’s clothing thumbnails and save/return flow (before the v0.13.1 migration).', 'O mantenedor confirmou as miniaturas de roupas e o fluxo de salvar/retornar do editor de avatar original da 17559 (antes da migração para o v0.13.1).'),
+      },
+      {
+        date: '2026-11-30',
+        text: both('Release 1.45.7/1.45.8 moves to stable ReXGlue v0.12.0; the maintainer confirmed three Dashboard 17559 → Castle Crashers → dashboard cycles with intro, Guide, controls and audio.', 'A release 1.45.7/1.45.8 passa para o ReXGlue v0.12.0 estável; o mantenedor confirmou três ciclos Dashboard 17559 → Castle Crashers → dashboard com intro, Guide, controles e áudio.'),
       },
       {
         date: '2026-11-09',
-        text: both('Turning the console off from the Guide now ends the session through the original XAM power menu.', 'Desligar o console pelo Guide agora encerra a sessão pelo menu de energia original da XAM.'),
-      },
-      {
-        date: '2026-11-07',
-        text: both('Kinect black square on the 17559 Home fixed: the sensor query now reports no device while there is no sensor backend.', 'Quadrado preto do Kinect na Home da 17559 corrigido: a consulta ao sensor agora informa ausência de dispositivo enquanto não há backend de sensor.'),
-      },
-      {
-        date: '2026-11-02',
-        text: both('Clean installation at a 337-character Unicode path imported and prepared the 17559 dashboard and Castle Crashers.', 'Instalação limpa em um caminho Unicode de 337 caracteres importou e preparou a dashboard 17559 e o Castle Crashers.'),
+        text: both('Original Avatar MiniCreator compiled AOT on Dashboard 17559: the chosen avatar and gamerpic are saved to the local profile.', 'Avatar MiniCreator original compilado via AOT na Dashboard 17559: o avatar e a gamerpic escolhidos são gravados no perfil local.'),
       },
     ],
     platforms: [
@@ -231,6 +240,13 @@ export const projects: Project[] = [
     ],
     videos: [
       {
+        id: '94HSYyLHDlE',
+        title: both('Forza Horizon 2 running natively on PC · Xbox 360 Dashboard', 'Forza Horizon 2 nativo no PC · Dashboard do Xbox 360'),
+        caption: both('Recorded local session published on the maintainer’s channel. It shows a reached state, not certified gameplay.', 'Sessão local gravada e publicada no canal do mantenedor. Mostra um estado alcançado, não gameplay certificado.'),
+        date: '2026-12-06',
+        duration: '13:04',
+      },
+      {
         id: 'BiYYYbv1u5M',
         title: both('Forza Horizon running natively on PC · tech demo with achievements', 'Forza Horizon nativo no PC · tech demo com conquistas'),
         caption: both('Recorded local session published on the maintainer’s channel. It shows a reached state, not certified gameplay.', 'Sessão local gravada e publicada no canal do mantenedor. Mostra um estado alcançado, não gameplay certificado.'),
@@ -277,104 +293,138 @@ export const projects: Project[] = [
     accent: '#4cc9f0',
     accentSoft: '#155e75',
     tagline: both(
-      'Ahead-of-time recompilation of Emotion Engine, IOP and VU code, with the original BIOS and Browser as first-class targets.',
-      'Recompilação antecipada de código do Emotion Engine, do IOP e das VUs, com a BIOS e o Browser originais como alvos principais.',
+      'Ahead-of-time recompilation of PlayStation 2 code with a shared native runtime — God of War, Shadow of the Colossus and Super Bust-A-Move already run from the user’s own discs.',
+      'Recompilação antecipada de código de PlayStation 2 com um runtime nativo compartilhado — God of War, Shadow of the Colossus e Super Bust-A-Move já rodam a partir dos discos do próprio usuário.',
     ),
     summary: both(
-      'Translates EE/R5900, IOP/R3000A and VU code to native C++ ahead of time through a pinned PS2Recomp, with system services supplied by native HLE. Missing translations stop explicitly instead of falling back to an interpreter.',
-      'Traduz antecipadamente código EE/R5900, IOP/R3000A e VU para C++ nativo por meio de um PS2Recomp fixado, com serviços de sistema fornecidos por HLE nativo. Traduções ausentes param explicitamente, sem recorrer a um interpretador.',
+      'Translates Emotion Engine code to C++20 ahead of time with a pinned, patched PS2Recomp and links it with a shared runtime: kernel/IOP HLE, paraLLEl-GS on Vulkan, VU1 on the PCSX2 microVU, SPU2 and IPU. Three commercial games run with picture, sound and controller input; compatibility is still narrow.',
+      'Traduz antecipadamente o código do Emotion Engine para C++20 com um PS2Recomp fixado e com patches, e o liga a um runtime compartilhado: HLE de kernel/IOP, paraLLEl-GS no Vulkan, VU1 no microVU do PCSX2, SPU2 e IPU. Três jogos comerciais rodam com imagem, som e controle; a compatibilidade ainda é restrita.',
     ),
-    tech: both('EE/IOP/VU AOT · PS2Recomp · native HLE', 'AOT EE/IOP/VU · PS2Recomp · HLE nativo'),
-    status: { label: both('Research · no public release', 'Pesquisa · sem release pública'), tone: 'research' },
+    tech: both('EE AOT · PS2Recomp · paraLLEl-GS (Vulkan) · microVU', 'AOT do EE · PS2Recomp · paraLLEl-GS (Vulkan) · microVU'),
+    status: { label: both('Experimental · games running · no release', 'Experimental · jogos rodando · sem release'), tone: 'research' },
     intro: [
       both(
-        'The goal is to execute the original PlayStation 2 BIOS/interface and games on modern computers. Executed EE/R5900, IOP/R3000A and VU0/VU1 instructions must be compiled for the host; GS, DMA, SPU2, controls, memory and timing remain the job of the shared runtime.',
-        'O objetivo é executar a BIOS/interface original do PlayStation 2 e seus jogos em computadores modernos. As instruções executadas de EE/R5900, IOP/R3000A e VU0/VU1 precisam ser compiladas para o host; GS, DMA, SPU2, controles, memória e temporização continuam a cargo do runtime compartilhado.',
+        'The goal is to run the original PlayStation 2 games and BIOS/Browser on modern computers, following the x360-native model: the game’s code is translated statically (AOT) into native code, and the rest of the console is provided by a shared runtime with native HLE services. Each game goes through one generic pipeline — Import → Prepare → Play — not a per-game port: when a new title fails, the fix goes into the shared component.',
+        'O objetivo é rodar os jogos e a BIOS/Browser originais do PlayStation 2 em computadores modernos, seguindo o modelo do x360-native: o código do jogo é traduzido estaticamente (AOT) para código nativo, e o resto do console é fornecido por um runtime compartilhado com serviços HLE nativos. Cada jogo passa por um único pipeline genérico — Importar → Preparar → Jogar — e não por um porte específico: quando um novo título falha, a correção vai para o componente compartilhado.',
       ),
       both(
-        'Today ps2-native is experimental research software, not a playable launcher. It analyzes and recompiles a verified subset of PS2 code and executes part of the original firmware; it does not complete the original Browser boot or run commercial games.',
-        'Hoje o ps2-native é um software experimental de pesquisa, não um launcher jogável. Ele analisa e recompila um subconjunto verificado de código de PS2 e executa parte do firmware original; ainda não conclui o boot do Browser original nem executa jogos comerciais.',
+        'It is experimental, but already running commercial games: God of War, Shadow of the Colossus and Super Bust-A-Move boot from the user’s own disc, are recompiled ahead of time and run natively with picture, sound and controller input. Compatibility is still narrow, speed varies by scene and nothing is a release yet.',
+        'É experimental, mas já roda jogos comerciais: God of War, Shadow of the Colossus e Super Bust-A-Move iniciam a partir do disco do próprio usuário, são recompilados antecipadamente e rodam nativamente com imagem, som e controle. A compatibilidade ainda é restrita, a velocidade varia por cena e ainda não há release.',
       ),
     ],
     goals: [
-      both('Generic EE/IOP/VU AOT with native HLE services, without per-game hacks or silent fallbacks.', 'AOT genérico de EE/IOP/VU com serviços HLE nativos, sem hacks por jogo ou fallbacks silenciosos.'),
-      both('Boot the original BIOS and PlayStation 2 Browser — no imitation menus.', 'Inicializar a BIOS e o Browser originais do PlayStation 2 — sem menus imitados.'),
-      both('Faithful GS, DMA, SPU2, controls and timing.', 'GS, DMA, SPU2, controles e temporização fiéis.'),
-      both('A cross-platform launcher and measured original speed.', 'Um launcher multiplataforma e velocidade original medida.'),
-      both('Performance-first, correctness-preserving: enhanced rendering must never change game logic or synchronization.', 'Desempenho em primeiro lugar, sem sacrificar a correção: renderização aprimorada nunca pode alterar a lógica ou a sincronização do jogo.'),
+      both('Original BIOS/Browser and games, with faithful GS, DMA, SPU2, controls and timing.', 'BIOS/Browser e jogos originais, com GS, DMA, SPU2, controles e temporização fiéis.'),
+      both('Wider game coverage through fixes in shared components — no per-game hacks or silent fallbacks.', 'Mais jogos compatíveis por meio de correções nos componentes compartilhados — sem hacks por jogo ou fallbacks silenciosos.'),
+      both('More firmware revisions validated, and the full system → game → system cycle.', 'Mais revisões de firmware validadas e o ciclo completo sistema → jogo → sistema.'),
+      both('A cross-platform launcher, D3D12/Metal graphics and a native VU1 path for ARM64.', 'Um launcher multiplataforma, gráficos em D3D12/Metal e um caminho nativo de VU1 para ARM64.'),
+      both('Performance-first, correctness-preserving: optimize the measured bottleneck without dropping effects or changing game logic, physics or timing.', 'Desempenho em primeiro lugar, sem sacrificar a correção: otimizar o gargalo medido sem remover efeitos nem alterar lógica, física ou temporização do jogo.'),
     ],
     pipeline: [
       {
-        title: both('Validate the inputs', 'Validação das entradas'),
-        body: both('User-supplied firmware or a legally obtained MIPS executable is checked; each BIOS revision, region and its resources stay isolated.', 'O firmware fornecido pelo usuário ou um executável MIPS obtido legalmente é verificado; cada revisão de BIOS, região e seus recursos ficam isolados.'),
+        title: both('Prepare from your disc', 'Preparação a partir do seu disco'),
+        body: both('ps2n prepare reads a legally obtained disc, verifies the BIOS/NVM revision, extracts the boot ELF and the overlay modules it can find, and analyzes reachable code.', 'O ps2n prepare lê um disco obtido legalmente, verifica a revisão da BIOS/NVM, extrai o ELF de boot e os módulos overlay que encontrar e analisa o código alcançável.'),
       },
       {
-        title: both('Analyze and emit C++20', 'Análise e geração de C++20'),
-        body: both('Provably reachable code is analyzed and emitted as C++20 AOT blocks for instructions with supported semantics.', 'O código comprovadamente alcançável é analisado e emitido como blocos AOT em C++20 para instruções com semântica suportada.'),
+        title: both('Translate EE code to C++20', 'Tradução do código EE para C++20'),
+        body: both('PS2Recomp translates the EE code; the project’s patches and generic analysis cover delay slots, jump tables, relocatable modules and VU0 macro instructions.', 'O PS2Recomp traduz o código do EE; os patches e a análise genérica do projeto cobrem delay slots, tabelas de salto, módulos realocáveis e instruções macro da VU0.'),
       },
       {
-        title: both('Execute with native HLE', 'Execução com HLE nativo'),
-        body: both('Prepared artifacts run with native HLE services. Missing code requires offline preparation and a precise diagnostic; interpreter fallback is not permitted.', 'Os artefatos preparados rodam com serviços HLE nativos. Código ausente exige preparação offline e um diagnóstico preciso; fallback para interpretador não é permitido.'),
+        title: both('One native executable per game', 'Um executável nativo por jogo'),
+        body: both('The generated code is compiled and linked with the shared runtime: kernel/IOP HLE, GS, VU1, SPU2, IPU and devices.', 'O código gerado é compilado e ligado ao runtime compartilhado: HLE de kernel/IOP, GS, VU1, SPU2, IPU e dispositivos.'),
       },
       {
-        title: both('Raise hardware fidelity', 'Aumento da fidelidade de hardware'),
-        body: both('Hardware behavior improves through technical evidence, synthetic tests and documented firmware observations. Unsupported operations never silently succeed.', 'O comportamento do hardware evolui com evidências técnicas, testes sintéticos e observações documentadas do firmware. Operações não suportadas nunca têm sucesso silencioso.'),
+        title: both('Nothing skipped silently', 'Nada é pulado em silêncio'),
+        body: both('While playing, code the first build did not see is reported, added as an entry point and recompiled automatically.', 'Durante o jogo, código que o primeiro build não viu é informado, adicionado como ponto de entrada e recompilado automaticamente.'),
       },
     ],
     matrix: [
       {
-        area: both('Native AOT', 'AOT nativo'),
-        done: both('Validated ELF32/MIPS analysis, conservative control-flow discovery, generated C++ and synthetic end-to-end execution', 'Análise ELF32/MIPS validada, descoberta conservadora de fluxo de controle, C++ gerado e execução sintética ponta a ponta'),
-        next: both('Broad commercial-game translation and dynamic-code coverage', 'Tradução ampla de jogos comerciais e cobertura de código dinâmico'),
+        area: both('EE (R5900)', 'EE (R5900)'),
+        done: both('PS2Recomp static recompilation with ~170 versioned patches; code the game loads or relinks itself is captured and prepared as native modules', 'Recompilação estática pelo PS2Recomp com ~170 patches versionados; código que o jogo carrega ou religa por conta própria é capturado e preparado como módulos nativos'),
+        next: both('Wider game coverage; ps2autotests output for ELFs started without a disc', 'Mais jogos cobertos; saída do ps2autotests para ELFs iniciados sem disco'),
       },
       {
-        area: both('Emotion Engine', 'Emotion Engine'),
-        done: both('Partial R5900 semantics, memory/TLB, hardware boot and offline AOT/native execution', 'Semântica parcial do R5900, memória/TLB, boot de hardware e execução AOT/nativa offline'),
-        next: both('Full CPU behavior, precise timing and exceptions', 'Comportamento completo da CPU, temporização precisa e exceções'),
-      },
-      {
-        area: both('IOP and firmware', 'IOP e firmware'),
-        done: both('Partial R3000A boot, hardware registers, external NVM support, SIF flags and VBLANK', 'Boot parcial do R3000A, registradores de hardware, suporte a NVM externa, flags SIF e VBLANK'),
-        next: both('Complete BIOS/Browser boot, full interrupts, SIF DMA and peripheral services', 'Boot completo da BIOS/Browser, interrupções completas, SIF DMA e serviços de periféricos'),
+        area: both('VU0 / VU1', 'VU0 / VU1'),
+        done: both('VU0 macro mode translated with the EE; VU1 on the PCSX2 microVU (x86-64), on its own thread by default', 'Modo macro da VU0 traduzido junto com o EE; VU1 no microVU do PCSX2 (x86-64), em thread própria por padrão'),
+        next: both('Native VU1 path for ARM64', 'Caminho nativo de VU1 para ARM64'),
       },
       {
         area: both('Graphics', 'Gráficos'),
-        done: both('GS/GIF control registers, timing and a limited GIF PATH3 packet path', 'Registradores de controle GS/GIF, temporização e um caminho limitado de pacotes GIF PATH3'),
-        next: both('Framebuffer rendering, full GS/VU/VIF and game graphics', 'Renderização de framebuffer, GS/VU/VIF completos e gráficos de jogos'),
+        done: both('paraLLEl-GS on Vulkan (Fidelity and Enhanced modes), GS on its own thread, PATH1/2/3 and IPU video', 'paraLLEl-GS no Vulkan (modos Fidelity e Enhanced), GS em thread própria, PATH1/2/3 e vídeo IPU'),
+        next: both('D3D12/Metal; per-scene speed tuning', 'D3D12/Metal; ajuste de velocidade por cena'),
       },
       {
-        area: both('Games and user experience', 'Jogos e experiência de uso'),
-        done: both('Desktop library, native-module preparation, developer tools and synthetic fixtures', 'Biblioteca de desktop, preparação de módulos nativos, ferramentas de desenvolvimento e fixtures sintéticas'),
-        next: both('Playable games, installers and public releases', 'Jogos jogáveis, instaladores e releases públicas'),
+        area: both('IOP, sound and devices', 'IOP, som e dispositivos'),
+        done: both('ps2xIOP with HLE and original disc modules, PCSX2 SPU2 at 48 kHz, CDVD/DVD-9, shared memory cards, IPU', 'ps2xIOP com HLE e módulos originais do disco, SPU2 do PCSX2 a 48 kHz, CDVD/DVD-9, memory cards compartilhados, IPU'),
+        next: both('More IOP services; audio and save certification', 'Mais serviços do IOP; certificação de áudio e saves'),
+      },
+      {
+        area: both('Input', 'Entrada'),
+        done: both('DualShock 2 through SDL3 (buttons, sticks, analog pressure, rumble, hotplug), keyboard fallback', 'DualShock 2 via SDL3 (botões, analógicos, pressão analógica, vibração, hotplug), teclado como alternativa'),
+        next: both('Remapping in the launcher', 'Remapeamento no launcher'),
+      },
+      {
+        area: both('BIOS / Browser', 'BIOS / Browser'),
+        done: both('Original OSDSYS prepared and started in the same runtime; persistent virtual NVM for supported profiles', 'OSDSYS original preparado e iniciado no mesmo runtime; NVM virtual persistente para perfis suportados'),
+        next: both('Validate more firmware revisions and the system → game → system cycle', 'Validar mais revisões de firmware e o ciclo sistema → jogo → sistema'),
       },
     ],
     highlights: [
       {
-        date: '2026-11-15',
-        text: both('Original BIOS session: RESET starts all 39 original modules, EESYNC publishes BOOTEND and SIF initialization advances. The next boundary is the native RPC_BIND protocol. No Browser image yet.', 'Sessão com a BIOS original: o RESET inicia os 39 módulos originais, o EESYNC publica BOOTEND e a inicialização SIF avança. A próxima fronteira é o protocolo RPC_BIND nativo. Ainda sem imagem do Browser.'),
+        date: '2026-12-06',
+        text: both('The desktop launcher starts the original Browser and games with shared console state, supports persistent virtual NVM for verified profiles and fetches missing covers by disc serial.', 'O launcher de desktop inicia o Browser original e os jogos com estado de console compartilhado, suporta NVM virtual persistente para perfis verificados e busca capas ausentes pelo serial do disco.'),
       },
       {
-        date: '2026-11-14',
-        text: both('Development log: in a Windows x64 diagnostic session, God of War reached its menu (logo, “New Game”). Gameplay was not reached.', 'Registro de desenvolvimento: em uma sessão de diagnóstico no Windows x64, God of War chegou ao menu (logo, “New Game”). O gameplay não foi alcançado.'),
+        date: '2026-12-05',
+        text: both('VU0 execution and GS replay regressions integrated; the VIF1/VU1 worker and GS output now run on their own thread by default.', 'Execução da VU0 e regressões de replay do GS integradas; o worker VIF1/VU1 e a saída do GS agora rodam em thread própria por padrão.'),
       },
       {
-        date: '2026-11-08',
-        text: both('Runtime is now AOT/native only: interpreters were removed from production, and a missing translation stops with an explicit error.', 'O runtime agora é somente AOT/nativo: os interpretadores foram removidos da produção e uma tradução ausente para com erro explícito.'),
+        date: '2026-12-02',
+        text: both('Shadow of the Colossus reaches gameplay, including the overlay modules the game links itself; VU0 macro fixes removed the rendering artifacts.', 'Shadow of the Colossus chega ao gameplay, incluindo os módulos overlay que o próprio jogo liga; correções nas macros da VU0 removeram os artefatos de renderização.'),
       },
       {
-        date: '2026-11-07',
-        text: both('Ethernet MAC reset, descriptors, MDIO and loopback packet passed in the original firmware.', 'Reset do MAC Ethernet, descritores, MDIO e pacote em loopback passaram no firmware original.'),
+        date: '2026-12-02',
+        text: both('God of War: menu, opening and the ship level playable, close to 60 VBlank/s in most scenes on an RTX 4070. Super Bust-A-Move runs title, menus and matches at full speed.', 'God of War: menu, abertura e a fase do navio jogáveis, perto de 60 VBlank/s na maioria das cenas em uma RTX 4070. Super Bust-A-Move roda título, menus e partidas em velocidade total.'),
+      },
+      {
+        date: '2026-11-30',
+        text: both('VU1 moved to the PCSX2 microVU and graphics to paraLLEl-GS, with GS commands queued off the EE thread.', 'A VU1 passou para o microVU do PCSX2 e os gráficos para o paraLLEl-GS, com os comandos do GS enfileirados fora da thread do EE.'),
       },
     ],
     platforms: [
-      { name: 'Windows x64', state: 'ci', note: both('Development sessions run here; CI build and tests', 'Sessões de desenvolvimento rodam aqui; build e testes em CI') },
+      { name: 'Windows x64', state: 'evidence', note: both('Games running from native builds (Fidelity mode)', 'Jogos rodando a partir de builds nativos (modo Fidelity)') },
       { name: 'Windows ARM64', state: 'ci' },
       { name: 'Linux x64 / Steam Deck', state: 'ci' },
       { name: 'Linux ARM64', state: 'ci' },
       { name: 'macOS Apple Silicon', state: 'ci' },
       { name: 'macOS Intel', state: 'ci' },
     ],
-    shots: [],
+    shots: [
+      {
+        id: 'god-of-war-title',
+        kind: 'capture',
+        title: both('God of War · title screen', 'God of War · tela de título'),
+        caption: both('Native executable built by ps2n from the user’s own disc (SCUS-97399), Windows x64, Fidelity mode.', 'Executável nativo gerado pelo ps2n a partir do disco do próprio usuário (SCUS-97399), Windows x64, modo Fidelity.'),
+      },
+      {
+        id: 'god-of-war-intro',
+        kind: 'capture',
+        title: both('God of War · opening cinematic', 'God of War · cinemática de abertura'),
+        caption: both('Rendered by paraLLEl-GS with VU1 on the PCSX2 microVU.', 'Renderizada pelo paraLLEl-GS com a VU1 no microVU do PCSX2.'),
+      },
+      {
+        id: 'shadow-of-the-colossus',
+        kind: 'capture',
+        title: both('Shadow of the Colossus · gameplay', 'Shadow of the Colossus · gameplay'),
+        caption: both('SCUS-97472 reaching gameplay, including the overlay modules the game links itself. Not a certification of the whole game.', 'SCUS-97472 chegando ao gameplay, incluindo os módulos overlay que o próprio jogo liga. Não é certificação do jogo inteiro.'),
+      },
+      {
+        id: 'super-bust-a-move',
+        kind: 'capture',
+        title: both('Super Bust-A-Move · match', 'Super Bust-A-Move · partida'),
+        caption: both('SLUS-20115: title, menus and matches at full speed.', 'SLUS-20115: título, menus e partidas em velocidade total.'),
+      },
+    ],
     videos: [],
     bannerAlt: both('Official ps2-native banner: concept art of MIPS code flowing through AOT recompilation into native instructions.', 'Banner oficial do ps2-native: arte conceitual de código MIPS passando pela recompilação AOT até instruções nativas.'),
     bannerIsConcept: true,
@@ -388,12 +438,12 @@ export const projects: Project[] = [
     ],
     contributing: 'blob/main/CONTRIBUTING.md',
     license: both(
-      'Original ps2-native code is BSD-3-Clause. The directly compiled PS2Recomp HLE kernel is GPL-3.0, so combined binaries must comply with GPL-3.0, including corresponding source.',
-      'O código original do ps2-native é BSD-3-Clause. O kernel HLE do PS2Recomp, compilado diretamente, é GPL-3.0; por isso binários combinados precisam cumprir a GPL-3.0, incluindo o código-fonte correspondente.',
+      'Original ps2-native code is BSD-3-Clause. The directly compiled PS2Recomp HLE kernel, and the PCSX2 SPU2 and microVU components compiled into the games, are GPL-3.0, so combined binaries must comply with GPL-3.0, including corresponding source.',
+      'O código original do ps2-native é BSD-3-Clause. O kernel HLE do PS2Recomp, compilado diretamente, e os componentes SPU2 e microVU do PCSX2 compilados nos jogos são GPL-3.0; por isso binários combinados precisam cumprir a GPL-3.0, incluindo o código-fonte correspondente.',
     ),
     credits: both(
-      'Execution uses the pinned PS2Recomp project by ran-j. PCSX2 and PS2SDK serve as behavioral references.',
-      'A execução usa o projeto PS2Recomp, de ran-j, em versão fixada. O PCSX2 e o PS2SDK servem como referências de comportamento.',
+      'Built on PS2Recomp by ran-j, paraLLEl-GS by Arntzen Software, and the SPU2 and microVU components of PCSX2. Missing covers come from xlenore/ps2-covers and are never bundled.',
+      'Construído sobre o PS2Recomp, de ran-j, o paraLLEl-GS, da Arntzen Software, e os componentes SPU2 e microVU do PCSX2. Capas ausentes vêm do xlenore/ps2-covers e nunca são incluídas no projeto.',
     ),
   },
 
@@ -455,12 +505,12 @@ export const projects: Project[] = [
     matrix: [
       {
         area: both('GameOS / ERA / graphics', 'GameOS / ERA / gráficos'),
-        done: both('Original x86-64 title execution, partial KernelX/Xbox WinRT services and D3D11.X → D3D12 translation; Sonic Mania startup and title screen; supervised return to the local dashboard', 'Execução de títulos x86-64 originais, serviços parciais de KernelX/Xbox WinRT e tradução D3D11.X → D3D12; inicialização e tela de título do Sonic Mania; retorno supervisionado à dashboard local'),
+        done: both('Original x86-64 title execution, partial KernelX/Xbox WinRT services and D3D11.X → D3D12 translation; Sonic Mania and Forza Horizon 2 title screens; supervised return to the local dashboard', 'Execução de títulos x86-64 originais, serviços parciais de KernelX/Xbox WinRT e tradução D3D11.X → D3D12; telas de título do Sonic Mania e do Forza Horizon 2; retorno supervisionado à dashboard local'),
         next: both('Certified commercial gameplay, audible original audio, complete API/graphics coverage', 'Gameplay comercial certificado, áudio original audível, cobertura completa de API/gráficos'),
       },
       {
         area: both('Local dashboard (recreation)', 'Dashboard local (recriação)'),
-        done: both('Local profiles, Home, My games & apps, Guide, settings, keyboard and XInput navigation, UI sounds; folder import by manifest + SHA-256; launch and return with the real exit result', 'Perfis locais, Home, Meus jogos e apps, Guide, configurações, navegação por teclado e XInput, sons de interface; importação de pasta por manifesto + SHA-256; iniciar e retornar com o resultado real de saída'),
+        done: both('NXOE 2015-style Home, Guide and library layout; local profiles, My games & apps, settings, keyboard and XInput navigation, UI sounds; folder import by manifest + SHA-256; launch and return with the real exit result', 'Home, Guide e biblioteca no estilo da NXOE de 2015; perfis locais, Meus jogos e apps, configurações, navegação por teclado e XInput, sons de interface; importação de pasta por manifesto + SHA-256; iniciar e retornar com o resultado real de saída'),
         next: both('Commercial gameplay through it; Linux/macOS host adapters; physical-controller validation', 'Gameplay comercial por ela; adaptadores de host para Linux/macOS; validação com controle físico'),
       },
       {
@@ -481,20 +531,24 @@ export const projects: Project[] = [
     ],
     highlights: [
       {
-        date: '2026-11-15',
-        text: both('Sonic Mania 1.0.4.2 reached its original title screen through the ERA runtime on Windows x64. Gameplay is not certified.', 'Sonic Mania 1.0.4.2 chegou à sua tela de título original pelo runtime ERA no Windows x64. O gameplay não é certificado.'),
+        date: '2026-12-05',
+        text: both('Optional graphics capture and replay on the ERA stream: a real Forza Horizon 2 segment of 23 commands and 82 objects replayed six times with exact native pixels and memory. A diagnostic, not a global FPS figure.', 'Captura e replay gráficos opcionais no stream ERA: um trecho real de Forza Horizon 2 com 23 comandos e 82 objetos foi reproduzido seis vezes com pixels nativos e memória exatos. É um diagnóstico, não um número global de FPS.'),
+      },
+      {
+        date: '2026-12-05',
+        text: both('SystemOS preparation: a dependency graph of eleven original components was mapped and audited. The profile is still blocked — no original SystemOS code has run.', 'Preparação do SystemOS: um grafo de dependências de onze componentes originais foi mapeado e auditado. O perfil continua bloqueado — nenhum código original do SystemOS foi executado.'),
+      },
+      {
+        date: '2026-11-30',
+        text: both('The local dashboard recreates the 2015 NXOE Home, Guide and library layout, with grouped Settings and LT/RT keyboard shortcuts. It remains a recreation, not the original SystemOS.', 'A dashboard local recria o layout de Home, Guide e biblioteca da NXOE de 2015, com Configurações agrupadas e atalhos de teclado para LT/RT. Continua sendo uma recriação, não o SystemOS original.'),
+      },
+      {
+        date: '2026-11-16',
+        text: both('Forza Horizon 2 reached its original title screen in the xone-era window on Windows x64. Gameplay is not certified.', 'Forza Horizon 2 chegou à tela de título original na janela do xone-era no Windows x64. O gameplay não é certificado.'),
       },
       {
         date: '2026-11-15',
-        text: both('The local dashboard launches a title, composes its Guide over the title output and returns to Home with shared profile and storage state.', 'A dashboard local inicia um título, compõe o Guide sobre a saída do título e retorna à Home com estado compartilhado de perfil e armazenamento.'),
-      },
-      {
-        date: '2026-11-07',
-        text: both('Read-only XVD mount probe: the installed provider loaded, but real system.xvd mount attempts returned 0x80070570; the cause is still undetermined.', 'Teste de montagem somente leitura de XVD: o provedor instalado carregou, mas as tentativas reais com system.xvd retornaram 0x80070570; a causa ainda não foi determinada.'),
-      },
-      {
-        date: '2026-11-07',
-        text: both('Long-path I/O: inventory, inspection and launch work with Unicode directories above 380 characters.', 'E/S com caminhos longos: inventário, inspeção e lançamento funcionam com diretórios Unicode acima de 380 caracteres.'),
+        text: both('Sonic Mania 1.0.4.2 reached its original title screen, and the local dashboard launches a title, composes its Guide over it and returns to Home with shared profile and storage state.', 'Sonic Mania 1.0.4.2 chegou à tela de título original, e a dashboard local inicia um título, compõe o Guide sobre ele e retorna à Home com estado compartilhado de perfil e armazenamento.'),
       },
     ],
     platforms: [
@@ -558,106 +612,123 @@ export const projects: Project[] = [
     accent: '#6e8bff',
     accentSoft: '#2a3a8f',
     tagline: both(
-      'PPU and SPU ahead-of-time recompilation on ps3recomp, with RSX graphics and the original VSH/XMB as the system target.',
-      'Recompilação antecipada de PPU e SPU sobre o ps3recomp, com gráficos RSX e o VSH/XMB original como alvo de sistema.',
+      'PPU and SPU ahead-of-time recompilation on ps3recomp, with RSX on D3D12 — Angry Birds Trilogy has already cleared its first level natively.',
+      'Recompilação antecipada de PPU e SPU sobre o ps3recomp, com RSX em D3D12 — Angry Birds Trilogy já completou sua primeira fase nativamente.',
     ),
     summary: both(
-      'Compiles PPU and SPU code to native code ahead of time using a pinned ps3recomp, with strict stops instead of interpreter fallbacks. Retail startup code is entered in bounded diagnostic sessions; no game frame is verified yet.',
-      'Compila antecipadamente código de PPU e SPU para código nativo usando um ps3recomp fixado, com paradas estritas em vez de fallbacks para interpretador. O código de inicialização de jogos retail é executado em sessões de diagnóstico limitadas; nenhum frame de jogo foi verificado ainda.',
+      'Translates original PPU/SPU code ahead of time and runs the compiled native modules with ps3recomp’s compatibility runtime, LV2/HLE services and RSX graphics, with no JIT or interpreter fallback. Gameplay has been demonstrated locally in Angry Birds Trilogy; other titles and the original VSH/XMB are still in development.',
+      'Traduz antecipadamente o código PPU/SPU original e executa os módulos nativos compilados com o runtime de compatibilidade, os serviços LV2/HLE e os gráficos RSX do ps3recomp, sem JIT nem fallback para interpretador. O gameplay foi demonstrado localmente em Angry Birds Trilogy; outros títulos e o VSH/XMB original seguem em desenvolvimento.',
     ),
     tech: both('PPU/SPU AOT · ps3recomp · RSX → D3D12', 'AOT PPU/SPU · ps3recomp · RSX → D3D12'),
-    status: { label: both('M0 bootstrap · no public release', 'M0 bootstrap · sem release pública'), tone: 'research' },
+    status: { label: both('Experimental · gameplay demonstrated · no release', 'Experimental · gameplay demonstrado · sem release'), tone: 'research' },
     intro: [
       both(
-        'ps3-native is an open research project for native ahead-of-time recompilation of PlayStation 3 software, targeting original games and the authentic VSH/XMB. The goal is an authentic system → game → system lifecycle; the management launcher does not imitate the XMB.',
-        'O ps3-native é um projeto aberto de pesquisa para recompilação nativa antecipada de software de PlayStation 3, com foco nos jogos originais e no VSH/XMB autêntico. O objetivo é um ciclo autêntico sistema → jogo → sistema; o launcher de gerenciamento não imita o XMB.',
+        'ps3-native translates original PPU/SPU code ahead of time (AOT) and executes compiled native modules with the compatibility runtime, LV2/HLE services and RSX graphics from ps3recomp, by Ned Heller / sp00nznet. Guest execution has no JIT or instruction-interpreter fallback.',
+        'O ps3-native traduz antecipadamente (AOT) o código PPU/SPU original e executa módulos nativos compilados com o runtime de compatibilidade, os serviços LV2/HLE e os gráficos RSX do ps3recomp, de Ned Heller / sp00nznet. A execução do código convidado não tem fallback para JIT nem para interpretador de instruções.',
       ),
       both(
-        'Synthetic PPU/SPU and RSX tests pass, and the launcher can enter original retail PPU startup code in a bounded AOT diagnostic session. No game menu, gameplay or original VSH/XMB boot is verified.',
-        'Os testes sintéticos de PPU/SPU e RSX passam, e o launcher consegue executar o código de inicialização PPU original de um jogo retail em uma sessão de diagnóstico AOT limitada. Nenhum menu de jogo, gameplay ou boot do VSH/XMB original foi verificado.',
+        'It follows the seven shared boundaries of x360-native, ps2-native and xone-native. The original VSH/XMB → game → VSH/XMB lifecycle remains the goal; the management launcher handles content and preparation and does not imitate the XMB.',
+        'Ele segue as sete fronteiras compartilhadas do x360-native, do ps2-native e do xone-native. O ciclo original VSH/XMB → jogo → VSH/XMB continua sendo o objetivo; o launcher de gerenciamento cuida do conteúdo e da preparação e não imita o XMB.',
       ),
     ],
     goals: [
-      both('Finish original CRT/static initialization through strict stops, and audit every reached service with real regressions.', 'Concluir a inicialização CRT/estática original com paradas estritas e auditar cada serviço alcançado com regressões reais.'),
-      both('Validate a real game frame before claiming menu or gameplay support.', 'Validar um frame real de jogo antes de afirmar suporte a menu ou gameplay.'),
-      both('Boot the original VSH/XMB with its complete module graph, resources and LV2 services.', 'Inicializar o VSH/XMB original com seu grafo completo de módulos, recursos e serviços LV2.'),
-      both('Original fidelity and Native enhancements sharing the same RSX contracts and coherent PPU/SPU/RSX state.', 'Fidelidade original e melhorias Native compartilhando os mesmos contratos de RSX e estado coerente de PPU/SPU/RSX.'),
-      both('Dynamic SPU images prepared offline with content fingerprints — no JIT or interpreter fallback.', 'Imagens dinâmicas de SPU preparadas offline com fingerprints de conteúdo — sem fallback para JIT ou interpretador.'),
+      both('Complete original VSH/XMB boot, navigation and system/game return.', 'Boot completo do VSH/XMB original, navegação e retorno sistema/jogo.'),
+      both('Broader compatibility — full campaigns and more titles — through shared fixes with reusable regressions.', 'Compatibilidade mais ampla — campanhas completas e mais títulos — com correções compartilhadas e regressões reutilizáveis.'),
+      both('Audio fidelity and physical-controller validation.', 'Validação de fidelidade de áudio e de controles físicos.'),
+      both('Runtime evidence on Linux, macOS, ARM64 and Steam Deck.', 'Evidência de runtime no Linux, macOS, ARM64 e Steam Deck.'),
+      both('Clear separation of fixtures, GPU tests, original boot and gameplay evidence.', 'Separação clara entre fixtures, testes de GPU, boot original e evidências de gameplay.'),
     ],
     pipeline: [
       {
         title: both('Inspect and import', 'Inspeção e importação'),
-        body: both('Read-only inventory with SHA-256, PARAM.SFO metadata, PUP identity and ELF/SELF/PKG identification. Originals are referenced, never copied.', 'Inventário somente leitura com SHA-256, metadados do PARAM.SFO, identidade do PUP e identificação de ELF/SELF/PKG. Os originais são referenciados, nunca copiados.'),
+        body: both('inspect inventories your content; import records it in the local catalog, referencing existing paths without copying game trees.', 'O inspect faz o inventário do seu conteúdo; o import o registra no catálogo local, referenciando os caminhos existentes sem copiar as árvores dos jogos.'),
       },
       {
         title: both('Prepare PPU and SPU code', 'Preparação de código PPU e SPU'),
-        body: both('PPU ELF analysis (OPD/TOC/imports) and AOT code generation through ps3recomp; SPU programs are compiled offline and checked byte-for-byte on entry.', 'Análise do ELF PPU (OPD/TOC/imports) e geração de código AOT pelo ps3recomp; programas SPU são compilados offline e conferidos byte a byte na entrada.'),
+        body: both('prepare generates the AOT artifacts through ps3recomp. Games also need their original firmware dependencies prepared locally.', 'O prepare gera os artefatos AOT pelo ps3recomp. Os jogos também precisam das dependências originais de firmware preparadas localmente.'),
       },
       {
         title: both('Hash-bound native run', 'Execução nativa vinculada a hashes'),
-        body: both('Sessions verify original, ELF, generated code, runtime and configuration hashes. Unaudited HLE, LV2 calls or missing targets stop explicitly.', 'As sessões verificam hashes do original, do ELF, do código gerado, do runtime e da configuração. HLE não auditado, chamadas LV2 ou alvos ausentes param explicitamente.'),
+        body: both('run requires a compiled native module bound to the exact input hashes. Unsupported operations stop explicitly.', 'O run exige um módulo nativo compilado vinculado aos hashes exatos das entradas. Operações não suportadas param explicitamente.'),
       },
       {
-        title: both('Original firmware modules', 'Módulos originais do firmware'),
-        body: both('Authorized, already decrypted PRX libraries are compiled by AOT and own their exports, kept separate from HLE.', 'Bibliotecas PRX autorizadas e já descriptografadas são compiladas via AOT e respondem pelos próprios exports, separadas do HLE.'),
+        title: both('Original firmware files', 'Arquivos originais do firmware'),
+        body: both('With --bind-native --dev-flash, extracted firmware files are bound by hash and mounted read-only at /dev_flash.', 'Com --bind-native --dev-flash, os arquivos extraídos do firmware são vinculados por hash e montados somente leitura em /dev_flash.'),
       },
     ],
     matrix: [
       {
-        area: both('PPU / SPU AOT', 'AOT de PPU / SPU'),
-        done: both('Project-owned synthetic programs compiled and executed; SPU DMA verified', 'Programas sintéticos do próprio projeto compilados e executados; DMA de SPU verificado'),
-        next: both('Generic commercial game execution', 'Execução genérica de jogos comerciais'),
+        area: both('Angry Birds Trilogy', 'Angry Birds Trilogy'),
+        done: both('Title/menu, Classic 1-1 completed with 29,850 points, save writes, offline trophy progress and Classic 1-2 loaded', 'Título/menu, Classic 1-1 concluída com 29.850 pontos, gravação de save, progresso offline de troféus e Classic 1-2 carregada'),
+        next: both('Full campaign, broad compatibility and audio fidelity validation', 'Campanha completa, compatibilidade ampla e validação de fidelidade de áudio'),
       },
       {
-        area: both('RSX graphics', 'Gráficos RSX'),
-        done: both('Upstream D3D12 pixel/depth regression validated on a local GPU', 'Regressão de pixel/profundidade em D3D12 do upstream validada em GPU local'),
-        next: both('Playable titles or broad RSX coverage', 'Títulos jogáveis ou ampla cobertura de RSX'),
+        area: both('God of War', 'God of War'),
+        done: both('God of War I: original menus, difficulty selection and new-game loading in an isolated native-MSAA experiment', 'God of War I: menus originais, escolha de dificuldade e carregamento de novo jogo em um experimento isolado com MSAA nativo'),
+        next: both('MPEG-2 SPU AOT preparation, gameplay and RSX sample calibration', 'Preparação AOT de SPU para MPEG-2, gameplay e calibração de amostras do RSX'),
       },
       {
-        area: both('Import / preparation', 'Importação / preparação'),
-        done: both('Read-only inventory, PPU AOT, hash-bound diagnostic native startup', 'Inventário somente leitura, AOT de PPU, inicialização nativa de diagnóstico vinculada a hashes'),
-        next: both('Complete generic module loading and playable title launch', 'Carregamento genérico completo de módulos e inicialização de títulos jogáveis'),
+        area: both('God of War: Ascension', 'God of War: Ascension'),
+        done: both('Original boot, WWS SPU jobs, initial colour import and GPU downloads; presentation remains black', 'Boot original, jobs de SPU WWS, importação inicial de cor e downloads da GPU; a apresentação continua preta'),
+        next: both('Visible rendering, NV47 compression validation and gameplay', 'Renderização visível, validação da compressão NV47 e gameplay'),
       },
       {
-        area: both('Original firmware', 'Firmware original'),
-        done: both('PUP identity inspection; original SPURS library bound by AOT in diagnostic sessions', 'Inspeção de identidade do PUP; biblioteca SPURS original vinculada via AOT em sessões de diagnóstico'),
-        next: both('Original VSH/XMB boot, system navigation or game return', 'Boot do VSH/XMB original, navegação do sistema ou retorno do jogo'),
+        area: both('El Chavo', 'El Chavo'),
+        done: both('Original intro, six SPU workers, streamed AOT jobs and original registry creation in virtual flash', 'Intro original, seis workers de SPU, jobs AOT em streaming e criação do registro original em flash virtual'),
+        next: both('Save indicator, menu and gameplay', 'Indicador de save, menu e gameplay'),
+      },
+      {
+        area: both('Original VSH/XMB', 'VSH/XMB original'),
+        done: both('Partial original firmware execution through AOT', 'Execução parcial do firmware original via AOT'),
+        next: both('Complete boot, navigation and system/game return', 'Boot completo, navegação e retorno sistema/jogo'),
+      },
+      {
+        area: both('Runtime and platforms', 'Runtime e plataformas'),
+        done: both('Windows x64, real D3D12 GPU execution and local Release regressions', 'Windows x64, execução real em GPU D3D12 e regressões Release locais'),
+        next: both('Runtime evidence on Linux, macOS, ARM64 and Steam Deck', 'Evidência de runtime no Linux, macOS, ARM64 e Steam Deck'),
       },
     ],
     highlights: [
       {
-        date: '2026-11-15',
-        text: both('Diagnostic startup of a retail title reaches original CRT/static constructors, initializes GCM, opens a real D3D12 1280×720 output and executes an RSX FIFO fence and screen clear. Original game frames remain unverified.', 'A inicialização de diagnóstico de um título retail alcança os construtores CRT/estáticos originais, inicializa o GCM, abre uma saída D3D12 real de 1280×720 e executa um fence de FIFO do RSX e uma limpeza de tela. Frames originais do jogo continuam não verificados.'),
+        date: '2026-12-05',
+        text: both('God of War I reaches its original menus, difficulty selection and new-game loading in an isolated native-MSAA experiment; El Chavo plays its original intro with six SPU workers.', 'God of War I chega aos menus originais, à escolha de dificuldade e ao carregamento de novo jogo em um experimento isolado com MSAA nativo; El Chavo exibe sua intro original com seis workers de SPU.'),
       },
       {
-        date: '2026-11-15',
-        text: both('The original firmware SPURS library is compiled by AOT; six native host workers enter original firmware SPU code.', 'A biblioteca SPURS original do firmware é compilada via AOT; seis workers nativos do host executam código SPU original do firmware.'),
+        date: '2026-12-04',
+        text: both('Offline trophies: signed trophy packages are validated and installed, and unlocks are persisted before the game receives its reply.', 'Troféus offline: pacotes de troféus assinados são validados e instalados, e os desbloqueios são gravados antes de o jogo receber a resposta.'),
       },
       {
-        date: '2026-11-15',
-        text: both('51 SPU program registrations compiled locally with input, tool and output hashes — preparation coverage, not gameplay certification.', '51 registros de programas SPU compilados localmente com hashes de entrada, ferramenta e saída — cobertura de preparação, não certificação de gameplay.'),
+        date: '2026-12-02',
+        text: both('Angry Birds Trilogy (BLUS31054 01.00) completed Classic 1-1 with 29,850 points and loaded 1-2: aiming, launches, collisions, scoring and the original level-completion screen, with a virtual controller on an RTX 4070.', 'Angry Birds Trilogy (BLUS31054 01.00) concluiu a Classic 1-1 com 29.850 pontos e carregou a 1-2: mira, lançamentos, colisões, pontuação e a tela original de fase concluída, com controle virtual em uma RTX 4070.'),
       },
       {
-        date: '2026-11-14',
-        text: both('ps3recomp pinned at de4f090 with a hash-locked generic patch that adds strict stops for missing PPU targets and unhandled LV2/SPU paths.', 'ps3recomp fixado em de4f090 com um patch genérico travado por hash que adiciona paradas estritas para alvos PPU ausentes e caminhos LV2/SPU não tratados.'),
+        date: '2026-11-30',
+        text: both('Original VSH boot diagnostics advance through threads, PRX lifecycle, audio and service initialization. Complete XMB boot is still pending.', 'Os diagnósticos de boot do VSH original avançam por threads, ciclo de vida de PRX, áudio e inicialização de serviços. O boot completo do XMB ainda está pendente.'),
       },
     ],
     platforms: [
-      { name: 'Windows x64', state: 'evidence', note: both('Locally validated build and D3D12 GPU tests', 'Build validado localmente e testes de GPU em D3D12') },
-      { name: 'Windows / Linux / macOS', state: 'ci', note: both('CI configured; GPU runtime test excluded on hosted runners', 'CI configurada; teste de runtime de GPU excluído nos runners hospedados') },
-      { name: 'Linux Vulkan backend', state: 'planned', note: both('Upstream opt-in, not locally validated', 'Opcional no upstream, não validado localmente') },
-      { name: 'macOS Metal backend', state: 'planned', note: both('Upstream, not locally validated', 'No upstream, não validado localmente') },
-      { name: 'Windows / Linux ARM64', state: 'planned' },
+      { name: 'Windows x64', state: 'evidence', note: both('Gameplay demonstrated locally on real D3D12 GPU execution', 'Gameplay demonstrado localmente com execução real em GPU D3D12') },
+      { name: 'Windows / Linux / macOS', state: 'ci', note: both('CI builds; a passing build is not gameplay evidence', 'Builds em CI; build aprovado não é evidência de gameplay') },
+      { name: 'Linux / macOS runtime', state: 'planned' },
+      { name: 'ARM64 / Steam Deck', state: 'planned' },
     ],
-    shots: [],
+    shots: [
+      {
+        id: 'angry-birds-clear',
+        kind: 'capture',
+        title: both('Angry Birds Trilogy · Classic 1-1 cleared', 'Angry Birds Trilogy · Classic 1-1 concluída'),
+        caption: both('Real local GPU capture: Windows x64, RTX 4070, RSX/D3D12, virtual controller, 29,850 points. The full campaign is not certified.', 'Captura real de GPU local: Windows x64, RTX 4070, RSX/D3D12, controle virtual, 29.850 pontos. A campanha completa não é certificada.'),
+      },
+    ],
     videos: [],
     bannerAlt: both('Official ps3-native banner: concept art depicting CELL, SPUs, RSX and native PC execution; not a gameplay screenshot.', 'Banner oficial do ps3-native: arte conceitual com CELL, SPUs, RSX e execução nativa no PC; não é uma captura de gameplay.'),
     bannerIsConcept: true,
     docs: [
-      { label: both('README and command contracts', 'README e contratos de comandos'), path: '#command-contracts' },
       { label: both('Current status', 'Status atual'), path: '#current-status' },
+      { label: both('Build and check', 'Build e verificação'), path: '#build-and-check' },
+      { label: both('Command contracts', 'Contratos de comandos'), path: '#command-contracts' },
       { label: both('Third-party notices', 'Avisos de terceiros'), path: 'blob/main/THIRD_PARTY_NOTICES.md' },
-      { label: both('Agent and architecture rules', 'Regras de agentes e arquitetura'), path: 'blob/main/AGENTS.md' },
+      { label: both('Architecture and validation rules', 'Regras de arquitetura e validação'), path: 'blob/main/AGENTS.md' },
     ],
     contributing: null,
     license: both(
@@ -665,8 +736,8 @@ export const projects: Project[] = [
       'O código próprio é BSD-3-Clause. O ps3recomp é MIT, com licenças adicionais incluídas, entre elas o decodificador ATRAC padrão sob LGPL-2.1.',
     ),
     credits: both(
-      'Built on ps3recomp by Ned Heller (sp00nznet). RPCS3 is a behavioral and technical reference and an offline decryption tool only — it is not the execution backend.',
-      'Construído sobre o ps3recomp, de Ned Heller (sp00nznet). O RPCS3 é apenas uma referência técnica e de comportamento e uma ferramenta offline de descriptografia — não é o backend de execução.',
+      'Built on ps3recomp by Ned Heller (sp00nznet). RPCS3 is a technical reference only; its GPL implementation is not copied into the project.',
+      'Construído sobre o ps3recomp, de Ned Heller (sp00nznet). O RPCS3 é apenas uma referência técnica; sua implementação GPL não é copiada para o projeto.',
     ),
   },
 ];

@@ -1,6 +1,6 @@
 /**
  * Getting-started tutorials. Every step and command comes from the project's
- * own README on `main` (reviewed 16 Nov 2026). Do not add steps, platforms or
+ * own README on `main` (reviewed 6 Dec 2026). Do not add steps, platforms or
  * expectations the repositories do not document.
  */
 import type { L, Slug } from './projects';
@@ -43,11 +43,11 @@ export const tutorials: Tutorial[] = [
     steps: [
       {
         title: both('Download the release for your system', 'Baixe a release do seu sistema'),
-        body: both('Open the latest release and download the archive for your system together with its .sha256 file. Use the release assets, not GitHub’s “Source code” archive.', 'Abra a release mais recente e baixe o arquivo do seu sistema junto com o respectivo .sha256. Use os assets da release, não o arquivo “Source code” do GitHub.'),
+        body: both('Open the latest release and download the archive for your system. Use the release assets, not GitHub’s “Source code” archive.', 'Abra a release mais recente e baixe o arquivo do seu sistema. Use os assets da release, não o arquivo “Source code” do GitHub.'),
       },
       {
         title: both('Check the download (recommended)', 'Confira o download (recomendado)'),
-        body: both('Compare the SHA-256 of the archive with the value in its .sha256 file.', 'Compare o SHA-256 do arquivo com o valor do respectivo arquivo .sha256.'),
+        body: both('Compare the SHA-256 of the archive with the digest GitHub shows for that asset on the release page.', 'Compare o SHA-256 do arquivo com o digest que o GitHub mostra para esse asset na página da release.'),
         code: [
           { label: 'Windows · PowerShell', text: 'Get-FileHash .\\x360-native-<version>-windows-x64.zip -Algorithm SHA256' },
           { label: 'Linux / macOS', text: 'shasum -a 256 x360-native-<version>-<platform>.<ext>' },
@@ -77,6 +77,8 @@ export const tutorials: Tutorial[] = [
     expect: [
       both('Imported or prepared does not mean a game will run. Check the exact title and version in the compatibility matrix; no game is certified as playable yet.', 'Importado ou preparado não significa que um jogo vai rodar. Confira o título e a versão exatos na matriz de compatibilidade; nenhum jogo é certificado como jogável ainda.'),
       both('Updates: the launcher checks the public GitHub releases and offers newer stable versions, keeping profiles, saves and imported content. To update by hand, back up data/ and extract into a new folder. Prepared titles may need to be prepared again after an SDK or runtime change.', 'Atualizações: o launcher consulta as releases públicas do GitHub e oferece versões estáveis mais novas, mantendo perfis, saves e conteúdo importado. Para atualizar manualmente, faça backup de data/ e extraia em uma pasta nova. Títulos preparados podem precisar ser preparados de novo após mudanças no SDK ou no runtime.'),
+      both('Storage and backups: the Storage page measures space by category and offers confirmed cleanup; Back up user data creates a SHA-256-verified copy of profiles, saves and content that Import backup can restore on another PC.', 'Armazenamento e backups: a página Storage mede o espaço por categoria e oferece limpeza com confirmação; Back up user data cria uma cópia verificada por SHA-256 de perfis, saves e conteúdo, que o Import backup restaura em outro PC.'),
+      both('First use on a clean Windows install is not yet verified.', 'O primeiro uso em uma instalação limpa do Windows ainda não foi verificado.'),
       both('Deep folders with Unicode names work on Windows. A network share, or a file system without junctions, can import but not prepare titles.', 'Pastas profundas com nomes Unicode funcionam no Windows. Um compartilhamento de rede, ou um sistema de arquivos sem junctions, consegue importar, mas não preparar títulos.'),
     ],
     docs: [
@@ -90,11 +92,11 @@ export const tutorials: Tutorial[] = [
   {
     slug: 'ps2-native',
     audience: 'developers',
-    platform: both('Build from source · Windows, Linux, macOS', 'Compilação a partir do código · Windows, Linux, macOS'),
+    platform: both('Build from source · games demonstrated on Windows x64', 'Compilação a partir do código · jogos demonstrados no Windows x64'),
     requirements: [
-      both('CMake 3.21+, a C++20 compiler and Ninja (or another supported native build generator).', 'CMake 3.21+, um compilador C++20 e Ninja (ou outro gerador de build nativo suportado).'),
-      both('PowerShell (pwsh) to apply the versioned PS2Recomp patches.', 'PowerShell (pwsh) para aplicar os patches versionados do PS2Recomp.'),
-      both('Your own firmware (ROM0, NVM) and legally obtained discs. Nothing proprietary is provided — keep it local and never commit it.', 'Seu próprio firmware (ROM0, NVM) e discos obtidos legalmente. Nada proprietário é fornecido — mantenha tudo local e nunca faça commit.'),
+      both('CMake 3.21+, a C++20 compiler and Ninja (or another supported native build generator). No mandatory external SDK or AVX requirement.', 'CMake 3.21+, um compilador C++20 e Ninja (ou outro gerador de build nativo suportado). Nenhum SDK externo ou AVX obrigatório.'),
+      both('PowerShell (pwsh) to apply the versioned PS2Recomp patches; Qt 6.4+ if you want the desktop launcher.', 'PowerShell (pwsh) para aplicar os patches versionados do PS2Recomp; Qt 6.4+ se quiser o launcher de desktop.'),
+      both('Your own BIOS (ROM0), optional NVM dump and legally obtained discs. Nothing proprietary is provided — keep it local and never commit it.', 'Sua própria BIOS (ROM0), dump de NVM opcional e discos obtidos legalmente. Nada proprietário é fornecido — mantenha tudo local e nunca faça commit.'),
     ],
     steps: [
       {
@@ -109,34 +111,35 @@ export const tutorials: Tutorial[] = [
       },
       {
         title: both('Build and test', 'Compile e teste'),
-        body: both('Release without LTCG avoids very long MSVC links for large games. With the Visual Studio generator, pass --config Release when building and testing.', 'Release sem LTCG evita links muito longos do MSVC em jogos grandes. Com o gerador do Visual Studio, passe --config Release ao compilar e testar.'),
+        body: both('Release without LTCG avoids very long MSVC links for large games, and PS2N_PARALLEL_GS enables the paraLLEl-GS renderer. With the Visual Studio generator, pass --config Release when building and testing.', 'Release sem LTCG evita links muito longos do MSVC em jogos grandes, e PS2N_PARALLEL_GS ativa o renderizador paraLLEl-GS. Com o gerador do Visual Studio, passe --config Release ao compilar e testar.'),
         code: [
           {
             label: 'shell',
-            text: 'cmake -S . -B out/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DPS2X_RELEASE_LTCG=OFF\ncmake --build out/build --parallel\nctest --test-dir out/build --output-on-failure',
+            text: 'cmake -S . -B out/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DPS2X_RELEASE_LTCG=OFF -DPS2N_PARALLEL_GS=ON\ncmake --build out/build --parallel\nctest --test-dir out/build --output-on-failure',
           },
         ],
       },
       {
         title: both('Select your console firmware', 'Selecione o firmware do console'),
-        body: both('Point the tools at your ROM0, the matching console profile and its NVM. A BIOS/NVM match is verified, never inferred from file names.', 'Aponte as ferramentas para o seu ROM0, o perfil de console correspondente e a NVM. A correspondência BIOS/NVM é verificada, nunca deduzida pelo nome do arquivo.'),
-        code: [{ label: 'shell', text: './out/build/ps2n use-bios <ROM0> <console-profile> <NVM>' }],
+        body: both('Point games at your ROM0, the matching console profile and its NVM — or use --virtual-nvm for a persistent virtual EEPROM on a supported, verified profile. A BIOS/NVM match is verified, never inferred from file names.', 'Aponte os jogos para o seu ROM0, o perfil de console correspondente e a NVM — ou use --virtual-nvm para uma EEPROM virtual persistente em um perfil suportado e verificado. A correspondência BIOS/NVM é verificada, nunca deduzida pelo nome do arquivo.'),
+        code: [{ label: 'shell', text: './out/build/ps2n use-bios <ROM0> <console-profile> <NVM|--virtual-nvm>' }],
       },
       {
-        title: both('Experimental firmware path', 'Caminho experimental do firmware'),
-        body: both('prepare-bios prepares the original OSDSYS with revision, profile and NVM checks; bios also starts it. It enters the original main program but does not complete the Browser boot.', 'prepare-bios prepara o OSDSYS original com verificações de revisão, perfil e NVM; bios também o inicia. Ele entra no programa principal original, mas não conclui o boot do Browser.'),
-        code: [{ label: 'shell', text: './out/build/ps2n prepare-bios <ROM0> <console-profile> <NVM>\n./out/build/ps2n bios <ROM0> <console-profile> <NVM>' }],
-      },
-      {
-        title: both('Try a disc', 'Teste um disco'),
-        body: both('play extracts a legally obtained disc, recompiles it with PS2Recomp, builds and runs it. The first preparation takes several minutes; compatibility depends on PS2Recomp and on the game.', 'play extrai um disco obtido legalmente, recompila com o PS2Recomp, compila e executa. A primeira preparação leva vários minutos; a compatibilidade depende do PS2Recomp e do jogo.'),
+        title: both('Play a disc', 'Jogue um disco'),
+        body: both('play extracts a legally obtained disc, recompiles it with PS2Recomp, builds and runs it. Each prepared game is kept under out/build/games/<id>; code found at runtime is added and recompiled automatically. The first preparation takes several minutes.', 'O play extrai um disco obtido legalmente, recompila com o PS2Recomp, compila e executa. Cada jogo preparado fica em out/build/games/<id>; código encontrado durante a execução é adicionado e recompilado automaticamente. A primeira preparação leva vários minutos.'),
         code: [{ label: 'shell', text: './out/build/ps2n play your-disc.cue' }],
+      },
+      {
+        title: both('Optional: the desktop launcher', 'Opcional: o launcher de desktop'),
+        body: both('Configure with Qt 6.4+ on CMAKE_PREFIX_PATH and -DPS2N_LAUNCHER=ON, then build ps2-native. Import a BIOS, choose its profile under BIOS → Console & NVM, then select Enter PS2 Browser or a disc’s Play action. Missing covers are fetched by disc serial and cached offline.', 'Configure com o Qt 6.4+ no CMAKE_PREFIX_PATH e -DPS2N_LAUNCHER=ON e compile o ps2-native. Importe uma BIOS, escolha o perfil em BIOS → Console & NVM e selecione Enter PS2 Browser ou a ação Play de um disco. Capas ausentes são buscadas pelo serial do disco e ficam em cache offline.'),
+        code: [{ label: 'shell', text: 'cmake -S . -B out/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DPS2N_LAUNCHER=ON -DCMAKE_PREFIX_PATH=<path-to-Qt6>\ncmake --build out/build --target ps2-native' }],
       },
     ],
     expect: [
-      both('This is research software, not a playable PS2 launcher: commercial games are not expected to run, and the original Browser does not finish booting.', 'Este é um software de pesquisa, não um launcher jogável de PS2: não se espera que jogos comerciais rodem, e o Browser original não conclui o boot.'),
-      both('Missing translations stop with an explicit diagnostic — there is no interpreter fallback. Passing CI does not prove gameplay on any platform.', 'Traduções ausentes param com um diagnóstico explícito — não há fallback para interpretador. Passar na CI não prova gameplay em nenhuma plataforma.'),
-      both('Memory cards live in console/mc0 and console/mc1 under PS2N_DATA_DIR (override with PS2N_CONSOLE_STATE_ROOT).', 'Os memory cards ficam em console/mc0 e console/mc1 dentro de PS2N_DATA_DIR (altere com PS2N_CONSOLE_STATE_ROOT).'),
+      both('God of War, Shadow of the Colossus and Super Bust-A-Move run with picture, sound and controller input on Windows x64. Compatibility with other games is narrow and speed varies by scene.', 'God of War, Shadow of the Colossus e Super Bust-A-Move rodam com imagem, som e controle no Windows x64. A compatibilidade com outros jogos é restrita e a velocidade varia por cena.'),
+      both('CI builds and tests six targets (Windows, Linux and macOS on x64 and ARM64), but builds there are not evidence that real PS2 games work on those hosts.', 'A CI compila e testa seis alvos (Windows, Linux e macOS em x64 e ARM64), mas builds nesses sistemas não são evidência de que jogos reais de PS2 funcionem neles.'),
+      both('Browser boot and navigation must be validated for each firmware revision.', 'O boot e a navegação do Browser precisam ser validados para cada revisão de firmware.'),
+      both('Memory cards live in console/mc0 and console/mc1 under PS2N_DATA_DIR (override with PS2N_CONSOLE_STATE_ROOT); VIF1/VU1 and GS run on their own thread by default (PS2N_VU1_THREAD=0 for synchronous diagnostics).', 'Os memory cards ficam em console/mc0 e console/mc1 dentro de PS2N_DATA_DIR (altere com PS2N_CONSOLE_STATE_ROOT); VIF1/VU1 e GS rodam em thread própria por padrão (PS2N_VU1_THREAD=0 para diagnóstico síncrono).'),
     ],
     docs: [
       { label: both('Build and test (README)', 'Build e testes (README)'), path: '#build-and-test' },
@@ -190,6 +193,7 @@ export const tutorials: Tutorial[] = [
         { key: 'F2', value: both('Menu', 'Menu') },
         { key: 'Home', value: both('Guide (Ctrl+Home while a title has focus)', 'Guide (Ctrl+Home com um título em foco)') },
         { key: 'PageUp / PageDown', value: both('Bumpers', 'Bumpers') },
+        { key: '[ / ]', value: both('LT / RT (RT jumps to Pins)', 'LT / RT (RT vai para Pins)') },
       ],
     },
     expect: [
@@ -208,56 +212,52 @@ export const tutorials: Tutorial[] = [
   {
     slug: 'ps3-native',
     audience: 'developers',
-    platform: both('Build from source · Windows, Linux, macOS', 'Compilação a partir do código · Windows, Linux, macOS'),
+    platform: both('Build from source · gameplay demonstrated on Windows x64', 'Compilação a partir do código · gameplay demonstrado no Windows x64'),
     requirements: [
-      both('Git, CMake 3.25+, Ninja, Python 3.11+ and Clang with a C/C++20 toolchain.', 'Git, CMake 3.25+, Ninja, Python 3.11+ e Clang com toolchain C/C++20.'),
-      both('Windows: clang-cl with MSVC headers/libraries and the Windows SDK (cl.exe alone cannot compile the upstream builtins). Linux/macOS: SDL2 development files.', 'Windows: clang-cl com headers/bibliotecas do MSVC e o Windows SDK (o cl.exe sozinho não compila os builtins do upstream). Linux/macOS: arquivos de desenvolvimento do SDL2.'),
+      both('Git, CMake 3.25+, Ninja, Python 3.11+ and Clang with C++20. Linux and macOS also need SDL2 development files.', 'Git, CMake 3.25+, Ninja, Python 3.11+ e Clang com C++20. Linux e macOS também precisam dos arquivos de desenvolvimento do SDL2.'),
+      both('Windows: an x64 developer prompt with clang-cl, MSVC headers/libraries and the Windows SDK.', 'Windows: um prompt de desenvolvedor x64 com clang-cl, headers/bibliotecas do MSVC e o Windows SDK.'),
+      both('Your own firmware (PS3UPDAT.PUP) and games. Nothing proprietary is provided.', 'Seu próprio firmware (PS3UPDAT.PUP) e seus jogos. Nada proprietário é fornecido.'),
     ],
     steps: [
       {
         title: both('Clone with submodules', 'Clone com os submódulos'),
-        body: both('ps3recomp is pinned as a submodule. In an existing checkout run git submodule update --init.', 'O ps3recomp é fixado como submódulo. Em um checkout existente, execute git submodule update --init.'),
+        body: both('ps3recomp is pinned as a submodule; CMake verifies the pin and applies the locked patches. In an existing checkout run git submodule update --init.', 'O ps3recomp é fixado como submódulo; o CMake verifica o pin e aplica os patches travados. Em um checkout existente, execute git submodule update --init.'),
         code: [{ label: 'shell', text: 'git clone --recurse-submodules https://github.com/fabegalo/ps3-native.git\ncd ps3-native' }],
       },
       {
         title: both('Build and test', 'Compile e teste'),
-        body: both('On Windows use an x64 developer prompt with clang-cl, CMake and Ninja on PATH; scripts/devshell.cmd can initialize an existing Visual Studio environment.', 'No Windows, use um prompt de desenvolvedor x64 com clang-cl, CMake e Ninja no PATH; scripts/devshell.cmd pode inicializar um ambiente existente do Visual Studio.'),
+        body: both('The launcher currently runs from the source tree.', 'O launcher roda atualmente a partir da árvore do código-fonte.'),
         code: [
           {
             label: 'Linux / macOS',
-            text: 'cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \\\n  -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++\ncmake --build build --parallel 3\nctest --test-dir build --output-on-failure',
+            text: 'cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++\ncmake --build build --parallel 3\nctest --test-dir build --output-on-failure',
           },
           {
             label: 'Windows · PowerShell',
-            text: 'cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=clang-cl -DCMAKE_CXX_COMPILER=clang-cl\ncmake --build build --parallel 3\nctest --test-dir build --output-on-failure\n.\\build\\ps3-native.exe --help',
+            text: 'cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=clang-cl -DCMAKE_CXX_COMPILER=clang-cl\ncmake --build build --parallel 3\nctest --test-dir build --output-on-failure',
           },
         ],
       },
       {
-        title: both('Run the synthetic fixtures', 'Execute as fixtures sintéticas'),
-        body: both('Compile and run the project’s own PPU and SPU test programs through the real upstream runtime.', 'Compile e execute os programas de teste PPU e SPU do próprio projeto pelo runtime real do upstream.'),
-        code: [
-          {
-            label: 'shell',
-            text: 'python src/ps3native/cli.py prepare --fixture ppu\npython src/ps3native/cli.py run --fixture ppu\npython src/ps3native/cli.py prepare --fixture spu\npython src/ps3native/cli.py run --fixture spu',
-          },
-        ],
+        title: both('Place your content', 'Organize seu conteúdo'),
+        body: both('Keep firmware and games locally, for example as below. Both directories are ignored by Git; originals can also stay on another drive.', 'Mantenha firmware e jogos localmente, por exemplo como abaixo. Os dois diretórios são ignorados pelo Git; os originais também podem ficar em outro disco.'),
+        code: [{ label: 'layout', text: 'firmware/PS3UPDAT.PUP\ncontent/games/<title>/PS3_GAME/' }],
       },
       {
-        title: both('Inspect your own content', 'Inspecione seu próprio conteúdo'),
-        body: both('Read-only inventory with SHA-256, PARAM.SFO and PUP metadata. import saves a manifest outside the originals and never copies game trees.', 'Inventário somente leitura com SHA-256 e metadados de PARAM.SFO e PUP. O import salva um manifesto fora dos originais e nunca copia as árvores dos jogos.'),
-        code: [
-          {
-            label: 'shell',
-            text: 'python src/ps3native/cli.py inspect "/path/to/game/PS3_GAME"\npython src/ps3native/cli.py --catalog .local/catalog import "/path/to/PS3UPDAT.PUP"',
-          },
-        ],
+        title: both('Inspect and import', 'Inspecione e importe'),
+        body: both('inspect inventories content; import records it in the local catalog, referencing existing paths without copying game trees.', 'O inspect faz o inventário do conteúdo; o import o registra no catálogo local, referenciando os caminhos existentes sem copiar as árvores dos jogos.'),
+        code: [{ label: 'shell', text: 'python src/ps3native/cli.py inspect "content/games/<title>/PS3_GAME"\npython src/ps3native/cli.py import "firmware/PS3UPDAT.PUP"' }],
+      },
+      {
+        title: both('Prepare and run', 'Prepare e execute'),
+        body: both('prepare generates AOT artifacts; run requires a compiled native module bound to the exact input hashes, and games also need their original firmware dependencies prepared locally. prepare --bind-native --dev-flash <extracted-firmware-directory> binds the firmware files by hash and mounts them read-only at /dev_flash.', 'O prepare gera os artefatos AOT; o run exige um módulo nativo compilado vinculado aos hashes exatos das entradas, e os jogos também precisam das dependências originais de firmware preparadas localmente. prepare --bind-native --dev-flash <diretório-do-firmware-extraído> vincula os arquivos do firmware por hash e os monta somente leitura em /dev_flash.'),
+        code: [{ label: 'shell', text: 'python src/ps3native/cli.py prepare --help\npython src/ps3native/cli.py run --help' }],
       },
     ],
     expect: [
-      both('This is an M0 research build, not a playable launcher. Retail startup runs only in bounded diagnostic sessions; no game frame, menu or VSH/XMB boot is verified.', 'Este é um build de pesquisa M0, não um launcher jogável. A inicialização de jogos retail roda apenas em sessões de diagnóstico limitadas; nenhum frame de jogo, menu ou boot do VSH/XMB foi verificado.'),
-      both('Exit codes: 0 completed, 2 invalid input or tool failure, 3 stage not available yet; unsupported runtime paths stop with 86.', 'Códigos de saída: 0 concluído, 2 entrada inválida ou falha de ferramenta, 3 etapa ainda indisponível; caminhos de runtime não suportados param com 86.'),
-      both('Never put ELFs, keys or generated code in Git. No ZIP or release is produced at this stage.', 'Nunca coloque ELFs, chaves ou código gerado no Git. Nenhum ZIP ou release é produzido nesta fase.'),
+      both('Gameplay has been demonstrated locally in Angry Birds Trilogy (Classic 1-1 completed, 1-2 loaded). Other titles are at menu, intro or boot stages.', 'O gameplay foi demonstrado localmente em Angry Birds Trilogy (Classic 1-1 concluída, 1-2 carregada). Outros títulos estão em fases de menu, intro ou boot.'),
+      both('Importing a game or generating code alone does not make it runnable; unsupported operations stop explicitly. The system command does not yet launch a complete XMB.', 'Importar um jogo ou gerar código não o torna executável por si só; operações não suportadas param explicitamente. O comando system ainda não inicia um XMB completo.'),
+      both('There is no packaged end-user release. Never put games, firmware, keys or generated code in Git.', 'Não há release empacotada para usuários finais. Nunca coloque jogos, firmware, chaves ou código gerado no Git.'),
     ],
     docs: [
       { label: both('Build and check (README)', 'Build e verificação (README)'), path: '#build-and-check' },
