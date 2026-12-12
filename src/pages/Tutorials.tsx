@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { Check, Copy, Download, External } from '../components/Icons';
 import { Notice, SectionHeader, accentStyle } from '../components/ui';
 import { latestRelease } from '../data/github';
-import { projectBySlug, repoLink, type Project } from '../data/projects';
+import { fullConsole, projectBySlug, repoLink, type Project } from '../data/projects';
 import { tutorials, type Code, type Tutorial } from '../data/tutorials';
 import { useI18n } from '../i18n/context';
 
@@ -41,7 +41,7 @@ function Guide({ tutorial, project }: { tutorial: Tutorial; project: Project }) 
     <section id={project.slug} className="guide" style={accentStyle(project)} aria-labelledby={headId}>
       <header className="guide__head">
         <p className="eyebrow">
-          {project.maker} {project.console} · {tutorial.audience === 'users' ? t.tutorials.users : t.tutorials.developers}
+          {fullConsole(project)} · {tutorial.audience === 'users' ? t.tutorials.users : t.tutorials.developers}
         </p>
         <h2 id={headId} className="guide__title">{project.name}</h2>
         <p className="guide__platform">{l(tutorial.platform)}</p>

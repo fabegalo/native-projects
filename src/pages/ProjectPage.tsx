@@ -4,7 +4,7 @@ import { Videos } from '../components/Videos';
 import { ArrowLeft, Download, External, GitHubIcon, Star } from '../components/Icons';
 import { Banner, Notice, Reveal, SectionHeader, StatusBadge, accentStyle } from '../components/ui';
 import { assetLabel, latestRelease, repo } from '../data/github';
-import { projectBySlug, projects, repoLink, repoUrl, type Project } from '../data/projects';
+import { fullConsole, mediaFor, projectBySlug, projects, repoLink, repoUrl, type Project } from '../data/projects';
 import { tutorials } from '../data/tutorials';
 import { useI18n } from '../i18n/context';
 import { NotFound } from './NotFound';
@@ -132,7 +132,7 @@ export function ProjectPage() {
           <div className="phero__grid">
             <div className="phero__copy">
               <p className="eyebrow">
-                {project.maker} {project.console} · {project.year}
+                {fullConsole(project)} · {project.year}
               </p>
               <h1 id="project-title" className="phero__title">{project.name}</h1>
               <p className="phero__tagline">{l(project.tagline)}</p>
@@ -157,7 +157,7 @@ export function ProjectPage() {
               </div>
             </div>
             <dl className="facts">
-              <div><dt>{t.project.consoleFacts}</dt><dd>{project.maker} {project.console}</dd></div>
+              <div><dt>{t.project.consoleFacts}</dt><dd>{fullConsole(project)}</dd></div>
               <div><dt>{t.project.released}</dt><dd>{project.year}</dd></div>
               <div><dt>{t.project.silicon}</dt><dd>{project.silicon}</dd></div>
               {data && (
@@ -169,10 +169,10 @@ export function ProjectPage() {
               )}
             </dl>
           </div>
-          <figure className="phero__banner">
+          {mediaFor(project.slug).banner && (<figure className="phero__banner">
             <Banner project={project} eager sizes="(min-width: 1200px) 1140px, 100vw" />
             {project.bannerIsConcept && <figcaption>{t.project.conceptBanner}</figcaption>}
-          </figure>
+          </figure>)}
           <Notice title={t.project.experimentalTitle}>{t.project.experimentalBody}</Notice>
         </div>
       </section>

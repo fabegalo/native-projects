@@ -22,6 +22,16 @@ export function Banner({
 }) {
   const { l } = useI18n();
   const m = mediaFor(project.slug).banner;
+  // No official banner yet: a plain typographic plate, so nothing is invented.
+  if (!m) {
+    return (
+      <span className={`banner-frame banner-frame--plate ${className}`} role="img" aria-label={l(project.bannerAlt)}>
+        <span className="plate__isa" aria-hidden="true">{project.isa}</span>
+        <span className="plate__name" aria-hidden="true">{project.name}</span>
+        <span className="plate__console" aria-hidden="true">{project.console}</span>
+      </span>
+    );
+  }
   // Every banner sits in the same 3:1 frame. Banners carry logos and text, so
   // they are letterboxed (never cropped); a blurred copy fills the spare room.
   return (

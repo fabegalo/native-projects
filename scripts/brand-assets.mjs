@@ -12,8 +12,9 @@ const mark = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <rect x="6" y="6" width="5.6" height="6" rx="1.4" fill="#5bd95b"/>
   <rect x="13.2" y="6" width="5.6" height="6" rx="1.4" fill="#4cc9f0"/>
   <rect x="20.4" y="6" width="5.6" height="6" rx="1.4" fill="#ff6b5e"/>
-  <rect x="6" y="13" width="9" height="6" rx="1.4" fill="#3ee8a3"/>
-  <rect x="17" y="13" width="9" height="6" rx="1.4" fill="#6e8bff"/>
+  <rect x="6" y="13" width="5.6" height="6" rx="1.4" fill="#3ee8a3"/>
+  <rect x="13.2" y="13" width="5.6" height="6" rx="1.4" fill="#6e8bff"/>
+  <rect x="20.4" y="13" width="5.6" height="6" rx="1.4" fill="#a3e635"/>
   <rect x="6" y="20" width="5.6" height="6" rx="1.4" fill="#c084fc"/>
   <rect x="13.2" y="20" width="5.6" height="6" rx="1.4" fill="#f472b6"/>
   <rect x="20.4" y="20" width="5.6" height="6" rx="1.4" fill="#fbbf24"/>
@@ -45,16 +46,17 @@ await writeFile(
   ) + '\n',
 );
 
-// Home OG image: the eight official banners, each letterboxed (never cropped),
-// in a 3 + 2 + 3 grid under a title band.
+// Home OG image: the official banners, each letterboxed (never cropped), in a
+// 3 x 3 grid under a title band. A project without a banner gets a name plate.
 const W = 1200, H = 630, PAD = 28, GAP = 12, TOP = 150;
 const rowH = (H - TOP - PAD - GAP * 2) / 3;
 const layout = [
   { slug: 'x360-native', cols: 3, col: 0, row: 0 },
   { slug: 'ps2-native', cols: 3, col: 1, row: 0 },
   { slug: 'megadrive-native', cols: 3, col: 2, row: 0 },
-  { slug: 'xone-native', cols: 2, col: 0, row: 1 },
-  { slug: 'ps3-native', cols: 2, col: 1, row: 1 },
+  { slug: 'xone-native', cols: 3, col: 0, row: 1 },
+  { slug: 'ps3-native', cols: 3, col: 1, row: 1 },
+  { slug: 'n64-native', cols: 3, col: 2, row: 1, plate: { isa: 'MIPS', console: 'Nintendo 64', accent: '#a3e635', soft: '#3f5a12' } },
   { slug: 'snes-native', cols: 3, col: 0, row: 2 },
   { slug: 'psp-native', cols: 3, col: 1, row: 2 },
   { slug: 'psvita-native', cols: 3, col: 2, row: 2 },
@@ -62,9 +64,18 @@ const layout = [
   const w = (W - PAD * 2 - GAP * (t.cols - 1)) / t.cols;
   return { ...t, w, left: PAD + t.col * (w + GAP), top: TOP + t.row * (rowH + GAP) };
 });
+const plate = (t) => {
+  const w = Math.round(t.w), h = Math.round(rowH);
+  return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${t.plate.soft}"/><stop offset="1" stop-color="#07090b"/></linearGradient></defs>
+  <rect width="${w}" height="${h}" fill="url(#g)"/>
+  <text x="50%" y="${h / 2 + 6}" text-anchor="middle" font-family="Arial Black, Segoe UI, sans-serif" font-weight="900" font-size="46" fill="none" stroke="${t.plate.accent}" stroke-width="1.5">${t.plate.isa}</text>
+  <text x="50%" y="${h / 2 + 34}" text-anchor="middle" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="700" font-size="17" fill="#e9eef4">${t.slug}</text>
+</svg>`);
+};
 const tiles = await Promise.all(
   layout.map((t) =>
-    sharp(path.join(pub, 'media', t.slug, 'banner.webp'))
+    sharp(t.plate ? plate(t) : path.join(pub, 'media', t.slug, 'banner.webp'))
       .resize({ width: Math.round(t.w), height: Math.round(rowH), fit: 'contain', background: '#030405' })
       .png()
       .toBuffer(),
