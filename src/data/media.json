@@ -150,7 +150,11 @@
     "shots": {}
   },
   "n64-native": {
-    "banner": null,
+    "banner": {
+      "width": 2000,
+      "height": 667,
+      "source": "docs/assets/n64-native-banner.webp"
+    },
     "shots": {}
   }
 }

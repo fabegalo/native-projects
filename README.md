@@ -12,7 +12,7 @@ Official site for nine experimental, open-source console research projects:
 | [snes-native](https://github.com/fabegalo/snes-native) | Super Nintendo / Super Famicom | 65C816/SPC700 offline AOT with an integrated ares hardware runtime |
 | [psp-native](https://github.com/fabegalo/psp-native) | PlayStation Portable | Allegrex offline AOT on a PSPRecomp core, original firmware/XMB goal |
 | [psvita-native](https://github.com/fabegalo/psvita-native) | PlayStation Vita | ARM/Thumb offline AOT, original SceLibKernel, LiveArea goal |
-| [n64-native](https://github.com/fabegalo/n64-native) | Nintendo 64 | Cartridge inspection and catalog; VR4300 MIPS AOT planned |
+| [n64-native](https://github.com/fabegalo/n64-native) | Nintendo 64 | Cartridge catalog; offline VR4300 AOT diagnostics, no game boots yet |
 
 **Live site:** https://fabegalo.github.io/native-projects/ (English) · https://fabegalo.github.io/native-projects/pt-br/ (Português)
 

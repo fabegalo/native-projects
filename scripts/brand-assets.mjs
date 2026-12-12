@@ -56,7 +56,7 @@ const layout = [
   { slug: 'megadrive-native', cols: 3, col: 2, row: 0 },
   { slug: 'xone-native', cols: 3, col: 0, row: 1 },
   { slug: 'ps3-native', cols: 3, col: 1, row: 1 },
-  { slug: 'n64-native', cols: 3, col: 2, row: 1, plate: { isa: 'MIPS', console: 'Nintendo 64', accent: '#a3e635', soft: '#3f5a12' } },
+  { slug: 'n64-native', cols: 3, col: 2, row: 1 },
   { slug: 'snes-native', cols: 3, col: 0, row: 2 },
   { slug: 'psp-native', cols: 3, col: 1, row: 2 },
   { slug: 'psvita-native', cols: 3, col: 2, row: 2 },

@@ -386,7 +386,7 @@ export const tutorials: Tutorial[] = [
   {
     slug: 'n64-native',
     audience: 'developers',
-    platform: both('Build from source · Windows x64 reference, Linux and macOS via CI · CLI only', 'Compilação a partir do código · referência no Windows x64, Linux e macOS pela CI · só CLI'),
+    platform: both('Build from source · Windows x64 reference, Linux and macOS via CI · CLI and diagnostics only', 'Compilação a partir do código · referência no Windows x64, Linux e macOS pela CI · só CLI e diagnósticos'),
     requirements: [
       both('A full Git checkout, CMake 3.25+, Ninja, Python 3.9+ and a C++20 compiler. On Windows, the Visual Studio C++ Build Tools and the Windows SDK; on Linux or macOS, a recent GCC or Clang.', 'Um clone com o histórico Git completo, CMake 3.25+, Ninja, Python 3.9+ e um compilador C++20. No Windows, o Visual Studio C++ Build Tools e o Windows SDK; no Linux ou macOS, um GCC ou Clang recente.'),
       both('A Nintendo 64 cartridge image (.z64, .v64 or .n64) that you are authorized to use. Nothing is bundled.', 'Uma imagem de cartucho de Nintendo 64 (.z64, .v64 ou .n64) que você tem autorização para usar. Nada vem junto.'),
@@ -405,10 +405,15 @@ export const tutorials: Tutorial[] = [
         body: both('inspect prints the header fields and two SHA-256 digests as JSON. import stores a small record with the file’s absolute path, so keep that folder private. The ROM itself is never copied.', 'O inspect mostra os campos do cabeçalho e dois SHA-256 em JSON. O import grava um pequeno registro com o caminho absoluto do arquivo, então mantenha essa pasta privada. A ROM em si nunca é copiada.'),
         code: [{ label: 'shell', text: 'n64-native inspect game.z64\nn64-native import game.z64 .local/catalog\nn64-native list .local/catalog' }],
       },
+      {
+        title: both('Optional: try the offline compiler (Windows x64)', 'Opcional: teste o compilador offline (Windows x64)'),
+        body: both('The first command downloads and verifies pinned sources and builds N64Recomp locally. The second runs the project’s own homebrew and checks every framebuffer byte. The rest analyze, prepare and run your cartridge; --ipl3 starts from the partial PIF handoff instead of the header entry. Keep .local/aot/ private and only run trusted inputs.', 'O primeiro comando baixa e verifica fontes com versão fixada e compila o N64Recomp localmente. O segundo roda o homebrew do próprio projeto e confere cada byte do framebuffer. Os demais analisam, preparam e executam o seu cartucho; --ipl3 começa pela passagem parcial do PIF em vez da entrada do cabeçalho. Mantenha .local/aot/ privada e só rode arquivos confiáveis.'),
+        code: [{ label: 'Windows · PowerShell', text: '.\\scripts\\devshell.cmd python scripts/bootstrap_aot.py\n.\\scripts\\devshell.cmd python tests/native_aot.py\npython scripts/aot.py analyze game.z64\n.\\scripts\\devshell.cmd python scripts/aot.py prepare game.z64\n.\\scripts\\devshell.cmd python scripts/aot.py run game.z64\n.\\scripts\\devshell.cmd python scripts/aot.py run game.z64 --ipl3' }],
+      },
     ],
     expect: [
-      both('This milestone only identifies and catalogs cartridge images. It does not prepare game code, boot a cartridge or play a game.', 'Este marco só identifica e cataloga imagens de cartucho. Ele não prepara código de jogo, não inicializa cartuchos e não roda jogos.'),
-      both('Exit codes: 0 for success, 1 for input or storage errors, 2 for invalid usage.', 'Códigos de saída: 0 para sucesso, 1 para erros de entrada ou armazenamento, 2 para uso inválido.'),
+      both('The CLI identifies and catalogs cartridge images. The offline compiler runs limited code without a window and stops at the first unsupported hardware effect (exit 3). No commercial game completes boot, and nothing is shown on screen.', 'A CLI identifica e cataloga imagens de cartucho. O compilador offline executa código limitado sem janela e para no primeiro efeito de hardware ainda não suportado (saída 3). Nenhum jogo comercial completa o boot, e nada aparece na tela.'),
+      both('CLI exit codes: 0 for success, 1 for input or storage errors, 2 for invalid usage.', 'Códigos de saída da CLI: 0 para sucesso, 1 para erros de entrada ou armazenamento, 2 para uso inválido.'),
     ],
     docs: [
       { label: both('Build from source (README)', 'Compilar a partir do código (README)'), path: '#build-from-source' },
