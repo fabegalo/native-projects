@@ -1,6 +1,6 @@
 # Native Projects
 
-Official site for eight experimental, open-source console research projects:
+Official site for nine experimental, open-source console research projects:
 
 | Project | Console | Approach |
 |---|---|---|
@@ -10,8 +10,9 @@ Official site for eight experimental, open-source console research projects:
 | [ps3-native](https://github.com/fabegalo/ps3-native) | PlayStation 3 | PPU/SPU AOT via ps3recomp, RSX, original VSH/XMB goal |
 | [megadrive-native](https://github.com/fabegalo/megadrive-native) | Mega Drive / Genesis | 68000/Z80 offline AOT with an integrated ares hardware runtime |
 | [snes-native](https://github.com/fabegalo/snes-native) | Super Nintendo / Super Famicom | 65C816/SPC700 offline AOT with an integrated ares hardware runtime |
-| [psp-native](https://github.com/fabegalo/psp-native) | PlayStation Portable | Reference audit and architecture proposals; no runtime yet |
-| [psvita-native](https://github.com/fabegalo/psvita-native) | PlayStation Vita | Reference audit and architecture proposals; no runtime yet |
+| [psp-native](https://github.com/fabegalo/psp-native) | PlayStation Portable | Allegrex offline AOT on a PSPRecomp core, original firmware/XMB goal |
+| [psvita-native](https://github.com/fabegalo/psvita-native) | PlayStation Vita | ARM/Thumb offline AOT, original SceLibKernel, LiveArea goal |
+| [n64-native](https://github.com/fabegalo/n64-native) | Nintendo 64 | Cartridge inspection and catalog; VR4300 MIPS AOT planned |
 
 **Live site:** https://fabegalo.github.io/native-projects/ (English) · https://fabegalo.github.io/native-projects/pt-br/ (Português)
 

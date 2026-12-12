@@ -1,4 +1,4 @@
-import { projects, projectBySlug } from './data/projects';
+import { mediaFor, projects, projectBySlug } from './data/projects';
 import { strings, htmlLang, type Lang } from './i18n/strings';
 import { localize, langOfPath } from './i18n/context';
 import { SITE_URL } from './lib/site';
@@ -46,8 +46,10 @@ export function headFor(pathname: string): Head {
   if (project) {
     title = `${t.meta.projectTitle(project.name, project.console)} · ${t.meta.siteName}`;
     description = project.summary[lang];
-    image = abs(`/media/${project.slug}/og.jpg`);
-    imageAlt = project.bannerAlt[lang];
+    if (mediaFor(project.slug).banner) {
+      image = abs(`/media/${project.slug}/og.jpg`);
+      imageAlt = project.bannerAlt[lang];
+    }
     type = 'article';
   } else if (bare === '/about/') {
     title = `${t.meta.aboutTitle} · ${t.meta.siteName}`;

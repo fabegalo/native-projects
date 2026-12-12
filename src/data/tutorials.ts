@@ -383,4 +383,37 @@ export const tutorials: Tutorial[] = [
       { label: both('Testing', 'Testes'), path: 'blob/main/docs/testing.md' },
     ],
   },
+  {
+    slug: 'n64-native',
+    audience: 'developers',
+    platform: both('Build from source · Windows x64 reference, Linux and macOS via CI · CLI only', 'Compilação a partir do código · referência no Windows x64, Linux e macOS pela CI · só CLI'),
+    requirements: [
+      both('A full Git checkout, CMake 3.25+, Ninja, Python 3.9+ and a C++20 compiler. On Windows, the Visual Studio C++ Build Tools and the Windows SDK; on Linux or macOS, a recent GCC or Clang.', 'Um clone com o histórico Git completo, CMake 3.25+, Ninja, Python 3.9+ e um compilador C++20. No Windows, o Visual Studio C++ Build Tools e o Windows SDK; no Linux ou macOS, um GCC ou Clang recente.'),
+      both('A Nintendo 64 cartridge image (.z64, .v64 or .n64) that you are authorized to use. Nothing is bundled.', 'Uma imagem de cartucho de Nintendo 64 (.z64, .v64 ou .n64) que você tem autorização para usar. Nada vem junto.'),
+    ],
+    steps: [
+      {
+        title: both('Build and test', 'Compile e teste'),
+        body: both('On Windows, run these from PowerShell at the repository root.', 'No Windows, rode estes comandos no PowerShell a partir da raiz do repositório.'),
+        code: [
+          { label: 'Windows · PowerShell', text: '.\\scripts\\devshell.cmd cmake --preset release\n.\\scripts\\devshell.cmd cmake --build --preset release\nctest --preset release\n.\\.local\\build\\release\\n64-native.exe --version' },
+          { label: 'Linux / macOS', text: 'cmake --preset release\ncmake --build --preset release\nctest --preset release\n./.local/build/release/n64-native --version' },
+        ],
+      },
+      {
+        title: both('Inspect and catalog a cartridge', 'Inspecione e catalogue um cartucho'),
+        body: both('inspect prints the header fields and two SHA-256 digests as JSON. import stores a small record with the file’s absolute path, so keep that folder private. The ROM itself is never copied.', 'O inspect mostra os campos do cabeçalho e dois SHA-256 em JSON. O import grava um pequeno registro com o caminho absoluto do arquivo, então mantenha essa pasta privada. A ROM em si nunca é copiada.'),
+        code: [{ label: 'shell', text: 'n64-native inspect game.z64\nn64-native import game.z64 .local/catalog\nn64-native list .local/catalog' }],
+      },
+    ],
+    expect: [
+      both('This milestone only identifies and catalogs cartridge images. It does not prepare game code, boot a cartridge or play a game.', 'Este marco só identifica e cataloga imagens de cartucho. Ele não prepara código de jogo, não inicializa cartuchos e não roda jogos.'),
+      both('Exit codes: 0 for success, 1 for input or storage errors, 2 for invalid usage.', 'Códigos de saída: 0 para sucesso, 1 para erros de entrada ou armazenamento, 2 para uso inválido.'),
+    ],
+    docs: [
+      { label: both('Build from source (README)', 'Compilar a partir do código (README)'), path: '#build-from-source' },
+      { label: both('Project status', 'Status do projeto'), path: 'blob/main/STATUS.md' },
+      { label: both('Architecture', 'Arquitetura'), path: 'blob/main/docs/architecture.md' },
+    ],
+  },
 ];

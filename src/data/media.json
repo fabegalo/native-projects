@@ -148,5 +148,9 @@
       "source": "docs/assets/psvita-native-banner.webp"
     },
     "shots": {}
+  },
+  "n64-native": {
+    "banner": null,
+    "shots": {}
   }
 }

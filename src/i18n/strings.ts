@@ -9,7 +9,7 @@ const en = {
     siteName: 'Native Projects',
     homeTitle: 'Native Projects: console games recompiled to run natively on PC',
     homeDescription:
-      'Eight experimental open-source projects that recompile original console software ahead of time: Xbox 360, PlayStation 2, Xbox One, PlayStation 3, Mega Drive, Super Nintendo, PSP and PS Vita.',
+      'Nine experimental open-source projects that recompile original console software ahead of time: Xbox 360, PlayStation 2, Xbox One, PlayStation 3, Mega Drive, Super Nintendo, PSP, PS Vita and Nintendo 64.',
     projectTitle: (name: string, consoleName: string) => `${name}: ${consoleName} native recompilation`,
     aboutTitle: 'About',
     aboutDescription: 'The rules every native project follows: original software only, dated evidence, no per-game hacks and nothing proprietary distributed.',
@@ -46,7 +46,7 @@ const en = {
   home: {
     title: 'Console games, recompiled to run natively on PC.',
     lead:
-      'Eight open-source projects, one per console. Each one translates the original game code into native code before the game starts, then runs it on a runtime written for that machine. You bring your own games and firmware. Most of this only works on Windows x64 for now, and every result below is dated and linked to its source.',
+      'Nine open-source projects, one per console. Each one translates the original game code into native code before the game starts, then runs it on a runtime written for that machine. You bring your own games and firmware. Most of this only works on Windows x64 for now, and every result below is dated and linked to its source.',
     seeProjects: 'See the projects',
     github: 'Source on GitHub',
     shotsCaption: 'Captures from the project repositories, taken on the maintainer’s PC.',
@@ -58,7 +58,7 @@ const en = {
     none: 'not yet',
     projectsTitle: 'Projects',
     logTitle: 'Recent changes',
-    logIntro: 'The latest dated entries across all eight repositories.',
+    logIntro: 'The latest dated entries across all nine repositories.',
     howTitle: 'How it works',
     how: [
       { title: 'Translate first, then run', body: 'The game’s CPU code is analyzed and turned into C or C++ on your machine, then compiled. When a game reaches code that was not translated, it stops and says so. Nothing falls back to an interpreter in the middle of a session.' },
@@ -171,7 +171,7 @@ const en = {
   },
   contribute: {
     title: 'Contribute',
-    lead: 'All eight projects accept contributions. A precise, reproducible report is often more useful than a large patch.',
+    lead: 'All nine projects accept contributions. A precise, reproducible report is often more useful than a large patch.',
     waysTitle: 'Ways to help',
     ways: [
       { title: 'Bug reports', body: 'Exact game version or hash, project commit, OS and GPU, steps, and a log with personal data removed.' },
@@ -194,7 +194,7 @@ const en = {
   tutorials: {
     eyebrow: 'Tutorials',
     title: 'Getting started',
-    intro: 'One guide per project, taken from its README. Five projects have packages you can download; the other three are built from source.',
+    intro: 'One guide per project, taken from its README. Five projects have packages you can download; the other four are built from source.',
     jump: 'Jump to',
     users: 'Download a package',
     developers: 'Build from source',
@@ -215,10 +215,10 @@ const en = {
     title: 'FAQ',
     items: [
       { q: 'Are these emulators?', a: 'Not quite. Most of them translate the game’s CPU code into native code before running it, instead of interpreting it while the game runs. They still need a runtime that imitates the rest of the console: graphics, sound, storage and system services. xone-native is different again: Xbox One code is already x86-64, so it runs it directly with a compatibility layer.' },
-      { q: 'Can I play games with them today?', a: 'Some, on Windows x64. ps2-native runs God of War, Shadow of the Colossus and Super Bust-A-Move. ps3-native plays Angry Birds Trilogy and God of War I, the latter at about 3–4.5 FPS. megadrive-native runs Golden Axe, Sonic CD’s first stage and Mortal Kombat II on 32X. snes-native has played Super Mario World and Donkey Kong Country. psp-native has played LEGO Batman. x360-native reaches gameplay in several games from the original dashboard. xone-native reaches title screens and very slow Forza Horizon 2 gameplay, and psvita-native runs homebrew only. No game is certified complete.' },
-      { q: 'Where can I download them?', a: 'From each project’s GitHub releases. x360-native has stable releases. ps2-native, megadrive-native and snes-native have alphas, and ps3-native has a preview. psp-native has a preview package ready but not published yet. xone-native and psvita-native have to be built from source.' },
+      { q: 'Can I play games with them today?', a: 'Some, on Windows x64. ps2-native runs God of War, Shadow of the Colossus and Super Bust-A-Move. ps3-native plays Angry Birds Trilogy and God of War I, the latter at about 3–4.5 FPS. megadrive-native runs Golden Axe, Sonic CD’s first stage and Mortal Kombat II on 32X. snes-native has played Super Mario World and Donkey Kong Country. psp-native has played LEGO Batman. x360-native reaches gameplay in several games from the original dashboard. xone-native reaches title screens and very slow Forza Horizon 2 gameplay, psvita-native runs homebrew only, and n64-native, started on 12 Dec, only catalogs cartridges so far. No game is certified complete.' },
+      { q: 'Where can I download them?', a: 'From each project’s GitHub releases. x360-native has stable releases. ps2-native, megadrive-native and snes-native have alphas, and ps3-native has a preview. psp-native has a preview package ready but not published yet. xone-native, psvita-native and n64-native have to be built from source.' },
       { q: 'Do the projects include games, firmware or BIOS files?', a: 'No. You need your own copies. The projects never distribute, and never accept, games, firmware, keys or code generated from them.' },
-      { q: 'Do all eight use the same engine?', a: 'No. Every console has a different CPU and system design: PowerPC with ReXGlue on Xbox 360, the Emotion Engine with PS2Recomp, PPU/SPU with ps3recomp, Allegrex with a PSPRecomp core, ARM/Thumb on the Vita, and 68000, Z80, SH-2, 65C816 and SPC700 on ares hardware for the Sega and Nintendo machines. Xbox One runs its x86-64 code directly.' },
+      { q: 'Do all nine use the same engine?', a: 'No. Every console has a different CPU and system design: PowerPC with ReXGlue on Xbox 360, the Emotion Engine with PS2Recomp, PPU/SPU with ps3recomp, Allegrex with a PSPRecomp core, ARM/Thumb on the Vita, a planned MIPS path for the Nintendo 64, and 68000, Z80, SH-2, 65C816 and SPC700 on ares hardware for the Sega and Nintendo machines. Xbox One runs its x86-64 code directly.' },
       { q: 'Which operating systems work?', a: 'Windows x64 is where games have been tested. Several projects publish packages for Windows ARM64, Linux and macOS, but a package that builds and passes CI is not proof that games work there. Each project page lists what was actually tested.' },
       { q: 'Do I need a compiler?', a: 'Usually yes. Games are compiled on your own machine, and Microsoft does not allow its C++ build tools to be redistributed. The Windows packages check for them and tell you what to install.' },
       { q: 'Is the xone-native dashboard the real Xbox One dashboard?', a: 'No. It is drawn by the project in the style of the 2015 New Xbox One Experience. Running the original SystemOS dashboard is a goal that hasn’t been reached.' },
@@ -252,7 +252,7 @@ const pt: Strings = {
     siteName: 'Native Projects',
     homeTitle: 'Native Projects: jogos de console recompilados para rodar nativamente no PC',
     homeDescription:
-      'Oito projetos open-source experimentais que recompilam antecipadamente software original de consoles: Xbox 360, PlayStation 2, Xbox One, PlayStation 3, Mega Drive, Super Nintendo, PSP e PS Vita.',
+      'Nove projetos open-source experimentais que recompilam antecipadamente software original de consoles: Xbox 360, PlayStation 2, Xbox One, PlayStation 3, Mega Drive, Super Nintendo, PSP, PS Vita e Nintendo 64.',
     projectTitle: (name: string, consoleName: string) => `${name}: recompilação nativa de ${consoleName}`,
     aboutTitle: 'Sobre',
     aboutDescription: 'As regras que todo projeto nativo segue: só software original, evidências com data, nada de hacks por jogo e nada proprietário distribuído.',
@@ -289,7 +289,7 @@ const pt: Strings = {
   home: {
     title: 'Jogos de console recompilados para rodar nativamente no PC.',
     lead:
-      'Oito projetos open-source, um para cada console. Cada um traduz o código original do jogo para código nativo antes de o jogo começar e depois o executa num runtime escrito para aquela máquina. Você usa seus próprios jogos e firmware. Por enquanto quase tudo só funciona no Windows x64, e cada resultado abaixo tem data e link para a fonte.',
+      'Nove projetos open-source, um para cada console. Cada um traduz o código original do jogo para código nativo antes de o jogo começar e depois o executa num runtime escrito para aquela máquina. Você usa seus próprios jogos e firmware. Por enquanto quase tudo só funciona no Windows x64, e cada resultado abaixo tem data e link para a fonte.',
     seeProjects: 'Ver os projetos',
     github: 'Código no GitHub',
     shotsCaption: 'Capturas dos repositórios dos projetos, feitas no PC do mantenedor.',
@@ -301,7 +301,7 @@ const pt: Strings = {
     none: 'ainda não',
     projectsTitle: 'Projetos',
     logTitle: 'Mudanças recentes',
-    logIntro: 'As entradas mais recentes, com data, dos oito repositórios.',
+    logIntro: 'As entradas mais recentes, com data, dos nove repositórios.',
     howTitle: 'Como funciona',
     how: [
       { title: 'Primeiro traduz, depois roda', body: 'O código de CPU do jogo é analisado e convertido em C ou C++ na sua máquina, e depois compilado. Quando o jogo chega num código que não foi traduzido, ele para e avisa. Nada recai num interpretador no meio da sessão.' },
@@ -414,7 +414,7 @@ const pt: Strings = {
   },
   contribute: {
     title: 'Contribua',
-    lead: 'Os oito projetos aceitam contribuições. Um relato preciso e reproduzível muitas vezes é mais útil do que um patch grande.',
+    lead: 'Os nove projetos aceitam contribuições. Um relato preciso e reproduzível muitas vezes é mais útil do que um patch grande.',
     waysTitle: 'Como ajudar',
     ways: [
       { title: 'Relatos de bug', body: 'Versão exata do jogo ou hash, commit do projeto, sistema e GPU, passos e um log sem dados pessoais.' },
@@ -437,7 +437,7 @@ const pt: Strings = {
   tutorials: {
     eyebrow: 'Tutoriais',
     title: 'Primeiros passos',
-    intro: 'Um guia por projeto, tirado do README de cada um. Cinco projetos têm pacotes para baixar; os outros três são compilados a partir do código.',
+    intro: 'Um guia por projeto, tirado do README de cada um. Cinco projetos têm pacotes para baixar; os outros quatro são compilados a partir do código.',
     jump: 'Ir para',
     users: 'Baixar um pacote',
     developers: 'Compilar a partir do código',
@@ -458,10 +458,10 @@ const pt: Strings = {
     title: 'Perguntas frequentes',
     items: [
       { q: 'São emuladores?', a: 'Não exatamente. A maioria traduz o código de CPU do jogo para código nativo antes de rodar, em vez de interpretá-lo durante o jogo. Eles ainda precisam de um runtime que imita o resto do console: gráficos, som, armazenamento e serviços do sistema. O xone-native é outro caso: o código do Xbox One já é x86-64, então ele o executa diretamente com uma camada de compatibilidade.' },
-      { q: 'Já dá para jogar com eles?', a: 'Alguns jogos, no Windows x64. O ps2-native roda God of War, Shadow of the Colossus e Super Bust-A-Move. O ps3-native joga Angry Birds Trilogy e God of War I, este a cerca de 3–4,5 FPS. O megadrive-native roda Golden Axe, a primeira fase de Sonic CD e Mortal Kombat II no 32X. O snes-native já jogou Super Mario World e Donkey Kong Country. O psp-native já jogou LEGO Batman. O x360-native chega ao gameplay em vários jogos a partir da dashboard original. O xone-native chega a telas de título e a um gameplay muito lento de Forza Horizon 2, e o psvita-native só roda homebrew. Nenhum jogo é certificado como completo.' },
-      { q: 'Onde posso baixar?', a: 'Nas releases de cada projeto no GitHub. O x360-native tem releases estáveis. ps2-native, megadrive-native e snes-native têm alphas, e o ps3-native tem um preview. O psp-native tem um pacote de preview pronto, mas ainda não publicado. xone-native e psvita-native precisam ser compilados a partir do código.' },
+      { q: 'Já dá para jogar com eles?', a: 'Alguns jogos, no Windows x64. O ps2-native roda God of War, Shadow of the Colossus e Super Bust-A-Move. O ps3-native joga Angry Birds Trilogy e God of War I, este a cerca de 3–4,5 FPS. O megadrive-native roda Golden Axe, a primeira fase de Sonic CD e Mortal Kombat II no 32X. O snes-native já jogou Super Mario World e Donkey Kong Country. O psp-native já jogou LEGO Batman. O x360-native chega ao gameplay em vários jogos a partir da dashboard original. O xone-native chega a telas de título e a um gameplay muito lento de Forza Horizon 2, o psvita-native só roda homebrew, e o n64-native, criado em 12/12, por enquanto só cataloga cartuchos. Nenhum jogo é certificado como completo.' },
+      { q: 'Onde posso baixar?', a: 'Nas releases de cada projeto no GitHub. O x360-native tem releases estáveis. ps2-native, megadrive-native e snes-native têm alphas, e o ps3-native tem um preview. O psp-native tem um pacote de preview pronto, mas ainda não publicado. xone-native, psvita-native e n64-native precisam ser compilados a partir do código.' },
       { q: 'Os projetos incluem jogos, firmware ou BIOS?', a: 'Não. Você precisa das suas próprias cópias. Os projetos nunca distribuem, nem aceitam, jogos, firmware, chaves ou código gerado a partir deles.' },
-      { q: 'Os oito usam o mesmo motor?', a: 'Não. Cada console tem CPU e sistema diferentes: PowerPC com ReXGlue no Xbox 360, o Emotion Engine com PS2Recomp, PPU/SPU com ps3recomp, Allegrex com um núcleo PSPRecomp, ARM/Thumb no Vita, e 68000, Z80, SH-2, 65C816 e SPC700 sobre o hardware do ares nas máquinas da Sega e da Nintendo. O Xbox One executa seu código x86-64 diretamente.' },
+      { q: 'Os nove usam o mesmo motor?', a: 'Não. Cada console tem CPU e sistema diferentes: PowerPC com ReXGlue no Xbox 360, o Emotion Engine com PS2Recomp, PPU/SPU com ps3recomp, Allegrex com um núcleo PSPRecomp, ARM/Thumb no Vita, um caminho MIPS planejado para o Nintendo 64, e 68000, Z80, SH-2, 65C816 e SPC700 sobre o hardware do ares nas máquinas da Sega e da Nintendo. O Xbox One executa seu código x86-64 diretamente.' },
       { q: 'Quais sistemas operacionais funcionam?', a: 'O Windows x64 é onde os jogos foram testados. Vários projetos publicam pacotes para Windows ARM64, Linux e macOS, mas um pacote que compila e passa na CI não prova que os jogos funcionam lá. Cada página de projeto mostra o que foi realmente testado.' },
       { q: 'Preciso de um compilador?', a: 'Normalmente sim. Os jogos são compilados na sua própria máquina, e a Microsoft não permite redistribuir as ferramentas de build C++. Os pacotes para Windows verificam isso e dizem o que instalar.' },
       { q: 'A dashboard do xone-native é a dashboard real do Xbox One?', a: 'Não. Ela é desenhada pelo projeto no estilo da New Xbox One Experience de 2015. Rodar a dashboard original do SystemOS é um objetivo que ainda não foi alcançado.' },

@@ -9,7 +9,7 @@
 import media from './media.json';
 
 export type L = { en: string; pt: string };
-export type Slug = 'x360-native' | 'ps2-native' | 'xone-native' | 'ps3-native' | 'megadrive-native' | 'snes-native' | 'psp-native' | 'psvita-native';
+export type Slug = 'x360-native' | 'ps2-native' | 'xone-native' | 'ps3-native' | 'megadrive-native' | 'snes-native' | 'psp-native' | 'psvita-native' | 'n64-native';
 
 export type PlatformState = 'evidence' | 'package' | 'ci' | 'planned';
 
@@ -887,8 +887,8 @@ export const projects: Project[] = [
     platforms: [
       { name: 'Windows x64', state: 'evidence', note: both('Package validated with original software', 'Pacote validado com software original') },
       { name: 'Windows ARM64', state: 'package', note: both('Published, never run on ARM64 hardware', 'Publicado, nunca rodou em hardware ARM64') },
-      { name: 'Linux x64 / ARM64', state: 'ci', note: both('Headless only; not published', 'Só headless; não publicado') },
-      { name: 'macOS Intel / Apple Silicon', state: 'ci', note: both('Headless only; not published', 'Só headless; não publicado') },
+      { name: 'Linux x64 / ARM64', state: 'ci', note: both('CI candidates with an SDL 3 adapter; not run interactively, not published', 'Candidatos da CI com adaptador SDL 3; sem sessão interativa, não publicados') },
+      { name: 'macOS Intel / Apple Silicon', state: 'ci', note: both('CI candidates with an SDL 3 adapter; not run interactively, not published', 'Candidatos da CI com adaptador SDL 3; sem sessão interativa, não publicados') },
     ],
     shots: [],
     videos: [],
@@ -1316,12 +1316,123 @@ export const projects: Project[] = [
     ),
   },
 
+  {
+    slug: 'n64-native',
+    name: 'n64-native',
+    console: 'Nintendo 64',
+    maker: 'Nintendo',
+    year: 1996,
+    silicon: 'NEC VR4300 (MIPS III) · RCP: RSP + RDP',
+    isa: 'MIPS',
+    accent: '#a3e635',
+    accentSoft: '#3f5a12',
+    tagline: both(
+      'Research towards running Nintendo 64 cartridges through static MIPS recompilation. Today it inspects and catalogs cartridge images.',
+      'Pesquisa para rodar cartuchos de Nintendo 64 por recompilação estática de MIPS. Hoje ele inspeciona e cataloga imagens de cartucho.',
+    ),
+    summary: both(
+      'Started on 12 Dec 2026. The first milestone is a command-line tool that identifies Z64, V64 and N64 cartridge images, hashes them and keeps a private catalog. It cannot prepare game code, boot a cartridge or play a game yet.',
+      'Começou em 12/12/2026. O primeiro marco é uma ferramenta de linha de comando que identifica imagens de cartucho Z64, V64 e N64, calcula os hashes e mantém um catálogo privado. Ainda não prepara código de jogo, não inicializa cartuchos e não roda jogos.',
+    ),
+    reached: both('Cartridge inspection and cataloging (CLI); no code preparation or boot yet', 'Inspeção e catálogo de cartuchos (CLI); ainda sem preparação de código nem boot'),
+    tech: both('VR4300 MIPS AOT (planned) · C++20 CLI · SHA-256 catalog', 'AOT MIPS do VR4300 (planejado) · CLI em C++20 · catálogo por SHA-256'),
+    status: { label: both('Research · first milestone · no release', 'Pesquisa · primeiro marco · sem release'), tone: 'research' },
+    intro: [
+      both(
+        'n64-native aims at one shared ahead-of-time pipeline for Nintendo 64 software you supply: analyze the VR4300 code and data offline, compile verified functions for the PC and run them against a single compatibility runtime. It follows x360-native and the cartridge lifecycle used by megadrive-native and snes-native.',
+        'O n64-native quer um único processo de recompilação antecipada (AOT) para software de Nintendo 64 fornecido por você: analisar offline o código e os dados do VR4300, compilar funções verificadas para o PC e executá-las com um único runtime de compatibilidade. Ele segue o x360-native e o ciclo de vida de cartucho usado pelo megadrive-native e pelo snes-native.',
+      ),
+      both(
+        'Only the first piece exists. The CLI reads a cartridge image in any of the three byte orders, prints its header fields and two SHA-256 digests (file and normalized image), and stores a small JSON record without copying the ROM. Compiler, runtime, boot and graphics choices are written up as proposals waiting for the maintainer’s decision.',
+        'Só a primeira peça existe. A CLI lê uma imagem de cartucho em qualquer uma das três ordens de bytes, mostra os campos do cabeçalho e dois SHA-256 (do arquivo e da imagem normalizada) e grava um pequeno registro JSON sem copiar a ROM. As escolhas de compilador, runtime, boot e gráficos estão escritas como propostas esperando a decisão do mantenedor.',
+      ),
+    ],
+    goals: [
+      both('Recompile a small homebrew with matching ROM, ELF and symbols offline, and check its CPU state against the expected result.', 'Recompilar offline um homebrew pequeno com ROM, ELF e símbolos correspondentes, e conferir o estado da CPU com o resultado esperado.'),
+      both('Then a known framebuffer, audio samples, controller input and save/reload across reset.', 'Depois um framebuffer conhecido, amostras de áudio, entrada de controle e salvar/carregar depois de um reset.'),
+      both('Original and enhanced graphics sharing the same memory, timing and saves.', 'Gráficos originais e melhorados compartilhando a mesma memória, o mesmo timing e os mesmos saves.'),
+      both('Original games later, each backed by evidence for its exact revision.', 'Jogos originais mais tarde, cada um com evidência da revisão exata.'),
+    ],
+    pipeline: [
+      {
+        title: both('Catalog the cartridge', 'Catalogar o cartucho'),
+        body: both('Z64, V64 and N64 byte orders are recognized by signature, normalized to big-endian and identified by SHA-256. Originals stay read-only.', 'As ordens de bytes Z64, V64 e N64 são reconhecidas pela assinatura, normalizadas para big-endian e identificadas por SHA-256. Os originais só são lidos.'),
+      },
+      {
+        title: both('Prepare offline (proposed)', 'Preparar offline (proposto)'),
+        body: both('Analyze VR4300 MIPS III code and the RSP programs separately, then compile natively. Code that cannot be resolved should stop with a location and a reason.', 'Analisar o código MIPS III do VR4300 e os programas do RSP separadamente, depois compilar de forma nativa. Código que não puder ser resolvido deve parar com local e motivo.'),
+      },
+      {
+        title: both('One runtime (proposed)', 'Um runtime (proposto)'),
+        body: both('One machine model owning CPU state, memory, DMA, interrupts, timing, input, audio and saves, seen the same way by original code and by any approved HLE.', 'Um modelo de máquina dono do estado da CPU, memória, DMA, interrupções, timing, entrada, áudio e saves, visto do mesmo jeito pelo código original e por qualquer HLE aprovado.'),
+      },
+      {
+        title: both('Original and native graphics (proposed)', 'Gráficos original e nativo (proposto)'),
+        body: both('Both paths would share RSP tasks, RDP effects and video timing; the native one may raise resolution or aspect ratio where verified.', 'Os dois caminhos compartilhariam tarefas do RSP, efeitos do RDP e timing de vídeo; o nativo pode aumentar resolução ou proporção onde for verificado.'),
+      },
+    ],
+    matrix: [
+      {
+        area: both('Cartridge inspection', 'Inspeção de cartucho'),
+        done: both('inspect prints byte order, size, title, game code, region, revision, entry address, CRC words and both SHA-256 digests', 'inspect mostra ordem de bytes, tamanho, título, código do jogo, região, revisão, endereço de entrada, CRCs e os dois SHA-256'),
+        next: both('CRC verification, CIC identification, save type detection', 'Verificação de CRC, identificação do CIC, detecção do tipo de save'),
+      },
+      {
+        area: both('Catalog', 'Catálogo'),
+        done: both('import and list keep integrity-checked JSON records; no ROM copy is written', 'import e list mantêm registros JSON com verificação de integridade; nenhuma cópia da ROM é gravada'),
+        next: both('Code maps, microcodes and saves bound to the exact revision', 'Mapas de código, microcódigos e saves ligados à revisão exata'),
+      },
+      {
+        area: both('Recompilation and runtime', 'Recompilação e runtime'),
+        done: both('Proposals written: an offline N64Recomp trial on a homebrew, a small BSD runtime, RSP/RDP options', 'Propostas escritas: um teste offline do N64Recomp num homebrew, um runtime BSD pequeno, opções de RSP/RDP'),
+        next: both('Maintainer decision, then the first CPU-state comparison', 'Decisão do mantenedor, depois a primeira comparação de estado da CPU'),
+      },
+      {
+        area: both('Platforms', 'Plataformas'),
+        done: both('Windows x64 Release CLI built and tested locally, also from a clean archive', 'CLI em Release no Windows x64 compilada e testada localmente, inclusive a partir de um pacote limpo'),
+        next: both('Windows ARM64, Linux and macOS are CI targets; Steam Deck via Linux x64', 'Windows ARM64, Linux e macOS são alvos de CI; Steam Deck via Linux x64'),
+      },
+    ],
+    highlights: [
+      {
+        date: '2026-12-12',
+        text: both('Repository published. The CLI inspects and catalogs Z64, V64 and N64 images by normalized SHA-256; the architecture review lists the decisions waiting for the maintainer.', 'Repositório publicado. A CLI inspeciona e cataloga imagens Z64, V64 e N64 pelo SHA-256 normalizado; a revisão de arquitetura lista as decisões que aguardam o mantenedor.'),
+      },
+    ],
+    platforms: [
+      { name: 'Windows x64', state: 'evidence', note: both('CLI only; built from source', 'Só a CLI; compilada a partir do código') },
+      { name: 'Windows ARM64', state: 'ci' },
+      { name: 'Linux x64 / ARM64', state: 'ci' },
+      { name: 'macOS Intel / Apple Silicon', state: 'ci' },
+      { name: 'Steam Deck', state: 'planned', note: both('Via Linux x64; no device session yet', 'Via Linux x64; ainda sem sessão no aparelho') },
+    ],
+    shots: [],
+    videos: [],
+    bannerAlt: both('n64-native has no banner yet.', 'O n64-native ainda não tem banner.'),
+    bannerIsConcept: false,
+    docs: [
+      { label: both('Project status', 'Status do projeto'), path: 'blob/main/STATUS.md' },
+      { label: both('Architecture and decisions', 'Arquitetura e decisões'), path: 'blob/main/docs/architecture.md' },
+      { label: both('Build from source', 'Compilar a partir do código'), path: '#build-from-source' },
+      { label: both('Third-party notices', 'Avisos de terceiros'), path: 'blob/main/THIRD_PARTY_NOTICES.md' },
+    ],
+    contributing: 'blob/main/CONTRIBUTING.md',
+    license: both(
+      'BSD-3-Clause. The CLI has no third-party runtime dependency; the audited references are not bundled, and no game data or firmware is distributed.',
+      'BSD-3-Clause. A CLI não tem dependências externas de runtime; as referências auditadas não vêm junto, e nenhum dado de jogo ou firmware é distribuído.',
+    ),
+    credits: both(
+      'N64Recomp, N64ModernRuntime, RT64, RecompFrontend, Turok 2 Recompiled, Zelda64Recomp, ares, Mupen64Plus, paraLLEl-RDP/RSP, simple64 and libdragon were reviewed as references.',
+      'N64Recomp, N64ModernRuntime, RT64, RecompFrontend, Turok 2 Recompiled, Zelda64Recomp, ares, Mupen64Plus, paraLLEl-RDP/RSP, simple64 e libdragon foram revisados como referências.',
+    ),
+  },
+
 ];
 
 export const projectBySlug = (slug: string) => projects.find((p) => p.slug === slug);
 
 type MediaEntry = {
-  banner: { width: number; height: number; source: string };
+  banner: { width: number; height: number; source: string } | null;
   shots: Record<string, { width: number; height: number; source: string }>;
 };
 export const mediaFor = (slug: Slug) => (media as Record<string, MediaEntry>)[slug];
@@ -1329,3 +1440,7 @@ export const mediaFor = (slug: Slug) => (media as Record<string, MediaEntry>)[sl
 export const repoUrl = (slug: Slug) => `https://github.com/fabegalo/${slug}`;
 export const repoLink = (slug: Slug, path: string) =>
   path.startsWith('#') ? `${repoUrl(slug)}${path}` : `${repoUrl(slug)}/${path}`;
+
+/** "Sony PlayStation 2", but "Nintendo 64" rather than "Nintendo Nintendo 64". */
+export const fullConsole = (p: Pick<Project, 'maker' | 'console'>) =>
+  p.console.startsWith(p.maker) ? p.console : `${p.maker} ${p.console}`;
