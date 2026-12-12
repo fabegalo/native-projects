@@ -71,8 +71,8 @@ const tiles = await Promise.all(
   ),
 );
 const title = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${TOP}">
-  <text x="${PAD}" y="56" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" letter-spacing="4" fill="#8693a3">NATIVE PROJECTS</text>
-  <text x="${PAD}" y="114" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="700" font-size="54" fill="#e9eef4">Eight consoles. One native vision.</text>
+  <text x="${PAD}" y="56" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="22" fill="#8693a3">Native Projects</text>
+  <text x="${PAD}" y="114" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-weight="700" font-size="46" fill="#e9eef4">Console games, recompiled to run natively on PC.</text>
 </svg>`);
 await sharp({ create: { width: W, height: H, channels: 3, background: '#05070a' } })
   .composite([

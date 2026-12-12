@@ -110,7 +110,7 @@ export function Faq() {
         </div>
         <p className="faq__more">
           <Link to={to('/contribute/')} className="btn btn--ghost">
-            {t.cta.contribute} <ArrowRight size={16} />
+            {t.home.helpLink} <ArrowRight size={16} />
           </Link>
         </p>
       </section>

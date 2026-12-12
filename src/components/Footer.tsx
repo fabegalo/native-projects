@@ -48,7 +48,6 @@ export function Footer() {
           <h2 className="footer__h">{t.footer.official}</h2>
           <ul>
             <li><a href={GITHUB_PROFILE} target="_blank" rel="noopener">{t.footer.profile}</a></li>
-            <li><a href="https://github.com/fabegalo/x360-native/releases" target="_blank" rel="noopener">{t.footer.releases}</a></li>
             <li><a href={YOUTUBE_CHANNEL} target="_blank" rel="noopener">{t.footer.youtube}</a></li>
             <li><a href={SITE_REPO} target="_blank" rel="noopener">{t.footer.sourceSite}</a></li>
           </ul>

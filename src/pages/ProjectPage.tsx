@@ -2,7 +2,6 @@ import { Link, useParams } from 'react-router-dom';
 import { Gallery } from '../components/Gallery';
 import { Videos } from '../components/Videos';
 import { ArrowLeft, Download, External, GitHubIcon, Star } from '../components/Icons';
-import { Motif } from '../components/Motif';
 import { Banner, Notice, Reveal, SectionHeader, StatusBadge, accentStyle } from '../components/ui';
 import { assetLabel, latestRelease, repo } from '../data/github';
 import { projectBySlug, projects, repoLink, repoUrl, type Project } from '../data/projects';
@@ -10,7 +9,8 @@ import { tutorials } from '../data/tutorials';
 import { useI18n } from '../i18n/context';
 import { NotFound } from './NotFound';
 
-const mb = (bytes: number) => `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+const mb = (bytes: number) =>
+  bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
 
 function Releases({ project }: { project: Project }) {
   const { t, date } = useI18n();
@@ -25,7 +25,7 @@ function Releases({ project }: { project: Project }) {
       {latest && (
         <article className="release release--latest">
           <header className="release__head">
-            <span className="tag tag--accent">{t.project.latest}</span>
+            <span className="tag tag--accent">{latest.prerelease ? t.project.prerelease : t.project.latest}</span>
             <h3 className="release__name">
               <a href={latest.url} target="_blank" rel="noopener">{latest.name}</a>
             </h3>
@@ -125,7 +125,6 @@ export function ProjectPage() {
   return (
     <div className={`project project--${project.slug}`} style={accentStyle(project)}>
       <section className="phero" aria-labelledby="project-title">
-        <Motif slug={project.slug} />
         <div className="container">
           <Link to={to('/#projects')} className="back">
             <ArrowLeft size={16} /> {t.project.back}

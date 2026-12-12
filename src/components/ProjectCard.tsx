@@ -1,17 +1,9 @@
-import type { PointerEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { latestRelease, repo } from '../data/github';
 import { repoUrl, type Project } from '../data/projects';
 import { useI18n } from '../i18n/context';
 import { ArrowRight, Download, GitHubIcon, Star } from './Icons';
 import { Banner, StatusBadge, accentStyle } from './ui';
-
-/** Tracks the pointer so the card's edge light follows it (CSS only uses it on hover). */
-function track(e: PointerEvent<HTMLElement>) {
-  const r = e.currentTarget.getBoundingClientRect();
-  e.currentTarget.style.setProperty('--mx', `${e.clientX - r.left}px`);
-  e.currentTarget.style.setProperty('--my', `${e.clientY - r.top}px`);
-}
 
 export function ProjectCard({ project, index }: { project: Project; index: number }) {
   const { t, l, to, date } = useI18n();
@@ -21,10 +13,9 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
   const titleId = `card-${project.slug}`;
 
   return (
-    <article className="pcard" style={accentStyle(project)} onPointerMove={track} aria-labelledby={titleId}>
+    <article className="pcard" style={accentStyle(project)} aria-labelledby={titleId}>
       <div className="pcard__media">
         <Banner project={project} eager={index < 2} sizes="(min-width: 1100px) 600px, (min-width: 720px) 50vw, 100vw" />
-        <span className="pcard__index" aria-hidden="true">0{index + 1}</span>
       </div>
       <div className="pcard__body">
         <div className="pcard__top">

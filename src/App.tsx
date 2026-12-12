@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react';
 import { Outlet, Route, Routes, useLocation } from 'react-router-dom';
-import { Background } from './components/Background';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { LangProvider, useI18n } from './i18n/context';
@@ -53,7 +52,6 @@ function Shell() {
   return (
     <>
       <a href="#main" className="skip">{t.a11y.skip}</a>
-      <Background />
       <Header />
       <main id="main" tabIndex={-1}>
         <Outlet />
