@@ -32,11 +32,10 @@ export function Banner({
       </span>
     );
   }
-  // Every banner sits in the same 3:1 frame. Banners carry logos and text, so
-  // they are letterboxed (never cropped); a blurred copy fills the spare room.
+  // The official banners all share a 3:1 canvas; contain keeps logos intact
+  // should one ever differ.
   return (
     <span className={`banner-frame ${className}`}>
-      <img className="banner-frame__fill" src={asset(`media/${project.slug}/banner-960.webp`)} alt="" aria-hidden="true" loading={eager ? 'eager' : 'lazy'} decoding="async" />
       <img
         className="banner"
         src={asset(`media/${project.slug}/banner-960.webp`)}

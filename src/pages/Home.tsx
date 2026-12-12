@@ -1,8 +1,9 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, GitHubIcon } from '../components/Icons';
 import { ProjectCard } from '../components/ProjectCard';
 import { accentStyle, asset } from '../components/ui';
-import { latestRelease, snapshotDate } from '../data/github';
+import { latestRelease, projectsWithReleases, repo, snapshotDate } from '../data/github';
 import { mediaFor, projectBySlug, projects, type Slug } from '../data/projects';
 import { useI18n } from '../i18n/context';
 import { GITHUB_PROFILE } from '../lib/site';
@@ -48,6 +49,80 @@ function HeroShots() {
       </ul>
       <figcaption>{t.home.shotsCaption}</figcaption>
     </figure>
+  );
+}
+
+/** Facts straight from the GitHub snapshot; nothing here is estimated. */
+function HeroStats() {
+  const { t, lang } = useI18n();
+  // Day and month only: both dates are recent, the year would just add width.
+  const short = (iso: string) =>
+    new Intl.DateTimeFormat(lang === 'pt' ? 'pt-BR' : 'en-US', { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(iso));
+  const latest = projects
+    .flatMap((p) => repo(p.slug)?.releases ?? [])
+    .map((r) => r.publishedAt)
+    .sort()
+    .at(-1);
+  const commit = projects
+    .map((p) => repo(p.slug)?.lastCommitAt)
+    .filter((d): d is string => !!d)
+    .sort()
+    .at(-1);
+  const items = [
+    { v: String(projects.length), k: t.home.statProjects },
+    { v: String(projectsWithReleases), k: t.home.statDownloads },
+    ...(latest ? [{ v: short(latest), k: t.home.statLatest }] : []),
+    ...(commit ? [{ v: short(commit), k: t.home.statCommit }] : []),
+  ];
+  return (
+    <dl className="hero__stats" aria-label={t.home.statsLabel}>
+      {items.map((i) => (
+        <div key={i.k}>
+          <dt>{i.k}</dt>
+          <dd>{i.v}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+type Filter = 'all' | 'download' | (typeof projects)[number]['maker'];
+
+function ProjectGrid() {
+  const { t } = useI18n();
+  const [filter, setFilter] = useState<Filter>('all');
+  const makers = [...new Set(projects.map((p) => p.maker))].sort();
+  const options: Filter[] = ['all', 'download', ...makers];
+  const shown = projects.filter((p) =>
+    filter === 'all' ? true : filter === 'download' ? !!latestRelease(p.slug) : p.maker === filter,
+  );
+  const count = (f: Filter) =>
+    f === 'all' ? projects.length : f === 'download' ? projectsWithReleases : projects.filter((p) => p.maker === f).length;
+  return (
+    <>
+      <div className="pfilter" role="group" aria-label={t.home.filterLabel}>
+        {options.map((f) => (
+          <button
+            key={f}
+            type="button"
+            className="pfilter__btn"
+            aria-pressed={filter === f}
+            onClick={() => setFilter(f)}
+          >
+            {t.home.filters[f as keyof typeof t.home.filters] ?? f}
+            <span className="pfilter__n">{count(f)}</span>
+          </button>
+        ))}
+        <span className="pfilter__shown" aria-live="polite">{t.home.shown(shown.length, projects.length)}</span>
+      </div>
+      <ul className="pgrid">
+        {shown.map((p) => (
+          <li key={p.slug}>
+            <ProjectCard project={p} index={projects.indexOf(p)} />
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }
 
@@ -151,6 +226,7 @@ export function Home() {
                 <GitHubIcon size={16} /> {t.home.github}
               </a>
             </div>
+            <HeroStats />
           </div>
           <HeroShots />
         </div>
@@ -159,13 +235,7 @@ export function Home() {
       <section className="section" id="projects" aria-labelledby="projects-title" tabIndex={-1}>
         <div className="container">
           <h2 id="projects-title" className="h2">{t.home.projectsTitle}</h2>
-          <ul className="pgrid">
-            {projects.map((p, i) => (
-              <li key={p.slug}>
-                <ProjectCard project={p} index={i} />
-              </li>
-            ))}
-          </ul>
+          <ProjectGrid />
         </div>
       </section>
 

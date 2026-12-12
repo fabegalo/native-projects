@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Gallery } from '../components/Gallery';
 import { Videos } from '../components/Videos';
@@ -86,6 +87,56 @@ function Platforms({ project }: { project: Project }) {
   );
 }
 
+/** Sticky "on this page" bar; highlights the section being read. */
+function SectionNav({ items }: { items: { id: string; label: string }[] }) {
+  const { t } = useI18n();
+  const [active, setActive] = useState(items[0]?.id);
+  const navRef = useRef<HTMLElement>(null);
+  const ids = items.map((i) => i.id).join(' ');
+  useEffect(() => {
+    let raf = 0;
+    const update = () => {
+      raf = 0;
+      const line = (navRef.current?.getBoundingClientRect().bottom ?? 0) + 80;
+      let current = items[0]?.id;
+      for (const { id } of items) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= line) current = id;
+      }
+      setActive(current);
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(update); };
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (raf) cancelAnimationFrame(raf);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ids]);
+  // Keep the active link visible when the bar scrolls sideways (phones).
+  useEffect(() => {
+    const nav = navRef.current?.querySelector('ul');
+    const link = nav?.querySelector<HTMLElement>('[aria-current="true"]');
+    if (nav && link) nav.scrollTo({ left: link.offsetLeft - 16, behavior: 'smooth' });
+  }, [active]);
+  return (
+    <nav className="pnav" aria-label={t.project.navLabel} ref={navRef}>
+      <div className="container">
+        <ul>
+          {items.map((i) => (
+            <li key={i.id}>
+              <a href={`#${i.id}`} aria-current={active === i.id ? 'true' : undefined}>{i.label}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </nav>
+  );
+}
+
 function XoneDashboards() {
   const { t } = useI18n();
   return (
@@ -121,6 +172,17 @@ export function ProjectPage() {
   const hasTutorial = tutorials.some((tu) => tu.slug === project.slug);
   const idx = projects.indexOf(project);
   const next = projects[(idx + 1) % projects.length];
+  const n = t.project.nav;
+  const navItems = [
+    { id: 'overview', label: n.overview },
+    { id: 'architecture', label: n.run },
+    { id: 'matrix', label: n.status },
+    { id: 'highlights', label: n.log },
+    { id: 'gallery', label: n.shots },
+    ...(project.videos.length ? [{ id: 'videos', label: n.videos }] : []),
+    { id: 'releases', label: n.downloads },
+    { id: 'resources', label: n.links },
+  ];
 
   return (
     <div className={`project project--${project.slug}`} style={accentStyle(project)}>
@@ -176,6 +238,8 @@ export function ProjectPage() {
           <Notice title={t.project.experimentalTitle}>{t.project.experimentalBody}</Notice>
         </div>
       </section>
+
+      <SectionNav items={navItems} />
 
       <section className="section section--tight" aria-labelledby="overview">
         <div className="container split">

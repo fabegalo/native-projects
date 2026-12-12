@@ -297,11 +297,20 @@ h1.section-title { font-size: clamp(1.9rem, 4vw, 2.8rem); }
 .hero__consoles a:hover { color: var(--text); border-color: color-mix(in srgb, var(--accent) 70%, transparent); }
 .hero__title {
   font-family: var(--font-display); font-stretch: 112%; font-weight: 800;
-  font-size: clamp(2.2rem, 3.9vw, 3.4rem); line-height: 1.04; letter-spacing: -0.035em; max-width: 16ch;
+  font-size: clamp(2.1rem, 3.4vw, 3rem); line-height: 1.04; letter-spacing: -0.035em; max-width: 17ch;
   text-wrap: balance;
 }
 .hero__lead { margin-top: 20px; color: var(--text-2); font-size: 1.05rem; max-width: 56ch; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 30px; }
+.hero__stats { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 0; margin-top: 36px; padding-top: 22px; border-top: 1px solid var(--line); }
+.hero__stats > div { display: flex; flex-direction: column-reverse; gap: 2px; padding-right: clamp(16px, 2.2vw, 30px); }
+.hero__stats > div + div { padding-left: clamp(16px, 2.2vw, 30px); border-left: 1px solid var(--line); }
+.hero__stats dt { font-size: 0.78rem; color: var(--muted); white-space: nowrap; }
+.hero__stats dd { font-family: var(--font-display); font-stretch: 112%; font-weight: 700; font-size: 1.12rem; letter-spacing: -0.01em; white-space: nowrap; }
+@media (max-width: 560px) {
+  .hero__stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 16px; }
+  .hero__stats > div, .hero__stats > div + div { padding: 0; border: 0; }
+}
 
 .wall { margin: 0; }
 .wall__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
@@ -340,6 +349,18 @@ h1.section-title { font-size: clamp(1.9rem, 4vw, 2.8rem); }
 /* ==========================================================================
    Project cards
    ========================================================================== */
+.pfilter { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 4px 0 22px; }
+.pfilter__btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 38px; padding: 0 14px;
+  border-radius: 999px; border: 1px solid var(--line-2); background: transparent;
+  color: var(--text-2); font: 600 0.88rem/1 var(--font-body); cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.pfilter__btn:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.28); }
+.pfilter__btn[aria-pressed='true'] { background: var(--text); border-color: var(--text); color: var(--bg); }
+.pfilter__n { font: 500 0.75rem/1 var(--font-mono); opacity: 0.6; }
+.pfilter__shown { margin-left: auto; font: 0.8rem var(--font-mono); color: var(--muted); }
+@media (max-width: 560px) { .pfilter { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scrollbar-width: none; } .pfilter__btn { flex-shrink: 0; } .pfilter__shown { display: none; } }
 .pgrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 22px); margin-top: 8px; }
 .pgrid > li { display: flex; min-width: 0; }
 @media (max-width: 1023px) { .pgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -352,7 +373,7 @@ h1.section-title { font-size: clamp(1.9rem, 4vw, 2.8rem); }
 .pcard::before { content: ''; position: absolute; inset: 0 0 auto; height: 3px; background: var(--accent); z-index: 2; }
 .pcard:hover { box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent), 0 18px 40px -24px color-mix(in srgb, var(--accent) 50%, transparent); }
 .pcard__media { position: relative; overflow: hidden; }
-.pcard__media .banner, .pcard__media .banner-frame__fill { transition: transform 0.6s var(--ease); }
+.pcard__media .banner { transition: transform 0.6s var(--ease); }
 .pcard:hover .pcard__media .banner { transform: scale(1.03); }
 .pcard__body { display: flex; flex-direction: column; gap: 10px; padding: 18px 20px 16px; flex: 1; }
 .pcard__console {
@@ -478,7 +499,14 @@ a.pill:hover { filter: brightness(1.15); }
    Project page
    ========================================================================== */
 .project { --glow: color-mix(in srgb, var(--accent) 16%, transparent); }
-.phero { position: relative; padding-top: clamp(24px, 4vw, 44px); padding-bottom: clamp(24px, 4vw, 40px); overflow: hidden; }
+.phero { position: relative; padding-top: clamp(24px, 4vw, 44px); padding-bottom: clamp(24px, 4vw, 40px); overflow: hidden; isolation: isolate; }
+.phero::before {
+  content: ''; position: absolute; inset: 0 0 auto 0; height: 640px; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(60% 70% at 85% 0%, var(--glow) 0%, transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--accent) 5%, transparent) 0%, transparent 100%);
+}
+.phero::after { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--accent) 30%, var(--accent) 70%, transparent); opacity: 0.55; }
 .back { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); text-decoration: none; font-size: 0.92rem; margin-bottom: 26px; }
 .back:hover { color: var(--text); }
 .phero__grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: end; }
@@ -509,7 +537,6 @@ a.pill:hover { filter: brightness(1.15); }
 .facts dd { margin-top: 4px; font-size: 0.93rem; display: flex; align-items: center; gap: 6px; overflow-wrap: anywhere; }
 .facts dd svg { color: var(--warn); }
 .banner-frame { position: relative; display: block; width: 100%; aspect-ratio: 3 / 1; overflow: hidden; background: #030405; }
-.banner-frame__fill { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: blur(28px) saturate(1.2) brightness(0.45); transform: scale(1.2); }
 .banner-frame .banner { position: relative; display: block; width: 100%; height: 100%; object-fit: contain; }
 .phero__banner { margin: clamp(28px, 4vw, 48px) 0 0; }
 .phero__banner .banner-frame {
@@ -534,6 +561,23 @@ a.pill:hover { filter: brightness(1.15); }
 .notice__title { font-weight: 700; }
 .notice__body { color: var(--text-2); font-size: 0.95rem; margin-top: 4px; }
 
+/* Sticky "on this page" bar under the header */
+html:has(.pnav) { scroll-padding-top: calc(var(--header-h) + 64px); }
+.pnav {
+  position: sticky; top: var(--header-h); z-index: 40;
+  background: rgba(8, 9, 12, 0.86); border-block: 1px solid var(--line);
+  -webkit-backdrop-filter: saturate(150%) blur(14px); backdrop-filter: saturate(150%) blur(14px);
+}
+.pnav ul { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; padding-block: 8px; }
+.pnav ul::-webkit-scrollbar { display: none; }
+.pnav a {
+  display: block; padding: 7px 12px; border-radius: 999px; white-space: nowrap;
+  font-size: 0.86rem; font-weight: 600; color: var(--muted); text-decoration: none;
+  transition: color 0.15s, background 0.15s;
+}
+.pnav a:hover { color: var(--text); }
+.pnav a[aria-current='true'] { color: var(--text); background: color-mix(in srgb, var(--accent) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent); }
+.split .section-header { margin-bottom: 20px; }
 .split { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(28px, 5vw, 72px); }
 @media (max-width: 899px) { .split { grid-template-columns: 1fr; } }
 .prose { color: var(--text-2); max-width: 68ch; }
@@ -549,15 +593,16 @@ a.pill:hover { filter: brightness(1.15); }
 .checklist li::before {
   content: '';
   position: absolute;
-  left: 0;
-  top: 0.45em;
-  width: 14px;
-  height: 14px;
-  border-radius: 4px;
-  border: 1.5px solid var(--accent);
-  background: color-mix(in srgb, var(--accent) 15%, transparent);
+  left: 2px;
+  top: 0.62em;
+  width: 9px;
+  height: 9px;
+  border-top: 2px solid var(--accent);
+  border-right: 2px solid var(--accent);
+  transform: rotate(45deg);
 }
-.checklist--rules li::before { border-color: var(--warn); background: rgba(245, 184, 74, 0.12); }
+.goals { border-top: 2px solid color-mix(in srgb, var(--accent) 60%, var(--line)); }
+.checklist--rules li::before { border-color: var(--warn); }
 
 .dash-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .dash-card { padding: 26px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); }
