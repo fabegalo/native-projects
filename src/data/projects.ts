@@ -268,7 +268,7 @@ export const projects: Project[] = [
         duration: '3:30',
       },
     ],
-    bannerAlt: both('Official x360-native banner: an abstract console dissolving into native processor circuitry.', 'Banner oficial do x360-native: um console abstrato se dissolvendo em circuitos de processador nativo.'),
+    bannerAlt: both('Official x360-native banner with an Xbox 360 console and controller in neon green.', 'Banner oficial do x360-native com console e controle Xbox 360 em verde neon.'),
     bannerIsConcept: true,
     docs: [
       { label: both('Project status', 'Status do projeto'), path: 'blob/main/STATUS.md' },
