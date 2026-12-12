@@ -54,7 +54,7 @@ const sources = {
   },
   'megadrive-native': { banner: 'docs/assets/megadrive-native-banner.webp', shots: {} },
   'snes-native': { banner: 'docs/assets/snes-native-banner.webp', shots: { gothicvania: 'docs/gothicvania-native.png' } },
-  'psp-native': { banner: 'docs/assets/psp-native-banner.webp', shots: {} },
+  'psp-native': { banner: 'docs/assets/psp-native-banner.webp', shots: { 'launcher-home': 'docs/assets/screenshots/launcher-home.en.png' } },
   'psvita-native': { banner: 'docs/assets/psvita-native-banner.webp', shots: {} },
 };
 

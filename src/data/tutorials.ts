@@ -1,6 +1,6 @@
 /**
  * Getting-started tutorials. Every step and command comes from the project's
- * own README on `main` (reviewed 7 Dec 2026). Do not add steps, platforms or
+ * own README on `main` (reviewed 12 Dec 2026). Do not add steps, platforms or
  * expectations the repositories do not document.
  */
 import type { L, Slug } from './projects';
@@ -91,64 +91,46 @@ export const tutorials: Tutorial[] = [
 
   {
     slug: 'ps2-native',
-    audience: 'developers',
-    platform: both('Build from source · games demonstrated on Windows x64', 'Compilação a partir do código · jogos demonstrados no Windows x64'),
+    audience: 'users',
+    platform: both('Windows x64 (alpha packages also exist for Windows ARM64, Linux and macOS)', 'Windows x64 (também há pacotes alpha para Windows ARM64, Linux e macOS)'),
     requirements: [
-      both('CMake 3.21+, a C++20 compiler and Ninja (or another supported native build generator). No mandatory external SDK or AVX requirement.', 'CMake 3.21+, um compilador C++20 e Ninja (ou outro gerador de build nativo suportado). Nenhum SDK externo ou AVX obrigatório.'),
-      both('PowerShell (pwsh) to apply the versioned PS2Recomp patches; Qt 6.4+ if you want the desktop launcher.', 'PowerShell (pwsh) para aplicar os patches versionados do PS2Recomp; Qt 6.4+ se quiser o launcher de desktop.'),
-      both('Your own BIOS (ROM0), optional NVM dump and legally obtained discs. Nothing proprietary is provided — keep it local and never commit it.', 'Sua própria BIOS (ROM0), dump de NVM opcional e discos obtidos legalmente. Nada proprietário é fornecido — mantenha tudo local e nunca faça commit.'),
+      both('Windows x64 is where games were tested (Windows 11, RTX 4070). The other packages are built by CI and not validated on real hardware.', 'O Windows x64 é onde os jogos foram testados (Windows 11, RTX 4070). Os outros pacotes são gerados pela CI e não foram validados em hardware real.'),
+      both('A GPU with a Vulkan driver, for Fidelity mode.', 'Uma GPU com driver Vulkan, para o modo Fidelity.'),
+      both('Your own BIOS and disc images. None are included.', 'Sua própria BIOS e suas imagens de disco. Nada disso vem incluído.'),
+      both('On Windows, the MSVC build tools and Windows SDK. The launcher checks for them and can start Microsoft’s installer.', 'No Windows, as ferramentas de build do MSVC e o Windows SDK. O launcher verifica e pode abrir o instalador da Microsoft.'),
     ],
     steps: [
       {
-        title: both('Clone and prepare PS2Recomp', 'Clone e prepare o PS2Recomp'),
-        body: both('Fetch the pinned PS2Recomp submodule and apply the authenticated patches (idempotent; -Check verifies, -Revert restores the pin).', 'Baixe o submódulo PS2Recomp fixado e aplique os patches autenticados (idempotente; -Check verifica, -Revert restaura o pin).'),
+        title: both('Download and extract the package', 'Baixe e extraia o pacote'),
+        body: both('Open the release and pick the archive for your system and CPU. Extract the whole package. On Windows you can check the files with the included verifier.', 'Abra a release e escolha o arquivo do seu sistema e CPU. Extraia o pacote inteiro. No Windows dá para conferir os arquivos com o verificador incluído.'),
+        code: [{ label: 'Windows', text: 'tools\\python\\python.exe verify-package.py .' }],
+      },
+      {
+        title: both('Start the launcher', 'Abra o launcher'),
+        body: both('If build components are missing on Windows, choose Configure and continue: it downloads Microsoft’s official installer with MSVC and the Windows SDK selected. Preparation resumes only after the check passes.', 'Se faltarem componentes de build no Windows, escolha Configure and continue: ele baixa o instalador oficial da Microsoft com o MSVC e o Windows SDK selecionados. A preparação só continua depois que a verificação passa.'),
         code: [
-          {
-            label: 'shell',
-            text: 'git clone https://github.com/fabegalo/ps2-native.git\ncd ps2-native\ngit submodule update --init external/ps2recomp\npwsh scripts/apply-sdk-patches.ps1',
-          },
+          { label: 'Windows', text: 'ps2-native.exe' },
+          { label: 'Linux', text: './ps2n --check-setup\n./ps2-native' },
+          { label: 'macOS', text: 'ps2-native.app/Contents/MacOS/ps2n --check-setup' },
         ],
       },
       {
-        title: both('Build and test', 'Compile e teste'),
-        body: both('Release without LTCG avoids very long MSVC links for large games, and PS2N_PARALLEL_GS enables the paraLLEl-GS renderer. With the Visual Studio generator, pass --config Release when building and testing.', 'Release sem LTCG evita links muito longos do MSVC em jogos grandes, e PS2N_PARALLEL_GS ativa o renderizador paraLLEl-GS. Com o gerador do Visual Studio, passe --config Release ao compilar e testar.'),
-        code: [
-          {
-            label: 'shell',
-            text: 'cmake -S . -B out/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DPS2X_RELEASE_LTCG=OFF -DPS2N_PARALLEL_GS=ON\ncmake --build out/build --parallel\nctest --test-dir out/build --output-on-failure',
-          },
-        ],
-      },
-      {
-        title: both('Select your console firmware', 'Selecione o firmware do console'),
-        body: both('Point games at your ROM0, the matching console profile and its NVM — or use --virtual-nvm for a persistent virtual EEPROM on a supported, verified profile. A BIOS/NVM match is verified, never inferred from file names.', 'Aponte os jogos para o seu ROM0, o perfil de console correspondente e a NVM — ou use --virtual-nvm para uma EEPROM virtual persistente em um perfil suportado e verificado. A correspondência BIOS/NVM é verificada, nunca deduzida pelo nome do arquivo.'),
-        code: [{ label: 'shell', text: './out/build/ps2n use-bios <ROM0> <console-profile> <NVM|--virtual-nvm>' }],
-      },
-      {
-        title: both('Play a disc', 'Jogue um disco'),
-        body: both('play extracts a legally obtained disc, recompiles it with PS2Recomp, builds and runs it. Each prepared game is kept under out/build/games/<id>; code found at runtime is added and recompiled automatically. The first preparation takes several minutes.', 'O play extrai um disco obtido legalmente, recompila com o PS2Recomp, compila e executa. Cada jogo preparado fica em out/build/games/<id>; código encontrado durante a execução é adicionado e recompilado automaticamente. A primeira preparação leva vários minutos.'),
-        code: [{ label: 'shell', text: './out/build/ps2n play your-disc.cue' }],
-      },
-      {
-        title: both('Optional: the desktop launcher', 'Opcional: o launcher de desktop'),
-        body: both('Configure with Qt 6.4+ on CMAKE_PREFIX_PATH and -DPS2N_LAUNCHER=ON, then build ps2-native. Import a BIOS, choose its profile under BIOS → Console & NVM, then select Enter PS2 Browser or a disc’s Play action. Missing covers are fetched by disc serial and cached offline.', 'Configure com o Qt 6.4+ no CMAKE_PREFIX_PATH e -DPS2N_LAUNCHER=ON e compile o ps2-native. Importe uma BIOS, escolha o perfil em BIOS → Console & NVM e selecione Enter PS2 Browser ou a ação Play de um disco. Capas ausentes são buscadas pelo serial do disco e ficam em cache offline.'),
-        code: [{ label: 'shell', text: 'cmake -S . -B out/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DPS2N_LAUNCHER=ON -DCMAKE_PREFIX_PATH=<path-to-Qt6>\ncmake --build out/build --target ps2-native' }],
+        title: both('Import a BIOS and a disc, then Play', 'Importe uma BIOS e um disco e aperte Play'),
+        body: both('Select the console profile that matches your BIOS and use Play or the console actions. The first preparation compiles the original software and can take several minutes and several GiB.', 'Escolha o perfil de console que corresponde à sua BIOS e use Play ou as ações do console. A primeira preparação compila o software original e pode levar vários minutos e vários GiB.'),
       },
     ],
     expect: [
-      both('God of War, Shadow of the Colossus and Super Bust-A-Move run with picture, sound and controller input on Windows x64. Compatibility with other games is narrow and speed varies by scene.', 'God of War, Shadow of the Colossus e Super Bust-A-Move rodam com imagem, som e controle no Windows x64. A compatibilidade com outros jogos é restrita e a velocidade varia por cena.'),
-      both('CI builds and tests six targets (Windows, Linux and macOS on x64 and ARM64), but builds there are not evidence that real PS2 games work on those hosts.', 'A CI compila e testa seis alvos (Windows, Linux e macOS em x64 e ARM64), mas builds nesses sistemas não são evidência de que jogos reais de PS2 funcionem neles.'),
-      both('Browser boot and navigation must be validated for each firmware revision.', 'O boot e a navegação do Browser precisam ser validados para cada revisão de firmware.'),
-      both('Memory cards live in console/mc0 and console/mc1 under PS2N_DATA_DIR (override with PS2N_CONSOLE_STATE_ROOT); VIF1/VU1 and GS run on their own thread by default (PS2N_VU1_THREAD=0 for synchronous diagnostics).', 'Os memory cards ficam em console/mc0 e console/mc1 dentro de PS2N_DATA_DIR (altere com PS2N_CONSOLE_STATE_ROOT); VIF1/VU1 e GS rodam em thread própria por padrão (PS2N_VU1_THREAD=0 para diagnóstico síncrono).'),
+      both('God of War, Shadow of the Colossus and Super Bust-A-Move are in the verified set. Killzone runs below original speed and is outside it. Complete games and stable frame rates are not certified.', 'God of War, Shadow of the Colossus e Super Bust-A-Move estão no conjunto verificado. Killzone roda abaixo da velocidade original e fica fora dele. Jogos completos e taxas de quadros estáveis não são certificados.'),
+      both('Data lives in %LOCALAPPDATA%/ps2-native on Windows. Memory cards and NVM are in its console/ folder: never delete it to clear a build cache.', 'Os dados ficam em %LOCALAPPDATA%/ps2-native no Windows. Memory cards e NVM ficam na pasta console/ dele: nunca a apague para limpar cache de build.'),
+      both('A complete install on a clean Windows system has not been validated yet.', 'A instalação completa num Windows limpo ainda não foi validada.'),
     ],
     docs: [
-      { label: both('Build and test (README)', 'Build e testes (README)'), path: '#build-and-test' },
+      { label: both('Alpha notes (README)', 'Notas da alpha (README)'), path: '#native-alpha-010-alpha2' },
       { label: both('Launcher', 'Launcher'), path: 'blob/main/docs/LAUNCHER.md' },
-      { label: both('Project status', 'Status do projeto'), path: 'blob/main/STATUS.md' },
-      { label: both('Contributing', 'Como contribuir'), path: 'blob/main/CONTRIBUTING.md' },
+      { label: both('Evidence and limitations', 'Evidências e limitações'), path: 'blob/main/docs/NEXT-TASK.md' },
+      { label: both('Build from source (README)', 'Compilar a partir do código (README)'), path: '#build-and-test' },
     ],
   },
-
   {
     slug: 'xone-native',
     audience: 'developers',
@@ -211,161 +193,194 @@ export const tutorials: Tutorial[] = [
 
   {
     slug: 'ps3-native',
-    audience: 'developers',
-    platform: both('Build from source · gameplay demonstrated on Windows x64', 'Compilação a partir do código · gameplay demonstrado no Windows x64'),
+    audience: 'users',
+    platform: both('Windows x64 only (preview)', 'Somente Windows x64 (preview)'),
     requirements: [
-      both('Git, CMake 3.25+, Ninja, Python 3.11+ and Clang with C++20. Linux and macOS also need SDL2 development files.', 'Git, CMake 3.25+, Ninja, Python 3.11+ e Clang com C++20. Linux e macOS também precisam dos arquivos de desenvolvimento do SDL2.'),
-      both('Windows: an x64 developer prompt with clang-cl, MSVC headers/libraries and the Windows SDK.', 'Windows: um prompt de desenvolvedor x64 com clang-cl, headers/bibliotecas do MSVC e o Windows SDK.'),
-      both('Your own firmware (PS3UPDAT.PUP) and games. Nothing proprietary is provided.', 'Seu próprio firmware (PS3UPDAT.PUP) e seus jogos. Nada proprietário é fornecido.'),
+      both('Windows 10 or 11 x64, a Direct3D 12 GPU and an audio output device.', 'Windows 10 ou 11 x64, uma GPU Direct3D 12 e uma saída de áudio.'),
+      both('Microsoft C++ Build Tools 2022 or newer with “Desktop development with C++” and “C++ Clang tools for Windows”, to prepare a title. Python, CMake and Ninja come with the package.', 'Microsoft C++ Build Tools 2022 ou mais novo com “Desktop development with C++” e “C++ Clang tools for Windows”, para preparar um título. Python, CMake e Ninja vêm no pacote.'),
+      both('At least 20 GiB free for a preparation. The first one took 20 to 25 minutes per title on a 16-thread PC.', 'Pelo menos 20 GiB livres para uma preparação. A primeira levou de 20 a 25 minutos por título num PC de 16 threads.'),
+      both('The official PS3UPDAT.PUP 4.93, your own game folder and the decrypted modules its profile lists, made by you from your own console. The project contains no keys and decrypts nothing.', 'O PS3UPDAT.PUP 4.93 oficial, a pasta do seu próprio jogo e os módulos descriptografados que o perfil dele lista, feitos por você a partir do seu console. O projeto não contém chaves e não descriptografa nada.'),
+      both('An XInput controller over USB. The keyboard is not a controller in prepared games.', 'Um controle XInput por USB. Nos jogos preparados o teclado não funciona como controle.'),
     ],
     steps: [
       {
-        title: both('Clone with submodules', 'Clone com os submódulos'),
-        body: both('ps3recomp is pinned as a submodule; CMake verifies the pin and applies the locked patches. In an existing checkout run git submodule update --init.', 'O ps3recomp é fixado como submódulo; o CMake verifica o pin e aplica os patches travados. Em um checkout existente, execute git submodule update --init.'),
-        code: [{ label: 'shell', text: 'git clone --recurse-submodules https://github.com/fabegalo/ps3-native.git\ncd ps3-native' }],
+        title: both('Download and check the zip', 'Baixe e confira o zip'),
+        body: both('The hash must match the value in the .sha256 file next to it.', 'O hash precisa bater com o valor do arquivo .sha256 ao lado dele.'),
+        code: [{ label: 'PowerShell', text: '(Get-FileHash .\\ps3-native-0.1.0-preview.1-windows-x64.zip -Algorithm SHA256).Hash' }],
       },
       {
+        title: both('Extract it and run ps3-native.exe', 'Extraia e rode o ps3-native.exe'),
+        body: both('Use a short path, for example C:\\Games\\ps3-native. The binaries are not signed, so SmartScreen may ask you to confirm (More info → Run anyway). Your data lives in %LOCALAPPDATA%\\ps3-native.', 'Use um caminho curto, por exemplo C:\\Games\\ps3-native. Os binários não são assinados, então o SmartScreen pode pedir confirmação (Mais informações → Executar assim mesmo). Seus dados ficam em %LOCALAPPDATA%\\ps3-native.'),
+      },
+      {
+        title: both('Add the firmware and the game', 'Adicione o firmware e o jogo'),
+        body: both('Add PS3UPDAT.PUP on the Firmware page, then Import the game folder. Only titles with a verified profile show as ready to prepare.', 'Adicione o PS3UPDAT.PUP na página Firmware e depois use Import na pasta do jogo. Só títulos com perfil verificado aparecem como prontos para preparar.'),
+      },
+      {
+        title: both('Choose the modules folder and Prepare', 'Escolha a pasta de módulos e Prepare'),
+        body: both('In the game’s details, pick the folder with your decrypted modules. If something is missing, the launcher lists file names and hashes.', 'Nos detalhes do jogo, escolha a pasta com seus módulos descriptografados. Se faltar algo, o launcher lista os nomes e hashes dos arquivos.'),
+      },
+      {
+        title: both('Set Controls, connect the pad and Play', 'Ajuste Controls, conecte o controle e Play'),
+        body: both('Choose vibration and the magnetometer on the Controls page first: the first session waits for that choice.', 'Escolha vibração e magnetômetro na página Controls antes: a primeira sessão espera essa escolha.'),
+      },
+    ],
+    expect: [
+      both('Two title revisions have profiles: Angry Birds Trilogy and God of War I. Angry Birds clears levels; God of War reaches first-level combat at about 3–4.5 FPS.', 'Duas revisões de título têm perfil: Angry Birds Trilogy e God of War I. Angry Birds conclui fases; God of War chega ao combate da primeira fase a cerca de 3–4,5 FPS.'),
+      both('Saves can be exported and imported, and trophies are recorded offline.', 'Saves podem ser exportados e importados, e os troféus são registrados offline.'),
+      both('This is a preview pre-release: expect missing features, failures and low performance.', 'É uma pré-release de preview: espere recursos faltando, falhas e desempenho baixo.'),
+    ],
+    docs: [
+      { label: both('Download and install (README)', 'Download e instalação (README)'), path: '#download-and-install' },
+      { label: both('Known limitations', 'Limitações conhecidas'), path: '#known-limitations' },
+      { label: both('Troubleshooting', 'Solução de problemas'), path: '#troubleshooting' },
+    ],
+  },
+  {
+    slug: 'megadrive-native',
+    audience: 'users',
+    platform: both('Windows x64 (ARM64 package not validated)', 'Windows x64 (pacote ARM64 não validado)'),
+    requirements: [
+      both('Windows 10 or 11 x64 and an audio output device.', 'Windows 10 ou 11 x64 e uma saída de áudio.'),
+      both('Microsoft C++ Build Tools 2022 or newer with “Desktop development with C++” and “C++ Clang tools for Windows”, to prepare games. Python, CMake and Ninja come with the package.', 'Microsoft C++ Build Tools 2022 ou mais novo com “Desktop development with C++” e “C++ Clang tools for Windows”, para preparar jogos. Python, CMake e Ninja vêm no pacote.'),
+      both('Your own cartridges (.md, .gen, .bin, .32x) or CD images (.cue with BINARY tracks). Mega Drive cartridges need no BIOS; Mega-CD and 32X need your own BIOS files.', 'Seus próprios cartuchos (.md, .gen, .bin, .32x) ou imagens de CD (.cue com faixas BINARY). Cartuchos de Mega Drive não precisam de BIOS; Mega-CD e 32X precisam dos seus próprios arquivos de BIOS.'),
+    ],
+    steps: [
+      {
+        title: both('Download and check the zip', 'Baixe e confira o zip'),
+        body: both('The hash must match the sha256 digest shown next to the file on the release page.', 'O hash precisa bater com o digest sha256 mostrado ao lado do arquivo na página da release.'),
+        code: [{ label: 'PowerShell', text: '(Get-FileHash .\\megadrive-native-0.1.0-alpha.2-windows-x64.zip -Algorithm SHA256).Hash' }],
+      },
+      {
+        title: both('Extract it and run megadrive-native.exe', 'Extraia e rode o megadrive-native.exe'),
+        body: both('Use a short path, for example C:\\Games\\megadrive-native. SmartScreen may ask you to confirm because the binaries are not signed.', 'Use um caminho curto, por exemplo C:\\Games\\megadrive-native. O SmartScreen pode pedir confirmação porque os binários não são assinados.'),
+      },
+      {
+        title: both('BIOS, only for Mega-CD and 32X', 'BIOS, só para Mega-CD e 32X'),
+        body: both('Mega-CD wants an unmodified 128 KiB Model 1 BIOS (USA 1.10, Japan 1.00p or Europe 1.00). 32X wants the 68000 vector ROM and both SH-2 boot ROMs in one folder.', 'O Mega-CD pede uma BIOS Model 1 de 128 KiB sem modificação (USA 1.10, Japan 1.00p ou Europe 1.00). O 32X pede a ROM de vetores do 68000 e as duas ROMs de boot do SH-2 numa mesma pasta.'),
+      },
+      {
+        title: both('Library → Prepare → Play', 'Library → Prepare → Play'),
+        body: both('Add files or drag them in, then Prepare. The first preparation compiles the shared hardware once and takes several minutes. Closing the session window writes the save.', 'Adicione os arquivos ou arraste para a janela e use Prepare. A primeira preparação compila o hardware compartilhado uma vez e leva vários minutos. Fechar a janela da sessão grava o save.'),
+      },
+    ],
+    expect: [
+      both('Validated with this package: Golden Axe on Mega Drive, the Sega CD USA 1.10 BIOS and Sonic CD’s first stage, and Mortal Kombat II on 32X (35–55 fps). Other games are not certified.', 'Validados com este pacote: Golden Axe no Mega Drive, a BIOS Sega CD USA 1.10 e a primeira fase de Sonic CD, e Mortal Kombat II no 32X (35–55 fps). Outros jogos não são certificados.'),
+      both('Data lives in %LOCALAPPDATA%\\megadrive-native, never in the package folder.', 'Os dados ficam em %LOCALAPPDATA%\\megadrive-native, nunca na pasta do pacote.'),
+    ],
+    docs: [
+      { label: both('Download and install (README)', 'Download e instalação (README)'), path: '#download-and-install' },
+      { label: both('Compatibility by system', 'Compatibilidade por sistema'), path: '#compatibility-by-system' },
+      { label: both('Build from source', 'Compilar a partir do código'), path: '#build-from-source' },
+    ],
+  },
+  {
+    slug: 'snes-native',
+    audience: 'users',
+    platform: both('Windows x64 tested · Linux and macOS packages not validated', 'Windows x64 testado · pacotes Linux e macOS não validados'),
+    requirements: [
+      both('Windows 10/11 x64 is where games were played. Linux (glibc 2.39+, X11 or XWayland) and macOS 12+ packages exist but were never run on a real display, audio device or controller.', 'O Windows 10/11 x64 é onde os jogos foram jogados. Existem pacotes para Linux (glibc 2.39+, X11 ou XWayland) e macOS 12+, mas nunca rodaram numa tela, saída de áudio ou controle reais.'),
+      both('A compiler to prepare games: on Windows the Microsoft C++ Build Tools with the Clang component; on Linux clang, cmake, ninja and python3; on macOS the Xcode Command Line Tools plus CMake, Ninja and Python.', 'Um compilador para preparar jogos: no Windows o Microsoft C++ Build Tools com o componente Clang; no Linux clang, cmake, ninja e python3; no macOS as Xcode Command Line Tools mais CMake, Ninja e Python.'),
+      both('Your own .sfc/.smc cartridges and the 64-byte SPC700 IPL dumped from your own console.', 'Seus próprios cartuchos .sfc/.smc e a IPL do SPC700 de 64 bytes extraída do seu próprio console.'),
+    ],
+    steps: [
+      {
+        title: both('Download, check and extract', 'Baixe, confira e extraia'),
+        body: both('Compare the hash with the sha256 digest on the release page, then extract to a folder you own.', 'Compare o hash com o digest sha256 da página da release e extraia numa pasta sua.'),
+        code: [
+          { label: 'Windows · PowerShell', text: '(Get-FileHash .\\snes-native-<version>-windows-x64.zip -Algorithm SHA256).Hash' },
+          { label: 'Linux', text: 'sha256sum snes-native-<version>-linux-x64.tar.gz\ntar -xzf snes-native-<version>-linux-x64.tar.gz' },
+          { label: 'macOS', text: 'shasum -a 256 snes-native-<version>-macos-arm64.zip\nxattr -dr com.apple.quarantine <extracted folder>' },
+        ],
+      },
+      {
+        title: both('Start the launcher', 'Abra o launcher'),
+        body: both('snes-native.exe on Windows, ./snes-native on Linux, snes-native.app on macOS. Settings → Preparation tools shows what is missing.', 'snes-native.exe no Windows, ./snes-native no Linux, snes-native.app no macOS. Settings → Preparation tools mostra o que está faltando.'),
+      },
+      {
+        title: both('Firmware → Library → Prepare → Play', 'Firmware → Library → Prepare → Play'),
+        body: both('Add the IPL on the Firmware page, add your cartridges, Prepare, then Play. Escape or closing the window ends the session and writes the save.', 'Adicione a IPL na página Firmware, adicione seus cartuchos, use Prepare e depois Play. Esc ou fechar a janela encerra a sessão e grava o save.'),
+      },
+    ],
+    expect: [
+      both('Super Mario World and Donkey Kong Country were played on Windows x64 with good picture, sound and controls, as reported by the maintainer. No game is certified complete.', 'Super Mario World e Donkey Kong Country foram jogados no Windows x64 com boa imagem, som e controles, segundo o mantenedor. Nenhum jogo é certificado como completo.'),
+      both('Coprocessor boards have only been checked with test programs, not commercial games.', 'As placas com coprocessador só foram verificadas com programas de teste, não com jogos comerciais.'),
+    ],
+    docs: [
+      { label: both('Download and install (README)', 'Download e instalação (README)'), path: '#download-and-install' },
+      { label: both('Proven compatibility', 'Compatibilidade comprovada'), path: '#proven-compatibility' },
+      { label: both('Evidence', 'Evidências'), path: 'blob/main/docs/evidence.md' },
+    ],
+  },
+  {
+    slug: 'psp-native',
+    audience: 'developers',
+    platform: both('Build from source · Windows x64', 'Compilação a partir do código · Windows x64'),
+    requirements: [
+      both('Git, PowerShell 7, Python 3.10+, CMake 3.24+, Ninja, Visual Studio 2022 C++ Build Tools with the Windows SDK, and Qt 6.8 for the launcher. Nothing is installed automatically.', 'Git, PowerShell 7, Python 3.10+, CMake 3.24+, Ninja, Visual Studio 2022 C++ Build Tools com o Windows SDK e Qt 6.8 para o launcher. Nada é instalado automaticamente.'),
+      both('A CPU with four or more cores. A first preparation can be long: LEGO Batman took about two hours.', 'Uma CPU com quatro núcleos ou mais. A primeira preparação pode demorar: LEGO Batman levou cerca de duas horas.'),
+      both('A UMD ISO, PBP, ELF or PRX that you dumped yourself.', 'Um ISO de UMD, PBP, ELF ou PRX extraído por você.'),
+    ],
+    steps: [
+      {
         title: both('Build and test', 'Compile e teste'),
-        body: both('The launcher currently runs from the source tree.', 'O launcher roda atualmente a partir da árvore do código-fonte.'),
+        body: both('Run this from an x64 developer shell.', 'Rode isto num shell de desenvolvedor x64.'),
         code: [
           {
-            label: 'Linux / macOS',
-            text: 'cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++\ncmake --build build --parallel 3\nctest --test-dir build --output-on-failure',
+            label: 'PowerShell',
+            text: './scripts/bootstrap.ps1\ncmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DCMAKE_PREFIX_PATH=<Qt 6.8 msvc2022_64>\ncmake --build build --config Release --parallel 3\nctest --test-dir build -C Release --output-on-failure',
           },
+        ],
+      },
+      {
+        title: both('Prepare and play a game', 'Prepare e jogue'),
+        body: both('Put games in content/games (ignored by Git). The script does the same steps as the launcher: identify, import, prepare and play.', 'Coloque os jogos em content/games (ignorada pelo Git). O script faz os mesmos passos do launcher: identify, import, prepare e play.'),
+        code: [{ label: 'shell', text: 'python scripts/psp.py play content/games/your-game.iso' }],
+      },
+    ],
+    expect: [
+      both('LEGO Batman reaches Gotham gameplay at about 15–19 FPS. Only the PSP-1000 model is functional.', 'LEGO Batman chega ao gameplay em Gotham a cerca de 15–19 FPS. Só o modelo PSP-1000 funciona.'),
+      both('A Windows preview package is described in the README but has not been published yet.', 'O README descreve um pacote de preview para Windows, mas ele ainda não foi publicado.'),
+    ],
+    docs: [
+      { label: both('Build from source (README)', 'Compilar a partir do código (README)'), path: '#build-from-source' },
+      { label: both('Compatibility', 'Compatibilidade'), path: '#compatibility' },
+      { label: both('Testing', 'Testes'), path: 'blob/main/docs/testing.md' },
+    ],
+  },
+  {
+    slug: 'psvita-native',
+    audience: 'developers',
+    platform: both('Build from source · Windows x64 · homebrew only', 'Compilação a partir do código · Windows x64 · só homebrew'),
+    requirements: [
+      both('A Windows x64 developer environment with C++20, CMake 3.24+, Ninja, Python 3.11+ and clang-cl on PATH.', 'Um ambiente de desenvolvimento Windows x64 com C++20, CMake 3.24+, Ninja, Python 3.11+ e clang-cl no PATH.'),
+      both('A VitaSDK homebrew .self to try. Commercial games and package installation are not implemented.', 'Um homebrew .self feito com o VitaSDK para testar. Jogos comerciais e instalação de pacotes não estão implementados.'),
+    ],
+    steps: [
+      {
+        title: both('Build and test', 'Compile e teste'),
+        body: both('The preparation script expects this single-configuration layout.', 'O script de preparação espera este layout de configuração única.'),
+        code: [
           {
-            label: 'Windows · PowerShell',
+            label: 'PowerShell',
             text: 'cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=clang-cl -DCMAKE_CXX_COMPILER=clang-cl\ncmake --build build --parallel 3\nctest --test-dir build --output-on-failure',
           },
         ],
       },
       {
-        title: both('Place your content', 'Organize seu conteúdo'),
-        body: both('Keep firmware and games locally, for example as below. Both directories are ignored by Git; originals can also stay on another drive.', 'Mantenha firmware e jogos localmente, por exemplo como abaixo. Os dois diretórios são ignorados pelo Git; os originais também podem ficar em outro disco.'),
-        code: [{ label: 'layout', text: 'firmware/PS3UPDAT.PUP\ncontent/games/<title>/PS3_GAME/' }],
-      },
-      {
-        title: both('Inspect and import', 'Inspecione e importe'),
-        body: both('inspect inventories content; import records it in the local catalog, referencing existing paths without copying game trees.', 'O inspect faz o inventário do conteúdo; o import o registra no catálogo local, referenciando os caminhos existentes sem copiar as árvores dos jogos.'),
-        code: [{ label: 'shell', text: 'python src/ps3native/cli.py inspect "content/games/<title>/PS3_GAME"\npython src/ps3native/cli.py import "firmware/PS3UPDAT.PUP"' }],
-      },
-      {
-        title: both('Prepare and run', 'Prepare e execute'),
-        body: both('prepare generates AOT artifacts; run requires a compiled native module bound to the exact input hashes, and games also need their original firmware dependencies prepared locally. prepare --bind-native --dev-flash <extracted-firmware-directory> binds the firmware files by hash and mounts them read-only at /dev_flash.', 'O prepare gera os artefatos AOT; o run exige um módulo nativo compilado vinculado aos hashes exatos das entradas, e os jogos também precisam das dependências originais de firmware preparadas localmente. prepare --bind-native --dev-flash <diretório-do-firmware-extraído> vincula os arquivos do firmware por hash e os monta somente leitura em /dev_flash.'),
-        code: [{ label: 'shell', text: 'python src/ps3native/cli.py prepare --help\npython src/ps3native/cli.py run --help' }],
+        title: both('Import, prepare and run a homebrew', 'Importe, prepare e rode um homebrew'),
+        body: both('run checks an existing preparation and never prepares missing code.', 'O run verifica uma preparação existente e nunca prepara código que falta.'),
+        code: [{ label: 'shell', text: 'python scripts/psvn.py import content/homebrew/example.self\npython scripts/psvn.py prepare content/homebrew/example.self\npython scripts/psvn.py run content/homebrew/example.self --seconds 10' }],
       },
     ],
     expect: [
-      both('Gameplay has been demonstrated locally in Angry Birds Trilogy (Classic 1-1 completed, 1-2 loaded). Other titles are at menu, intro or boot stages.', 'O gameplay foi demonstrado localmente em Angry Birds Trilogy (Classic 1-1 concluída, 1-2 carregada). Outros títulos estão em fases de menu, intro ou boot.'),
-      both('Importing a game or generating code alone does not make it runnable; unsupported operations stop explicitly. The system command does not yet launch a complete XMB.', 'Importar um jogo ou gerar código não o torna executável por si só; operações não suportadas param explicitamente. O comando system ainda não inicia um XMB completo.'),
-      both('There is no packaged end-user release. Never put games, firmware, keys or generated code in Git.', 'Não há release empacotada para usuários finais. Nunca coloque jogos, firmware, chaves ou código gerado no Git.'),
+      both('VitaSDK samples run with video, audio and input, and a GXM triangle is drawn through the original shaders. The Vita shell starts executing but draws nothing yet.', 'Os exemplos do VitaSDK rodam com vídeo, áudio e entrada, e um triângulo GXM é desenhado pelos shaders originais. O shell do Vita começa a executar, mas ainda não desenha nada.'),
+      both('Controls while the window is focused: arrows, Z/X/C/V, Enter, Space and Q/E.', 'Controles com a janela em foco: setas, Z/X/C/V, Enter, Espaço e Q/E.'),
     ],
     docs: [
-      { label: both('Build and check (README)', 'Build e verificação (README)'), path: '#build-and-check' },
-      { label: both('Command contracts', 'Contratos de comandos'), path: '#command-contracts' },
-      { label: both('Third-party notices', 'Avisos de terceiros'), path: 'blob/main/THIRD_PARTY_NOTICES.md' },
-    ],
-  },
-  {
-    slug: 'megadrive-native',
-    audience: 'developers',
-    platform: both('Build from source · Windows x64', 'Compilação a partir do código · Windows x64'),
-    requirements: [
-      both('Git, CMake 3.24+, Clang with C++20 support and Python 3.10+, plus the Windows SDK/MSVC libraries. Use an x64 C++ developer shell with Clang, CMake and Ninja on PATH; nothing is installed automatically.', 'Git, CMake 3.24+, Clang com suporte a C++20 e Python 3.10+, além das bibliotecas do Windows SDK/MSVC. Use um shell de desenvolvedor C++ x64 com Clang, CMake e Ninja no PATH; nada é instalado automaticamente.'),
-      both('Your own raw cartridge dump (.md, .gen or .bin, 512 bytes to 4 MiB, with a SEGA header). Archives, SMD files, discs and expansion hardware are not supported yet.', 'Seu próprio dump bruto de cartucho (.md, .gen ou .bin, de 512 bytes a 4 MiB, com cabeçalho SEGA). Arquivos compactados, SMD, discos e hardware de expansão ainda não são suportados.'),
-    ],
-    steps: [
-      {
-        title: both('Clone and build', 'Clone e compile'),
-        body: both('The ares hardware revision is pinned as a submodule.', 'A revisão do hardware do ares é fixada como submódulo.'),
-        code: [
-          {
-            label: 'Windows · PowerShell',
-            text: 'git clone --recurse-submodules https://github.com/fabegalo/megadrive-native.git\ncd megadrive-native\ncmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=clang-cl -DCMAKE_CXX_COMPILER=clang-cl\ncmake --build build --target mdn-codegen --parallel 4\nctest --test-dir build --output-on-failure',
-          },
-        ],
-      },
-      {
-        title: both('Place your cartridge', 'Coloque seu cartucho'),
-        body: both('Create content/roms/mega-drive/ after cloning and put your dump there. Folders for 32X, Mega-CD discs and BIOS exist for organization only; they do not mean that hardware is supported.', 'Crie content/roms/mega-drive/ depois de clonar e coloque seu dump lá. As pastas para 32X, discos de Mega-CD e BIOS servem só para organização; não significam que esse hardware é suportado.'),
-        code: [{ label: 'layout', text: 'content/roms/mega-drive/your-game.md' }],
-      },
-      {
-        title: both('Import and play', 'Importe e jogue'),
-        body: both('play prepares the native code and opens the window; close it or press Escape to stop. Keyboard: arrows, Z/X/C = A/B/C, Enter = Start. XInput controller 1 is supported by the Windows adapter.', 'O play prepara o código nativo e abre a janela; feche-a ou pressione Esc para parar. Teclado: setas, Z/X/C = A/B/C, Enter = Start. O controle XInput 1 é suportado pelo adaptador do Windows.'),
-        code: [{ label: 'shell', text: 'python scripts/megadrive.py import "content/roms/mega-drive/your-game.md"\npython scripts/megadrive.py play "content/roms/mega-drive/your-game.md"' }],
-      },
-      {
-        title: both('If it stops with AOT_MISS', 'Se parar com AOT_MISS'),
-        body: both('Exit code 3 means code was found that was not prepared. The stopped RAM image is saved in .local/discovery/<ROM SHA-256>/; prepare again, then launch again. Use prepare to compile without starting, or --headless --frames 600 for a bounded run.', 'O código de saída 3 indica que foi encontrado código não preparado. A imagem de RAM parada é salva em .local/discovery/<SHA-256 da ROM>/; prepare de novo e inicie outra vez. Use prepare para compilar sem iniciar, ou --headless --frames 600 para uma execução limitada.'),
-        code: [{ label: 'shell', text: 'python scripts/megadrive.py prepare "content/roms/mega-drive/your-game.md"\npython scripts/megadrive.py play "content/roms/mega-drive/your-game.md" --headless --frames 600' }],
-      },
-    ],
-    expect: [
-      both('Golden Axe (World) (Rev A) is the only title observed running. Other games, a full campaign and physical-hardware fidelity are not certified, and repeated preparation does not guarantee unknown banks or unsupported hardware get resolved.', 'Golden Axe (World) (Rev A) é o único título observado rodando. Outros jogos, campanha completa e fidelidade ao hardware real não são certificados, e preparar de novo não garante resolver bancos desconhecidos ou hardware não suportado.'),
-      both('SRAM/EEPROM saves are not persisted yet. Catalog, AOT output and diagnostics (last-frame.ppm, last-audio.wav, session-result.json) stay under the ignored .local/ folder.', 'Saves em SRAM/EEPROM ainda não são persistidos. Catálogo, saída do AOT e diagnósticos (last-frame.ppm, last-audio.wav, session-result.json) ficam na pasta ignorada .local/.'),
-      both('No game, BIOS or firmware is distributed, and there is no binary release yet.', 'Nenhum jogo, BIOS ou firmware é distribuído, e ainda não há release binária.'),
-    ],
-    docs: [
-      { label: both('Build and use (README)', 'Build e uso (README)'), path: '#build-and-use' },
-      { label: both('Architecture', 'Arquitetura'), path: 'blob/main/docs/architecture.md' },
-      { label: both('Third-party notices', 'Avisos de terceiros'), path: 'blob/main/THIRD_PARTY_NOTICES.md' },
-    ],
-  },
-  {
-    slug: 'snes-native',
-    audience: 'developers',
-    platform: both('Build from source · Windows x64', 'Compilação a partir do código · Windows x64'),
-    requirements: [
-      both('Git, Python 3.10+, CMake 3.24+, Ninja and Clang with C++20 support, plus the MSVC/Windows SDK libraries.', 'Git, Python 3.10+, CMake 3.24+, Ninja e Clang com suporte a C++20, além das bibliotecas do MSVC/Windows SDK.'),
-      both('Your own standard cartridge dump (.sfc) without an enhancement chip, and your own 64-byte SPC700 IPL ROM. Nothing is distributed.', 'Seu próprio dump de cartucho padrão (.sfc) sem chip de expansão, e sua própria IPL ROM do SPC700 de 64 bytes. Nada é distribuído.'),
-    ],
-    steps: [
-      {
-        title: both('Clone, build and test', 'Clone, compile e teste'),
-        body: both('The ares hardware revision is pinned as a submodule.', 'A revisão do hardware do ares é fixada como submódulo.'),
-        code: [
-          {
-            label: 'Windows · PowerShell',
-            text: 'git clone --recurse-submodules https://github.com/fabegalo/snes-native.git\ncd snes-native\ncmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=clang-cl -DCMAKE_CXX_COMPILER=clang-cl\ncmake --build build --parallel 3\nctest --test-dir build --output-on-failure',
-          },
-        ],
-      },
-      {
-        title: both('Place your files', 'Coloque seus arquivos'),
-        body: both('The IPL ROM is required. Folders for Satellaview and Super Game Boy exist for organization only; that hardware is not supported yet.', 'A IPL ROM é obrigatória. As pastas de Satellaview e Super Game Boy servem só para organização; esse hardware ainda não é suportado.'),
-        code: [{ label: 'layout', text: 'content/roms/snes/your-game.sfc\ncontent/firmware/spc700/ipl.rom' }],
-      },
-      {
-        title: both('Import, prepare and play', 'Importe, prepare e jogue'),
-        body: both('Add --headless --frames 600 for a bounded run without a window.', 'Adicione --headless --frames 600 para uma execução limitada sem janela.'),
-        code: [{ label: 'shell', text: 'python scripts/snes.py import "content/roms/snes/your-game.sfc"\npython scripts/snes.py prepare "content/roms/snes/your-game.sfc"\npython scripts/snes.py play "content/roms/snes/your-game.sfc"' }],
-      },
-      {
-        title: both('If it stops with AOT_MISS', 'Se parar com AOT_MISS'),
-        body: both('Exit code 3 means an address was reached that was not prepared. Run prepare again, then play again. There is no interpreter or JIT fallback.', 'O código de saída 3 indica que foi atingido um endereço não preparado. Rode prepare de novo e depois play outra vez. Não há fallback para interpretador ou JIT.'),
-      },
-    ],
-    expect: [
-      both('Homebrew Gothicvania runs and Super Mario World (USA) boots with output. No commercial game is certified playable, and audio and physical input still need human confirmation.', 'O homebrew Gothicvania roda e Super Mario World (USA) inicia com saída. Nenhum jogo comercial é certificado como jogável, e áudio e entrada física ainda precisam de confirmação humana.'),
-      both('Cartridge SRAM is kept in .local/state/<ROM SHA-256>/save.ram; the persistence contract is checked, but in-game saves are not certified. Enhancement chips are not supported.', 'A SRAM do cartucho fica em .local/state/<SHA-256 da ROM>/save.ram; o contrato de persistência é verificado, mas saves dentro do jogo não são certificados. Chips de expansão não são suportados.'),
-      both('No game or firmware is distributed, and there is no binary release yet.', 'Nenhum jogo ou firmware é distribuído, e ainda não há release binária.'),
-    ],
-    extra: {
-      title: both('Controls', 'Controles'),
-      rows: [
-        { key: '← ↑ → ↓', value: both('D-pad', 'Direcional') },
-        { key: 'Z / X', value: both('B / A', 'B / A') },
-        { key: 'A / S', value: both('Y / X', 'Y / X') },
-        { key: 'Q / W', value: both('L / R', 'L / R') },
-        { key: 'Shift / Enter', value: both('Select / Start', 'Select / Start') },
-        { key: 'F1', value: both('Reset', 'Reset') },
-        { key: 'Esc', value: both('Exit', 'Sair') },
-      ],
-    },
-    docs: [
-      { label: both('Build and use (README)', 'Build e uso (README)'), path: '#build-and-use' },
-      { label: both('Evidence', 'Evidências'), path: 'blob/main/docs/evidence.md' },
-      { label: both('Architecture', 'Arquitetura'), path: 'blob/main/docs/architecture.md' },
+      { label: both('Build and run (README)', 'Compilar e rodar (README)'), path: '#build-and-run' },
+      { label: both('Status and blockers', 'Status e bloqueios'), path: 'blob/main/docs/compatibility.md' },
+      { label: both('Testing', 'Testes'), path: 'blob/main/docs/testing.md' },
     ],
   },
 ];

@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-07T06:29:08.449Z",
+  "generatedAt": "2026-12-12T04:20:28.307Z",
   "repos": {
     "x360-native": {
       "name": "x360-native",
       "url": "https://github.com/fabegalo/x360-native",
       "description": "An open-source Xbox 360 recompilation project bringing original games and the authentic dashboard to modern PCs. Experimental and actively developed.",
-      "stars": 8,
+      "stars": 10,
       "forks": 1,
       "openIssues": 2,
       "language": "C++",
@@ -24,8 +24,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-06T23:06:11Z",
-      "lastCommitAt": "2026-12-06T23:05:51Z",
+      "pushedAt": "2026-12-11T03:08:09Z",
+      "lastCommitAt": "2026-12-11T02:56:50Z",
       "releases": [
         {
           "tag": "v1.52.6",
@@ -151,7 +151,7 @@
       "name": "ps2-native",
       "url": "https://github.com/fabegalo/ps2-native",
       "description": "Experimental PlayStation 2 AOT recompilation and native runtime for Windows, Linux and macOS, aiming to preserve the original PS2 experience.",
-      "stars": 1,
+      "stars": 2,
       "forks": 0,
       "openIssues": 0,
       "language": "C++",
@@ -170,9 +170,49 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-07T05:32:55Z",
-      "lastCommitAt": "2026-12-07T04:30:49Z",
-      "releases": [],
+      "pushedAt": "2026-12-10T00:05:34Z",
+      "lastCommitAt": "2026-12-09T23:34:28Z",
+      "releases": [
+        {
+          "tag": "v0.1.0-alpha.2",
+          "name": "ps2-native v0.1.0-alpha.2",
+          "url": "https://github.com/fabegalo/ps2-native/releases/tag/v0.1.0-alpha.2",
+          "publishedAt": "2026-12-08T00:10:37Z",
+          "prerelease": true,
+          "assets": [
+            {
+              "name": "ps2-native-0.1.0-alpha.2-linux-arm64.tar.gz",
+              "size": 147448207,
+              "url": "https://github.com/fabegalo/ps2-native/releases/download/v0.1.0-alpha.2/ps2-native-0.1.0-alpha.2-linux-arm64.tar.gz"
+            },
+            {
+              "name": "ps2-native-0.1.0-alpha.2-linux-x64.tar.gz",
+              "size": 147794413,
+              "url": "https://github.com/fabegalo/ps2-native/releases/download/v0.1.0-alpha.2/ps2-native-0.1.0-alpha.2-linux-x64.tar.gz"
+            },
+            {
+              "name": "ps2-native-0.1.0-alpha.2-macos-arm64.zip",
+              "size": 285723225,
+              "url": "https://github.com/fabegalo/ps2-native/releases/download/v0.1.0-alpha.2/ps2-native-0.1.0-alpha.2-macos-arm64.zip"
+            },
+            {
+              "name": "ps2-native-0.1.0-alpha.2-macos-x64.zip",
+              "size": 285793018,
+              "url": "https://github.com/fabegalo/ps2-native/releases/download/v0.1.0-alpha.2/ps2-native-0.1.0-alpha.2-macos-x64.zip"
+            },
+            {
+              "name": "ps2-native-0.1.0-alpha.2-windows-arm64.zip",
+              "size": 442621154,
+              "url": "https://github.com/fabegalo/ps2-native/releases/download/v0.1.0-alpha.2/ps2-native-0.1.0-alpha.2-windows-arm64.zip"
+            },
+            {
+              "name": "ps2-native-0.1.0-alpha.2-windows-x64.zip",
+              "size": 452119123,
+              "url": "https://github.com/fabegalo/ps2-native/releases/download/v0.1.0-alpha.2/ps2-native-0.1.0-alpha.2-windows-x64.zip"
+            }
+          ]
+        }
+      ],
       "stale": false
     },
     "xone-native": {
@@ -197,8 +237,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-07T05:33:54Z",
-      "lastCommitAt": "2026-12-07T01:39:43Z",
+      "pushedAt": "2026-12-12T03:43:36Z",
+      "lastCommitAt": "2026-12-11T04:38:42Z",
       "releases": [],
       "stale": false
     },
@@ -218,6 +258,7 @@
         "native",
         "playstation-3",
         "ps3",
+        "ps3-recompilation",
         "ps3recomp",
         "recompilation",
         "static-recompilation",
@@ -226,9 +267,34 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-07T05:20:45Z",
-      "lastCommitAt": "2026-12-07T05:20:29Z",
-      "releases": [],
+      "pushedAt": "2026-12-11T03:36:41Z",
+      "lastCommitAt": "2026-12-11T02:54:47Z",
+      "releases": [
+        {
+          "tag": "v0.1.0-preview.1",
+          "name": "ps3-native v0.1.0-preview.1",
+          "url": "https://github.com/fabegalo/ps3-native/releases/tag/v0.1.0-preview.1",
+          "publishedAt": "2026-12-11T03:50:30Z",
+          "prerelease": true,
+          "assets": [
+            {
+              "name": "ps3-native-0.1.0-preview.1-windows-x64.zip",
+              "size": 57905045,
+              "url": "https://github.com/fabegalo/ps3-native/releases/download/v0.1.0-preview.1/ps3-native-0.1.0-preview.1-windows-x64.zip"
+            },
+            {
+              "name": "release-manifest.json",
+              "size": 2499,
+              "url": "https://github.com/fabegalo/ps3-native/releases/download/v0.1.0-preview.1/release-manifest.json"
+            },
+            {
+              "name": "SHA256SUMS.txt",
+              "size": 109,
+              "url": "https://github.com/fabegalo/ps3-native/releases/download/v0.1.0-preview.1/SHA256SUMS.txt"
+            }
+          ]
+        }
+      ],
       "stale": false
     },
     "megadrive-native": {
@@ -238,15 +304,35 @@
       "stars": 0,
       "forks": 0,
       "openIssues": 0,
-      "language": "Python",
+      "language": "C++",
       "license": "BSD-3-Clause",
       "topics": [],
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-07T05:07:28Z",
-      "lastCommitAt": "2026-12-07T05:07:26Z",
-      "releases": [],
+      "pushedAt": "2026-12-11T02:24:47Z",
+      "lastCommitAt": "2026-12-11T02:08:52Z",
+      "releases": [
+        {
+          "tag": "v0.1.0-alpha.2",
+          "name": "megadrive-native v0.1.0-alpha.2 — Alpha Release",
+          "url": "https://github.com/fabegalo/megadrive-native/releases/tag/v0.1.0-alpha.2",
+          "publishedAt": "2026-12-11T02:38:24Z",
+          "prerelease": true,
+          "assets": [
+            {
+              "name": "megadrive-native-0.1.0-alpha.2-windows-arm64.zip",
+              "size": 43575478,
+              "url": "https://github.com/fabegalo/megadrive-native/releases/download/v0.1.0-alpha.2/megadrive-native-0.1.0-alpha.2-windows-arm64.zip"
+            },
+            {
+              "name": "megadrive-native-0.1.0-alpha.2-windows-x64.zip",
+              "size": 48676425,
+              "url": "https://github.com/fabegalo/megadrive-native/releases/download/v0.1.0-alpha.2/megadrive-native-0.1.0-alpha.2-windows-x64.zip"
+            }
+          ]
+        }
+      ],
       "stale": false
     },
     "snes-native": {
@@ -262,9 +348,49 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-07T05:29:18Z",
-      "lastCommitAt": "2026-12-07T05:29:16Z",
-      "releases": [],
+      "pushedAt": "2026-12-11T00:39:43Z",
+      "lastCommitAt": "2026-12-11T00:39:40Z",
+      "releases": [
+        {
+          "tag": "v0.1.0-alpha.2",
+          "name": "snes-native v0.1.0-alpha.2 — Alpha Release",
+          "url": "https://github.com/fabegalo/snes-native/releases/tag/v0.1.0-alpha.2",
+          "publishedAt": "2026-12-11T00:38:14Z",
+          "prerelease": true,
+          "assets": [
+            {
+              "name": "snes-native-0.1.0-alpha.2-linux-arm64.tar.gz",
+              "size": 42998989,
+              "url": "https://github.com/fabegalo/snes-native/releases/download/v0.1.0-alpha.2/snes-native-0.1.0-alpha.2-linux-arm64.tar.gz"
+            },
+            {
+              "name": "snes-native-0.1.0-alpha.2-linux-x64.tar.gz",
+              "size": 43975199,
+              "url": "https://github.com/fabegalo/snes-native/releases/download/v0.1.0-alpha.2/snes-native-0.1.0-alpha.2-linux-x64.tar.gz"
+            },
+            {
+              "name": "snes-native-0.1.0-alpha.2-macos-arm64.zip",
+              "size": 56132057,
+              "url": "https://github.com/fabegalo/snes-native/releases/download/v0.1.0-alpha.2/snes-native-0.1.0-alpha.2-macos-arm64.zip"
+            },
+            {
+              "name": "snes-native-0.1.0-alpha.2-macos-x64.zip",
+              "size": 56278275,
+              "url": "https://github.com/fabegalo/snes-native/releases/download/v0.1.0-alpha.2/snes-native-0.1.0-alpha.2-macos-x64.zip"
+            },
+            {
+              "name": "snes-native-0.1.0-alpha.2-windows-arm64.zip",
+              "size": 43435314,
+              "url": "https://github.com/fabegalo/snes-native/releases/download/v0.1.0-alpha.2/snes-native-0.1.0-alpha.2-windows-arm64.zip"
+            },
+            {
+              "name": "snes-native-0.1.0-alpha.2-windows-x64.zip",
+              "size": 48533281,
+              "url": "https://github.com/fabegalo/snes-native/releases/download/v0.1.0-alpha.2/snes-native-0.1.0-alpha.2-windows-x64.zip"
+            }
+          ]
+        }
+      ],
       "stale": false
     },
     "psp-native": {
@@ -274,14 +400,14 @@
       "stars": 0,
       "forks": 0,
       "openIssues": 0,
-      "language": "PowerShell",
+      "language": "C++",
       "license": "BSD-3-Clause",
       "topics": [],
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-07T05:54:40Z",
-      "lastCommitAt": "2026-12-07T05:54:35Z",
+      "pushedAt": "2026-12-12T03:43:59Z",
+      "lastCommitAt": "2026-12-11T03:13:29Z",
       "releases": [],
       "stale": false
     },
@@ -292,14 +418,14 @@
       "stars": 0,
       "forks": 0,
       "openIssues": 0,
-      "language": "Python",
+      "language": "C++",
       "license": "BSD-3-Clause",
       "topics": [],
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-07T06:25:53Z",
-      "lastCommitAt": "2026-12-07T06:25:53Z",
+      "pushedAt": "2026-12-10T04:13:46Z",
+      "lastCommitAt": "2026-12-10T03:47:00Z",
       "releases": [],
       "stale": false
     }

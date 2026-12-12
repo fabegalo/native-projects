@@ -33,9 +33,14 @@ const data = snapshot as { generatedAt: string | null; repos: Record<string, Rep
 
 export const snapshotDate = data.generatedAt;
 export const repo = (slug: Slug): RepoData | null => data.repos[slug] ?? null;
-/** Latest non-prerelease release, only if one really exists. */
-export const latestRelease = (slug: Slug): Release | null =>
-  repo(slug)?.releases.find((r) => !r.prerelease) ?? null;
+/**
+ * The release to offer: the newest stable one, or else the newest
+ * pre-release (alpha/preview). Only releases that really exist on GitHub.
+ */
+export const latestRelease = (slug: Slug): Release | null => {
+  const all = repo(slug)?.releases ?? [];
+  return all.find((r) => !r.prerelease) ?? all[0] ?? null;
+};
 export const anyStale = Object.values(data.repos).some((r) => !r || r.stale);
 export const totalStars = Object.values(data.repos).reduce((n, r) => n + (r?.stars ?? 0), 0);
 export const projectsWithReleases = Object.values(data.repos).filter((r) => r && r.releases.length > 0).length;

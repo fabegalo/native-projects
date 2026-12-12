@@ -133,7 +133,13 @@
       "height": 332,
       "source": "docs/assets/psp-native-banner.webp"
     },
-    "shots": {}
+    "shots": {
+      "launcher-home": {
+        "width": 1280,
+        "height": 800,
+        "source": "docs/assets/screenshots/launcher-home.en.png"
+      }
+    }
   },
   "psvita-native": {
     "banner": {
