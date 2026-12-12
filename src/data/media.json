@@ -1,8 +1,8 @@
 {
   "x360-native": {
     "banner": {
-      "width": 1983,
-      "height": 793,
+      "width": 2000,
+      "height": 667,
       "source": "docs/assets/x360-native-banner.png"
     },
     "shots": {
@@ -40,9 +40,9 @@
   },
   "ps2-native": {
     "banner": {
-      "width": 1600,
-      "height": 533,
-      "source": "docs/assets/ps2-native-banner.webp"
+      "width": 2000,
+      "height": 667,
+      "source": "docs/assets/ps2-native-banner.png"
     },
     "shots": {
       "god-of-war-title": {
@@ -69,9 +69,9 @@
   },
   "xone-native": {
     "banner": {
-      "width": 1200,
-      "height": 400,
-      "source": "docs/assets/xone-native-banner.webp"
+      "width": 2000,
+      "height": 667,
+      "source": "docs/assets/xone-native-banner.png"
     },
     "shots": {
       "sonic-mania-title": {
@@ -107,17 +107,17 @@
   },
   "megadrive-native": {
     "banner": {
-      "width": 1599,
-      "height": 900,
-      "source": "docs/assets/megadrive-native-banner.webp"
+      "width": 2000,
+      "height": 667,
+      "source": "docs/assets/megadrive-native-banner.png"
     },
     "shots": {}
   },
   "snes-native": {
     "banner": {
       "width": 2000,
-      "height": 329,
-      "source": "docs/assets/snes-native-banner.webp"
+      "height": 667,
+      "source": "docs/assets/snes-native-banner.png"
     },
     "shots": {
       "gothicvania": {
@@ -130,8 +130,8 @@
   "psp-native": {
     "banner": {
       "width": 2000,
-      "height": 332,
-      "source": "docs/assets/psp-native-banner.webp"
+      "height": 667,
+      "source": "docs/assets/psp-native-banner.png"
     },
     "shots": {
       "launcher-home": {
@@ -143,9 +143,9 @@
   },
   "psvita-native": {
     "banner": {
-      "width": 1672,
-      "height": 941,
-      "source": "docs/assets/psvita-native-banner.webp"
+      "width": 2000,
+      "height": 667,
+      "source": "docs/assets/psvita-native-banner.png"
     },
     "shots": {}
   },

@@ -21,7 +21,14 @@ const out = path.join(root, 'public', 'media');
 
 /** Every image here exists in the named repository; nothing is generated. */
 const sources = {
-  'n64-native': { banner: 'docs/assets/n64-native-banner.webp', shots: {} },
+  'x360-native': { banner: 'docs/assets/x360-native-banner.png', shots: {} },
+  'ps2-native': { banner: 'docs/assets/ps2-native-banner.png', shots: {} },
+  'xone-native': { banner: 'docs/assets/xone-native-banner.png', shots: {} },
+  'ps3-native': { banner: 'docs/assets/ps3-native-banner.png', shots: {} },
+  'megadrive-native': { banner: 'docs/assets/megadrive-native-banner.png', shots: {} },
+  'snes-native': { banner: 'docs/assets/snes-native-banner.png', shots: {} },
+  'psp-native': { banner: 'docs/assets/psp-native-banner.png', shots: {} },
+  'psvita-native': { banner: 'docs/assets/psvita-native-banner.png', shots: {} },
 };
 
 // Entries for projects not listed above are kept as they are.
@@ -31,7 +38,8 @@ const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
 for (const [slug, def] of Object.entries(sources)) {
   const dir = path.join(out, slug);
   await mkdir(dir, { recursive: true });
-  const entry = { banner: null, shots: {} };
+  // Captures not listed in `shots` keep their existing manifest entries.
+  const entry = { banner: null, shots: { ...(manifest[slug]?.shots ?? {}) } };
 
   const bannerIn = path.join(src, slug, def.banner);
   const meta = await sharp(bannerIn).metadata();
