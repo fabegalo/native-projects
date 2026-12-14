@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T17:58:55.756Z",
+  "generatedAt": "2026-12-14T01:36:55.619Z",
   "repos": {
     "x360-native": {
       "name": "x360-native",
@@ -7,7 +7,7 @@
       "description": "An open-source Xbox 360 recompilation project bringing original games and the authentic dashboard to modern PCs. Experimental and actively developed.",
       "stars": 10,
       "forks": 1,
-      "openIssues": 2,
+      "openIssues": 1,
       "language": "C++",
       "license": "BSD-3-Clause",
       "topics": [
@@ -24,8 +24,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-12T09:48:30Z",
-      "lastCommitAt": "2026-12-12T09:48:05Z",
+      "pushedAt": "2026-12-13T02:02:40Z",
+      "lastCommitAt": "2026-12-13T02:01:32Z",
       "releases": [
         {
           "tag": "v1.52.6",
@@ -170,8 +170,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-12T15:20:22Z",
-      "lastCommitAt": "2026-12-12T06:39:30Z",
+      "pushedAt": "2026-12-13T20:26:10Z",
+      "lastCommitAt": "2026-12-13T20:05:30Z",
       "releases": [
         {
           "tag": "v0.1.0-alpha.2",
@@ -237,8 +237,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-12T16:02:14Z",
-      "lastCommitAt": "2026-12-12T15:46:05Z",
+      "pushedAt": "2026-12-14T00:30:33Z",
+      "lastCommitAt": "2026-12-14T00:27:37Z",
       "releases": [],
       "stale": false
     },
@@ -267,8 +267,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-12T15:20:25Z",
-      "lastCommitAt": "2026-12-12T06:39:31Z",
+      "pushedAt": "2026-12-13T21:03:10Z",
+      "lastCommitAt": "2026-12-13T19:50:01Z",
       "releases": [
         {
           "tag": "v0.1.0-preview.1",
@@ -310,8 +310,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-12T16:22:04Z",
-      "lastCommitAt": "2026-12-12T16:10:16Z",
+      "pushedAt": "2026-12-12T18:18:18Z",
+      "lastCommitAt": "2026-12-12T18:18:16Z",
       "releases": [
         {
           "tag": "v0.1.0-alpha.2",
@@ -348,8 +348,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-12T15:20:47Z",
-      "lastCommitAt": "2026-12-12T06:39:36Z",
+      "pushedAt": "2026-12-12T18:18:34Z",
+      "lastCommitAt": "2026-12-12T18:18:32Z",
       "releases": [
         {
           "tag": "v0.1.0-alpha.2",
@@ -406,8 +406,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-12T16:22:07Z",
-      "lastCommitAt": "2026-12-12T16:10:17Z",
+      "pushedAt": "2026-12-14T01:01:36Z",
+      "lastCommitAt": "2026-12-14T00:46:30Z",
       "releases": [],
       "stale": false
     },
@@ -424,8 +424,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-12T15:20:39Z",
-      "lastCommitAt": "2026-12-12T06:39:33Z",
+      "pushedAt": "2026-12-14T00:31:59Z",
+      "lastCommitAt": "2026-12-14T00:30:51Z",
       "releases": [],
       "stale": false
     },
@@ -442,8 +442,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-12T17:53:03Z",
-      "lastCommitAt": "2026-12-12T17:53:01Z",
+      "pushedAt": "2026-12-13T21:02:47Z",
+      "lastCommitAt": "2026-12-13T20:05:05Z",
       "releases": [],
       "stale": false
     }

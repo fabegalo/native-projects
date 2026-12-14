@@ -386,10 +386,11 @@ export const tutorials: Tutorial[] = [
   {
     slug: 'n64-native',
     audience: 'developers',
-    platform: both('Build from source · Windows x64 reference, Linux and macOS via CI · CLI and diagnostics only', 'Compilação a partir do código · referência no Windows x64, Linux e macOS pela CI · só CLI e diagnósticos'),
+    platform: both('Build from source · Windows x64 only for the game window · Linux and macOS via CI for the CLI', 'Compilação a partir do código · janela de jogo só no Windows x64 · Linux e macOS pela CI para a CLI'),
     requirements: [
       both('A full Git checkout, CMake 3.25+, Ninja, Python 3.9+ and a C++20 compiler. On Windows, the Visual Studio C++ Build Tools and the Windows SDK; on Linux or macOS, a recent GCC or Clang.', 'Um clone com o histórico Git completo, CMake 3.25+, Ninja, Python 3.9+ e um compilador C++20. No Windows, o Visual Studio C++ Build Tools e o Windows SDK; no Linux ou macOS, um GCC ou Clang recente.'),
       both('A Nintendo 64 cartridge image (.z64, .v64 or .n64) that you are authorized to use. Nothing is bundled.', 'Uma imagem de cartucho de Nintendo 64 (.z64, .v64 ou .n64) que você tem autorização para usar. Nada vem junto.'),
+      both('For the game window: the glslc from Vulkan SDK 1.4.363.0, a Vulkan GPU with host memory import, and the 1,984-byte PIF IMEM dumped from your own NTSC console (MPAL is accepted but untested).', 'Para a janela do jogo: o glslc do Vulkan SDK 1.4.363.0, uma GPU Vulkan com importação de memória do host e os 1.984 bytes da PIF IMEM extraídos do seu próprio console NTSC (MPAL é aceito, mas não foi testado).'),
     ],
     steps: [
       {
@@ -406,14 +407,19 @@ export const tutorials: Tutorial[] = [
         code: [{ label: 'shell', text: 'n64-native inspect game.z64\nn64-native import game.z64 .local/catalog\nn64-native list .local/catalog' }],
       },
       {
-        title: both('Optional: try the offline compiler (Windows x64)', 'Opcional: teste o compilador offline (Windows x64)'),
-        body: both('The first command downloads and verifies pinned sources and builds N64Recomp locally. The second runs the project’s own homebrew and checks every framebuffer byte. The rest analyze, prepare and run your cartridge; --ipl3 starts from the partial PIF handoff instead of the header entry. Keep .local/aot/ private and only run trusted inputs.', 'O primeiro comando baixa e verifica fontes com versão fixada e compila o N64Recomp localmente. O segundo roda o homebrew do próprio projeto e confere cada byte do framebuffer. Os demais analisam, preparam e executam o seu cartucho; --ipl3 começa pela passagem parcial do PIF em vez da entrada do cabeçalho. Mantenha .local/aot/ privada e só rode arquivos confiáveis.'),
-        code: [{ label: 'Windows · PowerShell', text: '.\\scripts\\devshell.cmd python scripts/bootstrap_aot.py\n.\\scripts\\devshell.cmd python tests/native_aot.py\npython scripts/aot.py analyze game.z64\n.\\scripts\\devshell.cmd python scripts/aot.py prepare game.z64\n.\\scripts\\devshell.cmd python scripts/aot.py run game.z64\n.\\scripts\\devshell.cmd python scripts/aot.py run game.z64 --ipl3' }],
+        title: both('Set up the compiler, graphics and window (Windows x64)', 'Prepare o compilador, os gráficos e a janela (Windows x64)'),
+        body: both('Each bootstrap downloads pinned sources, checks them and builds locally: N64Recomp, then paraLLEl-RDP, then SDL. The two tests check the project’s own homebrew and the Vulkan path.', 'Cada bootstrap baixa fontes com versão fixada, confere e compila localmente: N64Recomp, depois paraLLEl-RDP, depois SDL. Os dois testes conferem o homebrew do próprio projeto e o caminho em Vulkan.'),
+        code: [{ label: 'Windows · PowerShell', text: '.\\scripts\\devshell.cmd python scripts/bootstrap_aot.py\n.\\scripts\\devshell.cmd python scripts/bootstrap_gpu.py\n.\\scripts\\devshell.cmd python scripts/bootstrap_session.py\n.\\scripts\\devshell.cmd python tests/native_aot.py\n.\\scripts\\devshell.cmd python tests/native_aot.py --original-gpu' }],
+      },
+      {
+        title: both('Run a cartridge in a window', 'Rode um cartucho numa janela'),
+        body: both('--passes lets the first runs stop on new code, compile it and start over; a cold run can take several minutes. Keyboard: arrows for the stick, Z/X for A/B, Space for Z, Enter for Start, Q/E for L/R, WASD for the D-pad, IJKL for the C buttons. Standard SDL gamepads work too. Closing the window keeps completed saves.', 'O --passes deixa as primeiras execuções pararem em código novo, compilarem e recomeçarem; uma execução a frio pode levar vários minutos. Teclado: setas para o analógico, Z/X para A/B, Espaço para Z, Enter para Start, Q/E para L/R, WASD para o direcional, IJKL para os botões C. Controles SDL padrão também funcionam. Fechar a janela preserva os saves concluídos.'),
+        code: [{ label: 'Windows · PowerShell', text: '.\\scripts\\devshell.cmd python scripts/aot.py run game.z64 --ipl3 --pif "path\\to\\pif.bin" --original-gpu --passes 48\n.\\scripts\\devshell.cmd python scripts/aot.py run game.z64 --ipl3 --pif "path\\to\\pif.bin" --original-gpu --play' }],
       },
     ],
     expect: [
-      both('The CLI identifies and catalogs cartridge images. The offline compiler runs limited code without a window and stops at the first unsupported hardware effect (exit 3). No commercial game completes boot, and nothing is shown on screen.', 'A CLI identifica e cataloga imagens de cartucho. O compilador offline executa código limitado sem janela e para no primeiro efeito de hardware ainda não suportado (saída 3). Nenhum jogo comercial completa o boot, e nada aparece na tela.'),
-      both('CLI exit codes: 0 for success, 1 for input or storage errors, 2 for invalid usage.', 'Códigos de saída da CLI: 0 para sucesso, 1 para erros de entrada ou armazenamento, 2 para uso inválido.'),
+      both('Only Ocarina of Time (CZLE revision 2) has been taken through boot, title, file selection and save creation. It runs about 2–3× slower than real time, and gameplay is not verified. Other cartridges may stop at an explicit boundary (exit 3).', 'Só o Ocarina of Time (CZLE revisão 2) foi levado pelo boot, título, seleção de arquivo e criação de save. Ele roda cerca de 2–3× mais lento que o tempo real, e o gameplay não está verificado. Outros cartuchos podem parar num limite explícito (saída 3).'),
+      both('Keep .local/aot/ and .local/saves/ private: they hold translated code, observed microcode and your saves. Only run files you trust.', 'Mantenha .local/aot/ e .local/saves/ privadas: elas guardam código traduzido, microcódigo observado e seus saves. Só rode arquivos confiáveis.'),
     ],
     docs: [
       { label: both('Build from source (README)', 'Compilar a partir do código (README)'), path: '#build-from-source' },

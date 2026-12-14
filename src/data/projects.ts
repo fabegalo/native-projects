@@ -481,7 +481,7 @@ export const projects: Project[] = [
       'Runs original ERA titles through partial KernelX / Xbox WinRT services and D3D11.X → D3D12 translation. A locally recreated dashboard drives the same runtime while the original SystemOS remains a future goal.',
       'Executa títulos ERA originais com serviços parciais de KernelX / Xbox WinRT e tradução D3D11.X → D3D12. Uma dashboard recriada localmente aciona o mesmo runtime, enquanto o SystemOS original continua sendo um objetivo futuro.',
     ),
-    reached: both('Sonic Mania and Forza Horizon 2 title screens; FH2 gameplay at 0.7–1.6 FPS', 'Telas de título de Sonic Mania e Forza Horizon 2; gameplay de FH2 a 0,7–1,6 FPS'),
+    reached: both('Sonic Mania’s Green Hill at about 59 FPS; Forza Horizon 2 driving at 1.6–1.9 FPS', 'Green Hill do Sonic Mania a cerca de 59 FPS; Forza Horizon 2 dirigindo a 1,6–1,9 FPS'),
     tech: both('x86-64 ERA runtime · KernelX / WinRT · D3D11.X → D3D12', 'Runtime ERA x86-64 · KernelX / WinRT · D3D11.X → D3D12'),
     status: { label: both('Runtime research · no public release', 'Pesquisa de runtime · sem release pública'), tone: 'research' },
     intro: [
@@ -522,8 +522,8 @@ export const projects: Project[] = [
     matrix: [
       {
         area: both('GameOS / ERA / graphics', 'GameOS / ERA / gráficos'),
-        done: both('Original x86-64 title execution, partial KernelX/Xbox WinRT services and D3D11.X → D3D12 translation; Sonic Mania and Forza Horizon 2 title screens; Forza Horizon 2 heavy gameplay at 0.7–1.6 FPS; supervised return to the local dashboard', 'Execução de títulos x86-64 originais, serviços parciais de KernelX/Xbox WinRT e tradução D3D11.X → D3D12; telas de título do Sonic Mania e do Forza Horizon 2; gameplay pesado de Forza Horizon 2 a 0,7–1,6 FPS; retorno supervisionado à dashboard local'),
-        next: both('Certified commercial gameplay, audible original audio, complete API/graphics coverage', 'Gameplay comercial certificado, áudio original audível, cobertura completa de API/gráficos'),
+        done: both('Original x86-64 title execution, partial KernelX/Xbox WinRT services and D3D11.X → D3D12 translation; Sonic Mania shows Green Hill with characters and HUD at about 59 FPS; Forza Horizon 2 driving at 1.6–1.9 FPS under synthetic input; supervised return to the local dashboard', 'Execução de títulos x86-64 originais, serviços parciais de KernelX/Xbox WinRT e tradução D3D11.X → D3D12; Sonic Mania mostra Green Hill com personagens e HUD a cerca de 59 FPS; Forza Horizon 2 dirigindo a 1,6–1,9 FPS com entrada sintética; retorno supervisionado à dashboard local'),
+        next: both('5 sustained FPS in Forza Horizon 2, manual control checks, picture compared with a reference, simulation speed', '5 FPS sustentados no Forza Horizon 2, controles conferidos à mão, imagem comparada com uma referência, velocidade da simulação'),
       },
       {
         area: both('Local dashboard (recreation)', 'Dashboard local (recriação)'),
@@ -547,6 +547,14 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
+      {
+        date: '2026-12-13',
+        text: both('Sonic Mania ran 4,130 frames between 10 and 80 seconds at an average of 59 FPS, with Green Hill, characters and HUD on screen at 1920 × 1080. Controls, audio sync and simulation speed have not been checked against the original yet.', 'Sonic Mania rodou 4.130 quadros entre 10 e 80 segundos com média de 59 FPS, com Green Hill, personagens e HUD na tela em 1920 × 1080. Controles, sincronia de áudio e velocidade da simulação ainda não foram comparados com o original.'),
+      },
+      {
+        date: '2026-12-13',
+        text: both('Forza Horizon 2 drove through the city and a tunnel with HUD and route under synthetic input. The reworked graphics path measured 1.8–1.9 FPS against 1.6–1.7 before, in single sessions; the first target is 5 sustained FPS.', 'Forza Horizon 2 dirigiu pela cidade e por um túnel com HUD e rota, com entrada sintética. O caminho gráfico reorganizado mediu 1,8–1,9 FPS contra 1,6–1,7 antes, em sessões únicas; a primeira meta é 5 FPS sustentados.'),
+      },
       {
         date: '2026-12-11',
         text: both('Writable-input leases approved and tried in a supervised Forza Horizon 2 run: budget fallbacks in the comparable section fell from 6,033 to 0. The machine was under load, so no FPS gain is claimed yet.', 'Leases de entradas graváveis aprovados e testados numa sessão supervisionada de Forza Horizon 2: os fallbacks de orçamento no trecho comparável caíram de 6.033 para 0. A máquina estava sob carga, então nenhum ganho de FPS é afirmado ainda.'),
@@ -1085,7 +1093,7 @@ export const projects: Project[] = [
     ],
     goals: [
       both('POWER ON → original firmware → original XMB → game → HOME → original XMB.', 'POWER ON → firmware original → XMB original → jogo → HOME → XMB original.'),
-      both('Encrypted EBOOTs, such as both God of War titles, which are identified but cannot be prepared yet.', 'EBOOTs criptografados, como os dois God of War, que são identificados mas ainda não podem ser preparados.'),
+      both('God of War: Chains of Olympus as the second game: its encrypted EBOOT can now be prepared offline, and its startup has to get past the original audio modules.', 'God of War: Chains of Olympus como segundo jogo: o EBOOT criptografado já pode ser preparado offline, e a inicialização precisa passar dos módulos de áudio originais.'),
       both('Save/reload and suspend/resume verified, and more games beyond LEGO Batman.', 'Save/reload e suspender/retomar verificados, e mais jogos além de LEGO Batman.'),
       both('PSP-2000, 3000, Go and Street profiles; only PSP-1000 works today.', 'Perfis PSP-2000, 3000, Go e Street; hoje só o PSP-1000 funciona.'),
       both('Linux x64 and macOS Apple Silicon after Windows x64.', 'Linux x64 e macOS Apple Silicon depois do Windows x64.'),
@@ -1116,8 +1124,8 @@ export const projects: Project[] = [
       },
       {
         area: both('God of War (PSP)', 'God of War (PSP)'),
-        done: both('Chains of Olympus and Ghost of Sparta identified', 'Chains of Olympus e Ghost of Sparta identificados'),
-        next: both('Encrypted EBOOT support', 'Suporte a EBOOT criptografado'),
+        done: both('Chains of Olympus (UCUS98653): encrypted EBOOT prepared offline with an optional external tool you supply; startup passes eDRAM setup and reaches the original audio PRX loading. No frames yet. Ghost of Sparta identified only', 'Chains of Olympus (UCUS98653): EBOOT criptografado preparado offline com uma ferramenta externa opcional fornecida por você; a inicialização passa da configuração da eDRAM e chega ao carregamento do PRX de áudio original. Ainda sem imagem. Ghost of Sparta só identificado'),
+        next: both('Original audio modules, first frames, then gameplay', 'Módulos de áudio originais, primeiros quadros, depois gameplay'),
       },
       {
         area: both('Firmware and XMB', 'Firmware e XMB'),
@@ -1136,6 +1144,14 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
+      {
+        date: '2026-12-13',
+        text: both('God of War: Chains of Olympus became the second target. Its encrypted EBOOT is prepared offline by an optional, hash-checked external tool that psp-native neither downloads nor bundles. Startup now gets past eDRAM setup and stops at the original audio modules; there are no game frames yet.', 'God of War: Chains of Olympus virou o segundo alvo. O EBOOT criptografado é preparado offline por uma ferramenta externa opcional, verificada por hash, que o psp-native não baixa nem inclui. A inicialização agora passa da configuração da eDRAM e para nos módulos de áudio originais; ainda não há quadros do jogo.'),
+      },
+      {
+        date: '2026-12-13',
+        text: both('Shared runtime work for more games: firmware-style kernel imports, read-only system settings, protected PGD reads, SAS/VAG audio fixes and a faster default build that picks a verified Release or Diagnostic library automatically.', 'Trabalho no runtime compartilhado para mais jogos: imports de kernel no estilo do firmware, configurações de sistema somente leitura, leitura de PGD protegido, correções de áudio SAS/VAG e um build padrão mais rápido, que escolhe sozinho uma biblioteca Release ou Diagnostic verificada.'),
+      },
       {
         date: '2026-12-10',
         text: both('Qt desktop launcher and one-version CLI automation for import, preparation and sessions; Windows x64 preview packaging added. The preview is not published yet.', 'Launcher Qt de desktop e automação na CLI para importação, preparação e sessões; empacotamento de preview para Windows x64 adicionado. O preview ainda não foi publicado.'),
@@ -1202,10 +1218,10 @@ export const projects: Project[] = [
       'Recompilação offline de ARM/Thumb sobre um único runtime de PS Vita, rumo ao firmware e à LiveArea originais.',
     ),
     summary: both(
-      'Unchanged VitaSDK homebrews run on Windows x64 through offline AOT, with video, input and audio, and a GXM sample draws through its original USSE shaders. The original 3.74 SceShell starts and runs hundreds of thousands of instructions, but shows no LiveArea pixels yet. No commercial game runs.',
-      'Homebrews do VitaSDK sem alterações rodam no Windows x64 por AOT offline, com vídeo, entrada e áudio, e um exemplo de GXM desenha pelos shaders USSE originais. O SceShell 3.74 original inicia e executa centenas de milhares de instruções, mas ainda não mostra pixels da LiveArea. Nenhum jogo comercial roda.',
+      'Unchanged VitaSDK homebrews run on Windows x64 through offline AOT, with video, input and audio, and a GXM sample draws through its original USSE shaders. The original 3.74 SceShell and its UI library now get as far as initializing GXM and loading fonts, but draw no LiveArea pixels yet. No commercial game runs.',
+      'Homebrews do VitaSDK sem alterações rodam no Windows x64 por AOT offline, com vídeo, entrada e áudio, e um exemplo de GXM desenha pelos shaders USSE originais. O SceShell 3.74 original e a biblioteca de interface dele já chegam a inicializar o GXM e carregar fontes, mas ainda não desenham pixels da LiveArea. Nenhum jogo comercial roda.',
     ),
-    reached: both('VitaSDK homebrews with video, audio and input; original SceShell starts, no UI yet', 'Homebrews do VitaSDK com vídeo, áudio e entrada; SceShell original inicia, ainda sem interface'),
+    reached: both('VitaSDK homebrews with video, audio and input; original SceShell initializes GXM, no UI pixels yet', 'Homebrews do VitaSDK com vídeo, áudio e entrada; SceShell original inicializa o GXM, ainda sem pixels de interface'),
     tech: both('ARM/Thumb AOT · original SceLibKernel · software GXM/USSE', 'AOT ARM/Thumb · SceLibKernel original · GXM/USSE em software'),
     status: { label: both('Early runtime · homebrew only · no release', 'Runtime inicial · só homebrew · sem release'), tone: 'research' },
     intro: [
@@ -1214,8 +1230,8 @@ export const projects: Project[] = [
         'O psvita-native prepara offline o código ARM/Thumb a partir de pontos de entrada, exports e relocações reais, compila e executa num único runtime compartilhado. Não há decodificador em tempo de execução, JIT nem interpretador; código desconhecido para explicitamente. O SceLibKernel 3.74 original inicializa e atende os homebrews por exports nativos preparados.',
       ),
       both(
-        'The goal is POWER ON → original firmware → original LiveArea → game → PS button → LiveArea. Each step that needs a new piece of console state is written up as a numbered decision for the maintainer to approve; D1–D14 are approved and D15 (the AppMgr application table) is proposed.',
-        'O objetivo é POWER ON → firmware original → LiveArea original → jogo → botão PS → LiveArea. Cada passo que precisa de um novo pedaço de estado do console vira uma decisão numerada para o mantenedor aprovar; D1–D14 estão aprovadas e a D15 (tabela de aplicações do AppMgr) está proposta.',
+        'The goal is POWER ON → original firmware → original LiveArea → game → PS button → LiveArea. Each step that needs a new piece of console state is written up as a numbered decision for the maintainer to approve; D1–D21 are approved so far.',
+        'O objetivo é POWER ON → firmware original → LiveArea original → jogo → botão PS → LiveArea. Cada passo que precisa de um novo pedaço de estado do console vira uma decisão numerada para o mantenedor aprovar; até agora, D1–D21 foram aprovadas.',
       ),
     ],
     goals: [
@@ -1251,13 +1267,13 @@ export const projects: Project[] = [
       },
       {
         area: both('GXM / USSE', 'GXM / USSE'),
-        done: both('VitaSDK gxm/triangle drawn by its original USSE programs, matching an independent reference; fill/copy transfers checked pixel by pixel', 'gxm/triangle do VitaSDK desenhado pelos programas USSE originais, igual a uma referência independente; transferências de preenchimento/cópia verificadas pixel a pixel'),
-        next: both('Depth, blending, clipping, textures, other formats', 'Profundidade, blending, recorte, texturas, outros formatos'),
+        done: both('VitaSDK gxm/triangle drawn by its original USSE programs, matching an independent reference; texture addressing, filters and LOD; three original Shell/PAF fragment programs pass a synthetic 960×544 test', 'gxm/triangle do VitaSDK desenhado pelos programas USSE originais, igual a uma referência independente; endereçamento, filtros e LOD de textura; três programas de fragmento originais do Shell/PAF passam num teste sintético de 960×544'),
+        next: both('Texture reads, depth, blending, clipping, a real Shell frame', 'Leitura de texturas, profundidade, blending, recorte, um quadro real do Shell'),
       },
       {
         area: both('Original 3.74 SceShell / LiveArea', 'SceShell / LiveArea 3.74 original'),
-        done: both('Paf and SceShell start: 227,237 SceShell and 794,418 Paf instructions, with registry, clock, threads and media slots in place', 'Paf e SceShell iniciam: 227.237 instruções do SceShell e 794.418 do Paf, com registro, relógio, threads e slots de mídia funcionando'),
-        next: both('AppMgr application table (D15), then the first UI pixels', 'Tabela de aplicações do AppMgr (D15), depois os primeiros pixels da interface'),
+        done: both('SceShell registers with the AppMgr table and watchdog; GXM initializes with its notification memory; the original PVF and FreeType font code runs and system assets are read from sa0. Zero fills, copies or pixels so far', 'O SceShell se registra na tabela do AppMgr e no watchdog; o GXM inicializa com a memória de notificação; o código de fontes original (PVF e FreeType) roda e os recursos do sistema são lidos do sa0. Até agora, nenhum preenchimento, cópia ou pixel'),
+        next: both('Get past the first kernel timer callback, then the first UI pixels', 'Passar do primeiro callback de timer do kernel, depois os primeiros pixels da interface'),
       },
       {
         area: both('Commercial games', 'Jogos comerciais'),
@@ -1271,6 +1287,14 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
+      {
+        date: '2026-12-13',
+        text: both('Decisions D15–D21 approved and implemented. The original shell now registers with AppMgr, initializes GXM and runs its font code, stopping at the first unaudited kernel timer callback. Still no LiveArea pixels.', 'Decisões D15–D21 aprovadas e implementadas. O shell original agora se registra no AppMgr, inicializa o GXM e roda o código de fontes, parando no primeiro callback de timer do kernel ainda não auditado. Ainda sem pixels da LiveArea.'),
+      },
+      {
+        date: '2026-12-13',
+        text: both('More NEON and Thumb code translates offline: vector extracts, pair sums, matrix operations, reciprocal square roots and Thumb vtables. One original PAF matrix routine matched all 16 outputs on 128 inputs.', 'Mais código NEON e Thumb é traduzido offline: extrações de vetor, somas em pares, operações de matriz, raízes quadradas recíprocas e vtables Thumb. Uma rotina de matriz original do PAF bateu todas as 16 saídas em 128 entradas.'),
+      },
       {
         date: '2026-12-10',
         text: both('External media slots and console partitions declared (D13, D14); SceShell now stops at its shell-process declaration, and D15 proposes the AppMgr application table.', 'Slots de mídia externa e partições do console declarados (D13, D14); o SceShell agora para na declaração do processo de shell, e a D15 propõe a tabela de aplicações do AppMgr.'),
@@ -1327,35 +1351,35 @@ export const projects: Project[] = [
     accent: '#a3e635',
     accentSoft: '#3f5a12',
     tagline: both(
-      'Research towards running Nintendo 64 cartridges through static MIPS recompilation. It catalogs cartridges, and an offline compiler already runs limited VR4300 code. No game boots yet.',
-      'Pesquisa para rodar cartuchos de Nintendo 64 por recompilação estática de MIPS. Ele cataloga cartuchos, e um compilador offline já executa código VR4300 limitado. Nenhum jogo inicializa ainda.',
+      'Static MIPS recompilation for Nintendo 64 cartridges. Ocarina of Time boots from its own startup code to the title screen, file selection and save creation, still slower than real time.',
+      'Recompilação estática de MIPS para cartuchos de Nintendo 64. Ocarina of Time inicia pelo próprio código de boot até a tela de título, a seleção de arquivo e a criação de save, ainda mais lento que o tempo real.',
     ),
     summary: both(
-      'Started on 12 Dec 2026. A command-line tool identifies and catalogs Z64, V64 and N64 cartridge images. A separate development tool compiles VR4300 code offline with N64Recomp and runs it without a window: an original homebrew test pattern matched every framebuffer pixel, and the cartridge’s own IPL3 boot code starts running. No commercial game completes boot, and there is no release.',
-      'Começou em 12/12/2026. Uma ferramenta de linha de comando identifica e cataloga imagens de cartucho Z64, V64 e N64. Uma ferramenta de desenvolvimento separada compila código VR4300 offline com o N64Recomp e o executa sem janela: um padrão de teste homebrew original bateu pixel a pixel com o esperado, e o código de boot IPL3 do próprio cartucho começa a rodar. Nenhum jogo comercial completa o boot, e não há release.',
+      'Started on 12 Dec 2026. CPU and RSP code is compiled offline with N64Recomp and runs on one independently written runtime, with the original RDP drawing through paraLLEl-RDP on Vulkan. Ocarina of Time (revision 2) reaches its title screen, file selection and a new save in a window; scripted input walked it to Link’s house. It runs about 2–3× slower than real time, and gameplay is not verified. There is no release.',
+      'Começou em 12/12/2026. O código da CPU e do RSP é compilado offline com o N64Recomp e roda num runtime escrito do zero, com o RDP original desenhando pelo paraLLEl-RDP em Vulkan. Ocarina of Time (revisão 2) chega à tela de título, à seleção de arquivo e a um save novo numa janela; com entrada roteirizada, chegou à casa do Link. Roda cerca de 2–3× mais lento que o tempo real, e o gameplay não está verificado. Não há release.',
     ),
-    reached: both('Offline AOT runs limited VR4300 code without a window; no game completes boot', 'AOT offline executa código VR4300 limitado sem janela; nenhum jogo completa o boot'),
-    tech: both('N64Recomp offline AOT · independent BSD runtime · C++20 CLI · SHA-256 catalog', 'AOT offline com N64Recomp · runtime BSD próprio · CLI em C++20 · catálogo por SHA-256'),
-    status: { label: both('Research · AOT diagnostics · no release', 'Pesquisa · diagnósticos de AOT · sem release'), tone: 'research' },
+    reached: both('Ocarina of Time: title, file selection and save creation in a window; 2–3× slower than real time', 'Ocarina of Time: título, seleção de arquivo e criação de save numa janela; 2–3× mais lento que o tempo real'),
+    tech: both('N64Recomp offline AOT · RSP translated offline · paraLLEl-RDP on Vulkan · SDL', 'AOT offline com N64Recomp · RSP traduzido offline · paraLLEl-RDP em Vulkan · SDL'),
+    status: { label: both('Research · first game boots · no release', 'Pesquisa · primeiro jogo inicia · sem release'), tone: 'research' },
     intro: [
       both(
         'n64-native aims at one shared ahead-of-time pipeline for Nintendo 64 software you supply: analyze the VR4300 code and data offline, compile verified functions for the PC and run them against a single compatibility runtime. It follows x360-native and the cartridge lifecycle used by megadrive-native and snes-native.',
         'O n64-native quer um único processo de recompilação antecipada (AOT) para software de Nintendo 64 fornecido por você: analisar offline o código e os dados do VR4300, compilar funções verificadas para o PC e executá-las com um único runtime de compatibilidade. Ele segue o x360-native e o ciclo de vida de cartucho usado pelo megadrive-native e pelo snes-native.',
       ),
       both(
-        'The main decisions were approved on the first day: N64Recomp for offline compilation, an independently written BSD-3-Clause runtime and selective HLE. N64ModernRuntime is a behavioral reference only, and no GPL code enters the project. Boot hands off from a high-level PIF model to the cartridge’s unmodified IPL3, compiled like any other code, and the original boot microcode for the RSP is translated offline too.',
-        'As decisões principais foram aprovadas já no primeiro dia: N64Recomp para a compilação offline, um runtime BSD-3-Clause escrito do zero e HLE seletivo. O N64ModernRuntime serve só como referência de comportamento, e nenhum código GPL entra no projeto. O boot passa de um modelo de alto nível do PIF para o IPL3 original do cartucho, compilado como qualquer outro código, e o microcódigo de boot original do RSP também é traduzido offline.',
+        'The main decisions were approved on the first day: N64Recomp for offline compilation, an independently written BSD-3-Clause runtime with selective HLE, the cartridge’s own IPL3 for boot, offline translation of original RSP tasks and paraLLEl-RDP for original graphics. N64ModernRuntime is a behavioral reference only, and no GPL code enters the project.',
+        'As decisões principais foram aprovadas já no primeiro dia: N64Recomp para a compilação offline, um runtime BSD-3-Clause escrito do zero com HLE seletivo, o IPL3 do próprio cartucho para o boot, tradução offline das tarefas originais do RSP e paraLLEl-RDP para os gráficos originais. O N64ModernRuntime serve só como referência de comportamento, e nenhum código GPL entra no projeto.',
       ),
       both(
-        'In practice, an original homebrew written for the project runs through the whole compiler and its picture is checked byte by byte. Four commercial cartridges (Super Mario 64, Star Fox 64, Ocarina of Time and Turok 3) were tried from two starting points; every run stops at a named hardware detail that is not modelled yet, after anywhere from 1 to 397,125 instructions. None of them boots.',
-        'Na prática, um homebrew original escrito para o projeto passa pelo compilador inteiro e a imagem gerada é conferida byte a byte. Quatro cartuchos comerciais (Super Mario 64, Star Fox 64, Ocarina of Time e Turok 3) foram testados a partir de dois pontos de partida; toda execução para num detalhe de hardware identificado que ainda não foi modelado, depois de algo entre 1 e 397.125 instruções. Nenhum deles inicializa.',
+        'Ocarina of Time is the first game to boot. With your own console’s IPL2 bytes and the cartridge’s IPL3, the CPU reaches the game after about 26 million instructions, and the Nintendo 64 logo matches its expected image byte for byte. No game-specific source, ELF or symbol map is used: code, including overlays loaded at different addresses, is found and compiled from the cartridge itself. Other cartridges have not been re-tested since the first diagnostics, when none of them booted.',
+        'Ocarina of Time é o primeiro jogo a iniciar. Com os bytes do IPL2 do seu próprio console e o IPL3 do cartucho, a CPU chega ao jogo depois de cerca de 26 milhões de instruções, e o logo do Nintendo 64 bate byte a byte com a imagem esperada. Nenhum código-fonte, ELF ou mapa de símbolos do jogo é usado: o código, inclusive overlays carregados em endereços diferentes, é encontrado e compilado a partir do próprio cartucho. Os outros cartuchos não foram testados de novo desde os primeiros diagnósticos, quando nenhum deles iniciou.',
       ),
     ],
     goals: [
-      both('Validate MI revisions and RDRAM initialization against hardware evidence, then the SP IMEM state that IPL2 leaves behind.', 'Validar as revisões do MI e a inicialização da RDRAM com evidência de hardware, depois o estado da SP IMEM que o IPL2 deixa.'),
-      both('Connect the original IPL3 load and the jump into the game inside the same machine, so one run goes from power-on to the game’s own code.', 'Ligar o carregamento do IPL3 original e o salto para o jogo dentro da mesma máquina, para que uma execução vá do power-on até o código do próprio jogo.'),
-      both('Then picture output, timed video and audio, controllers, saves and reset.', 'Depois saída de imagem, vídeo e áudio com timing, controles, saves e reset.'),
-      both('Original and enhanced graphics sharing the same memory, timing and saves; original games later, each backed by evidence for its exact revision.', 'Gráficos originais e melhorados compartilhando a mesma memória, o mesmo timing e os mesmos saves; jogos originais mais tarde, cada um com evidência da revisão exata.'),
+      both('Real-time speed through gameplay, without changing game logic, timing, audio or effects.', 'Velocidade de tempo real durante o gameplay, sem mudar lógica, timing, áudio ou efeitos do jogo.'),
+      both('Controls and live audio checked on physical devices.', 'Controles e áudio ao vivo conferidos em dispositivos físicos.'),
+      both('Reset, other revisions and other cartridges, each validated on its own.', 'Reset, outras revisões e outros cartuchos, cada um validado separadamente.'),
+      both('An enhanced native renderer next to the original one, sharing memory, timing and saves.', 'Um renderizador nativo melhorado ao lado do original, compartilhando memória, timing e saves.'),
     ],
     pipeline: [
       {
@@ -1364,15 +1388,15 @@ export const projects: Project[] = [
       },
       {
         title: both('Prepare offline', 'Preparar offline'),
-        body: both('The analyzer walks reachable VR4300 code from the image itself, without per-game configuration, and a pinned N64Recomp compiles the verified spans. Anything it cannot resolve stops with a location and a reason.', 'O analisador percorre o código VR4300 alcançável a partir da própria imagem, sem configuração por jogo, e um N64Recomp com versão fixada compila os trechos verificados. O que não puder ser resolvido para com local e motivo.'),
+        body: both('CPU code is found from the cartridge and the modules it loads, without per-game configuration, then compiled by a pinned N64Recomp; RSP tasks are translated too. Code seen for the first time stops the run, gets prepared, and the next run starts over with it.', 'O código da CPU é encontrado a partir do cartucho e dos módulos que ele carrega, sem configuração por jogo, e compilado por um N64Recomp com versão fixada; as tarefas do RSP também são traduzidas. Código visto pela primeira vez interrompe a execução, é preparado, e a próxima execução recomeça com ele.'),
       },
       {
         title: both('One machine', 'Uma máquina'),
-        body: both('A single machine model owns the big-endian bus, RDRAM, SP memory, CPU state and register effects. The compiled code and any approved HLE see the same state.', 'Um único modelo de máquina é dono do barramento big-endian, da RDRAM, da memória do SP, do estado da CPU e dos efeitos de registradores. O código compilado e qualquer HLE aprovado veem o mesmo estado.'),
+        body: both('A single machine model owns the bus, RDRAM, CPU and RSP state, DMA, interrupts, controller, audio and cartridge saves. The compiled code and any approved HLE see the same state.', 'Um único modelo de máquina é dono do barramento, da RDRAM, do estado da CPU e do RSP, de DMA, interrupções, controle, áudio e saves do cartucho. O código compilado e qualquer HLE aprovado veem o mesmo estado.'),
       },
       {
-        title: both('Original and native graphics (not chosen yet)', 'Gráficos original e nativo (ainda sem escolha)'),
-        body: both('RT64 is being evaluated for the native path and paraLLEl-RDP for the original one, subject to technical and license checks. Both would share RSP tasks, RDP effects and video timing.', 'O RT64 está em avaliação para o caminho nativo e o paraLLEl-RDP para o original, dependendo de verificações técnicas e de licença. Os dois compartilhariam tarefas do RSP, efeitos do RDP e timing de vídeo.'),
+        title: both('Original graphics on Vulkan', 'Gráficos originais em Vulkan'),
+        body: both('paraLLEl-RDP draws the original RDP commands on Vulkan from the same RDRAM the CPU uses, and the picture goes to an SDL window. An enhanced native renderer (RT64 is a candidate) is not chosen yet.', 'O paraLLEl-RDP desenha os comandos originais do RDP em Vulkan a partir da mesma RDRAM que a CPU usa, e a imagem vai para uma janela SDL. Um renderizador nativo melhorado (o RT64 é candidato) ainda não foi escolhido.'),
       },
     ],
     matrix: [
@@ -1382,42 +1406,46 @@ export const projects: Project[] = [
         next: both('CRC verification, CIC identification, save type detection', 'Verificação de CRC, identificação do CIC, detecção do tipo de save'),
       },
       {
-        area: both('Offline compiler', 'Compilador offline'),
-        done: both('The original homebrew reached its breakpoint after 922,575 instructions; CPU results, three video registers and all 76,800 pixels matched an independent calculation', 'O homebrew original chegou ao breakpoint depois de 922.575 instruções; resultados da CPU, três registradores de vídeo e todos os 76.800 pixels bateram com um cálculo independente'),
-        next: both('Overlays, self-modifying code and new microcodes still fail explicitly', 'Overlays, código que se modifica e microcódigos novos ainda falham de forma explícita'),
-      },
-      {
         area: both('Boot', 'Boot'),
-        done: both('From a partial cold PIF handoff, the cartridge’s own IPL3 runs about 32,000 instructions before stopping at the MI revision register (three of four cartridges)', 'A partir de uma passagem fria parcial do PIF, o IPL3 do próprio cartucho roda cerca de 32 mil instruções antes de parar no registrador de revisão do MI (três de quatro cartuchos)'),
-        next: both('Hardware-validated MI and RDRAM state, then IPL3 and the game entry in one run', 'Estado de MI e RDRAM validado com hardware, depois IPL3 e a entrada do jogo numa mesma execução'),
+        done: both('Ocarina of Time (CZLE revision 2): the original IPL3 reaches the game after about 26 million instructions; the Nintendo 64 logo matches its expected image', 'Ocarina of Time (CZLE revisão 2): o IPL3 original chega ao jogo depois de cerca de 26 milhões de instruções; o logo do Nintendo 64 bate com a imagem esperada'),
+        next: both('Reset; other revisions and cartridges', 'Reset; outras revisões e cartuchos'),
       },
       {
-        area: both('Graphics, audio, input, saves', 'Gráficos, áudio, controles, saves'),
-        done: both('Not started; the CPU writes the test picture to RAM and that memory is compared, nothing is displayed', 'Não começou; a CPU grava a imagem de teste na RAM e essa memória é comparada, nada é exibido'),
-        next: both('Renderer choice, timed VI and AI, controllers and saves', 'Escolha do renderizador, VI e AI com timing, controles e saves'),
+        area: both('Offline compiler', 'Compilador offline'),
+        done: both('CPU and RSP code prepared from the cartridge alone, including overlays relocated to different addresses (25 CPU mappings on the longest route); replays match earlier runs instruction for instruction', 'Código da CPU e do RSP preparado só a partir do cartucho, inclusive overlays realocados em endereços diferentes (25 mapeamentos de CPU na rota mais longa); as repetições batem instrução por instrução com execuções anteriores'),
+        next: both('Speed: the 800-million-instruction startup test went from 32 to 20 seconds, still about 2.3× slower than the console', 'Velocidade: o teste de inicialização de 800 milhões de instruções caiu de 32 para 20 segundos, ainda cerca de 2,3× mais lento que o console'),
+      },
+      {
+        area: both('Picture, sound, input, saves', 'Imagem, som, controle, saves'),
+        done: both('Title screen, file selection and save creation in an SDL window; 32 KiB SRAM written on exit; scripted input reached Link’s house over 19,800 video frames, taking 1,057 s for 332 s of console time', 'Tela de título, seleção de arquivo e criação de save numa janela SDL; 32 KiB de SRAM gravados ao sair; entrada roteirizada chegou à casa do Link em 19.800 quadros de vídeo, levando 1.057 s para 332 s de tempo do console'),
+        next: both('Real-time gameplay, live audio and physical controllers', 'Gameplay em tempo real, áudio ao vivo e controles físicos'),
       },
       {
         area: both('Platforms', 'Plataformas'),
-        done: both('Windows x64: Release CLI tested locally and from a clean archive, plus the AOT diagnostics', 'Windows x64: CLI em Release testada localmente e a partir de um pacote limpo, mais os diagnósticos de AOT'),
+        done: both('Windows x64 with an RTX 4070: CLI, AOT, Vulkan RDP and SDL sessions', 'Windows x64 com uma RTX 4070: CLI, AOT, RDP em Vulkan e sessões SDL'),
         next: both('Windows ARM64, Linux and macOS are CI targets; Steam Deck via Linux x64', 'Windows ARM64, Linux e macOS são alvos de CI; Steam Deck via Linux x64'),
       },
     ],
     highlights: [
       {
-        date: '2026-12-12',
-        text: both('Offline AOT runs a homebrew test pattern pixel-exact and starts the original IPL3; four commercial cartridges stop at named, unmodelled hardware details.', 'O AOT offline roda um padrão de teste homebrew com todos os pixels corretos e inicia o IPL3 original; quatro cartuchos comerciais param em detalhes de hardware identificados e ainda não modelados.'),
+        date: '2026-12-13',
+        text: both('With scripted controller input, Ocarina of Time left the castle and reached Link’s house. Replays matched the earlier run through 19,800 video frames, including picture, audio and save hashes. It took 1,057 seconds for 332 seconds of console time, so it is not real time yet.', 'Com entrada de controle roteirizada, Ocarina of Time saiu do castelo e chegou à casa do Link. As repetições bateram com a execução anterior em 19.800 quadros de vídeo, inclusive os hashes de imagem, áudio e save. Levou 1.057 segundos para 332 segundos de tempo do console, então ainda não é tempo real.'),
       },
       {
         date: '2026-12-12',
-        text: both('Architecture approved: N64Recomp offline, an independent BSD runtime with selective HLE, PIF handoff to the original IPL3, offline translation of the RSP boot microcode.', 'Arquitetura aprovada: N64Recomp offline, runtime BSD próprio com HLE seletivo, passagem do PIF para o IPL3 original e tradução offline do microcódigo de boot do RSP.'),
+        text: both('In an SDL window, Ocarina of Time shows its original title, accepts Start, opens file selection and creates a save through its own name-entry screen; the 32 KiB SRAM is written on exit.', 'Numa janela SDL, Ocarina of Time mostra o título original, aceita Start, abre a seleção de arquivo e cria um save pela própria tela de nome; os 32 KiB de SRAM são gravados ao sair.'),
       },
       {
         date: '2026-12-12',
-        text: both('Repository published. The CLI inspects and catalogs Z64, V64 and N64 images by normalized SHA-256.', 'Repositório publicado. A CLI inspeciona e cataloga imagens Z64, V64 e N64 pelo SHA-256 normalizado.'),
+        text: both('Ocarina of Time boots from its own IPL3; the Nintendo 64 logo appears and a headless run reaches the Hyrule Field title demo. Original RDP commands are drawn by paraLLEl-RDP on Vulkan.', 'Ocarina of Time inicia pelo próprio IPL3; o logo do Nintendo 64 aparece e uma execução sem janela chega à demonstração de título em Hyrule Field. Os comandos originais do RDP são desenhados pelo paraLLEl-RDP em Vulkan.'),
+      },
+      {
+        date: '2026-12-12',
+        text: both('Repository published with a cartridge catalog CLI; the architecture was approved the same day: N64Recomp offline, an independent BSD runtime, the original IPL3 for boot.', 'Repositório publicado com uma CLI de catálogo de cartuchos; a arquitetura foi aprovada no mesmo dia: N64Recomp offline, runtime BSD próprio e o IPL3 original para o boot.'),
       },
     ],
     platforms: [
-      { name: 'Windows x64', state: 'evidence', note: both('CLI and windowless AOT diagnostics; built from source', 'CLI e diagnósticos de AOT sem janela; compilado a partir do código') },
+      { name: 'Windows x64', state: 'evidence', note: both('Ocarina of Time title and save creation; built from source', 'Título e criação de save do Ocarina of Time; compilado a partir do código') },
       { name: 'Windows ARM64', state: 'ci' },
       { name: 'Linux x64 / ARM64', state: 'ci' },
       { name: 'macOS Intel / Apple Silicon', state: 'ci' },
