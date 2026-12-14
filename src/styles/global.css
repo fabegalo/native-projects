@@ -428,7 +428,9 @@ a.pill:hover { filter: brightness(1.15); }
 .stable thead th { font-size: 0.78rem; font-weight: 600; color: var(--muted); background: rgba(255, 255, 255, 0.02); }
 .stable tbody tr { transition: background 0.15s; }
 .stable tbody tr:hover { background: rgba(255, 255, 255, 0.025); }
-.stable tbody th { display: flex; align-items: center; gap: 12px; white-space: nowrap; font-weight: 600; }
+/* The cell stays a table cell so it follows the row height; the flex layout lives inside it. */
+.stable tbody th { white-space: nowrap; font-weight: 600; }
+.stable__proj { display: flex; align-items: center; gap: 12px; }
 .swatch { width: 10px; height: 30px; border-radius: 3px; background: var(--accent); flex-shrink: 0; }
 .stable tbody th a { font-family: var(--font-display); font-stretch: 108%; font-weight: 700; text-decoration: none; }
 .stable tbody th a:hover { color: var(--accent); }

@@ -144,10 +144,12 @@ function StatusTable() {
             return (
               <tr key={p.slug} style={accentStyle(p)}>
                 <th scope="row">
-                  <span className="swatch" aria-hidden="true" />
-                  <span>
-                    <Link to={to(`/projects/${p.slug}/`)}>{p.name}</Link>
-                    <span className="stable__console">{p.console}</span>
+                  <span className="stable__proj">
+                    <span className="swatch" aria-hidden="true" />
+                    <span>
+                      <Link to={to(`/projects/${p.slug}/`)}>{p.name}</Link>
+                      <span className="stable__console">{p.console}</span>
+                    </span>
                   </span>
                 </th>
                 <td>{l(p.reached)}</td>
