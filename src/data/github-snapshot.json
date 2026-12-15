@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T01:36:55.619Z",
+  "generatedAt": "2026-12-15T06:37:45.678Z",
   "repos": {
     "x360-native": {
       "name": "x360-native",
@@ -24,8 +24,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-13T02:02:40Z",
-      "lastCommitAt": "2026-12-13T02:01:32Z",
+      "pushedAt": "2026-12-15T02:19:02Z",
+      "lastCommitAt": "2026-12-15T02:18:59Z",
       "releases": [
         {
           "tag": "v1.52.6",
@@ -170,8 +170,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-13T20:26:10Z",
-      "lastCommitAt": "2026-12-13T20:05:30Z",
+      "pushedAt": "2026-12-14T22:05:07Z",
+      "lastCommitAt": "2026-12-14T17:12:52Z",
       "releases": [
         {
           "tag": "v0.1.0-alpha.2",
@@ -237,8 +237,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-14T00:30:33Z",
-      "lastCommitAt": "2026-12-14T00:27:37Z",
+      "pushedAt": "2026-12-14T03:17:12Z",
+      "lastCommitAt": "2026-12-14T03:17:10Z",
       "releases": [],
       "stale": false
     },
@@ -267,8 +267,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-13T21:03:10Z",
-      "lastCommitAt": "2026-12-13T19:50:01Z",
+      "pushedAt": "2026-12-14T05:00:01Z",
+      "lastCommitAt": "2026-12-14T04:53:54Z",
       "releases": [
         {
           "tag": "v0.1.0-preview.1",
@@ -310,8 +310,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-12T18:18:18Z",
-      "lastCommitAt": "2026-12-12T18:18:16Z",
+      "pushedAt": "2026-12-14T03:17:21Z",
+      "lastCommitAt": "2026-12-14T03:17:19Z",
       "releases": [
         {
           "tag": "v0.1.0-alpha.2",
@@ -348,9 +348,48 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-12T18:18:34Z",
-      "lastCommitAt": "2026-12-12T18:18:32Z",
+      "pushedAt": "2026-12-14T08:52:42Z",
+      "lastCommitAt": "2026-12-14T08:25:46Z",
       "releases": [
+        {
+          "tag": "v0.3.3-beta.1",
+          "name": "snes-native v0.3.3-beta.1 — Beta Release",
+          "url": "https://github.com/fabegalo/snes-native/releases/tag/v0.3.3-beta.1",
+          "publishedAt": "2026-12-14T08:52:00Z",
+          "prerelease": true,
+          "assets": [
+            {
+              "name": "snes-native-0.3.3-beta.1-linux-arm64.tar.gz",
+              "size": 43846743,
+              "url": "https://github.com/fabegalo/snes-native/releases/download/v0.3.3-beta.1/snes-native-0.3.3-beta.1-linux-arm64.tar.gz"
+            },
+            {
+              "name": "snes-native-0.3.3-beta.1-linux-x64.tar.gz",
+              "size": 44821538,
+              "url": "https://github.com/fabegalo/snes-native/releases/download/v0.3.3-beta.1/snes-native-0.3.3-beta.1-linux-x64.tar.gz"
+            },
+            {
+              "name": "snes-native-0.3.3-beta.1-macos-arm64.zip",
+              "size": 56974408,
+              "url": "https://github.com/fabegalo/snes-native/releases/download/v0.3.3-beta.1/snes-native-0.3.3-beta.1-macos-arm64.zip"
+            },
+            {
+              "name": "snes-native-0.3.3-beta.1-macos-x64.zip",
+              "size": 57119203,
+              "url": "https://github.com/fabegalo/snes-native/releases/download/v0.3.3-beta.1/snes-native-0.3.3-beta.1-macos-x64.zip"
+            },
+            {
+              "name": "snes-native-0.3.3-beta.1-windows-arm64.zip",
+              "size": 44274976,
+              "url": "https://github.com/fabegalo/snes-native/releases/download/v0.3.3-beta.1/snes-native-0.3.3-beta.1-windows-arm64.zip"
+            },
+            {
+              "name": "snes-native-0.3.3-beta.1-windows-x64.zip",
+              "size": 49372774,
+              "url": "https://github.com/fabegalo/snes-native/releases/download/v0.3.3-beta.1/snes-native-0.3.3-beta.1-windows-x64.zip"
+            }
+          ]
+        },
         {
           "tag": "v0.1.0-alpha.2",
           "name": "snes-native v0.1.0-alpha.2 — Alpha Release",
@@ -406,8 +445,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-14T01:01:36Z",
-      "lastCommitAt": "2026-12-14T00:46:30Z",
+      "pushedAt": "2026-12-14T09:08:18Z",
+      "lastCommitAt": "2026-12-14T07:37:04Z",
       "releases": [],
       "stale": false
     },
@@ -424,8 +463,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-14T00:31:59Z",
-      "lastCommitAt": "2026-12-14T00:30:51Z",
+      "pushedAt": "2026-12-14T05:01:38Z",
+      "lastCommitAt": "2026-12-14T05:01:10Z",
       "releases": [],
       "stale": false
     },
@@ -442,8 +481,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-13T21:02:47Z",
-      "lastCommitAt": "2026-12-13T20:05:05Z",
+      "pushedAt": "2026-12-14T05:00:11Z",
+      "lastCommitAt": "2026-12-14T04:09:44Z",
       "releases": [],
       "stale": false
     }

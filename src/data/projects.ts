@@ -88,8 +88,8 @@ export const projects: Project[] = [
     status: { label: both('Experimental · public releases', 'Experimental · releases públicas'), tone: 'release' },
     intro: [
       both(
-        'x360-native is an open research platform for running Xbox 360 software through static PowerPC recompilation. No JIT or instruction interpreter runs in the main path; a compatibility runtime built on ReXGlue v0.13.1 still recreates console services and translates Xenos graphics work to the host GPU.',
-        'O x360-native é uma plataforma aberta de pesquisa para executar software de Xbox 360 por meio de recompilação estática de PowerPC. Nenhum JIT ou interpretador de instruções roda no caminho principal; um runtime de compatibilidade baseado no ReXGlue v0.13.1 ainda recria os serviços do console e traduz o trabalho gráfico do Xenos para a GPU do host.',
+        'x360-native is an open research platform for running Xbox 360 software through static PowerPC recompilation. No JIT or instruction interpreter runs in the main path; a compatibility runtime built on ReXGlue (v0.15.0 on main; release 1.52.6 ships v0.13.1) still recreates console services and translates Xenos graphics work to the host GPU.',
+        'O x360-native é uma plataforma aberta de pesquisa para executar software de Xbox 360 por meio de recompilação estática de PowerPC. Nenhum JIT ou interpretador de instruções roda no caminho principal; um runtime de compatibilidade baseado no ReXGlue (v0.15.0 na main; a release 1.52.6 usa a v0.13.1) ainda recria os serviços do console e traduz o trabalho gráfico do Xenos para a GPU do host.',
       ),
       both(
         'The original Xbox 360 dashboard is a target in its own right. Boot, navigation, My Games, launching a prepared game and returning to the dashboard are tracked as compatibility flows. The desktop app imports and prepares your local content; it does not replace the dashboard.',
@@ -174,6 +174,10 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
+      {
+        date: '2026-12-14',
+        text: both('Main moved to stable ReXGlue v0.15.0, keeping the 303 earlier patches plus one new integration; all 304 patches and 539 files were re-verified by hash. On an RTX 4070 the intro and Dashboard 17559 opened on both Xenos and Native D3D12, and Forza Horizon 2 started from My Games to its Start screen, with Xbox Home returning to the dashboard. Gameplay, audio and performance are not yet accepted on this revision.', 'A main passou para o ReXGlue v0.15.0 estável, mantendo os 303 patches anteriores e uma integração nova; os 304 patches e 539 arquivos foram verificados de novo por hash. Numa RTX 4070, a intro e a Dashboard 17559 abriram tanto no Xenos quanto no Native D3D12, e o Forza Horizon 2 iniciou pelo Meus Jogos até a tela de Start, com o Início do Xbox voltando à dashboard. Gameplay, áudio e desempenho ainda não foram aceitos nesta revisão.'),
+      },
       {
         date: '2026-12-10',
         text: both('Forza Horizon 2 on the experimental Native D3D12 backend, played by hand: 27.9 FPS average (1% low 5.8), up from 21.1 after a resolve submission fix. The default Xenos backend measured 29.9 FPS. The remaining stutter comes from first-time pipeline creation.', 'Forza Horizon 2 no backend experimental Native D3D12, jogado à mão: 27,9 FPS de média (1% low 5,8), contra 21,1 antes de uma correção no envio de resolves. O backend Xenos padrão mediu 29,9 FPS. As travadas que sobram vêm da primeira criação de pipelines.'),
@@ -304,11 +308,11 @@ export const projects: Project[] = [
       'Recompilação antecipada de código de PlayStation 2 sobre um runtime nativo compartilhado. God of War, Shadow of the Colossus e Super Bust-A-Move rodam a partir dos discos do próprio usuário.',
     ),
     summary: both(
-      'Translates Emotion Engine code to C++20 ahead of time with a pinned, patched PS2Recomp and links it with a shared runtime: kernel/IOP HLE, paraLLEl-GS on Vulkan, VU1 on the PCSX2 microVU, SPU2 and IPU. Three commercial games run with picture, sound and controller input; compatibility is still narrow.',
-      'Traduz antecipadamente o código do Emotion Engine para C++20 com um PS2Recomp fixado e com patches, e o liga a um runtime compartilhado: HLE de kernel/IOP, paraLLEl-GS no Vulkan, VU1 no microVU do PCSX2, SPU2 e IPU. Três jogos comerciais rodam com imagem, som e controle; a compatibilidade ainda é restrita.',
+      'Translates Emotion Engine code to C++20 ahead of time with a pinned, patched PS2Recomp and links it with a shared runtime: kernel/IOP HLE, paraLLEl-GS on Vulkan, its own VU0/VU1 core with an offline VU recompiler, SPU2 and IPU. Three commercial games run with picture, sound and controller input; compatibility is still narrow.',
+      'Traduz antecipadamente o código do Emotion Engine para C++20 com um PS2Recomp fixado e com patches, e o liga a um runtime compartilhado: HLE de kernel/IOP, paraLLEl-GS no Vulkan, núcleo VU0/VU1 próprio com recompilador VU offline, SPU2 e IPU. Três jogos comerciais rodam com imagem, som e controle; a compatibilidade ainda é restrita.',
     ),
     reached: both('God of War, Shadow of the Colossus and Super Bust-A-Move in gameplay', 'God of War, Shadow of the Colossus e Super Bust-A-Move em gameplay'),
-    tech: both('EE AOT · PS2Recomp · paraLLEl-GS (Vulkan) · microVU', 'AOT do EE · PS2Recomp · paraLLEl-GS (Vulkan) · microVU'),
+    tech: both('EE AOT · PS2Recomp · paraLLEl-GS (Vulkan) · own VU recompiler', 'AOT do EE · PS2Recomp · paraLLEl-GS (Vulkan) · recompilador VU próprio'),
     status: { label: both('Experimental · alpha release', 'Experimental · release alpha'), tone: 'release' },
     intro: [
       both(
@@ -353,8 +357,8 @@ export const projects: Project[] = [
       },
       {
         area: both('VU0 / VU1', 'VU0 / VU1'),
-        done: both('VU0 macro mode translated with the EE; VU1 on the PCSX2 microVU (x86-64), on its own thread by default', 'Modo macro da VU0 traduzido junto com o EE; VU1 no microVU do PCSX2 (x86-64), em thread própria por padrão'),
-        next: both('Native VU1 path for ARM64', 'Caminho nativo de VU1 para ARM64'),
+        done: both('Own VU0/VU1 core and ps2xVu, an offline recompiler that turns the microprograms a game runs into C++ with SSE (x64) and NEON (ARM64) kernels; the PCSX2 microVU JIT was removed on 13 Dec', 'Núcleo VU0/VU1 próprio e o ps2xVu, um recompilador offline que transforma em C++ as microprogramas que o jogo roda, com kernels SSE (x64) e NEON (ARM64); o JIT microVU do PCSX2 saiu em 13/12'),
+        next: both('Re-verify the three games on the new VU path; release 0.1.0-alpha.2 still ships microVU', 'Verificar de novo os três jogos no caminho VU novo; a release 0.1.0-alpha.2 ainda usa o microVU'),
       },
       {
         area: both('Graphics', 'Gráficos'),
@@ -378,6 +382,10 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
+      {
+        date: '2026-12-14',
+        text: both('The PCSX2 microVU JIT is gone. VU0 and VU1 now run on the project’s own core, and ps2xVu compiles the microprograms a game uses offline into C++; 25,000 random programs are checked against a cycle-stepped reference. In Black’s first mission, loaded from savestates, a day of tuning took the game from about 10 to 29 fps, close to its 30 fps cap.', 'O JIT microVU do PCSX2 saiu. A VU0 e a VU1 agora rodam num núcleo próprio do projeto, e o ps2xVu compila offline para C++ as microprogramas que o jogo usa; 25.000 programas aleatórios são conferidos contra uma referência ciclo a ciclo. Na primeira missão do Black, carregada de savestates, um dia de otimização levou o jogo de cerca de 10 para 29 fps, perto do limite de 30 fps dele.'),
+      },
       {
         date: '2026-12-09',
         text: both('SPR interleave DMA, MFIFO drains on the VIF1/VU1 thread and EE VBlank at the NTSC field rate. Killzone runs below original speed and stays outside the verified set.', 'DMA intercalado da SPR, drenagem do MFIFO na thread VIF1/VU1 e VBlank do EE na taxa de campo NTSC. Killzone roda abaixo da velocidade original e continua fora do conjunto verificado.'),
@@ -454,12 +462,12 @@ export const projects: Project[] = [
     ],
     contributing: 'blob/main/CONTRIBUTING.md',
     license: both(
-      'Original ps2-native code is BSD-3-Clause. The directly compiled PS2Recomp HLE kernel, and the PCSX2 SPU2 and microVU components compiled into the games, are GPL-3.0, so combined binaries must comply with GPL-3.0, including corresponding source.',
-      'O código original do ps2-native é BSD-3-Clause. O kernel HLE do PS2Recomp, compilado diretamente, e os componentes SPU2 e microVU do PCSX2 compilados nos jogos são GPL-3.0; por isso binários combinados precisam cumprir a GPL-3.0, incluindo o código-fonte correspondente.',
+      'Original ps2-native code is BSD-3-Clause. The directly compiled PS2Recomp HLE kernel, and the PCSX2 SPU2 component compiled into the games (plus microVU in 0.1.0-alpha.2), are GPL-3.0, so combined binaries must comply with GPL-3.0, including corresponding source.',
+      'O código original do ps2-native é BSD-3-Clause. O kernel HLE do PS2Recomp, compilado diretamente, e o componente SPU2 do PCSX2 compilado nos jogos (mais o microVU, na 0.1.0-alpha.2) são GPL-3.0; por isso binários combinados precisam cumprir a GPL-3.0, incluindo o código-fonte correspondente.',
     ),
     credits: both(
-      'Built on PS2Recomp by ran-j, paraLLEl-GS by Arntzen Software, and the SPU2 and microVU components of PCSX2. Missing covers come from xlenore/ps2-covers and are never bundled.',
-      'Construído sobre o PS2Recomp, de ran-j, o paraLLEl-GS, da Arntzen Software, e os componentes SPU2 e microVU do PCSX2. Capas ausentes vêm do xlenore/ps2-covers e nunca são incluídas no projeto.',
+      'Built on PS2Recomp by ran-j, paraLLEl-GS by Arntzen Software, and the SPU2 component of PCSX2 (microVU was used until 13 Dec 2026). Missing covers come from xlenore/ps2-covers and are never bundled.',
+      'Construído sobre o PS2Recomp, de ran-j, o paraLLEl-GS, da Arntzen Software, e o componente SPU2 do PCSX2 (o microVU foi usado até 13/12/2026). Capas ausentes vêm do xlenore/ps2-covers e nunca são incluídas no projeto.',
     ),
   },
 
@@ -935,12 +943,12 @@ export const projects: Project[] = [
       'Recompilação offline de 65C816 e SPC700 com um único runtime de hardware integrado para o Super Nintendo / Super Famicom.',
     ),
     summary: both(
-      'Prepares address-bound 65C816 and SPC700 operations ahead of time and runs them with one pinned ares hardware state. Super Mario World and Donkey Kong Country were played on Windows x64, and the maintainer reported good picture, sound and controls. The 0.1.0-alpha.2 packages cover six platforms; only Windows x64 is validated.',
-      'Prepara antecipadamente operações de 65C816 e SPC700 ligadas a endereços e as executa com um único estado de hardware do ares em versão fixada. Super Mario World e Donkey Kong Country foram jogados no Windows x64, e o mantenedor relatou boa imagem, som e controles. Os pacotes 0.1.0-alpha.2 cobrem seis plataformas; só o Windows x64 está validado.',
+      'Prepares address-bound 65C816 and SPC700 operations ahead of time and runs them with one pinned ares hardware state. On Windows x64, Super Mario World, both Donkey Kong Country games, Yoshi’s Island (Super FX) and A Link to the Past reached gameplay, and the maintainer reported good picture, sound and controls in the first two. The first beta, 0.3.3-beta.1, has packages for six platforms; only Windows x64 is validated.',
+      'Prepara antecipadamente operações de 65C816 e SPC700 ligadas a endereços e as executa com um único estado de hardware do ares em versão fixada. No Windows x64, Super Mario World, os dois Donkey Kong Country, Yoshi’s Island (Super FX) e A Link to the Past chegaram ao gameplay, e o mantenedor relatou boa imagem, som e controles nos dois primeiros. A primeira beta, 0.3.3-beta.1, tem pacotes para seis plataformas; só o Windows x64 está validado.',
     ),
-    reached: both('Super Mario World and Donkey Kong Country played; DKC2 first level', 'Super Mario World e Donkey Kong Country jogados; primeira fase de DKC2'),
+    reached: both('Super Mario World, Donkey Kong Country, Yoshi’s Island and A Link to the Past in gameplay', 'Super Mario World, Donkey Kong Country, Yoshi’s Island e A Link to the Past em gameplay'),
     tech: both('65C816/SPC700 AOT · ares hardware · SDL 3 / Qt launcher', 'AOT 65C816/SPC700 · hardware do ares · launcher SDL 3 / Qt'),
-    status: { label: both('Experimental · alpha release', 'Experimental · release alpha'), tone: 'release' },
+    status: { label: both('Experimental · beta release', 'Experimental · release beta'), tone: 'release' },
     intro: [
       both(
         'snes-native identifies a cartridge, prepares its 65C816 and SPC700 code offline, compiles a native machine and boots the cartridge’s RESET vector. Buses, clocks, DMA/HDMA, NMI/IRQ, PPU1/PPU2, memories and the S-DSP come from one pinned ares revision. No console menu is invented: BS-X’s town, for example, runs from the original cartridge.',
@@ -953,7 +961,7 @@ export const projects: Project[] = [
     ],
     goals: [
       both('Full campaigns and in-game save/reload certified for commercial games.', 'Campanhas completas e save/reload dentro do jogo certificados em jogos comerciais.'),
-      both('A validated commercial game on each coprocessor profile: DSP-1 family, Super FX and SA-1.', 'Um jogo comercial validado em cada perfil de coprocessador: família DSP-1, Super FX e SA-1.'),
+      both('A validated commercial game on the DSP-1 family and SA-1 profiles, as Yoshi’s Island now is for Super FX; PAL cartridges validated too.', 'Um jogo comercial validado nos perfis da família DSP-1 e SA-1, como o Yoshi’s Island já é para o Super FX; cartuchos PAL validados também.'),
       both('Linux, macOS and Windows ARM64 sessions checked on real displays, audio devices and controllers.', 'Sessões no Linux, macOS e Windows ARM64 verificadas em telas, dispositivos de áudio e controles reais.'),
       both('Super Game Boy, BS-X broadcasts and Sufami Turbo slot B with original firmware evidence.', 'Super Game Boy, transmissões do BS-X e slot B do Sufami Turbo com evidência de firmware original.'),
       both('A Native/Enhanced graphics path that keeps the same state, effects and timing.', 'Um caminho gráfico Native/Enhanced que mantenha o mesmo estado, efeitos e temporização.'),
@@ -979,8 +987,13 @@ export const projects: Project[] = [
     matrix: [
       {
         area: both('Super Mario World (USA)', 'Super Mario World (USA)'),
-        done: both('Cold preparation; title, file creation and Yoshi’s House; battery save written and reloaded; good picture, audible sound and controls reported by the maintainer', 'Preparação a frio; título, criação de arquivo e Yoshi’s House; save de bateria gravado e recarregado; boa imagem, som audível e controles relatados pelo mantenedor'),
-        next: both('Full campaign; in-game save UI certification', 'Campanha completa; certificação da interface de save do jogo'),
+        done: both('Cold preparation; title, file creation and Yoshi’s House; the battery save is written and reloads byte for byte; good picture, audible sound and controls reported by the maintainer', 'Preparação a frio; título, criação de arquivo e Yoshi’s House; o save de bateria é gravado e recarrega byte a byte; boa imagem, som audível e controles relatados pelo mantenedor'),
+        next: both('The game showing that save again in a new session; full campaign', 'O jogo mostrar esse save de novo numa nova sessão; campanha completa'),
+      },
+      {
+        area: both('Yoshi’s Island and A Link to the Past', 'Yoshi’s Island e A Link to the Past'),
+        done: both('Yoshi’s Island (Rev 1, Super FX 2): level 1-1 under player input, 270 million native GSU operations in 10,800 frames, 62–71 fps on an idle desktop. Zelda: name registration and Link’s house; the new file appears in Player Select in a new session', 'Yoshi’s Island (Rev 1, Super FX 2): fase 1-1 sob controle do jogador, 270 milhões de operações nativas do GSU em 10.800 quadros, 62–71 fps num desktop ocioso. Zelda: registro de nome e casa do Link; o arquivo novo aparece no Player Select numa nova sessão'),
+        next: both('More speed margin for Yoshi’s Island (about 45 fps with a busy CPU); longer play', 'Mais folga de velocidade para o Yoshi’s Island (cerca de 45 fps com a CPU ocupada); sessões mais longas'),
       },
       {
         area: both('Donkey Kong Country 1 and 2', 'Donkey Kong Country 1 e 2'),
@@ -994,8 +1007,8 @@ export const projects: Project[] = [
       },
       {
         area: both('Coprocessors', 'Coprocessadores'),
-        done: both('uPD7725 (DSP-1 family), Super FX and SA-1 bound to offline operations; run only with the project’s own test programs', 'uPD7725 (família DSP-1), Super FX e SA-1 ligados a operações offline; rodaram só com programas de teste do próprio projeto'),
-        next: both('A validated commercial game on each; CX4, S-DD1, SPC7110 and others', 'Um jogo comercial validado em cada um; CX4, S-DD1, SPC7110 e outros'),
+        done: both('Super FX runs a commercial game (Yoshi’s Island); uPD7725 (DSP-1 family) and SA-1 are bound to offline operations but checked only with the project’s own test programs', 'O Super FX roda um jogo comercial (Yoshi’s Island); uPD7725 (família DSP-1) e SA-1 estão ligados a operações offline, mas só foram verificados com programas de teste do próprio projeto'),
+        next: both('A validated commercial game for DSP-1 and SA-1; CX4, S-DD1, SPC7110 and others', 'Um jogo comercial validado para DSP-1 e SA-1; CX4, S-DD1, SPC7110 e outros'),
       },
       {
         area: both('Platforms', 'Plataformas'),
@@ -1004,6 +1017,10 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
+      {
+        date: '2026-12-14',
+        text: both('First beta, 0.3.3-beta.1, for Windows, Linux and macOS on x64 and ARM64. Yoshi’s Island is the first commercial Super FX game to run, The Legend of Zelda: A Link to the Past reaches play and keeps its file, and battery saves are now written every two seconds, so a crash no longer loses progress. Two packaging bugs found on a real PC were fixed before the release.', 'Primeira beta, 0.3.3-beta.1, para Windows, Linux e macOS em x64 e ARM64. Yoshi’s Island é o primeiro jogo comercial de Super FX a rodar, The Legend of Zelda: A Link to the Past chega ao jogo e mantém o arquivo, e os saves de bateria agora são gravados a cada dois segundos, então um travamento não perde mais o progresso. Dois defeitos de empacotamento achados num PC real foram corrigidos antes da release.'),
+      },
       {
         date: '2026-12-11',
         text: both('0.1.0-alpha.2 published for Windows, Linux and macOS (x64 and ARM64). Linux and macOS get interactive sessions through SDL 3, so far tested only on CI dummy drivers.', '0.1.0-alpha.2 publicada para Windows, Linux e macOS (x64 e ARM64). Linux e macOS ganham sessões interativas via SDL 3, até agora testadas só com os drivers dummy da CI.'),
@@ -1075,10 +1092,10 @@ export const projects: Project[] = [
       'Recompilação offline de Allegrex/VFPU sobre um único runtime integrado de PSP. LEGO Batman é o primeiro jogo jogado a partir do executável original.',
     ),
     summary: both(
-      'Translates original PSP modules ahead of time with a pinned MIT PSPRecomp core and runs them on one runtime with its own GE, audio, kernel and Memory Stick. LEGO Batman reaches Gotham gameplay with audio, controls and the grappling hook. A Windows preview package is prepared but not published yet.',
-      'Traduz antecipadamente os módulos originais do PSP com um núcleo PSPRecomp (MIT) em versão fixada e os executa num único runtime com GE, áudio, kernel e Memory Stick próprios. LEGO Batman chega ao gameplay em Gotham com áudio, controles e o gancho. Um pacote de preview para Windows está pronto, mas ainda não foi publicado.',
+      'Translates original PSP modules ahead of time with a pinned MIT PSPRecomp core and runs them on one runtime with its own GE, audio, kernel and Memory Stick. LEGO Batman reaches Gotham gameplay with audio, controls and the grappling hook, and God of War: Chains of Olympus reaches combat in its first level at a few frames per second. A Windows preview package is prepared but not published yet.',
+      'Traduz antecipadamente os módulos originais do PSP com um núcleo PSPRecomp (MIT) em versão fixada e os executa num único runtime com GE, áudio, kernel e Memory Stick próprios. LEGO Batman chega ao gameplay em Gotham com áudio, controles e o gancho, e God of War: Chains of Olympus chega ao combate na primeira fase, a poucos quadros por segundo. Um pacote de preview para Windows está pronto, mas ainda não foi publicado.',
     ),
-    reached: both('LEGO Batman: Gotham gameplay at 15–19 fps (23–27 with direct GE reads)', 'LEGO Batman: gameplay em Gotham a 15–19 fps (23–27 com leituras diretas do GE)'),
+    reached: both('LEGO Batman in Gotham at 15–19 fps; Chains of Olympus reaches its first level’s combat', 'LEGO Batman em Gotham a 15–19 fps; Chains of Olympus chega ao combate da primeira fase'),
     tech: both('Allegrex/VFPU AOT · PSPRecomp core · software GE · Qt launcher', 'AOT Allegrex/VFPU · núcleo PSPRecomp · GE em software · launcher Qt'),
     status: { label: both('Experimental · first game playable · no release yet', 'Experimental · primeiro jogo jogável · ainda sem release'), tone: 'research' },
     intro: [
@@ -1087,13 +1104,13 @@ export const projects: Project[] = [
         'O psp-native prepara offline os módulos originais do PSP em código nativo compilado, sem JIT e sem fallback silencioso para interpretador; uma variante de executável desconhecida interrompe a sessão. O runtime implementa kernel, threads, display lists do GE, áudio, controles e um Memory Stick virtual para o perfil PSP-1000.',
       ),
       both(
-        'LEGO Batman (ULUS10380), booted directly, goes through its intro, movies and menus into Gotham, and the maintainer confirmed gameplay, controls and the grappling hook. The original firmware and XMB do not boot yet; the launcher manages content and never imitates the XMB.',
-        'LEGO Batman (ULUS10380), iniciado diretamente, passa pela intro, pelos vídeos e pelos menus até Gotham, e o mantenedor confirmou gameplay, controles e o gancho. O firmware e a XMB originais ainda não iniciam; o launcher gerencia o conteúdo e nunca imita a XMB.',
+        'LEGO Batman (ULUS10380), booted directly, goes through its intro, movies and menus into Gotham, and the maintainer confirmed gameplay, controls and the grappling hook. The original 6.61 VSH now boots to its opening animation, but the XMB does not appear yet; the launcher manages content and never imitates the XMB.',
+        'LEGO Batman (ULUS10380), iniciado diretamente, passa pela intro, pelos vídeos e pelos menus até Gotham, e o mantenedor confirmou gameplay, controles e o gancho. O VSH 6.61 original já inicia até a animação de abertura, mas a XMB ainda não aparece; o launcher gerencia o conteúdo e nunca imita a XMB.',
       ),
     ],
     goals: [
       both('POWER ON → original firmware → original XMB → game → HOME → original XMB.', 'POWER ON → firmware original → XMB original → jogo → HOME → XMB original.'),
-      both('God of War: Chains of Olympus as the second game: its encrypted EBOOT can now be prepared offline, and its startup has to get past the original audio modules.', 'God of War: Chains of Olympus como segundo jogo: o EBOOT criptografado já pode ser preparado offline, e a inicialização precisa passar dos módulos de áudio originais.'),
+      both('God of War: Chains of Olympus as the second game: it already reaches combat in its first level, but at 4–5 changed frames per second and without saves.', 'God of War: Chains of Olympus como segundo jogo: já chega ao combate da primeira fase, mas a 4–5 quadros alterados por segundo e sem saves.'),
       both('Save/reload and suspend/resume verified, and more games beyond LEGO Batman.', 'Save/reload e suspender/retomar verificados, e mais jogos além de LEGO Batman.'),
       both('PSP-2000, 3000, Go and Street profiles; only PSP-1000 works today.', 'Perfis PSP-2000, 3000, Go e Street; hoje só o PSP-1000 funciona.'),
       both('Linux x64 and macOS Apple Silicon after Windows x64.', 'Linux x64 e macOS Apple Silicon depois do Windows x64.'),
@@ -1124,13 +1141,13 @@ export const projects: Project[] = [
       },
       {
         area: both('God of War (PSP)', 'God of War (PSP)'),
-        done: both('Chains of Olympus (UCUS98653): encrypted EBOOT prepared offline with an optional external tool you supply; startup passes eDRAM setup and reaches the original audio PRX loading. No frames yet. Ghost of Sparta identified only', 'Chains of Olympus (UCUS98653): EBOOT criptografado preparado offline com uma ferramenta externa opcional fornecida por você; a inicialização passa da configuração da eDRAM e chega ao carregamento do PRX de áudio original. Ainda sem imagem. Ghost of Sparta só identificado'),
-        next: both('Original audio modules, first frames, then gameplay', 'Módulos de áudio originais, primeiros quadros, depois gameplay'),
+        done: both('Chains of Olympus (UCUS98653, USA 1.00): encrypted EBOOT prepared offline with an optional external tool you supply; a 345-second run went from the original menu and opening into The Shores of Attica, with combat and the red-orb tutorial at 4–5 changed frames per second. Ghost of Sparta identified only', 'Chains of Olympus (UCUS98653, USA 1.00): EBOOT criptografado preparado offline com uma ferramenta externa opcional fornecida por você; uma execução de 345 segundos foi do menu e da abertura originais até The Shores of Attica, com combate e o tutorial dos orbes vermelhos a 4–5 quadros alterados por segundo. Ghost of Sparta só identificado'),
+        next: both('Speed, saving and loading, the rest of the game', 'Velocidade, salvar e carregar, o resto do jogo'),
       },
       {
         area: both('Firmware and XMB', 'Firmware e XMB'),
-        done: both('6.61 update PBP stored and identified', 'PBP de atualização 6.61 armazenado e identificado'),
-        next: both('Boot the original firmware and XMB', 'Iniciar o firmware e a XMB originais'),
+        done: both('The 14 original 6.61 (01g) VSH modules start as native DLLs: the Sony Computer Entertainment boot animation plays with ATRAC3plus sound. Firmware save and reload work on an isolated Memory Stick', 'Os 14 módulos originais do VSH 6.61 (01g) iniciam como DLLs nativas: a animação de boot da Sony Computer Entertainment toca com som ATRAC3plus. Salvar e recarregar pelo firmware funcionam num Memory Stick isolado'),
+        next: both('Media Engine video codec, then the XMB, navigation and launching a game', 'Codec de vídeo do Media Engine, depois a XMB, a navegação e iniciar um jogo'),
       },
       {
         area: both('Models', 'Modelos'),
@@ -1145,8 +1162,12 @@ export const projects: Project[] = [
     ],
     highlights: [
       {
+        date: '2026-12-14',
+        text: both('The original 6.61 VSH boots: its 14 flash modules start as native DLLs and the Sony Computer Entertainment opening plays with ATRAC3plus sound. It stops at the Media Engine video codec, so there is no XMB yet. The original savedata utility also saved and reloaded on a disposable Memory Stick.', 'O VSH 6.61 original inicia: os 14 módulos da flash sobem como DLLs nativas e a abertura da Sony Computer Entertainment toca com som ATRAC3plus. Ele para no codec de vídeo do Media Engine, então ainda não há XMB. O utilitário de savedata original também salvou e recarregou num Memory Stick descartável.'),
+      },
+      {
         date: '2026-12-13',
-        text: both('God of War: Chains of Olympus became the second target. Its encrypted EBOOT is prepared offline by an optional, hash-checked external tool that psp-native neither downloads nor bundles. Startup now gets past eDRAM setup and stops at the original audio modules; there are no game frames yet.', 'God of War: Chains of Olympus virou o segundo alvo. O EBOOT criptografado é preparado offline por uma ferramenta externa opcional, verificada por hash, que o psp-native não baixa nem inclui. A inicialização agora passa da configuração da eDRAM e para nos módulos de áudio originais; ainda não há quadros do jogo.'),
+        text: both('God of War: Chains of Olympus became the second game. Its encrypted EBOOT is prepared offline by an optional, hash-checked external tool that psp-native neither downloads nor bundles. A 345-second run went from the original menu into The Shores of Attica, with combat and the red-orb tutorial at 4–5 changed frames per second.', 'God of War: Chains of Olympus virou o segundo jogo. O EBOOT criptografado é preparado offline por uma ferramenta externa opcional, verificada por hash, que o psp-native não baixa nem inclui. Uma execução de 345 segundos foi do menu original até The Shores of Attica, com combate e o tutorial dos orbes vermelhos a 4–5 quadros alterados por segundo.'),
       },
       {
         date: '2026-12-13',
@@ -1218,8 +1239,8 @@ export const projects: Project[] = [
       'Recompilação offline de ARM/Thumb sobre um único runtime de PS Vita, rumo ao firmware e à LiveArea originais.',
     ),
     summary: both(
-      'Unchanged VitaSDK homebrews run on Windows x64 through offline AOT, with video, input and audio, and a GXM sample draws through its original USSE shaders. The original 3.74 SceShell and its UI library now get as far as initializing GXM and loading fonts, but draw no LiveArea pixels yet. No commercial game runs.',
-      'Homebrews do VitaSDK sem alterações rodam no Windows x64 por AOT offline, com vídeo, entrada e áudio, e um exemplo de GXM desenha pelos shaders USSE originais. O SceShell 3.74 original e a biblioteca de interface dele já chegam a inicializar o GXM e carregar fontes, mas ainda não desenham pixels da LiveArea. Nenhum jogo comercial roda.',
+      'Unchanged VitaSDK homebrews run on Windows x64 through offline AOT, with video, input and audio, and a GXM sample draws through its original USSE shaders. The original 3.74 SceShell and its UI library now get through GXM, font, display, motion, input and power setup, but draw no LiveArea pixels yet. No commercial game runs.',
+      'Homebrews do VitaSDK sem alterações rodam no Windows x64 por AOT offline, com vídeo, entrada e áudio, e um exemplo de GXM desenha pelos shaders USSE originais. O SceShell 3.74 original e a biblioteca de interface dele já passam pela configuração de GXM, fontes, tela, movimento, entrada e energia, mas ainda não desenham pixels da LiveArea. Nenhum jogo comercial roda.',
     ),
     reached: both('VitaSDK homebrews with video, audio and input; original SceShell initializes GXM, no UI pixels yet', 'Homebrews do VitaSDK com vídeo, áudio e entrada; SceShell original inicializa o GXM, ainda sem pixels de interface'),
     tech: both('ARM/Thumb AOT · original SceLibKernel · software GXM/USSE', 'AOT ARM/Thumb · SceLibKernel original · GXM/USSE em software'),
@@ -1230,8 +1251,8 @@ export const projects: Project[] = [
         'O psvita-native prepara offline o código ARM/Thumb a partir de pontos de entrada, exports e relocações reais, compila e executa num único runtime compartilhado. Não há decodificador em tempo de execução, JIT nem interpretador; código desconhecido para explicitamente. O SceLibKernel 3.74 original inicializa e atende os homebrews por exports nativos preparados.',
       ),
       both(
-        'The goal is POWER ON → original firmware → original LiveArea → game → PS button → LiveArea. Each step that needs a new piece of console state is written up as a numbered decision for the maintainer to approve; D1–D21 are approved so far.',
-        'O objetivo é POWER ON → firmware original → LiveArea original → jogo → botão PS → LiveArea. Cada passo que precisa de um novo pedaço de estado do console vira uma decisão numerada para o mantenedor aprovar; até agora, D1–D21 foram aprovadas.',
+        'The goal is POWER ON → original firmware → original LiveArea → game → PS button → LiveArea. Each step that needs a new piece of console state is written up as a numbered decision for the maintainer to approve; D1–D30 are approved so far.',
+        'O objetivo é POWER ON → firmware original → LiveArea original → jogo → botão PS → LiveArea. Cada passo que precisa de um novo pedaço de estado do console vira uma decisão numerada para o mantenedor aprovar; até agora, D1–D30 foram aprovadas.',
       ),
     ],
     goals: [
@@ -1273,7 +1294,7 @@ export const projects: Project[] = [
       {
         area: both('Original 3.74 SceShell / LiveArea', 'SceShell / LiveArea 3.74 original'),
         done: both('SceShell registers with the AppMgr table and watchdog; GXM initializes with its notification memory; the original PVF and FreeType font code runs and system assets are read from sa0. Zero fills, copies or pixels so far', 'O SceShell se registra na tabela do AppMgr e no watchdog; o GXM inicializa com a memória de notificação; o código de fontes original (PVF e FreeType) roda e os recursos do sistema são lidos do sa0. Até agora, nenhum preenchimento, cópia ou pixel'),
-        next: both('Get past the first kernel timer callback, then the first UI pixels', 'Passar do primeiro callback de timer do kernel, depois os primeiros pixels da interface'),
+        next: both('The first GXM scene and draw, then the first UI pixels', 'A primeira cena e o primeiro desenho no GXM, depois os primeiros pixels da interface'),
       },
       {
         area: both('Commercial games', 'Jogos comerciais'),
@@ -1287,6 +1308,10 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
+      {
+        date: '2026-12-14',
+        text: both('Decisions D22–D30 approved on 13–14 Dec: shared GXM synchronization and framebuffers, touch panel and touch state, AppMgr shell events, motion, HID, power notifications and read-only vs0 resources. The original Paf library now gets through those services, and the offline scan resolves more of its code without a larger budget. There is still no GXM draw and no LiveArea pixel.', 'Decisões D22–D30 aprovadas em 13 e 14/12: sincronização e framebuffers compartilhados do GXM, painel e estado de toque, eventos de Shell do AppMgr, movimento, HID, notificações de energia e recursos vs0 somente leitura. A biblioteca Paf original agora passa por esses serviços, e a varredura offline resolve mais código dela sem aumentar o limite. Ainda não há desenho no GXM nem pixel da LiveArea.'),
+      },
       {
         date: '2026-12-13',
         text: both('Decisions D15–D21 approved and implemented. The original shell now registers with AppMgr, initializes GXM and runs its font code, stopping at the first unaudited kernel timer callback. Still no LiveArea pixels.', 'Decisões D15–D21 aprovadas e implementadas. O shell original agora se registra no AppMgr, inicializa o GXM e roda o código de fontes, parando no primeiro callback de timer do kernel ainda não auditado. Ainda sem pixels da LiveArea.'),
@@ -1355,10 +1380,10 @@ export const projects: Project[] = [
       'Recompilação estática de MIPS para cartuchos de Nintendo 64. Ocarina of Time inicia pelo próprio código de boot até a tela de título, a seleção de arquivo e a criação de save, ainda mais lento que o tempo real.',
     ),
     summary: both(
-      'Started on 12 Dec 2026. CPU and RSP code is compiled offline with N64Recomp and runs on one independently written runtime, with the original RDP drawing through paraLLEl-RDP on Vulkan. Ocarina of Time (revision 2) reaches its title screen, file selection and a new save in a window; scripted input walked it to Link’s house. It runs about 2–3× slower than real time, and gameplay is not verified. There is no release.',
-      'Começou em 12/12/2026. O código da CPU e do RSP é compilado offline com o N64Recomp e roda num runtime escrito do zero, com o RDP original desenhando pelo paraLLEl-RDP em Vulkan. Ocarina of Time (revisão 2) chega à tela de título, à seleção de arquivo e a um save novo numa janela; com entrada roteirizada, chegou à casa do Link. Roda cerca de 2–3× mais lento que o tempo real, e o gameplay não está verificado. Não há release.',
+      'Started on 12 Dec 2026. CPU and RSP code is compiled offline with N64Recomp and runs on one independently written runtime, with the original RDP drawing through paraLLEl-RDP on Vulkan. Ocarina of Time (revision 2) reaches its title screen, file selection and a new save in a window; scripted input walked it to Link’s house. On that route it now runs at about half of real speed, and gameplay is not verified. There is no release.',
+      'Começou em 12/12/2026. O código da CPU e do RSP é compilado offline com o N64Recomp e roda num runtime escrito do zero, com o RDP original desenhando pelo paraLLEl-RDP em Vulkan. Ocarina of Time (revisão 2) chega à tela de título, à seleção de arquivo e a um save novo numa janela; com entrada roteirizada, chegou à casa do Link. Nessa rota, roda hoje a cerca de metade da velocidade real, e o gameplay não está verificado. Não há release.',
     ),
-    reached: both('Ocarina of Time: title, file selection and save creation in a window; 2–3× slower than real time', 'Ocarina of Time: título, seleção de arquivo e criação de save numa janela; 2–3× mais lento que o tempo real'),
+    reached: both('Ocarina of Time: title, file selection and save creation in a window; about half of real speed', 'Ocarina of Time: título, seleção de arquivo e criação de save numa janela; cerca de metade da velocidade real'),
     tech: both('N64Recomp offline AOT · RSP translated offline · paraLLEl-RDP on Vulkan · SDL', 'AOT offline com N64Recomp · RSP traduzido offline · paraLLEl-RDP em Vulkan · SDL'),
     status: { label: both('Research · first game boots · no release', 'Pesquisa · primeiro jogo inicia · sem release'), tone: 'research' },
     intro: [
@@ -1408,16 +1433,16 @@ export const projects: Project[] = [
       {
         area: both('Boot', 'Boot'),
         done: both('Ocarina of Time (CZLE revision 2): the original IPL3 reaches the game after about 26 million instructions; the Nintendo 64 logo matches its expected image', 'Ocarina of Time (CZLE revisão 2): o IPL3 original chega ao jogo depois de cerca de 26 milhões de instruções; o logo do Nintendo 64 bate com a imagem esperada'),
-        next: both('Reset; other revisions and cartridges', 'Reset; outras revisões e cartuchos'),
+        next: both('Reset; other revisions and cartridges. Super Mario 64 (rev 0) stops at a TLB instruction', 'Reset; outras revisões e cartuchos. Super Mario 64 (rev 0) para numa instrução de TLB'),
       },
       {
         area: both('Offline compiler', 'Compilador offline'),
         done: both('CPU and RSP code prepared from the cartridge alone, including overlays relocated to different addresses (25 CPU mappings on the longest route); replays match earlier runs instruction for instruction', 'Código da CPU e do RSP preparado só a partir do cartucho, inclusive overlays realocados em endereços diferentes (25 mapeamentos de CPU na rota mais longa); as repetições batem instrução por instrução com execuções anteriores'),
-        next: both('Speed: the 800-million-instruction startup test went from 32 to 20 seconds, still about 2.3× slower than the console', 'Velocidade: o teste de inicialização de 800 milhões de instruções caiu de 32 para 20 segundos, ainda cerca de 2,3× mais lento que o console'),
+        next: both('Speed: the Link’s house route went from 1,103 to 692 seconds for 332 s of console time, about 48% of real speed', 'Velocidade: a rota até a casa do Link caiu de 1.103 para 692 segundos para 332 s de tempo do console, cerca de 48% da velocidade real'),
       },
       {
         area: both('Picture, sound, input, saves', 'Imagem, som, controle, saves'),
-        done: both('Title screen, file selection and save creation in an SDL window; 32 KiB SRAM written on exit; scripted input reached Link’s house over 19,800 video frames, taking 1,057 s for 332 s of console time', 'Tela de título, seleção de arquivo e criação de save numa janela SDL; 32 KiB de SRAM gravados ao sair; entrada roteirizada chegou à casa do Link em 19.800 quadros de vídeo, levando 1.057 s para 332 s de tempo do console'),
+        done: both('Title screen, file selection and save creation in an SDL window; 32 KiB SRAM written on exit; scripted input reached Link’s house over 19,800 video frames; a live session confirmed gamepad and audio', 'Tela de título, seleção de arquivo e criação de save numa janela SDL; 32 KiB de SRAM gravados ao sair; entrada roteirizada chegou à casa do Link em 19.800 quadros de vídeo; uma sessão ao vivo confirmou controle e áudio'),
         next: both('Real-time gameplay, live audio and physical controllers', 'Gameplay em tempo real, áudio ao vivo e controles físicos'),
       },
       {
@@ -1427,6 +1452,10 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
+      {
+        date: '2026-12-14',
+        text: both('The scripted route to Link’s house went from 1,103 to 692 seconds for 332 seconds of console time, about 48% of real speed. Waits on the RDP dropped from 413 to 19 seconds, and CPU, RSP, audio and save hashes still match. A live SDL session confirmed gamepad and audio. Super Mario 64 (rev 0) is the next cartridge and stops at a TLB instruction.', 'A rota roteirizada até a casa do Link caiu de 1.103 para 692 segundos para 332 segundos de tempo do console, cerca de 48% da velocidade real. As esperas pelo RDP caíram de 413 para 19 segundos, e os hashes de CPU, RSP, áudio e save continuam batendo. Uma sessão SDL ao vivo confirmou controle e áudio. Super Mario 64 (rev 0) é o próximo cartucho e para numa instrução de TLB.'),
+      },
       {
         date: '2026-12-13',
         text: both('With scripted controller input, Ocarina of Time left the castle and reached Link’s house. Replays matched the earlier run through 19,800 video frames, including picture, audio and save hashes. It took 1,057 seconds for 332 seconds of console time, so it is not real time yet.', 'Com entrada de controle roteirizada, Ocarina of Time saiu do castelo e chegou à casa do Link. As repetições bateram com a execução anterior em 19.800 quadros de vídeo, inclusive os hashes de imagem, áudio e save. Levou 1.057 segundos para 332 segundos de tempo do console, então ainda não é tempo real.'),

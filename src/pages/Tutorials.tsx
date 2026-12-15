@@ -78,6 +78,22 @@ function Guide({ tutorial, project }: { tutorial: Tutorial; project: Project }) 
                   <h4 className="step__title">{l(s.title)}</h4>
                   <p>{l(s.body)}</p>
                   {s.code?.map((c) => <CodeBlock key={c.label} code={c} />)}
+                  {s.links && (
+                    <ul className="step__links">
+                      {s.links.map((lk) => (
+                        <li key={lk.href}>
+                          <a href={lk.href} className="step__link" target="_blank" rel="noopener noreferrer">
+                            <span className="step__link-text">
+                              <strong>{l(lk.label)}</strong>
+                              <small>{l(lk.meta)}</small>
+                            </span>
+                            <External size={14} />
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {s.note && <p className="step__note">{l(s.note)}</p>}
                 </div>
               </li>
             ))}

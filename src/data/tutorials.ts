@@ -1,6 +1,6 @@
 /**
  * Getting-started tutorials. Every step and command comes from the project's
- * own README on `main` (reviewed 12 Dec 2026). Do not add steps, platforms or
+ * own README and guides on `main` (reviewed 15 Dec 2026). Do not add steps, platforms or
  * expectations the repositories do not document.
  */
 import type { L, Slug } from './projects';
@@ -10,10 +10,19 @@ export interface Code {
   label: string;
   text: string;
 }
+export interface StepLink {
+  label: L;
+  /** Official source only: never a mirror or a rehosted copy. */
+  href: string;
+  meta: L;
+}
 export interface Step {
   title: L;
   body: L;
   code?: Code[];
+  links?: StepLink[];
+  /** Short caveat shown under the links. */
+  note?: L;
 }
 export interface Tutorial {
   slug: Slug;
@@ -36,7 +45,8 @@ export const tutorials: Tutorial[] = [
     platform: both('Windows x64 (packages also exist for Windows ARM64, Linux and macOS)', 'Windows x64 (também há pacotes para Windows ARM64, Linux e macOS)'),
     requirements: [
       both('A Windows x64 PC — the only platform with end-to-end evidence today. Other packages build and pass checks, but no dashboard or game flow has been demonstrated on them.', 'Um PC com Windows x64 — a única plataforma com evidência ponta a ponta hoje. Os outros pacotes compilam e passam nas verificações, mas nenhum fluxo de dashboard ou jogo foi demonstrado neles.'),
-      both('Dashboard 17559 files and games that you legally own and are authorized to use. The package contains no Xbox content.', 'Arquivos da Dashboard 17559 e jogos que você possui legalmente e tem autorização para usar. O pacote não contém nenhum conteúdo do Xbox.'),
+      both('A GPU with Direct3D 12. Xenos on D3D12 is the main configuration; the Native renderer is experimental.', 'Uma GPU com Direct3D 12. O Xenos em D3D12 é a configuração principal; o renderizador Native é experimental.'),
+      both('The Dashboard 17559 system update from Microsoft (step 4), two font files from your own console, and games you legally own and are authorized to use. The package contains no Xbox content.', 'A atualização de sistema da Dashboard 17559, da Microsoft (passo 4), dois arquivos de fonte do seu próprio console e jogos que você possui legalmente e tem autorização para usar. O pacote não contém nenhum conteúdo do Xbox.'),
       both('An internet connection for the first preparation: pinned build tools are downloaded with your consent and the code is compiled on your machine.', 'Conexão com a internet na primeira preparação: as ferramentas de build fixadas são baixadas com o seu consentimento e o código é compilado na sua máquina.'),
       both('Some Microsoft C++ build components may need their official installer, which the app offers when they are missing.', 'Alguns componentes de build C++ da Microsoft podem exigir o instalador oficial, que o app oferece quando estão ausentes.'),
     ],
@@ -62,20 +72,38 @@ export const tutorials: Tutorial[] = [
         ],
       },
       {
-        title: both('Import your dashboard and games', 'Importe sua dashboard e seus jogos'),
-        body: both('Add the dashboard files and the games you are authorized to use — a file or an extracted folder. The app identifies each item by its hash and reports what is missing or unsupported.', 'Adicione os arquivos da dashboard e os jogos que você tem autorização para usar — um arquivo ou uma pasta extraída. O app identifica cada item pelo hash e informa o que está faltando ou não é suportado.'),
+        title: both('Get the Dashboard 17559 files', 'Consiga os arquivos da Dashboard 17559'),
+        body: both('The dashboard comes from two places. The system update is Microsoft’s own Xbox 360 update for USB drives (17559, November 2019), still offered on Xbox Support: download it there and keep the ZIP as it is. Two base fonts, XenonJKLatin.xtt and XenonCLatin.xtt, live in the console’s flash and are not part of the update, so copy them from your own console.', 'A dashboard vem de dois lugares. A atualização de sistema é a própria atualização de Xbox 360 para pendrive da Microsoft (17559, novembro de 2019), ainda oferecida no Suporte Xbox: baixe por lá e mantenha o ZIP como está. Duas fontes base, XenonJKLatin.xtt e XenonCLatin.xtt, ficam na flash do console e não fazem parte da atualização; copie-as do seu próprio console.'),
+        links: [
+          {
+            label: both('How to get a new Xbox 360 update', 'Como obter uma nova atualização do Xbox 360'),
+            href: 'https://support.xbox.com/help/xbox-360/console/system-updates-info',
+            meta: both('Xbox Support · “Copy to a USB flash drive”', 'Suporte Xbox · “Copy to a USB flash drive”'),
+          },
+          {
+            label: both('SystemUpdate_17559_USB.zip', 'SystemUpdate_17559_USB.zip'),
+            href: 'https://www.xbox.com/system-update-usb',
+            meta: both('Direct from Microsoft · about 116 MB', 'Direto da Microsoft · cerca de 116 MB'),
+          },
+        ],
+        note: both('These links go to Microsoft. This site does not host or mirror any Xbox file. Do not use copies from other sites: the app only accepts components whose SHA-256 matches the 17559 profile.', 'Esses links levam à Microsoft. Este site não hospeda nem espelha nenhum arquivo do Xbox. Não use cópias de outros sites: o app só aceita componentes cujo SHA-256 bate com o perfil 17559.'),
+      },
+      {
+        title: both('Import the dashboard, then your games', 'Importe a dashboard e depois seus jogos'),
+        body: both('Add the update ZIP exactly as downloaded (an extracted $SystemUpdate folder also works) and the two fonts. Then add your games: disc images, extracted discs or STFS packages. The app checks every file by SHA-256 and lists what is missing; preparation stays locked until the dashboard set is complete.', 'Adicione o ZIP da atualização do jeito que foi baixado (uma pasta $SystemUpdate extraída também serve) e as duas fontes. Depois adicione seus jogos: imagens de disco, discos extraídos ou pacotes STFS. O app confere cada arquivo por SHA-256 e lista o que falta; a preparação fica bloqueada até o conjunto da dashboard estar completo.'),
       },
       {
         title: both('Prepare', 'Prepare'),
-        body: both('Prepare the dashboard and the games you want to try. This recompiles their code locally and can take several minutes per item the first time; later preparations reuse the downloaded tools.', 'Prepare a dashboard e os jogos que você quer testar. Isso recompila o código localmente e pode levar vários minutos por item na primeira vez; as preparações seguintes reaproveitam as ferramentas baixadas.'),
+        body: both('Prepare the dashboard first, then the games you want to try. Pinned tools are downloaded with your consent and the code is compiled on your PC. The first preparation can take several minutes per item; later ones reuse the tools.', 'Prepare primeiro a dashboard, depois os jogos que você quer testar. As ferramentas fixadas são baixadas com o seu consentimento e o código é compilado no seu PC. A primeira preparação pode levar vários minutos por item; as seguintes reaproveitam as ferramentas.'),
       },
       {
         title: both('Start the original dashboard', 'Inicie a dashboard original'),
-        body: both('Start the Xbox 360 dashboard from the launcher, open My Games and launch a prepared game. Games are launched from the original dashboard — the launcher does not replace it.', 'Inicie a dashboard do Xbox 360 pelo launcher, abra My Games e inicie um jogo preparado. Os jogos são iniciados pela dashboard original — o launcher não a substitui.'),
+        body: both('Start the Xbox 360 from the launcher. The original 17559 dashboard boots with its intro; open My Games and launch a prepared game. Xbox Home in the Guide brings you back to the dashboard. The launcher only manages your files; it never replaces the dashboard.', 'Inicie o Xbox 360 pelo launcher. A dashboard 17559 original sobe com a intro; abra Meus Jogos e inicie um jogo preparado. O Início do Xbox, no Guide, traz você de volta à dashboard. O launcher só gerencia seus arquivos; ele nunca substitui a dashboard.'),
       },
     ],
     expect: [
-      both('Imported or prepared does not mean a game will run. Check the exact title and version in the compatibility matrix; no game is certified as playable yet.', 'Importado ou preparado não significa que um jogo vai rodar. Confira o título e a versão exatos na matriz de compatibilidade; nenhum jogo é certificado como jogável ainda.'),
+      both('Reached so far: the original Dashboard 17559 with My Games, profiles and the Guide; Castle Crashers, Forza Horizon, Minecraft, Forza Horizon 2 and Motocross Madness get to menus or gameplay. No game is certified as Playable.', 'Alcançado até agora: a Dashboard 17559 original com Meus Jogos, perfis e o Guide; Castle Crashers, Forza Horizon, Minecraft, Forza Horizon 2 e Motocross Madness chegam a menus ou gameplay. Nenhum jogo é certificado como jogável.'),
+      both('Imported or prepared does not mean a game will run. Check the exact title and version in the compatibility matrix.', 'Importado ou preparado não significa que um jogo vai rodar. Confira o título e a versão exatos na matriz de compatibilidade.'),
       both('Updates: the launcher checks the public GitHub releases and offers newer stable versions, keeping profiles, saves and imported content. To update by hand, back up data/ and extract into a new folder. Prepared titles may need to be prepared again after an SDK or runtime change.', 'Atualizações: o launcher consulta as releases públicas do GitHub e oferece versões estáveis mais novas, mantendo perfis, saves e conteúdo importado. Para atualizar manualmente, faça backup de data/ e extraia em uma pasta nova. Títulos preparados podem precisar ser preparados de novo após mudanças no SDK ou no runtime.'),
       both('Storage and backups: the Storage page measures space by category and offers confirmed cleanup; Back up user data creates a SHA-256-verified copy of profiles, saves and content that Import backup can restore on another PC.', 'Armazenamento e backups: a página Storage mede o espaço por categoria e oferece limpeza com confirmação; Back up user data cria uma cópia verificada por SHA-256 de perfis, saves e conteúdo, que o Import backup restaura em outro PC.'),
       both('First use on a clean Windows install is not yet verified.', 'O primeiro uso em uma instalação limpa do Windows ainda não foi verificado.'),
@@ -84,7 +112,8 @@ export const tutorials: Tutorial[] = [
     docs: [
       { label: both('Download section of the README', 'Seção de download do README'), path: '#download' },
       { label: both('Compatibility matrix', 'Matriz de compatibilidade'), path: 'blob/main/docs/compatibility.md' },
-      { label: both('Content layout', 'Organização do conteúdo'), path: 'blob/main/docs/guides/content-layout.md' },
+      { label: both('Preparation guide (Portuguese)', 'Guia de preparação'), path: 'blob/main/docs/guides/desktop-preparation.md' },
+      { label: both('Content layout (Portuguese)', 'Organização do conteúdo'), path: 'blob/main/docs/guides/content-layout.md' },
       { label: both('Build guide (developers)', 'Guia de build (desenvolvedores)'), path: 'blob/main/docs/guides/BUILDING.md' },
     ],
   },
@@ -303,8 +332,9 @@ export const tutorials: Tutorial[] = [
       },
     ],
     expect: [
-      both('Super Mario World and Donkey Kong Country were played on Windows x64 with good picture, sound and controls, as reported by the maintainer. No game is certified complete.', 'Super Mario World e Donkey Kong Country foram jogados no Windows x64 com boa imagem, som e controles, segundo o mantenedor. Nenhum jogo é certificado como completo.'),
-      both('Coprocessor boards have only been checked with test programs, not commercial games.', 'As placas com coprocessador só foram verificadas com programas de teste, não com jogos comerciais.'),
+      both('On Windows x64, Super Mario World, both Donkey Kong Country games, Yoshi’s Island and A Link to the Past reached gameplay; the maintainer reported good picture, sound and controls in the first two. No game is certified complete.', 'No Windows x64, Super Mario World, os dois Donkey Kong Country, Yoshi’s Island e A Link to the Past chegaram ao gameplay; o mantenedor relatou boa imagem, som e controles nos dois primeiros. Nenhum jogo é certificado como completo.'),
+      both('Super FX runs Yoshi’s Island, with little speed margin on a busy CPU. SA-1 and DSP-1 games, PAL cartridges and Super Game Boy are not validated.', 'O Super FX roda o Yoshi’s Island, com pouca folga de velocidade se a CPU estiver ocupada. Jogos de SA-1 e DSP-1, cartuchos PAL e o Super Game Boy não estão validados.'),
+      both('Battery saves are written about every two seconds, so a crash or a killed window keeps what the game had saved.', 'Os saves de bateria são gravados a cada dois segundos, mais ou menos, então um travamento ou uma janela fechada à força mantém o que o jogo já tinha salvo.'),
     ],
     docs: [
       { label: both('Download and install (README)', 'Download e instalação (README)'), path: '#download-and-install' },
@@ -418,7 +448,7 @@ export const tutorials: Tutorial[] = [
       },
     ],
     expect: [
-      both('Only Ocarina of Time (CZLE revision 2) has been taken through boot, title, file selection and save creation. It runs about 2–3× slower than real time, and gameplay is not verified. Other cartridges may stop at an explicit boundary (exit 3).', 'Só o Ocarina of Time (CZLE revisão 2) foi levado pelo boot, título, seleção de arquivo e criação de save. Ele roda cerca de 2–3× mais lento que o tempo real, e o gameplay não está verificado. Outros cartuchos podem parar num limite explícito (saída 3).'),
+      both('Only Ocarina of Time (CZLE revision 2) has been taken through boot, title, file selection and save creation. On the scripted route it runs at about half of real speed, and gameplay is not verified. Other cartridges may stop at an explicit boundary (exit 3).', 'Só o Ocarina of Time (CZLE revisão 2) foi levado pelo boot, título, seleção de arquivo e criação de save. Na rota roteirizada, roda a cerca de metade da velocidade real, e o gameplay não está verificado. Outros cartuchos podem parar num limite explícito (saída 3).'),
       both('Keep .local/aot/ and .local/saves/ private: they hold translated code, observed microcode and your saves. Only run files you trust.', 'Mantenha .local/aot/ e .local/saves/ privadas: elas guardam código traduzido, microcódigo observado e seus saves. Só rode arquivos confiáveis.'),
     ],
     docs: [
