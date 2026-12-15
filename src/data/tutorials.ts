@@ -46,7 +46,7 @@ export const tutorials: Tutorial[] = [
     requirements: [
       both('A Windows x64 PC — the only platform with end-to-end evidence today. Other packages build and pass checks, but no dashboard or game flow has been demonstrated on them.', 'Um PC com Windows x64 — a única plataforma com evidência ponta a ponta hoje. Os outros pacotes compilam e passam nas verificações, mas nenhum fluxo de dashboard ou jogo foi demonstrado neles.'),
       both('A GPU with Direct3D 12. Xenos on D3D12 is the main configuration; the Native renderer is experimental.', 'Uma GPU com Direct3D 12. O Xenos em D3D12 é a configuração principal; o renderizador Native é experimental.'),
-      both('The Dashboard 17559 system update from Microsoft (step 4), two font files from your own console, and games you legally own and are authorized to use. The package contains no Xbox content.', 'A atualização de sistema da Dashboard 17559, da Microsoft (passo 4), dois arquivos de fonte do seu próprio console e jogos que você possui legalmente e tem autorização para usar. O pacote não contém nenhum conteúdo do Xbox.'),
+      both('The Dashboard 17559 system update from Microsoft (step 4), two font files that have no official download and must come from your own console, and games you legally own and are authorized to use. The package contains no Xbox content.', 'A atualização de sistema da Dashboard 17559, da Microsoft (passo 4), dois arquivos de fonte que não têm download oficial e precisam vir do seu próprio console, e jogos que você possui legalmente e tem autorização para usar. O pacote não contém nenhum conteúdo do Xbox.'),
       both('An internet connection for the first preparation: pinned build tools are downloaded with your consent and the code is compiled on your machine.', 'Conexão com a internet na primeira preparação: as ferramentas de build fixadas são baixadas com o seu consentimento e o código é compilado na sua máquina.'),
       both('Some Microsoft C++ build components may need their official installer, which the app offers when they are missing.', 'Alguns componentes de build C++ da Microsoft podem exigir o instalador oficial, que o app oferece quando estão ausentes.'),
     ],
@@ -54,14 +54,6 @@ export const tutorials: Tutorial[] = [
       {
         title: both('Download the release for your system', 'Baixe a release do seu sistema'),
         body: both('Open the latest release and download the archive for your system. Use the release assets, not GitHub’s “Source code” archive.', 'Abra a release mais recente e baixe o arquivo do seu sistema. Use os assets da release, não o arquivo “Source code” do GitHub.'),
-      },
-      {
-        title: both('Check the download (recommended)', 'Confira o download (recomendado)'),
-        body: both('Compare the SHA-256 of the archive with the digest GitHub shows for that asset on the release page.', 'Compare o SHA-256 do arquivo com o digest que o GitHub mostra para esse asset na página da release.'),
-        code: [
-          { label: 'Windows · PowerShell', text: 'Get-FileHash .\\x360-native-<version>-windows-x64.zip -Algorithm SHA256' },
-          { label: 'Linux / macOS', text: 'shasum -a 256 x360-native-<version>-<platform>.<ext>' },
-        ],
       },
       {
         title: both('Extract and start the launcher', 'Extraia e abra o launcher'),
@@ -73,7 +65,7 @@ export const tutorials: Tutorial[] = [
       },
       {
         title: both('Get the Dashboard 17559 files', 'Consiga os arquivos da Dashboard 17559'),
-        body: both('The dashboard comes from two places. The system update is Microsoft’s own Xbox 360 update for USB drives (17559, November 2019), still offered on Xbox Support: download it there and keep the ZIP as it is. Two base fonts, XenonJKLatin.xtt and XenonCLatin.xtt, live in the console’s flash and are not part of the update, so copy them from your own console.', 'A dashboard vem de dois lugares. A atualização de sistema é a própria atualização de Xbox 360 para pendrive da Microsoft (17559, novembro de 2019), ainda oferecida no Suporte Xbox: baixe por lá e mantenha o ZIP como está. Duas fontes base, XenonJKLatin.xtt e XenonCLatin.xtt, ficam na flash do console e não fazem parte da atualização; copie-as do seu próprio console.'),
+        body: both('The dashboard comes from two places. The system update is Microsoft’s own Xbox 360 update for USB drives (17559, November 2019), still offered on Xbox Support: download it there and keep the ZIP as it is. Two base fonts, XenonJKLatin.xtt and XenonCLatin.xtt, live in the console’s flash and are not part of the update. Microsoft offers no official download for them, so you need to get them separately, from your own console.', 'A dashboard vem de dois lugares. A atualização de sistema é a própria atualização de Xbox 360 para pendrive da Microsoft (17559, novembro de 2019), ainda oferecida no Suporte Xbox: baixe por lá e mantenha o ZIP como está. Duas fontes base, XenonJKLatin.xtt e XenonCLatin.xtt, ficam na flash do console e não fazem parte da atualização. A Microsoft não oferece download oficial delas, então você precisa consegui-las à parte, a partir do seu próprio console.'),
         links: [
           {
             label: both('How to get a new Xbox 360 update', 'Como obter uma nova atualização do Xbox 360'),
@@ -86,7 +78,7 @@ export const tutorials: Tutorial[] = [
             meta: both('Direct from Microsoft · about 116 MB', 'Direto da Microsoft · cerca de 116 MB'),
           },
         ],
-        note: both('These links go to Microsoft. This site does not host or mirror any Xbox file. Do not use copies from other sites: the app only accepts components whose SHA-256 matches the 17559 profile.', 'Esses links levam à Microsoft. Este site não hospeda nem espelha nenhum arquivo do Xbox. Não use cópias de outros sites: o app só aceita componentes cujo SHA-256 bate com o perfil 17559.'),
+        note: both('These links go to Microsoft and cover only the update; there is no official link for the two fonts. This site does not host or mirror any Xbox file. Do not use copies from other sites: the app only accepts components whose SHA-256 matches the 17559 profile.', 'Esses links levam à Microsoft e cobrem só a atualização; não existe link oficial para as duas fontes. Este site não hospeda nem espelha nenhum arquivo do Xbox. Não use cópias de outros sites: o app só aceita componentes cujo SHA-256 bate com o perfil 17559.'),
       },
       {
         title: both('Import the dashboard, then your games', 'Importe a dashboard e depois seus jogos'),
