@@ -247,7 +247,7 @@ export const tutorials: Tutorial[] = [
       },
     ],
     expect: [
-      both('Two title revisions have profiles: Angry Birds Trilogy and God of War I. Angry Birds clears levels; God of War reaches first-level combat at about 3–4.5 FPS.', 'Duas revisões de título têm perfil: Angry Birds Trilogy e God of War I. Angry Birds conclui fases; God of War chega ao combate da primeira fase a cerca de 3–4,5 FPS.'),
+      both('Two title revisions have profiles: Angry Birds Trilogy and God of War I. Angry Birds clears levels; God of War reaches first-level combat at about 3 FPS with this package.', 'Duas revisões de título têm perfil: Angry Birds Trilogy e God of War I. Angry Birds conclui fases; God of War chega ao combate da primeira fase a cerca de 3 FPS com este pacote.'),
       both('Saves can be exported and imported, and trophies are recorded offline.', 'Saves podem ser exportados e importados, e os troféus são registrados offline.'),
       both('This is a preview pre-release: expect missing features, failures and low performance.', 'É uma pré-release de preview: espere recursos faltando, falhas e desempenho baixo.'),
     ],
@@ -439,7 +439,7 @@ export const tutorials: Tutorial[] = [
       },
     ],
     expect: [
-      both('Only Ocarina of Time (CZLE revision 2) has been taken through boot, title, file selection and save creation. On the scripted route it runs at about half of real speed, and gameplay is not verified. Other cartridges may stop at an explicit boundary (exit 3).', 'Só o Ocarina of Time (CZLE revisão 2) foi levado pelo boot, título, seleção de arquivo e criação de save. Na rota roteirizada, roda a cerca de metade da velocidade real, e o gameplay não está verificado. Outros cartuchos podem parar num limite explícito (saída 3).'),
+      both('Only Ocarina of Time (CZLE revision 2) has been taken through boot, title, file selection and save creation. In a window with virtual input, the scripted route has run close to real time on a lightly loaded machine, slower under load; gameplay with a physical controller is not verified. Other cartridges may stop at an explicit boundary (exit 3).', 'Só o Ocarina of Time (CZLE revisão 2) foi levado pelo boot, título, seleção de arquivo e criação de save. Numa janela com entrada virtual, a rota roteirizada já rodou perto do tempo real numa máquina pouco carregada, e mais devagar sob carga; o gameplay com controle físico não está verificado. Outros cartuchos podem parar num limite explícito (saída 3).'),
       both('Keep .local/aot/ and .local/saves/ private: they hold translated code, observed microcode and your saves. Only run files you trust.', 'Mantenha .local/aot/ e .local/saves/ privadas: elas guardam código traduzido, microcódigo observado e seus saves. Só rode arquivos confiáveis.'),
     ],
     docs: [

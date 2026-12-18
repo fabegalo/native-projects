@@ -604,6 +604,15 @@ html:has(.pnav) { scroll-padding-top: calc(var(--header-h) + 64px); }
   transform: rotate(45deg);
 }
 .goals { border-top: 2px solid color-mix(in srgb, var(--accent) 60%, var(--line)); }
+.stage { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.stage__col { padding: 22px 24px; border-radius: var(--radius); border: 1px solid var(--line); background: var(--surface); border-top: 2px solid var(--stage, var(--line-2)); }
+.stage__col--release { --stage: var(--ok); }
+.stage__col--main { --stage: color-mix(in srgb, var(--accent) 70%, var(--line)); }
+.stage__col--research { --stage: var(--warn); }
+.stage__label { font-size: 0.78rem; font-family: var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--stage); margin: 0 0 10px; }
+.stage__tag { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); margin: -4px 0 10px; }
+.stage__col p:last-child { margin: 0; color: var(--text-2); }
+@media (max-width: 899px) { .stage { grid-template-columns: 1fr; } }
 .checklist--rules li::before { border-color: var(--warn); }
 
 .dash-compare { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }

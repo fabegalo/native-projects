@@ -175,6 +175,7 @@ export function ProjectPage() {
   const n = t.project.nav;
   const navItems = [
     { id: 'overview', label: n.overview },
+    { id: 'stage', label: n.stage },
     { id: 'architecture', label: n.run },
     { id: 'matrix', label: n.status },
     { id: 'highlights', label: n.log },
@@ -257,6 +258,27 @@ export function ProjectPage() {
               ))}
             </ul>
           </Reveal>
+        </div>
+      </section>
+
+      <section className="section section--tight" aria-labelledby="stage">
+        <div className="container">
+          <SectionHeader id="stage" title={t.project.stage.title} intro={t.project.stage.intro} />
+          <div className="stage">
+            <Reveal className="stage__col stage__col--release">
+              <h3 className="stage__label">{t.project.stage.release}</h3>
+              {release && <p className="stage__tag">{t.project.stage.latest(release.tag, date(release.publishedAt))}</p>}
+              <p>{project.stage.release ? l(project.stage.release) : t.project.stage.noRelease}</p>
+            </Reveal>
+            <Reveal className="stage__col stage__col--main" delay={70}>
+              <h3 className="stage__label">{t.project.stage.main}</h3>
+              <p>{l(project.stage.main)}</p>
+            </Reveal>
+            <Reveal className="stage__col stage__col--research" delay={140}>
+              <h3 className="stage__label">{t.project.stage.research}</h3>
+              <p>{l(project.stage.research)}</p>
+            </Reveal>
+          </div>
         </div>
       </section>
 
