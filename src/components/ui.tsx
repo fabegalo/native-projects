@@ -8,6 +8,24 @@ export const asset = (path: string) => `${import.meta.env.BASE_URL}${path.replac
 export const accentStyle = (p: Project) =>
   ({ '--accent': p.accent, '--accent-soft': p.accentSoft }) as CSSProperties;
 
+/** Use a real session when available. Keep concept art out of the gameplay gallery. */
+export function ProjectShot({ project, eager = false }: { project: Project; eager?: boolean }) {
+  const { l } = useI18n();
+  const shot = project.shots.find((s) => s.id === 'shadow-of-the-colossus' || s.id === 'forza-horizon-driving') ?? project.shots[0];
+  if (!shot) return <Banner project={project} eager={eager} />;
+  const media = mediaFor(project.slug).shots[shot.id];
+  const base = asset('media/' + project.slug + '/' + shot.id);
+  if (shot.originalPng) return (
+    <img className="project-shot" src={base + '.png'} width={media.width} height={media.height}
+      alt={l(shot.title)} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  );
+  return (
+    <img className="project-shot" src={base + '.webp'} srcSet={media.width > 640 ? base + '-640.webp 640w, ' + base + '.webp ' + media.width + 'w' : undefined}
+      sizes={eager ? '(max-width: 720px) 100vw, 760px' : '(max-width: 720px) 100vw, 400px'}
+      width={media.width} height={media.height} alt={l(shot.title)} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+  );
+}
+
 /** Official banner at its native aspect ratio; never cropped. */
 export function Banner({
   project,

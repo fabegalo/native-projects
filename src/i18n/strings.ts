@@ -46,7 +46,7 @@ const en = {
   home: {
     title: 'Console games, recompiled to run natively on PC.',
     lead:
-      'Nine open-source projects, one per console. Each one translates the original game code into native code before the game starts, then runs it on a runtime written for that machine. You bring your own games and firmware. Most of this only works on Windows x64 for now, and every result below is dated and linked to its source.',
+      'Explore nine open-source projects. Choose a console to see what runs, which files you need and how to start.',
     seeProjects: 'See the projects',
     github: 'Source on GitHub',
     shotsCaption: 'Captures from the project repositories, taken on the maintainer’s PC.',
@@ -204,11 +204,12 @@ const en = {
   tutorials: {
     eyebrow: 'Tutorials',
     title: 'Getting started',
-    intro: 'One guide per project, taken from its README. Five projects have packages you can download; the other four are built from source.',
-    jump: 'Jump to',
+    intro: 'Choose a console for requirements and setup instructions.',
+    jump: 'Choose your console',
+    all: 'All tutorials',
     users: 'Download a package',
     developers: 'Build from source',
-    requirements: 'You need',
+    requirements: 'Requirements',
     steps: 'Steps',
     expect: 'What to expect',
     docs: 'In the repository',
@@ -219,7 +220,7 @@ const en = {
     copied: 'Copied',
     copyLabel: (label: string) => `Copy ${label} commands`,
     legalTitle: 'Use your own files',
-    legalBody: 'None of the projects include games, firmware, BIOS files or keys. Use files you are allowed to use, keep them on your machine and never share or commit them.',
+    legalBody: 'Use only files you have permission to use. Games, firmware, BIOS files and keys stay on your computer and are not included.',
   },
   faq: {
     title: 'FAQ',
@@ -299,7 +300,7 @@ const pt: Strings = {
   home: {
     title: 'Jogos de console recompilados para rodar nativamente no PC.',
     lead:
-      'Nove projetos open-source, um para cada console. Cada um traduz o código original do jogo para código nativo antes de o jogo começar e depois o executa num runtime escrito para aquela máquina. Você usa seus próprios jogos e firmware. Por enquanto quase tudo só funciona no Windows x64, e cada resultado abaixo tem data e link para a fonte.',
+      'Explore nove projetos de código aberto. Escolha um console para ver o que já roda, os arquivos necessários e como começar.',
     seeProjects: 'Ver os projetos',
     github: 'Código no GitHub',
     shotsCaption: 'Capturas dos repositórios dos projetos, feitas no PC do mantenedor.',
@@ -457,11 +458,12 @@ const pt: Strings = {
   tutorials: {
     eyebrow: 'Tutoriais',
     title: 'Primeiros passos',
-    intro: 'Um guia por projeto, tirado do README de cada um. Cinco projetos têm pacotes para baixar; os outros quatro são compilados a partir do código.',
-    jump: 'Ir para',
+    intro: 'Escolha um console para ver os requisitos e o passo a passo.',
+    jump: 'Escolha o console',
+    all: 'Todos os tutoriais',
     users: 'Baixar um pacote',
-    developers: 'Compilar a partir do código',
-    requirements: 'Você precisa de',
+    developers: 'Compilar do código-fonte',
+    requirements: 'Requisitos',
     steps: 'Passos',
     expect: 'O que esperar',
     docs: 'No repositório',
@@ -472,7 +474,7 @@ const pt: Strings = {
     copied: 'Copiado',
     copyLabel: (label: string) => `Copiar comandos de ${label}`,
     legalTitle: 'Use seus próprios arquivos',
-    legalBody: 'Nenhum dos projetos inclui jogos, firmware, BIOS ou chaves. Use arquivos que você tem direito de usar, mantenha-os na sua máquina e nunca os compartilhe nem os coloque no Git.',
+    legalBody: 'Use somente arquivos próprios e autorizados. Jogos, firmware, BIOS e chaves ficam no seu computador e não acompanham o projeto.',
   },
   faq: {
     title: 'Perguntas frequentes',

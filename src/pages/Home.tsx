@@ -1,12 +1,11 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, GitHubIcon } from '../components/Icons';
+import { ArrowRight } from '../components/Icons';
 import { ProjectCard } from '../components/ProjectCard';
 import { accentStyle, asset } from '../components/ui';
 import { latestRelease, projectsWithReleases, repo, snapshotDate } from '../data/github';
 import { mediaFor, projectBySlug, projects, type Slug } from '../data/projects';
 import { useI18n } from '../i18n/context';
-import { GITHUB_PROFILE } from '../lib/site';
 
 /** Real captures from the project repositories. The first one is shown large. */
 const HERO_SHOTS: { slug: Slug; id: string }[] = [
@@ -211,22 +210,15 @@ export function Home() {
       <section className="hero" aria-labelledby="hero-title">
         <div className="container hero__grid">
           <div className="hero__copy">
-            <ul className="hero__consoles" aria-label={t.home.projectsTitle}>
-              {projects.map((p) => (
-                <li key={p.slug} style={accentStyle(p)}>
-                  <Link to={to(`/projects/${p.slug}/`)} title={p.name}>{p.console}</Link>
-                </li>
-              ))}
-            </ul>
             <h1 id="hero-title" className="hero__title">{t.home.title}</h1>
             <p className="hero__lead">{t.home.lead}</p>
             <div className="hero__actions">
               <Link to={to('/#projects')} className="btn btn--primary">
                 {t.home.seeProjects} <ArrowRight size={16} />
               </Link>
-              <a href={GITHUB_PROFILE} className="btn btn--ghost" target="_blank" rel="noopener">
-                <GitHubIcon size={16} /> {t.home.github}
-              </a>
+              <Link to={to('/tutorials/')} className="btn btn--ghost">
+                {t.nav.tutorials}
+              </Link>
             </div>
             <HeroStats />
           </div>
@@ -243,19 +235,20 @@ export function Home() {
 
       <section className="section section--band" aria-labelledby="status-title">
         <div className="container">
-          <h2 id="status-title" className="h2">{t.home.statusTitle}</h2>
-          <p className="section-intro">{t.home.statusIntro(snapshotDate ? snapshotDate.slice(0, 10) : '—')}</p>
-          <StatusTable />
+          <details className="home-more">
+            <summary id="status-title">{t.home.statusTitle}</summary>
+            <p className="section-intro">{t.home.statusIntro(snapshotDate ? snapshotDate.slice(0, 10) : '—')}</p>
+            <StatusTable />
+          </details>
         </div>
       </section>
 
       <section className="section" aria-labelledby="log-title">
-        <div className="container log-wrap">
-          <div className="log-wrap__head">
-            <h2 id="log-title" className="h2">{t.home.logTitle}</h2>
-            <p className="section-intro">{t.home.logIntro}</p>
-          </div>
-          <RecentChanges />
+        <div className="container">
+          <details className="home-more">
+            <summary id="log-title">{t.home.logTitle}</summary>
+            <RecentChanges />
+          </details>
         </div>
       </section>
 

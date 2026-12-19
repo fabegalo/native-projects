@@ -14,6 +14,7 @@ export type Slug = 'x360-native' | 'ps2-native' | 'xone-native' | 'ps3-native' |
 export type PlatformState = 'evidence' | 'package' | 'ci' | 'planned';
 
 export interface Shot {
+  originalPng?: boolean;
   id: string;
   kind: 'capture' | 'local-recreation';
   title: L;
@@ -779,8 +780,6 @@ export const projects: Project[] = [
     docs: [
       { label: both('Download and install', 'Download e instalação'), path: '#download-and-install' },
       { label: both('Current status', 'Status atual'), path: '#current-status' },
-      { label: both('Build and check', 'Build e verificação'), path: '#build-and-check' },
-      { label: both('Command contracts', 'Contratos de comandos'), path: '#command-contracts' },
       { label: both('Third-party notices', 'Avisos de terceiros'), path: 'blob/main/THIRD_PARTY_NOTICES.md' },
       { label: both('Architecture and validation rules', 'Regras de arquitetura e validação'), path: 'blob/main/AGENTS.md' },
     ],
@@ -906,7 +905,13 @@ export const projects: Project[] = [
       { name: 'Linux x64 / ARM64', state: 'ci', note: both('CI candidates with an SDL 3 adapter; not run interactively, not published', 'Candidatos da CI com adaptador SDL 3; sem sessão interativa, não publicados') },
       { name: 'macOS Intel / Apple Silicon', state: 'ci', note: both('CI candidates with an SDL 3 adapter; not run interactively, not published', 'Candidatos da CI com adaptador SDL 3; sem sessão interativa, não publicados') },
     ],
-    shots: [],
+    shots: [{
+      id: 'launcher-library',
+      kind: 'capture',
+      originalPng: true,
+      title: both('Launcher library', 'Biblioteca do aplicativo'),
+      caption: both('A Windows x64 launcher session with four test entries for Mega Drive, Mega-CD and 32X.', 'Biblioteca no Windows x64 com quatro itens de teste de Mega Drive, Mega-CD e 32X.'),
+    }],
     videos: [],
     bannerAlt: both('Official megadrive-native banner: concept art of a stylized 16-bit console and 68000 chip linked by circuit traces to a modern monitor; not a game screenshot.', 'Banner oficial do megadrive-native: arte conceitual de um console estilizado de 16 bits e um chip 68000 ligados por trilhas de circuito a um monitor moderno; não é uma captura de jogo.'),
     bannerIsConcept: true,
@@ -1239,20 +1244,20 @@ export const projects: Project[] = [
       'Recompilação offline de ARM/Thumb sobre um único runtime de PS Vita, rumo ao firmware e à LiveArea originais.',
     ),
     summary: both(
-      'Unchanged VitaSDK homebrews run on Windows x64 through offline AOT, with video, input and audio, and a GXM sample draws through its original USSE shaders. The original 3.74 SceShell and its UI library now get through GXM, font, display, motion, input and power setup, but draw no LiveArea pixels yet. No commercial game runs.',
-      'Homebrews do VitaSDK sem alterações rodam no Windows x64 por AOT offline, com vídeo, entrada e áudio, e um exemplo de GXM desenha pelos shaders USSE originais. O SceShell 3.74 original e a biblioteca de interface dele já passam pela configuração de GXM, fontes, tela, movimento, entrada e energia, mas ainda não desenham pixels da LiveArea. Nenhum jogo comercial roda.',
+      'Unchanged VitaSDK homebrews run on Windows x64 through offline AOT, with video, input and audio, and a GXM sample draws through its original USSE shaders. The original SceShell 3.74 displays its startup logo. LiveArea is still in development. No commercial game runs.',
+      'Homebrews do VitaSDK sem alterações rodam no Windows x64 por AOT offline, com vídeo, entrada e áudio, e um exemplo de GXM desenha pelos shaders USSE originais. O SceShell 3.74 original exibe o logotipo de inicialização. A LiveArea continua em desenvolvimento. Nenhum jogo comercial roda.',
     ),
-    reached: both('VitaSDK homebrews with video, audio and input; original SceShell initializes GXM, no UI pixels yet', 'Homebrews do VitaSDK com vídeo, áudio e entrada; SceShell original inicializa o GXM, ainda sem pixels de interface'),
+    reached: both('VitaSDK homebrews with sound and input. SceShell 3.74 displays the startup logo.', 'Homebrews do VitaSDK com áudio e controle. O SceShell 3.74 exibe o logotipo de inicialização.'),
     tech: both('ARM/Thumb AOT · original SceLibKernel · software GXM/USSE', 'AOT ARM/Thumb · SceLibKernel original · GXM/USSE em software'),
-    status: { label: both('Early runtime · homebrew only · no release', 'Runtime inicial · só homebrew · sem release'), tone: 'research' },
+    status: { label: both('Homebrew and early system boot', 'Homebrew e início do boot do sistema'), tone: 'research' },
     intro: [
       both(
         'psvita-native prepares ARM/Thumb code offline from real entry points, exports and relocations, compiles it and runs it in one shared runtime. There is no runtime decoder, JIT or interpreter; unknown code stops explicitly. The original 3.74 SceLibKernel initializes and serves the homebrews through prepared native exports.',
         'O psvita-native prepara offline o código ARM/Thumb a partir de pontos de entrada, exports e relocações reais, compila e executa num único runtime compartilhado. Não há decodificador em tempo de execução, JIT nem interpretador; código desconhecido para explicitamente. O SceLibKernel 3.74 original inicializa e atende os homebrews por exports nativos preparados.',
       ),
       both(
-        'The goal is POWER ON → original firmware → original LiveArea → game → PS button → LiveArea. Each step that needs a new piece of console state is written up as a numbered decision for the maintainer to approve; D1–D30 are approved so far.',
-        'O objetivo é POWER ON → firmware original → LiveArea original → jogo → botão PS → LiveArea. Cada passo que precisa de um novo pedaço de estado do console vira uma decisão numerada para o mantenedor aprovar; até agora, D1–D30 foram aprovadas.',
+        'The goal is POWER ON → original firmware → original LiveArea → game → PS button → LiveArea.',
+        'O objetivo é POWER ON → firmware original → LiveArea original → jogo → botão PS → LiveArea.',
       ),
     ],
     goals: [
@@ -1293,8 +1298,8 @@ export const projects: Project[] = [
       },
       {
         area: both('Original 3.74 SceShell / LiveArea', 'SceShell / LiveArea 3.74 original'),
-        done: both('SceShell registers with the AppMgr table and watchdog; GXM initializes with its notification memory; the original PVF and FreeType font code runs and system assets are read from sa0. Zero fills, copies or pixels so far', 'O SceShell se registra na tabela do AppMgr e no watchdog; o GXM inicializa com a memória de notificação; o código de fontes original (PVF e FreeType) roda e os recursos do sistema são lidos do sa0. Até agora, nenhum preenchimento, cópia ou pixel'),
-        next: both('The first GXM scene and draw, then the first UI pixels', 'A primeira cena e o primeiro desenho no GXM, depois os primeiros pixels da interface'),
+        done: both('Direct entry displays the original startup logo. New profiles generate the user name once using the guest process clock.', 'A entrada direta exibe o logotipo original. Perfis novos geram o nome de usuário uma única vez com o relógio do processo do Vita.'),
+        next: both('Complete system initialization and reach LiveArea', 'Concluir a inicialização do sistema e chegar à LiveArea'),
       },
       {
         area: both('Commercial games', 'Jogos comerciais'),
@@ -1342,7 +1347,13 @@ export const projects: Project[] = [
       { name: 'Linux x64', state: 'planned' },
       { name: 'macOS Apple Silicon', state: 'planned' },
     ],
-    shots: [],
+    shots: [{
+      id: 'sceshell-374',
+      kind: 'capture',
+      originalPng: true,
+      title: both('SceShell 3.74 boot', 'Inicialização do SceShell 3.74'),
+      caption: both('Direct entry into the original system shell on Windows x64 reaches the startup logo. LiveArea is still in progress.', 'A entrada direta no sistema original mostra o logotipo no Windows x64. A LiveArea continua em desenvolvimento.'),
+    }],
     videos: [],
     bannerAlt: both('Official psvita-native banner: concept art of a PS Vita handheld, an ARM chip and an offline AOT flow; not a screenshot of firmware, LiveArea or a game.', 'Banner oficial do psvita-native: arte conceitual de um portátil PS Vita, um chip ARM e um fluxo de AOT offline; não é uma captura de firmware, LiveArea ou jogo.'),
     bannerIsConcept: true,
@@ -1396,8 +1407,8 @@ export const projects: Project[] = [
         'As decisões principais foram aprovadas já no primeiro dia: N64Recomp para a compilação offline, um runtime BSD-3-Clause escrito do zero com HLE seletivo, o IPL3 do próprio cartucho para o boot, tradução offline das tarefas originais do RSP e paraLLEl-RDP para os gráficos originais. O N64ModernRuntime serve só como referência de comportamento, e nenhum código GPL entra no projeto.',
       ),
       both(
-        'Ocarina of Time is the first game to boot. With your own console’s IPL2 bytes and the cartridge’s IPL3, the CPU reaches the game after about 26 million instructions, and the Nintendo 64 logo matches its expected image byte for byte. No game-specific source, ELF or symbol map is used: code, including overlays loaded at different addresses, is found and compiled from the cartridge itself. Other cartridges have not been re-tested since the first diagnostics, when none of them booted.',
-        'Ocarina of Time é o primeiro jogo a iniciar. Com os bytes do IPL2 do seu próprio console e o IPL3 do cartucho, a CPU chega ao jogo depois de cerca de 26 milhões de instruções, e o logo do Nintendo 64 bate byte a byte com a imagem esperada. Nenhum código-fonte, ELF ou mapa de símbolos do jogo é usado: o código, inclusive overlays carregados em endereços diferentes, é encontrado e compilado a partir do próprio cartucho. Os outros cartuchos não foram testados de novo desde os primeiros diagnósticos, quando nenhum deles iniciou.',
+        'Ocarina of Time is the first game to boot. With your own console’s IPL2 bytes and the cartridge’s IPL3, the CPU reaches the game after about 26 million instructions, and the Nintendo 64 logo matches its expected image byte for byte. No game-specific source, ELF or symbol map is used: code, including overlays loaded at different addresses, is found and compiled from the cartridge itself. Super Mario 64 also produces video in a controlled run.',
+        'Ocarina of Time é o primeiro jogo a iniciar. Com os bytes do IPL2 do seu próprio console e o IPL3 do cartucho, a CPU chega ao jogo depois de cerca de 26 milhões de instruções, e o logo do Nintendo 64 bate byte a byte com a imagem esperada. Nenhum código-fonte, ELF ou mapa de símbolos do jogo é usado: o código, inclusive overlays carregados em endereços diferentes, é encontrado e compilado a partir do próprio cartucho. Super Mario 64 também produz imagem em uma execução controlada.',
       ),
     ],
     goals: [
@@ -1480,7 +1491,13 @@ export const projects: Project[] = [
       { name: 'macOS Intel / Apple Silicon', state: 'ci' },
       { name: 'Steam Deck', state: 'planned', note: both('Via Linux x64; no device session yet', 'Via Linux x64; ainda sem sessão no aparelho') },
     ],
-    shots: [],
+    shots: [{
+      id: 'super-mario-64',
+      kind: 'capture',
+      originalPng: true,
+      title: both('Super Mario 64', 'Super Mario 64'),
+      caption: both('Video output from a local run of the US cartridge, revision 0, after 800 million instructions.', 'Saída de vídeo do cartucho americano, revisão 0, após 800 milhões de instruções em uma execução local.'),
+    }],
     videos: [],
     bannerAlt: both('Official n64-native banner: concept art of a Nintendo 64, MIPS and RSP code passing through static recompilation into native x86-64/ARM64 code; not a gameplay screenshot.', 'Banner oficial do n64-native: arte conceitual de um Nintendo 64 e de código MIPS e RSP passando pela recompilação estática até código nativo x86-64/ARM64; não é uma captura de gameplay.'),
     bannerIsConcept: true,
@@ -1488,7 +1505,7 @@ export const projects: Project[] = [
       { label: both('Project status', 'Status do projeto'), path: 'blob/main/STATUS.md' },
       { label: both('Architecture and decisions', 'Arquitetura e decisões'), path: 'blob/main/docs/architecture.md' },
       { label: both('Build from source', 'Compilar a partir do código'), path: '#build-from-source' },
-      { label: both('Try the offline compiler', 'Testar o compilador offline'), path: '#try-the-offline-compiler-on-windows-x64' },
+      { label: both('Run a cartridge', 'Executar um cartucho'), path: '#run-a-cartridge' },
       { label: both('Third-party notices', 'Avisos de terceiros'), path: 'blob/main/THIRD_PARTY_NOTICES.md' },
     ],
     contributing: 'blob/main/CONTRIBUTING.md',
@@ -1518,4 +1535,4 @@ export const repoLink = (slug: Slug, path: string) =>
 
 /** "Sony PlayStation 2", but "Nintendo 64" rather than "Nintendo Nintendo 64". */
 export const fullConsole = (p: Pick<Project, 'maker' | 'console'>) =>
-  p.console.startsWith(p.maker) ? p.console : `${p.maker} ${p.console}`;
+  p.console.split(' ').includes(p.maker) ? p.console : `${p.maker} ${p.console}`;

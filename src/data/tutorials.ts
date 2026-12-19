@@ -46,7 +46,7 @@ export const tutorials: Tutorial[] = [
     requirements: [
       both('A Windows x64 PC — the only platform with end-to-end evidence today. Other packages build and pass checks, but no dashboard or game flow has been demonstrated on them.', 'Um PC com Windows x64 — a única plataforma com evidência ponta a ponta hoje. Os outros pacotes compilam e passam nas verificações, mas nenhum fluxo de dashboard ou jogo foi demonstrado neles.'),
       both('A GPU with Direct3D 12. Xenos on D3D12 is the main configuration; the Native renderer is experimental.', 'Uma GPU com Direct3D 12. O Xenos em D3D12 é a configuração principal; o renderizador Native é experimental.'),
-      both('The Dashboard 17559 system update from Microsoft (step 4), two font files that have no official download and must come from your own console, and games you legally own and are authorized to use. The package contains no Xbox content.', 'A atualização de sistema da Dashboard 17559, da Microsoft (passo 4), dois arquivos de fonte que não têm download oficial e precisam vir do seu próprio console, e jogos que você possui legalmente e tem autorização para usar. O pacote não contém nenhum conteúdo do Xbox.'),
+      both('The Dashboard 17559 system update from Microsoft (step 3), two font files that have no official download and must come from your own console, and games you legally own and are authorized to use. The package contains no Xbox content.', 'A atualização de sistema da Dashboard 17559, da Microsoft (passo 3), dois arquivos de fonte que não têm download oficial e precisam vir do seu próprio console, e jogos que você possui legalmente e tem autorização para usar. O pacote não contém nenhum conteúdo do Xbox.'),
       both('An internet connection for the first preparation: pinned build tools are downloaded with your consent and the code is compiled on your machine.', 'Conexão com a internet na primeira preparação: as ferramentas de build fixadas são baixadas com o seu consentimento e o código é compilado na sua máquina.'),
       both('Some Microsoft C++ build components may need their official installer, which the app offers when they are missing.', 'Alguns componentes de build C++ da Microsoft podem exigir o instalador oficial, que o app oferece quando estão ausentes.'),
     ],
@@ -102,7 +102,7 @@ export const tutorials: Tutorial[] = [
       both('Deep folders with Unicode names work on Windows. A network share, or a file system without junctions, can import but not prepare titles.', 'Pastas profundas com nomes Unicode funcionam no Windows. Um compartilhamento de rede, ou um sistema de arquivos sem junctions, consegue importar, mas não preparar títulos.'),
     ],
     docs: [
-      { label: both('Download section of the README', 'Seção de download do README'), path: '#download' },
+      { label: both('Download section of the README', 'Seção de download do README'), path: '#getting-started' },
       { label: both('Compatibility matrix', 'Matriz de compatibilidade'), path: 'blob/main/docs/compatibility.md' },
       { label: both('Preparation guide (Portuguese)', 'Guia de preparação'), path: 'blob/main/docs/guides/desktop-preparation.md' },
       { label: both('Content layout (Portuguese)', 'Organização do conteúdo'), path: 'blob/main/docs/guides/content-layout.md' },
@@ -146,7 +146,7 @@ export const tutorials: Tutorial[] = [
       both('A complete install on a clean Windows system has not been validated yet.', 'A instalação completa num Windows limpo ainda não foi validada.'),
     ],
     docs: [
-      { label: both('Alpha notes (README)', 'Notas da alpha (README)'), path: '#native-alpha-010-alpha2' },
+      { label: both('Getting started', 'Primeiros passos'), path: '#getting-started' },
       { label: both('Launcher', 'Launcher'), path: 'blob/main/docs/LAUNCHER.md' },
       { label: both('Evidence and limitations', 'Evidências e limitações'), path: 'blob/main/docs/NEXT-TASK.md' },
       { label: both('Build from source (README)', 'Compilar a partir do código (README)'), path: '#build-and-test' },
@@ -362,7 +362,7 @@ export const tutorials: Tutorial[] = [
     ],
     expect: [
       both('LEGO Batman reaches Gotham gameplay at about 15–19 FPS. Only the PSP-1000 model is functional.', 'LEGO Batman chega ao gameplay em Gotham a cerca de 15–19 FPS. Só o modelo PSP-1000 funciona.'),
-      both('A Windows preview package is described in the README but has not been published yet.', 'O README descreve um pacote de preview para Windows, mas ele ainda não foi publicado.'),
+      both('Build the Windows launcher from source. There is no published package yet.', 'Compile o aplicativo para Windows a partir do código. Ainda não há pacote publicado.'),
     ],
     docs: [
       { label: both('Build from source (README)', 'Compilar a partir do código (README)'), path: '#build-from-source' },
@@ -396,7 +396,7 @@ export const tutorials: Tutorial[] = [
       },
     ],
     expect: [
-      both('VitaSDK samples run with video, audio and input, and a GXM triangle is drawn through the original shaders. The Vita shell starts executing but draws nothing yet.', 'Os exemplos do VitaSDK rodam com vídeo, áudio e entrada, e um triângulo GXM é desenhado pelos shaders originais. O shell do Vita começa a executar, mas ainda não desenha nada.'),
+      both('VitaSDK samples run with video, audio and input, and a GXM triangle is drawn through the original shaders. A separate system test reaches the SceShell 3.74 startup logo. LiveArea remains unverified.', 'Os exemplos do VitaSDK rodam com vídeo, áudio e entrada, e um triângulo GXM é desenhado pelos shaders originais. Um teste separado do sistema chega ao logotipo do SceShell 3.74. A LiveArea ainda aguarda validação.'),
       both('Controls while the window is focused: arrows, Z/X/C/V, Enter, Space and Q/E.', 'Controles com a janela em foco: setas, Z/X/C/V, Enter, Espaço e Q/E.'),
     ],
     docs: [
