@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { Gallery } from '../components/Gallery';
 import { Videos } from '../components/Videos';
 import { ArrowLeft, Download, External, GitHubIcon, Star } from '../components/Icons';
-import { ProjectShot, Notice, Reveal, SectionHeader, StatusBadge, accentStyle } from '../components/ui';
+import { Banner, Notice, Reveal, SectionHeader, StatusBadge, accentStyle } from '../components/ui';
 import { assetLabel, latestRelease, repo } from '../data/github';
 import { fullConsole, mediaFor, projectBySlug, projects, repoLink, repoUrl, type Project } from '../data/projects';
 import { tutorials } from '../data/tutorials';
@@ -231,9 +231,9 @@ export function ProjectPage() {
               )}
             </dl>
           </div>
-          {(project.shots.length > 0 || mediaFor(project.slug).banner) && (<figure className="phero__banner">
-            <ProjectShot project={project} eager />
-            {!project.shots.length && project.bannerIsConcept && <figcaption>{t.project.conceptBanner}</figcaption>}
+          {mediaFor(project.slug).banner && (<figure className="phero__banner">
+            <Banner project={project} eager sizes="(min-width: 1200px) 1140px, 100vw" />
+            {project.bannerIsConcept && <figcaption>{t.project.conceptBanner}</figcaption>}
           </figure>)}
           <Notice title={t.project.experimentalTitle}>{t.project.experimentalBody}</Notice>
         </div>

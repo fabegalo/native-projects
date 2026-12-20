@@ -3,7 +3,7 @@ import { latestRelease, repo } from '../data/github';
 import { fullConsole, type Project } from '../data/projects';
 import { useI18n } from '../i18n/context';
 import { Star } from './Icons';
-import { ProjectShot, accentStyle } from './ui';
+import { Banner, accentStyle } from './ui';
 
 export function ProjectCard({ project, index }: { project: Project; index: number }) {
   const { t, l, to } = useI18n();
@@ -14,7 +14,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
   return (
     <article className="pcard" style={accentStyle(project)} aria-labelledby={titleId}>
       <div className="pcard__media">
-        <ProjectShot project={project} eager={index < 3} />
+        <Banner project={project} eager={index < 3} sizes="(min-width: 1100px) 380px, (min-width: 720px) 50vw, 100vw" />
       </div>
       <div className="pcard__body">
         <p className="pcard__console">
@@ -25,6 +25,7 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
             {project.name}
           </Link>
         </h3>
+        <p className="pcard__summary">{l(project.tagline)}</p>
         <p className="pcard__reached">
           <span>{t.home.colReached}</span> {l(project.reached)}
         </p>

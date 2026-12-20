@@ -44,20 +44,20 @@ export const tutorials: Tutorial[] = [
     audience: 'users',
     platform: both('Windows x64 (packages also exist for Windows ARM64, Linux and macOS)', 'Windows x64 (também há pacotes para Windows ARM64, Linux e macOS)'),
     requirements: [
-      both('A Windows x64 PC — the only platform with end-to-end evidence today. Other packages build and pass checks, but no dashboard or game flow has been demonstrated on them.', 'Um PC com Windows x64 — a única plataforma com evidência ponta a ponta hoje. Os outros pacotes compilam e passam nas verificações, mas nenhum fluxo de dashboard ou jogo foi demonstrado neles.'),
-      both('A GPU with Direct3D 12. Xenos on D3D12 is the main configuration; the Native renderer is experimental.', 'Uma GPU com Direct3D 12. O Xenos em D3D12 é a configuração principal; o renderizador Native é experimental.'),
-      both('The Dashboard 17559 system update from Microsoft (step 3), two font files that have no official download and must come from your own console, and games you legally own and are authorized to use. The package contains no Xbox content.', 'A atualização de sistema da Dashboard 17559, da Microsoft (passo 3), dois arquivos de fonte que não têm download oficial e precisam vir do seu próprio console, e jogos que você possui legalmente e tem autorização para usar. O pacote não contém nenhum conteúdo do Xbox.'),
-      both('An internet connection for the first preparation: pinned build tools are downloaded with your consent and the code is compiled on your machine.', 'Conexão com a internet na primeira preparação: as ferramentas de build fixadas são baixadas com o seu consentimento e o código é compilado na sua máquina.'),
-      both('Some Microsoft C++ build components may need their official installer, which the app offers when they are missing.', 'Alguns componentes de build C++ da Microsoft podem exigir o instalador oficial, que o app oferece quando estão ausentes.'),
+      both('Only Windows x64 has a verified dashboard-to-game session. Other packages pass build checks.', 'Só o Windows x64 tem uma sessão validada da dashboard ao jogo. Os demais pacotes passaram nos testes de compilação.'),
+      both('A Direct3D 12 GPU for Xenos, the primary renderer. The Native renderer is experimental.', 'GPU com Direct3D 12 para o Xenos, renderizador principal. O Native é experimental.'),
+      both('Dashboard 17559, two fonts from your console (step 3) and games you own and may use. The package includes no Xbox content.', 'Dashboard 17559, duas fontes do seu console (passo 3) e jogos próprios de uso autorizado. O pacote não inclui conteúdo do Xbox.'),
+      both('Internet access for the first preparation. The launcher asks before downloading the pinned build tools.', 'Internet na primeira preparação. O aplicativo pede autorização antes de baixar as versões fixadas das ferramentas.'),
+      both('For missing C++ components, the launcher offers Microsoft’s official installer.', 'Se faltarem componentes C++, o aplicativo oferece o instalador oficial da Microsoft.'),
     ],
     steps: [
       {
         title: both('Download the release for your system', 'Baixe a release do seu sistema'),
-        body: both('Open the latest release and download the archive for your system. Use the release assets, not GitHub’s “Source code” archive.', 'Abra a release mais recente e baixe o arquivo do seu sistema. Use os assets da release, não o arquivo “Source code” do GitHub.'),
+        body: both('Under Assets in the latest release, choose the archive for your system. Avoid GitHub’s “Source code” archive.', 'Em Assets da versão mais recente, escolha o arquivo do seu sistema. Evite o arquivo “Source code” do GitHub.'),
       },
       {
         title: both('Extract and start the launcher', 'Extraia e abra o launcher'),
-        body: both('Extract the whole archive into an empty folder and start the launcher. Keep the data/ folder next to it: it holds your library, preparations and settings. On macOS start it from Terminal; the package is not notarized.', 'Extraia o arquivo inteiro em uma pasta vazia e abra o launcher. Mantenha a pasta data/ ao lado dele: ela guarda sua biblioteca, preparações e configurações. No macOS, abra pelo Terminal; o pacote não é notarizado.'),
+        body: both('Extract everything into an empty folder. Keep data/ beside the launcher for your library, builds and settings. On macOS, open the launcher from Terminal because the package is unnotarized.', 'Extraia tudo em uma pasta vazia. Mantenha data/ ao lado do aplicativo para guardar biblioteca, compilações e ajustes. No macOS, abra pelo Terminal, pois o pacote não é notarizado.'),
         code: [
           { label: 'Windows', text: 'x360-native.exe' },
           { label: 'Linux (X11 / Wayland) · macOS', text: './x360-native' },
@@ -65,7 +65,7 @@ export const tutorials: Tutorial[] = [
       },
       {
         title: both('Get the Dashboard 17559 files', 'Consiga os arquivos da Dashboard 17559'),
-        body: both('The dashboard comes from two places. The system update is Microsoft’s own Xbox 360 update for USB drives (17559, November 2019), still offered on Xbox Support: download it there and keep the ZIP as it is. Two base fonts, XenonJKLatin.xtt and XenonCLatin.xtt, live in the console’s flash and are not part of the update. Microsoft offers no official download for them, so you need to get them separately, from your own console.', 'A dashboard vem de dois lugares. A atualização de sistema é a própria atualização de Xbox 360 para pendrive da Microsoft (17559, novembro de 2019), ainda oferecida no Suporte Xbox: baixe por lá e mantenha o ZIP como está. Duas fontes base, XenonJKLatin.xtt e XenonCLatin.xtt, ficam na flash do console e não fazem parte da atualização. A Microsoft não oferece download oficial delas, então você precisa consegui-las à parte, a partir do seu próprio console.'),
+        body: both('Download Microsoft’s USB update (17559, November 2019) and keep the ZIP intact. The update omits XenonJKLatin.xtt and XenonCLatin.xtt. Obtain both fonts from your own console’s flash memory. Microsoft offers no official download for them.', 'Baixe a atualização USB da Microsoft (17559, novembro de 2019) e mantenha o ZIP intacto. Obtenha XenonJKLatin.xtt e XenonCLatin.xtt da memória flash do seu console. As fontes não vêm na atualização nem têm download oficial.'),
         links: [
           {
             label: both('How to get a new Xbox 360 update', 'Como obter uma nova atualização do Xbox 360'),
@@ -78,26 +78,26 @@ export const tutorials: Tutorial[] = [
             meta: both('Direct from Microsoft · about 116 MB', 'Direto da Microsoft · cerca de 116 MB'),
           },
         ],
-        note: both('These links go to Microsoft and cover only the update; there is no official link for the two fonts. This site does not host or mirror any Xbox file. Do not use copies from other sites: the app only accepts components whose SHA-256 matches the 17559 profile.', 'Esses links levam à Microsoft e cobrem só a atualização; não existe link oficial para as duas fontes. Este site não hospeda nem espelha nenhum arquivo do Xbox. Não use cópias de outros sites: o app só aceita componentes cujo SHA-256 bate com o perfil 17559.'),
+        note: both('The Microsoft links cover only the update. This site hosts no Xbox files. Avoid third-party copies. The launcher accepts only SHA-256 hashes matching profile 17559.', 'Os links da Microsoft cobrem só a atualização. Este site não hospeda arquivos do Xbox. Evite cópias de terceiros. O aplicativo só aceita arquivos com SHA-256 correspondente ao perfil 17559.'),
       },
       {
         title: both('Import the dashboard, then your games', 'Importe a dashboard e depois seus jogos'),
-        body: both('Add the update ZIP exactly as downloaded (an extracted $SystemUpdate folder also works) and the two fonts. Then add your games: disc images, extracted discs or STFS packages. The app checks every file by SHA-256 and lists what is missing; preparation stays locked until the dashboard set is complete.', 'Adicione o ZIP da atualização do jeito que foi baixado (uma pasta $SystemUpdate extraída também serve) e as duas fontes. Depois adicione seus jogos: imagens de disco, discos extraídos ou pacotes STFS. O app confere cada arquivo por SHA-256 e lista o que falta; a preparação fica bloqueada até o conjunto da dashboard estar completo.'),
+        body: both('Add the ZIP or extracted $SystemUpdate folder and both fonts. Then import disc images, extracted discs or STFS packages. The launcher checks SHA-256 hashes and lists missing files. Preparation requires the complete dashboard.', 'Adicione o ZIP ou a pasta $SystemUpdate extraída e as duas fontes. Importe imagens de disco, discos extraídos ou pacotes STFS. O aplicativo verifica os hashes SHA-256 e lista os arquivos ausentes. A preparação exige a dashboard completa.'),
       },
       {
         title: both('Prepare', 'Prepare'),
-        body: both('Prepare the dashboard first, then the games you want to try. Pinned tools are downloaded with your consent and the code is compiled on your PC. The first preparation can take several minutes per item; later ones reuse the tools.', 'Prepare primeiro a dashboard, depois os jogos que você quer testar. As ferramentas fixadas são baixadas com o seu consentimento e o código é compilado no seu PC. A primeira preparação pode levar vários minutos por item; as seguintes reaproveitam as ferramentas.'),
+        body: both('Prepare the dashboard before the games. Local compilation can take several minutes per item. Later runs reuse the tools.', 'Prepare a dashboard antes dos jogos. A compilação local pode levar vários minutos por item. As próximas preparações reutilizam as ferramentas.'),
       },
       {
         title: both('Start the original dashboard', 'Inicie a dashboard original'),
-        body: both('Start the Xbox 360 from the launcher. The original 17559 dashboard boots with its intro; open My Games and launch a prepared game. Xbox Home in the Guide brings you back to the dashboard. The launcher only manages your files; it never replaces the dashboard.', 'Inicie o Xbox 360 pelo launcher. A dashboard 17559 original sobe com a intro; abra Meus Jogos e inicie um jogo preparado. O Início do Xbox, no Guide, traz você de volta à dashboard. O launcher só gerencia seus arquivos; ele nunca substitui a dashboard.'),
+        body: both('Start the Xbox 360 from the launcher. After the original intro, open My Games and select a prepared game. To return, choose Xbox Home in the Guide.', 'Inicie o Xbox 360 pelo aplicativo. Após a abertura original, entre em My Games e escolha um jogo preparado. Para voltar, selecione Xbox Home no Guia.'),
       },
     ],
     expect: [
       both('Reached so far: the original Dashboard 17559 with My Games, profiles and the Guide; Castle Crashers, Forza Horizon, Minecraft, Forza Horizon 2 and Motocross Madness get to menus or gameplay. No game is certified as Playable.', 'Alcançado até agora: a Dashboard 17559 original com Meus Jogos, perfis e o Guide; Castle Crashers, Forza Horizon, Minecraft, Forza Horizon 2 e Motocross Madness chegam a menus ou gameplay. Nenhum jogo é certificado como jogável.'),
-      both('Imported or prepared does not mean a game will run. Check the exact title and version in the compatibility matrix.', 'Importado ou preparado não significa que um jogo vai rodar. Confira o título e a versão exatos na matriz de compatibilidade.'),
-      both('Updates: the launcher checks the public GitHub releases and offers newer stable versions, keeping profiles, saves and imported content. To update by hand, back up data/ and extract into a new folder. Prepared titles may need to be prepared again after an SDK or runtime change.', 'Atualizações: o launcher consulta as releases públicas do GitHub e oferece versões estáveis mais novas, mantendo perfis, saves e conteúdo importado. Para atualizar manualmente, faça backup de data/ e extraia em uma pasta nova. Títulos preparados podem precisar ser preparados de novo após mudanças no SDK ou no runtime.'),
-      both('Storage and backups: the Storage page measures space by category and offers confirmed cleanup; Back up user data creates a SHA-256-verified copy of profiles, saves and content that Import backup can restore on another PC.', 'Armazenamento e backups: a página Storage mede o espaço por categoria e oferece limpeza com confirmação; Back up user data cria uma cópia verificada por SHA-256 de perfis, saves e conteúdo, que o Import backup restaura em outro PC.'),
+      both('Preparation does not guarantee compatibility. Check your exact game revision in the matrix.', 'A preparação não garante compatibilidade. Confira a versão exata do jogo na matriz.'),
+      both('The launcher offers stable GitHub updates that preserve profiles, saves and imports. For manual updates, back up data/ and extract to a new folder. SDK or runtime changes may require a new preparation.', 'O aplicativo oferece versões estáveis do GitHub e preserva perfis, saves e importações. Para atualizar manualmente, faça backup de data/ e extraia em outra pasta. Mudanças no SDK ou runtime podem exigir nova preparação.'),
+      both('Storage breaks down disk use and asks before cleanup. Back up user data verifies profiles, saves and content with SHA-256. Use Import backup to restore them on another PC.', 'Storage mostra o uso por categoria e pede confirmação antes da limpeza. Back up user data verifica a cópia dos perfis, saves e conteúdo com SHA-256. Use Import backup para restaurar em outro PC.'),
       both('First use on a clean Windows install is not yet verified.', 'O primeiro uso em uma instalação limpa do Windows ainda não foi verificado.'),
       both('Deep folders with Unicode names work on Windows. A network share, or a file system without junctions, can import but not prepare titles.', 'Pastas profundas com nomes Unicode funcionam no Windows. Um compartilhamento de rede, ou um sistema de arquivos sem junctions, consegue importar, mas não preparar títulos.'),
     ],
@@ -115,20 +115,20 @@ export const tutorials: Tutorial[] = [
     audience: 'users',
     platform: both('Windows x64 (alpha packages also exist for Windows ARM64, Linux and macOS)', 'Windows x64 (também há pacotes alpha para Windows ARM64, Linux e macOS)'),
     requirements: [
-      both('Windows x64 is where games were tested (Windows 11, RTX 4070). The other packages are built by CI and not validated on real hardware.', 'O Windows x64 é onde os jogos foram testados (Windows 11, RTX 4070). Os outros pacotes são gerados pela CI e não foram validados em hardware real.'),
+      both('Games were tested on Windows 11 x64 with an RTX 4070. Other platforms have CI builds only.', 'Os testes com jogos usaram Windows 11 x64 e RTX 4070. As demais plataformas têm apenas builds de CI.'),
       both('A GPU with a Vulkan driver, for Fidelity mode.', 'Uma GPU com driver Vulkan, para o modo Fidelity.'),
       both('Your own BIOS and disc images. None are included.', 'Sua própria BIOS e suas imagens de disco. Nada disso vem incluído.'),
-      both('On Windows, the MSVC build tools and Windows SDK. The launcher checks for them and can start Microsoft’s installer.', 'No Windows, as ferramentas de build do MSVC e o Windows SDK. O launcher verifica e pode abrir o instalador da Microsoft.'),
+      both('On Windows, MSVC build tools and the Windows SDK.', 'No Windows, ferramentas de compilação MSVC e Windows SDK.'),
     ],
     steps: [
       {
         title: both('Download and extract the package', 'Baixe e extraia o pacote'),
-        body: both('Open the release and pick the archive for your system and CPU. Extract the whole package. On Windows you can check the files with the included verifier.', 'Abra a release e escolha o arquivo do seu sistema e CPU. Extraia o pacote inteiro. No Windows dá para conferir os arquivos com o verificador incluído.'),
+        body: both('Pick the archive for your OS and CPU. Extract all files. On Windows, you can run the included verifier.', 'Escolha o arquivo do seu sistema e processador. Extraia tudo. No Windows, você pode usar o verificador incluído.'),
         code: [{ label: 'Windows', text: 'tools\\python\\python.exe verify-package.py .' }],
       },
       {
         title: both('Start the launcher', 'Abra o launcher'),
-        body: both('If build components are missing on Windows, choose Configure and continue: it downloads Microsoft’s official installer with MSVC and the Windows SDK selected. Preparation resumes only after the check passes.', 'Se faltarem componentes de build no Windows, escolha Configure and continue: ele baixa o instalador oficial da Microsoft com o MSVC e o Windows SDK selecionados. A preparação só continua depois que a verificação passa.'),
+        body: both('If components are missing, choose Configure and continue. The launcher downloads Microsoft’s installer with MSVC and the Windows SDK selected. Preparation resumes after verification.', 'Se faltarem componentes, escolha Configure and continue. O aplicativo baixa o instalador da Microsoft com MSVC e Windows SDK selecionados. A preparação só continua após a verificação.'),
         code: [
           { label: 'Windows', text: 'ps2-native.exe' },
           { label: 'Linux', text: './ps2n --check-setup\n./ps2-native' },
@@ -137,7 +137,7 @@ export const tutorials: Tutorial[] = [
       },
       {
         title: both('Import a BIOS and a disc, then Play', 'Importe uma BIOS e um disco e aperte Play'),
-        body: both('Select the console profile that matches your BIOS and use Play or the console actions. The first preparation compiles the original software and can take several minutes and several GiB.', 'Escolha o perfil de console que corresponde à sua BIOS e use Play ou as ações do console. A primeira preparação compila o software original e pode levar vários minutos e vários GiB.'),
+        body: both('Match the console profile to your BIOS, then use Play or the console actions. The first compilation can take several minutes and several GiB.', 'Escolha o perfil de console correspondente à BIOS e use Play ou as ações do console. A primeira compilação pode levar vários minutos e ocupar vários GiB.'),
       },
     ],
     expect: [
@@ -155,9 +155,9 @@ export const tutorials: Tutorial[] = [
   {
     slug: 'xone-native',
     audience: 'developers',
-    platform: both('Build from source · local dashboard on Windows x64', 'Compilação a partir do código · dashboard local no Windows x64'),
+    platform: both('Local dashboard on Windows x64', 'Dashboard local no Windows x64'),
     requirements: [
-      both('CMake and a C++20 compiler. The local dashboard and the xone-era runtime need Windows x64 with MSVC.', 'CMake e um compilador C++20. A dashboard local e o runtime xone-era exigem Windows x64 com MSVC.'),
+      both('CMake and a C++20 compiler. Use MSVC x64 for the dashboard and xone-era.', 'CMake e compilador C++20. Use MSVC x64 para a dashboard e o xone-era.'),
       both('Extracted title packages (each with its AppxManifest.xml) and files that you lawfully possess and are authorized to analyze.', 'Pacotes de títulos extraídos (cada um com seu AppxManifest.xml) e arquivos que você possui legalmente e tem autorização para analisar.'),
     ],
     steps: [
@@ -173,12 +173,12 @@ export const tutorials: Tutorial[] = [
       },
       {
         title: both('Open the local dashboard', 'Abra a dashboard local'),
-        body: both('Run xone-native with no arguments (or xone-native dashboard) and create a local profile. This is the project’s locally recreated dashboard, not the original SystemOS.', 'Execute o xone-native sem argumentos (ou xone-native dashboard) e crie um perfil local. Esta é a dashboard recriada localmente pelo projeto, não o SystemOS original.'),
+        body: both('Run xone-native with no arguments or use xone-native dashboard. Create a profile in the local recreation. The original SystemOS is unavailable.', 'Execute xone-native sem argumentos ou use xone-native dashboard. Crie um perfil na recriação local. O SystemOS original ainda está indisponível.'),
         code: [{ label: 'Windows', text: 'build\\Release\\xone-native.exe' }],
       },
       {
         title: both('Import a title folder', 'Importe uma pasta de títulos'),
-        body: both('Go to My games & apps → Import folder and pick a folder with extracted title packages. Titles are identified by manifest and SHA-256 and start through xone-era; a title that cannot start shows the runtime’s real error.', 'Vá em Meus jogos e apps → Importar pasta e escolha uma pasta com pacotes de títulos extraídos. Os títulos são identificados por manifesto e SHA-256 e iniciam pelo xone-era; um título que não consegue iniciar mostra o erro real do runtime.'),
+        body: both('In My games & apps → Import folder, select the extracted packages. The launcher checks each manifest and SHA-256 hash. xone-era launches each title or reports the runtime error.', 'Em Meus jogos e apps → Importar pasta, selecione os pacotes extraídos. O aplicativo verifica o manifesto e o SHA-256. O xone-era inicia cada título ou informa o erro de execução.'),
       },
       {
         title: both('Inspect files (optional)', 'Inspecione arquivos (opcional)'),
@@ -200,7 +200,7 @@ export const tutorials: Tutorial[] = [
       ],
     },
     expect: [
-      both('There are no downloadable releases; do not present the source archive as a playable application.', 'Não há releases para download; não apresente o arquivo de código-fonte como um aplicativo jogável.'),
+      both('The source archive is not a playable application.', 'O arquivo de código-fonte não é um aplicativo pronto para jogar.'),
       both('Commercial gameplay is not certified, and the original SystemOS dashboard has not been executed.', 'O gameplay comercial não é certificado, e a dashboard original do SystemOS não foi executada.'),
       both('Profiles, settings, the library and title saves live in %LOCALAPPDATA%\\xone-native (override with XONE_NATIVE_HOME).', 'Perfis, configurações, biblioteca e saves dos títulos ficam em %LOCALAPPDATA%\\xone-native (altere com XONE_NATIVE_HOME).'),
     ],
@@ -218,7 +218,7 @@ export const tutorials: Tutorial[] = [
     platform: both('Windows x64 only (preview)', 'Somente Windows x64 (preview)'),
     requirements: [
       both('Windows 10 or 11 x64, a Direct3D 12 GPU and an audio output device.', 'Windows 10 ou 11 x64, uma GPU Direct3D 12 e uma saída de áudio.'),
-      both('Microsoft C++ Build Tools 2022 or newer with “Desktop development with C++” and “C++ Clang tools for Windows”, to prepare a title. Python, CMake and Ninja come with the package.', 'Microsoft C++ Build Tools 2022 ou mais novo com “Desktop development with C++” e “C++ Clang tools for Windows”, para preparar um título. Python, CMake e Ninja vêm no pacote.'),
+      both('Microsoft C++ Build Tools 2022+ with “Desktop development with C++” and “C++ Clang tools for Windows”. The package includes Python, CMake and Ninja.', 'Microsoft C++ Build Tools 2022+ com “Desktop development with C++” e “C++ Clang tools for Windows”. O pacote inclui Python, CMake e Ninja.'),
       both('At least 20 GiB free for a preparation. The first one took 20 to 25 minutes per title on a 16-thread PC.', 'Pelo menos 20 GiB livres para uma preparação. A primeira levou de 20 a 25 minutos por título num PC de 16 threads.'),
       both('The official PS3UPDAT.PUP 4.93, your own game folder and the decrypted modules its profile lists, made by you from your own console. The project contains no keys and decrypts nothing.', 'O PS3UPDAT.PUP 4.93 oficial, a pasta do seu próprio jogo e os módulos descriptografados que o perfil dele lista, feitos por você a partir do seu console. O projeto não contém chaves e não descriptografa nada.'),
       both('An XInput controller over USB. The keyboard is not a controller in prepared games.', 'Um controle XInput por USB. Nos jogos preparados o teclado não funciona como controle.'),
@@ -235,15 +235,15 @@ export const tutorials: Tutorial[] = [
       },
       {
         title: both('Add the firmware and the game', 'Adicione o firmware e o jogo'),
-        body: both('Add PS3UPDAT.PUP on the Firmware page, then Import the game folder. Only titles with a verified profile show as ready to prepare.', 'Adicione o PS3UPDAT.PUP na página Firmware e depois use Import na pasta do jogo. Só títulos com perfil verificado aparecem como prontos para preparar.'),
+        body: both('Add PS3UPDAT.PUP under Firmware, then import the game folder. Preparation requires a verified title profile.', 'Adicione PS3UPDAT.PUP em Firmware e importe a pasta do jogo. A preparação exige um perfil verificado do título.'),
       },
       {
         title: both('Choose the modules folder and Prepare', 'Escolha a pasta de módulos e Prepare'),
-        body: both('In the game’s details, pick the folder with your decrypted modules. If something is missing, the launcher lists file names and hashes.', 'Nos detalhes do jogo, escolha a pasta com seus módulos descriptografados. Se faltar algo, o launcher lista os nomes e hashes dos arquivos.'),
+        body: both('Select the folder of decrypted modules in the game details. The launcher lists missing files and their hashes.', 'Nos detalhes do jogo, escolha a pasta dos módulos descriptografados. O aplicativo lista os arquivos ausentes e seus hashes.'),
       },
       {
         title: both('Set Controls, connect the pad and Play', 'Ajuste Controls, conecte o controle e Play'),
-        body: both('Choose vibration and the magnetometer on the Controls page first: the first session waits for that choice.', 'Escolha vibração e magnetômetro na página Controls antes: a primeira sessão espera essa escolha.'),
+        body: both('The first session waits for you to set vibration and the magnetometer under Controls.', 'A primeira sessão aguarda a configuração da vibração e do magnetômetro em Controls.'),
       },
     ],
     expect: [
@@ -263,7 +263,7 @@ export const tutorials: Tutorial[] = [
     platform: both('Windows x64 (ARM64 package not validated)', 'Windows x64 (pacote ARM64 não validado)'),
     requirements: [
       both('Windows 10 or 11 x64 and an audio output device.', 'Windows 10 ou 11 x64 e uma saída de áudio.'),
-      both('Microsoft C++ Build Tools 2022 or newer with “Desktop development with C++” and “C++ Clang tools for Windows”, to prepare games. Python, CMake and Ninja come with the package.', 'Microsoft C++ Build Tools 2022 ou mais novo com “Desktop development with C++” e “C++ Clang tools for Windows”, para preparar jogos. Python, CMake e Ninja vêm no pacote.'),
+      both('Microsoft C++ Build Tools 2022+ with “Desktop development with C++” and “C++ Clang tools for Windows”. The package includes Python, CMake and Ninja.', 'Microsoft C++ Build Tools 2022+ com “Desktop development with C++” e “C++ Clang tools for Windows”. O pacote inclui Python, CMake e Ninja.'),
       both('Your own cartridges (.md, .gen, .bin, .32x) or CD images (.cue with BINARY tracks). Mega Drive cartridges need no BIOS; Mega-CD and 32X need your own BIOS files.', 'Seus próprios cartuchos (.md, .gen, .bin, .32x) ou imagens de CD (.cue com faixas BINARY). Cartuchos de Mega Drive não precisam de BIOS; Mega-CD e 32X precisam dos seus próprios arquivos de BIOS.'),
     ],
     steps: [
@@ -282,7 +282,7 @@ export const tutorials: Tutorial[] = [
       },
       {
         title: both('Library → Prepare → Play', 'Library → Prepare → Play'),
-        body: both('Add files or drag them in, then Prepare. The first preparation compiles the shared hardware once and takes several minutes. Closing the session window writes the save.', 'Adicione os arquivos ou arraste para a janela e use Prepare. A primeira preparação compila o hardware compartilhado uma vez e leva vários minutos. Fechar a janela da sessão grava o save.'),
+        body: both('Add or drag in files, then choose Prepare. Compiling the shared hardware takes several minutes the first time. Closing the window saves progress.', 'Adicione ou arraste os arquivos e use Prepare. A compilação do hardware compartilhado leva vários minutos na primeira vez. Fechar a janela grava o progresso.'),
       },
     ],
     expect: [
@@ -298,9 +298,9 @@ export const tutorials: Tutorial[] = [
   {
     slug: 'snes-native',
     audience: 'users',
-    platform: both('Windows x64 tested · Linux and macOS packages not validated', 'Windows x64 testado · pacotes Linux e macOS não validados'),
+    platform: both('Windows x64 · Linux · macOS', 'Windows x64 · Linux · macOS'),
     requirements: [
-      both('Windows 10/11 x64 is where games were played. Linux (glibc 2.39+, X11 or XWayland) and macOS 12+ packages exist but were never run on a real display, audio device or controller.', 'O Windows 10/11 x64 é onde os jogos foram jogados. Existem pacotes para Linux (glibc 2.39+, X11 ou XWayland) e macOS 12+, mas nunca rodaram numa tela, saída de áudio ou controle reais.'),
+      both('Games were tested on Windows 10/11 x64. Linux (glibc 2.39+, X11 or XWayland) and macOS 12+ lack display, audio and controller tests.', 'Os jogos foram testados no Windows 10/11 x64. Linux (glibc 2.39+, X11 ou XWayland) e macOS 12+ ainda aguardam testes com tela, áudio e controle.'),
       both('A compiler to prepare games: on Windows the Microsoft C++ Build Tools with the Clang component; on Linux clang, cmake, ninja and python3; on macOS the Xcode Command Line Tools plus CMake, Ninja and Python.', 'Um compilador para preparar jogos: no Windows o Microsoft C++ Build Tools com o componente Clang; no Linux clang, cmake, ninja e python3; no macOS as Xcode Command Line Tools mais CMake, Ninja e Python.'),
       both('Your own .sfc/.smc cartridges and the 64-byte SPC700 IPL dumped from your own console.', 'Seus próprios cartuchos .sfc/.smc e a IPL do SPC700 de 64 bytes extraída do seu próprio console.'),
     ],
@@ -320,7 +320,7 @@ export const tutorials: Tutorial[] = [
       },
       {
         title: both('Firmware → Library → Prepare → Play', 'Firmware → Library → Prepare → Play'),
-        body: both('Add the IPL on the Firmware page, add your cartridges, Prepare, then Play. Escape or closing the window ends the session and writes the save.', 'Adicione a IPL na página Firmware, adicione seus cartuchos, use Prepare e depois Play. Esc ou fechar a janela encerra a sessão e grava o save.'),
+        body: both('Add the IPL under Firmware and the cartridges under Library. After Prepare and Play, press Escape or close the window to end the session and save.', 'Adicione o IPL em Firmware e os cartuchos em Library. Use Prepare e Play. Para encerrar e salvar, pressione Esc ou feche a janela.'),
       },
     ],
     expect: [
@@ -337,7 +337,7 @@ export const tutorials: Tutorial[] = [
   {
     slug: 'psp-native',
     audience: 'developers',
-    platform: both('Build from source · Windows x64', 'Compilação a partir do código · Windows x64'),
+    platform: both('Windows x64', 'Windows x64'),
     requirements: [
       both('Git, PowerShell 7, Python 3.10+, CMake 3.24+, Ninja, Visual Studio 2022 C++ Build Tools with the Windows SDK, and Qt 6.8 for the launcher. Nothing is installed automatically.', 'Git, PowerShell 7, Python 3.10+, CMake 3.24+, Ninja, Visual Studio 2022 C++ Build Tools com o Windows SDK e Qt 6.8 para o launcher. Nada é instalado automaticamente.'),
       both('A CPU with four or more cores. A first preparation can be long: LEGO Batman took about two hours.', 'Uma CPU com quatro núcleos ou mais. A primeira preparação pode demorar: LEGO Batman levou cerca de duas horas.'),
@@ -356,13 +356,12 @@ export const tutorials: Tutorial[] = [
       },
       {
         title: both('Prepare and play a game', 'Prepare e jogue'),
-        body: both('Put games in content/games (ignored by Git). The script does the same steps as the launcher: identify, import, prepare and play.', 'Coloque os jogos em content/games (ignorada pelo Git). O script faz os mesmos passos do launcher: identify, import, prepare e play.'),
+        body: both('Place games in content/games, ignored by Git. Like the launcher, the script identifies, imports, prepares and starts each game.', 'Coloque os jogos em content/games, pasta ignorada pelo Git. Como o aplicativo, o script identifica, importa, prepara e inicia o jogo.'),
         code: [{ label: 'shell', text: 'python scripts/psp.py play content/games/your-game.iso' }],
       },
     ],
     expect: [
       both('LEGO Batman reaches Gotham gameplay at about 15–19 FPS. Only the PSP-1000 model is functional.', 'LEGO Batman chega ao gameplay em Gotham a cerca de 15–19 FPS. Só o modelo PSP-1000 funciona.'),
-      both('Build the Windows launcher from source. There is no published package yet.', 'Compile o aplicativo para Windows a partir do código. Ainda não há pacote publicado.'),
     ],
     docs: [
       { label: both('Build from source (README)', 'Compilar a partir do código (README)'), path: '#build-from-source' },
@@ -373,9 +372,9 @@ export const tutorials: Tutorial[] = [
   {
     slug: 'psvita-native',
     audience: 'developers',
-    platform: both('Build from source · Windows x64 · homebrew only', 'Compilação a partir do código · Windows x64 · só homebrew'),
+    platform: both('Windows x64 · homebrew only', 'Windows x64 · apenas homebrew'),
     requirements: [
-      both('A Windows x64 developer environment with C++20, CMake 3.24+, Ninja, Python 3.11+ and clang-cl on PATH.', 'Um ambiente de desenvolvimento Windows x64 com C++20, CMake 3.24+, Ninja, Python 3.11+ e clang-cl no PATH.'),
+      both('C++20, CMake 3.24+, Ninja, Python 3.11+ and clang-cl on PATH.', 'C++20, CMake 3.24+, Ninja, Python 3.11+ e clang-cl no PATH.'),
       both('A VitaSDK homebrew .self to try. Commercial games and package installation are not implemented.', 'Um homebrew .self feito com o VitaSDK para testar. Jogos comerciais e instalação de pacotes não estão implementados.'),
     ],
     steps: [
@@ -396,7 +395,7 @@ export const tutorials: Tutorial[] = [
       },
     ],
     expect: [
-      both('VitaSDK samples run with video, audio and input, and a GXM triangle is drawn through the original shaders. A separate system test reaches the SceShell 3.74 startup logo. LiveArea remains unverified.', 'Os exemplos do VitaSDK rodam com vídeo, áudio e entrada, e um triângulo GXM é desenhado pelos shaders originais. Um teste separado do sistema chega ao logotipo do SceShell 3.74. A LiveArea ainda aguarda validação.'),
+      both('VitaSDK samples run with video, audio and input. GXM draws a triangle with the original shaders. A separate SceShell 3.74 test reaches the startup logo. LiveArea remains unverified.', 'Os exemplos do VitaSDK rodam com vídeo, áudio e controle. O GXM desenha um triângulo com os shaders originais. Em teste separado, o SceShell 3.74 exibe o logotipo inicial. A LiveArea ainda não foi validada.'),
       both('Controls while the window is focused: arrows, Z/X/C/V, Enter, Space and Q/E.', 'Controles com a janela em foco: setas, Z/X/C/V, Enter, Espaço e Q/E.'),
     ],
     docs: [
@@ -408,7 +407,7 @@ export const tutorials: Tutorial[] = [
   {
     slug: 'n64-native',
     audience: 'developers',
-    platform: both('Build from source · Windows x64 only for the game window · Linux and macOS via CI for the CLI', 'Compilação a partir do código · janela de jogo só no Windows x64 · Linux e macOS pela CI para a CLI'),
+    platform: both('Game window on Windows x64 only · CLI builds in CI on Linux and macOS', 'Janela de jogo só no Windows x64 · CLI compilada na CI para Linux e macOS'),
     requirements: [
       both('A full Git checkout, CMake 3.25+, Ninja, Python 3.9+ and a C++20 compiler. On Windows, the Visual Studio C++ Build Tools and the Windows SDK; on Linux or macOS, a recent GCC or Clang.', 'Um clone com o histórico Git completo, CMake 3.25+, Ninja, Python 3.9+ e um compilador C++20. No Windows, o Visual Studio C++ Build Tools e o Windows SDK; no Linux ou macOS, um GCC ou Clang recente.'),
       both('A Nintendo 64 cartridge image (.z64, .v64 or .n64) that you are authorized to use. Nothing is bundled.', 'Uma imagem de cartucho de Nintendo 64 (.z64, .v64 ou .n64) que você tem autorização para usar. Nada vem junto.'),
@@ -425,12 +424,12 @@ export const tutorials: Tutorial[] = [
       },
       {
         title: both('Inspect and catalog a cartridge', 'Inspecione e catalogue um cartucho'),
-        body: both('inspect prints the header fields and two SHA-256 digests as JSON. import stores a small record with the file’s absolute path, so keep that folder private. The ROM itself is never copied.', 'O inspect mostra os campos do cabeçalho e dois SHA-256 em JSON. O import grava um pequeno registro com o caminho absoluto do arquivo, então mantenha essa pasta privada. A ROM em si nunca é copiada.'),
+        body: both('inspect prints the header and two SHA-256 digests as JSON. import records the absolute path without copying the ROM. Keep that folder private.', 'inspect exibe o cabeçalho e dois hashes SHA-256 em JSON. import registra o caminho absoluto sem copiar a ROM. Mantenha essa pasta privada.'),
         code: [{ label: 'shell', text: 'n64-native inspect game.z64\nn64-native import game.z64 .local/catalog\nn64-native list .local/catalog' }],
       },
       {
         title: both('Set up the compiler, graphics and window (Windows x64)', 'Prepare o compilador, os gráficos e a janela (Windows x64)'),
-        body: both('Each bootstrap downloads pinned sources, checks them and builds locally: N64Recomp, then paraLLEl-RDP, then SDL. The two tests check the project’s own homebrew and the Vulkan path.', 'Cada bootstrap baixa fontes com versão fixada, confere e compila localmente: N64Recomp, depois paraLLEl-RDP, depois SDL. Os dois testes conferem o homebrew do próprio projeto e o caminho em Vulkan.'),
+        body: both('The scripts download, verify and build pinned versions of N64Recomp, paraLLEl-RDP and SDL in order. The tests cover the project’s homebrew and Vulkan.', 'Os scripts baixam, verificam e compilam as versões fixadas de N64Recomp, paraLLEl-RDP e SDL nessa ordem. Os testes cobrem o homebrew do projeto e o Vulkan.'),
         code: [{ label: 'Windows · PowerShell', text: '.\\scripts\\devshell.cmd python scripts/bootstrap_aot.py\n.\\scripts\\devshell.cmd python scripts/bootstrap_gpu.py\n.\\scripts\\devshell.cmd python scripts/bootstrap_session.py\n.\\scripts\\devshell.cmd python tests/native_aot.py\n.\\scripts\\devshell.cmd python tests/native_aot.py --original-gpu' }],
       },
       {

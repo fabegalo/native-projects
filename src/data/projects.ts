@@ -77,8 +77,8 @@ export const projects: Project[] = [
     accent: '#5bd95b',
     accentSoft: '#1f7a2a',
     tagline: both(
-      'Static PowerPC recompilation, the original Dashboard 17559 and a compatibility runtime built on ReXGlue.',
-      'Recompilação estática de PowerPC, a Dashboard 17559 original e um runtime de compatibilidade baseado no ReXGlue.',
+      'Static PowerPC recompilation with a ReXGlue compatibility runtime.',
+      'Recompilação estática de PowerPC com runtime de compatibilidade baseado no ReXGlue.',
     ),
     summary: both(
       'Analyzes the original PowerPC code before launch, generates C++ and compiles it into a native PC executable. A ReXGlue-based runtime recreates console services and translates Xenos graphics to the host GPU.',
@@ -305,8 +305,8 @@ export const projects: Project[] = [
     accent: '#4cc9f0',
     accentSoft: '#155e75',
     tagline: both(
-      'Ahead-of-time recompilation of PlayStation 2 code on a shared native runtime. God of War, Shadow of the Colossus and Super Bust-A-Move run from the user’s own discs.',
-      'Recompilação antecipada de código de PlayStation 2 sobre um runtime nativo compartilhado. God of War, Shadow of the Colossus e Super Bust-A-Move rodam a partir dos discos do próprio usuário.',
+      'Ahead-of-time recompilation of games from your own discs on a shared native runtime.',
+      'Recompilação antecipada de jogos em disco com runtime nativo compartilhado.',
     ),
     summary: both(
       'Translates Emotion Engine code to C++20 ahead of time with a pinned, patched PS2Recomp and links it with a shared runtime: kernel/IOP HLE, paraLLEl-GS on Vulkan, its own VU0/VU1 core with an offline VU recompiler, SPU2 and IPU. Three commercial games run with picture, sound and controller input; compatibility is still narrow.',
@@ -483,8 +483,8 @@ export const projects: Project[] = [
     accent: '#3ee8a3',
     accentSoft: '#0f6b4c',
     tagline: both(
-      'x86-64 execution research for Xbox One: an ERA runtime for original titles, with the authentic SystemOS dashboard as the long-term goal.',
-      'Pesquisa de execução x86-64 para Xbox One: um runtime ERA para títulos originais, com a dashboard autêntica do SystemOS como objetivo de longo prazo.',
+      'ERA executes x86-64 code directly. The original SystemOS dashboard remains a goal.',
+      'O runtime ERA executa código x86-64 diretamente. A dashboard original do SystemOS ainda é uma meta.',
     ),
     summary: both(
       'Runs original ERA titles through partial KernelX / Xbox WinRT services and D3D11.X → D3D12 translation. A locally recreated dashboard drives the same runtime while the original SystemOS remains a future goal.',
@@ -654,8 +654,8 @@ export const projects: Project[] = [
     accent: '#6e8bff',
     accentSoft: '#2a3a8f',
     tagline: both(
-      'PPU and SPU ahead-of-time recompilation on ps3recomp, with RSX on D3D12. Angry Birds Trilogy and God of War I are playable in a Windows preview.',
-      'Recompilação antecipada de PPU e SPU sobre o ps3recomp, com RSX em D3D12. Angry Birds Trilogy e God of War I são jogáveis num preview para Windows.',
+      'Windows preview with PPU and SPU recompilation via ps3recomp and RSX graphics on D3D12.',
+      'Prévia para Windows com recompilação de PPU e SPU via ps3recomp e gráficos do RSX em D3D12.',
     ),
     summary: both(
       'Translates original PPU/SPU code ahead of time and runs the compiled native modules with ps3recomp’s compatibility runtime, LV2/HLE services and RSX graphics, with no JIT or interpreter fallback. Angry Birds Trilogy clears levels and God of War I reaches first-level combat at about 3–4.5 FPS. The 0.1.0-preview.1 package for Windows x64 includes a launcher and verified profiles for both.',
@@ -805,8 +805,8 @@ export const projects: Project[] = [
     accent: '#ff6b5e',
     accentSoft: '#7a2620',
     tagline: both(
-      'Offline 68000, Z80 and SH-2 recompilation on one ares-based hardware runtime, for the Mega Drive, Mega-CD and 32X.',
-      'Recompilação offline de 68000, Z80 e SH-2 sobre um único runtime de hardware baseado no ares, para Mega Drive, Mega-CD e 32X.',
+      'Offline 68000, Z80 and SH-2 recompilation with an ares-based runtime for Mega Drive, Mega-CD and 32X.',
+      'Runtime baseado no ares com recompilação offline de 68000, Z80 e SH-2 para Mega Drive, Mega-CD e 32X.',
     ),
     summary: both(
       'Translates cartridge and disc code ahead of time and runs it on one native machine built from pinned ares hardware. Golden Axe, the Sega CD BIOS, the first stage of Sonic CD and the first fight of Mortal Kombat II (32X) have run on Windows x64. The 0.1.0-alpha.2 package is out for Windows.',
@@ -944,8 +944,8 @@ export const projects: Project[] = [
     accent: '#c084fc',
     accentSoft: '#4c2a73',
     tagline: both(
-      'Offline 65C816 and SPC700 recompilation with one integrated hardware runtime for the Super Nintendo / Super Famicom.',
-      'Recompilação offline de 65C816 e SPC700 com um único runtime de hardware integrado para o Super Nintendo / Super Famicom.',
+      'Offline 65C816 and SPC700 recompilation with an integrated hardware runtime.',
+      'Recompilação offline de 65C816 e SPC700 com runtime de hardware integrado.',
     ),
     summary: both(
       'Prepares address-bound 65C816 and SPC700 operations ahead of time and runs them with one pinned ares hardware state. On Windows x64, Super Mario World, both Donkey Kong Country games, Yoshi’s Island (Super FX) and A Link to the Past reached gameplay, and the maintainer reported good picture, sound and controls in the first two. The first beta, 0.3.3-beta.1, has packages for six platforms; only Windows x64 is validated.',
@@ -1093,8 +1093,8 @@ export const projects: Project[] = [
     accent: '#f472b6',
     accentSoft: '#6e2450',
     tagline: both(
-      'Offline Allegrex/VFPU recompilation on one integrated PSP runtime. LEGO Batman is the first game played from its original executable.',
-      'Recompilação offline de Allegrex/VFPU sobre um único runtime integrado de PSP. LEGO Batman é o primeiro jogo jogado a partir do executável original.',
+      'Offline Allegrex and VFPU recompilation with an integrated PSP runtime.',
+      'Recompilação offline de Allegrex e VFPU com runtime integrado do PSP.',
     ),
     summary: both(
       'Translates original PSP modules ahead of time with a pinned MIT PSPRecomp core and runs them on one runtime with its own GE, audio, kernel and Memory Stick. LEGO Batman reaches Gotham gameplay with audio, controls and the grappling hook, and God of War: Chains of Olympus reaches combat in its first level at a few frames per second. A Windows preview package is prepared but not published yet.',
@@ -1240,8 +1240,8 @@ export const projects: Project[] = [
     accent: '#fbbf24',
     accentSoft: '#6b4a0c',
     tagline: both(
-      'Offline ARM/Thumb recompilation on one PS Vita runtime, working towards the original firmware and LiveArea.',
-      'Recompilação offline de ARM/Thumb sobre um único runtime de PS Vita, rumo ao firmware e à LiveArea originais.',
+      'Offline ARM/Thumb recompilation targeting the original firmware and LiveArea.',
+      'Recompilação offline de ARM/Thumb com foco no firmware original e na LiveArea.',
     ),
     summary: both(
       'Unchanged VitaSDK homebrews run on Windows x64 through offline AOT, with video, input and audio, and a GXM sample draws through its original USSE shaders. The original SceShell 3.74 displays its startup logo. LiveArea is still in development. No commercial game runs.',
@@ -1387,8 +1387,8 @@ export const projects: Project[] = [
     accent: '#a3e635',
     accentSoft: '#3f5a12',
     tagline: both(
-      'Static MIPS recompilation for Nintendo 64 cartridges. Ocarina of Time boots from its own startup code to the title screen, file selection and save creation, still slower than real time.',
-      'Recompilação estática de MIPS para cartuchos de Nintendo 64. Ocarina of Time inicia pelo próprio código de boot até a tela de título, a seleção de arquivo e a criação de save, ainda mais lento que o tempo real.',
+      'Static MIPS recompilation for cartridges using their original boot code.',
+      'Recompilação estática de MIPS com o código de inicialização original dos cartuchos.',
     ),
     summary: both(
       'Started on 12 Dec 2026. CPU and RSP code is compiled offline with N64Recomp and runs on one independently written runtime, with the original RDP drawing through paraLLEl-RDP on Vulkan. Ocarina of Time (revision 2) reaches its title screen, file selection and a new save in a window; scripted input walked it to Link’s house. On that route it now runs at about half of real speed, and gameplay is not verified. There is no release.',

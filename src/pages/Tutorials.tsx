@@ -1,7 +1,7 @@
-import { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { ArrowLeft, ArrowRight, Check, Copy, Download, External } from '../components/Icons';
-import { ProjectShot, SectionHeader, accentStyle } from '../components/ui';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { Check, Copy, Download, External } from '../components/Icons';
+import { Notice, SectionHeader, accentStyle } from '../components/ui';
 import { latestRelease } from '../data/github';
 import { fullConsole, projectBySlug, repoLink, type Project } from '../data/projects';
 import { tutorials, type Code, type Tutorial } from '../data/tutorials';
@@ -38,13 +38,12 @@ function Guide({ tutorial, project }: { tutorial: Tutorial; project: Project }) 
   const release = latestRelease(project.slug);
   const headId = `${project.slug}-title`;
   return (
-    <section id={project.slug} tabIndex={-1} className="guide" style={accentStyle(project)} aria-labelledby={headId}>
-      <Link className="guide-back" to={to('/tutorials/')}><ArrowLeft size={16} /> {t.tutorials.all}</Link>
+    <section id={project.slug} className="guide" style={accentStyle(project)} aria-labelledby={headId}>
       <header className="guide__head">
         <p className="eyebrow">
           {fullConsole(project)} · {tutorial.audience === 'users' ? t.tutorials.users : t.tutorials.developers}
         </p>
-        <h1 id={headId} className="guide__title">{project.name}</h1>
+        <h2 id={headId} className="guide__title">{project.name}</h2>
         <p className="guide__platform">{l(tutorial.platform)}</p>
         <div className="guide__actions">
           {tutorial.audience === 'users' && release ? (
@@ -56,27 +55,27 @@ function Guide({ tutorial, project }: { tutorial: Tutorial; project: Project }) 
             {t.tutorials.project}
           </Link>
         </div>
-        <p className="guide-files">{t.tutorials.legalBody}</p>
+        {tutorial.audience === 'developers' && <p className="guide__norelease">{t.tutorials.noRelease}</p>}
       </header>
 
       <div className="guide__body">
-        <details className="guide__req guide-extra">
-          <summary>{t.tutorials.requirements}</summary>
+        <div className="guide__req">
+          <h3 className="h4">{t.tutorials.requirements}</h3>
           <ul className="checklist">
             {tutorial.requirements.map((r, i) => (
               <li key={i}>{l(r)}</li>
             ))}
           </ul>
-        </details>
+        </div>
 
         <div className="guide__steps">
-          <h2 className="h4">{t.tutorials.steps}</h2>
+          <h3 className="h4">{t.tutorials.steps}</h3>
           <ol className="steps">
             {tutorial.steps.map((s, i) => (
               <li key={i} className="step">
                 <span className="step__n" aria-hidden="true">{i + 1}</span>
-                <details className="step__content" open={i === 0}>
-                  <summary className="step__title">{l(s.title)}</summary>
+                <div className="step__content">
+                  <h4 className="step__title">{l(s.title)}</h4>
                   <p>{l(s.body)}</p>
                   {s.code?.map((c) => <CodeBlock key={c.label} code={c} />)}
                   {s.links && (
@@ -95,14 +94,14 @@ function Guide({ tutorial, project }: { tutorial: Tutorial; project: Project }) 
                     </ul>
                   )}
                   {s.note && <p className="step__note">{l(s.note)}</p>}
-                </details>
+                </div>
               </li>
             ))}
           </ol>
 
           {tutorial.extra && (
-            <details className="guide-extra">
-              <summary>{l(tutorial.extra.title)}</summary>
+            <>
+              <h3 className="h4">{l(tutorial.extra.title)}</h3>
               <dl className="keys">
                 {tutorial.extra.rows.map((r) => (
                   <div key={r.key}>
@@ -111,20 +110,18 @@ function Guide({ tutorial, project }: { tutorial: Tutorial; project: Project }) 
                   </div>
                 ))}
               </dl>
-            </details>
+            </>
           )}
         </div>
 
         <div className="guide__side">
-          <details className="guide-extra">
-          <summary>{t.tutorials.expect}</summary>
+          <h3 className="h4">{t.tutorials.expect}</h3>
           <ul className="guide__expect">
             {tutorial.expect.map((e, i) => (
               <li key={i}>{l(e)}</li>
             ))}
           </ul>
-          </details>
-          <h2 className="h4">{t.tutorials.docs}</h2>
+          <h3 className="h4">{t.tutorials.docs}</h3>
           <ul className="linklist">
             {tutorial.docs.map((d) => (
               <li key={d.path}>
@@ -141,45 +138,26 @@ function Guide({ tutorial, project }: { tutorial: Tutorial; project: Project }) 
 }
 
 export function Tutorials() {
-  const { t, to } = useI18n();
-  // pushState changes the router hash without changing CSS :target.
-  // Keep the static links useful until the prerendered page has hydrated.
-  const { hash } = useLocation();
-  const [ready, setReady] = useState(false);
-  useEffect(() => setReady(true), []);
+  const { t } = useI18n();
   const items = tutorials.map((tu) => ({ tu, project: projectBySlug(tu.slug)! }));
-  const active = ready && items.find(({ tu }) => '#' + tu.slug === hash);
-  if (active) {
-    return (
-      <div className="page tutorial-open">
-        <div className="container guides">
-          <Guide key={active.tu.slug} tutorial={active.tu} project={active.project} />
-        </div>
-      </div>
-    );
-  }
   return (
-    <div className="page tutorials">
+    <div className="page">
       <section className="container page__head">
         <SectionHeader level={1} eyebrow={t.tutorials.eyebrow} title={t.tutorials.title} intro={t.tutorials.intro} />
         <nav aria-label={t.tutorials.jump} className="guide-jump">
-          {items.map(({ tu, project }) => (
-            <Link key={project.slug} to={to('/tutorials/#' + project.slug)} className="guide-choice" style={accentStyle(project)}>
-              <span className="guide-thumb" aria-hidden="true"><ProjectShot project={project} /></span>
-              <span>
-                <strong>{project.console}</strong>
-                <small>{tu.audience === 'users' ? t.tutorials.users : t.tutorials.developers}</small>
-              </span>
-              <ArrowRight size={16} />
-            </Link>
+          {items.map(({ project }) => (
+            <a key={project.slug} href={`#${project.slug}`} className="chip" style={accentStyle(project)}>
+              <span className="chip__dot" aria-hidden="true" /> {project.name}
+            </a>
           ))}
         </nav>
+        <Notice title={t.tutorials.legalTitle}>{t.tutorials.legalBody}</Notice>
       </section>
-      {!ready && <div className="container guides">
+      <div className="container guides">
         {items.map(({ tu, project }) => (
           <Guide key={tu.slug} tutorial={tu} project={project} />
         ))}
-      </div>}
+      </div>
     </div>
   );
 }
