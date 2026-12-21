@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-18T01:03:11.775Z",
+  "generatedAt": "2026-12-21T18:48:34.898Z",
   "repos": {
     "x360-native": {
       "name": "x360-native",
@@ -24,8 +24,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-16T03:35:59Z",
-      "lastCommitAt": "2026-12-16T03:12:29Z",
+      "pushedAt": "2026-12-20T18:19:55Z",
+      "lastCommitAt": "2026-12-20T18:19:18Z",
       "releases": [
         {
           "tag": "v1.60.1",
@@ -170,8 +170,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-17T22:56:37Z",
-      "lastCommitAt": "2026-12-16T07:01:03Z",
+      "pushedAt": "2026-12-21T16:43:32Z",
+      "lastCommitAt": "2026-12-21T09:39:29Z",
       "releases": [
         {
           "tag": "v0.1.0-alpha.2",
@@ -237,8 +237,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-18T00:01:03Z",
-      "lastCommitAt": "2026-12-16T06:33:41Z",
+      "pushedAt": "2026-12-20T18:20:36Z",
+      "lastCommitAt": "2026-12-20T18:19:29Z",
       "releases": [],
       "stale": false
     },
@@ -267,8 +267,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-17T23:59:59Z",
-      "lastCommitAt": "2026-12-16T08:39:58Z",
+      "pushedAt": "2026-12-21T07:37:49Z",
+      "lastCommitAt": "2026-12-21T07:37:47Z",
       "releases": [
         {
           "tag": "v0.1.0-preview.1",
@@ -310,8 +310,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-15T12:17:42Z",
-      "lastCommitAt": "2026-12-14T06:43:06Z",
+      "pushedAt": "2026-12-21T06:55:00Z",
+      "lastCommitAt": "2026-12-21T06:54:13Z",
       "releases": [
         {
           "tag": "v0.1.0-alpha.2",
@@ -339,7 +339,7 @@
       "name": "snes-native",
       "url": "https://github.com/fabegalo/snes-native",
       "description": "Experimental Super Nintendo static AOT recompilation and shared hardware runtime. C++20, Windows x64 first.",
-      "stars": 0,
+      "stars": 1,
       "forks": 0,
       "openIssues": 0,
       "language": "Python",
@@ -348,8 +348,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-14T08:52:42Z",
-      "lastCommitAt": "2026-12-14T08:25:46Z",
+      "pushedAt": "2026-12-21T06:54:56Z",
+      "lastCommitAt": "2026-12-21T06:54:11Z",
       "releases": [
         {
           "tag": "v0.3.3-beta.1",
@@ -445,8 +445,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-18T00:00:15Z",
-      "lastCommitAt": "2026-12-17T23:31:45Z",
+      "pushedAt": "2026-12-21T18:25:22Z",
+      "lastCommitAt": "2026-12-21T18:21:33Z",
       "releases": [],
       "stale": false
     },
@@ -454,7 +454,7 @@
       "name": "psvita-native",
       "url": "https://github.com/fabegalo/psvita-native",
       "description": "Research into generic offline PS Vita AOT, one integrated runtime and original LiveArea; reference audit and architecture proposals.",
-      "stars": 0,
+      "stars": 1,
       "forks": 0,
       "openIssues": 0,
       "language": "C++",
@@ -463,8 +463,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-18T00:00:38Z",
-      "lastCommitAt": "2026-12-17T23:55:28Z",
+      "pushedAt": "2026-12-21T18:25:03Z",
+      "lastCommitAt": "2026-12-21T18:16:40Z",
       "releases": [],
       "stale": false
     },
@@ -472,7 +472,7 @@
       "name": "n64-native",
       "url": "https://github.com/fabegalo/n64-native",
       "description": "Research platform for native Nintendo 64 execution through static MIPS recompilation. Current milestone: cartridge inspection and cataloging.",
-      "stars": 0,
+      "stars": 1,
       "forks": 0,
       "openIssues": 0,
       "language": "C++",
@@ -481,8 +481,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-17T23:59:32Z",
-      "lastCommitAt": "2026-12-17T23:44:27Z",
+      "pushedAt": "2026-12-21T06:55:04Z",
+      "lastCommitAt": "2026-12-21T06:54:15Z",
       "releases": [],
       "stale": false
     }

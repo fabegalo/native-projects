@@ -2,7 +2,7 @@
  * Project content.
  *
  * Every statement below is taken from the projects' own README, STATUS and
- * docs on `main` (reviewed 17 Dec 2026). Do not add compatibility, gameplay,
+ * docs on `main` (reviewed 21 Dec 2026). Do not add compatibility, gameplay,
  * FPS or platform claims that those documents do not make. Live numbers
  * (stars, releases, dates) come from the build-time GitHub snapshot instead.
  */
@@ -98,7 +98,7 @@ export const projects: Project[] = [
     status: { label: both('Experimental · public releases', 'Experimental · releases públicas'), tone: 'release' },
     stage: {
       release: { en: 'Stable 1.60.1 ships packages for Windows, Linux and macOS on x64 and ARM64, with ReXGlue v0.15.0. Only Windows x64 has end-to-end evidence; the other five packages were built and checked on GitHub-hosted runners, with no dashboard or game flow shown on them.', pt: 'A Stable 1.60.1 traz pacotes para Windows, Linux e macOS em x64 e ARM64, com ReXGlue v0.15.0. Só o Windows x64 tem evidência ponta a ponta; os outros cinco pacotes foram compilados e conferidos em runners do GitHub, sem nenhum fluxo de dashboard ou jogo demonstrado neles.' },
-      main: { en: 'Dashboard 17559: original intro and audio, navigation, My Games, local profiles, Guide, launching a game and returning. The latest re-check (4 Dec) covered the intro, Home, an existing profile and the avatar editor; Guide and the game cycle rely on earlier evidence. Each game stops at the limits in the table below.', pt: 'Dashboard 17559: intro e áudio originais, navegação, My Games, perfis locais, Guide, iniciar um jogo e retornar. A conferência mais recente (4/12) cobriu a intro, a Home, um perfil existente e o editor de avatar; o Guide e o ciclo com jogos se apoiam em evidências anteriores. Cada jogo para nos limites da tabela abaixo.' },
+      main: { en: 'Dashboard 17559: original intro and audio, navigation, My Games, local profiles, Guide, launching a game and returning. On 20 Dec, with every per-game recipe removed in favour of generic AOT, the dashboard ran five verified transitions in a row (Motocross Madness, A World of Keflings, Skate 3); the return from Skate 3 and gameplay during that cycle are unconfirmed. Each game stops at the limits in the table below.', pt: 'Dashboard 17559: intro e áudio originais, navegação, My Games, perfis locais, Guide, iniciar um jogo e retornar. Em 20/12, com todas as receitas por jogo removidas em favor do AOT genérico, a dashboard fez cinco transições verificadas seguidas (Motocross Madness, A World of Keflings, Skate 3); o retorno do Skate 3 e a jogabilidade nesse ciclo não foram confirmados. Cada jogo para nos limites da tabela abaixo.' },
       research: { en: 'No game is certified as playable: campaigns and save/load are open for every title. Other dashboard revisions (7357 and 9199 do not reach Home), Native D3D12/Vulkan gameplay performance and runtime evidence on Linux, macOS and ARM64.', pt: 'Nenhum jogo é certificado como jogável: campanhas e save/load estão em aberto em todos os títulos. Outras revisões da dashboard (7357 e 9199 não chegam à Home), desempenho de gameplay no Native D3D12/Vulkan e evidência de runtime no Linux, macOS e ARM64.' },
     },
     intro: [
@@ -143,9 +143,9 @@ export const projects: Project[] = [
         next: both('Several system services and settings are partial; one local user in slot 0', 'Vários serviços e configurações do sistema são parciais; um usuário local no slot 0'),
       },
       {
-        area: both('Castle Crashers', 'Castle Crashers'),
-        done: both('Launch from 17559, menu, input, rendering, return to the dashboard', 'Inicia pela 17559, menu, entrada, renderização, retorno à dashboard'),
-        next: both('Campaign, entitlement, save/load', 'Campanha, entitlement, save/load'),
+        area: both('Castle Crashers (Generic AOT)', 'Castle Crashers (AOT genérico)'),
+        done: both('Generic AOT on main (20 Dec): menu, character select and the trial’s opening scene, with the opening screen at 59.34 FPS on Xenos Vulkan. The earlier per-game build launched from 17559, took input and returned to the dashboard', 'AOT genérico na main (20/12): menu, seleção de personagem e cena inicial do trial, com a tela de abertura a 59,34 FPS no Xenos Vulkan. O build anterior, específico do jogo, iniciava pela 17559, recebia entrada e voltava à dashboard'),
+        next: both('Return, campaign, entitlement and saves on the generic path', 'Retorno, campanha, entitlement e saves no caminho genérico'),
       },
       {
         area: both('Forza Horizon', 'Forza Horizon'),
@@ -163,9 +163,9 @@ export const projects: Project[] = [
         next: both('Campaign, save/reload, sustained play', 'Campanha, salvar/recarregar, jogo contínuo'),
       },
       {
-        area: both('Motocross Madness', 'Motocross Madness'),
-        done: both('Tutorial movement and objectives', 'Movimentação e objetivos do tutorial'),
-        next: both('Full My Games/profile/Guide flow, races, save/load', 'Fluxo completo de My Games/perfil/Guide, corridas, save/load'),
+        area: both('Motocross Madness (Generic AOT)', 'Motocross Madness (AOT genérico)'),
+        done: both('Generic AOT on main (20 Dec): the Egypt tutorial with ground textures and shadows; 600 frames at the start line at 30 FPS', 'AOT genérico na main (20/12): tutorial do Egito com texturas e sombras no chão; 600 quadros na largada a 30 FPS'),
+        next: both('Races, save/load', 'Corridas, save/load'),
       },
       {
         area: both('Charlie Murder', 'Charlie Murder'),
@@ -185,10 +185,21 @@ export const projects: Project[] = [
       {
         area: both('Native D3D12 / Vulkan', 'Native D3D12 / Vulkan'),
         done: both('Experimental. Forza Horizon 2 played by hand on the same route: 29.9 FPS on Xenos D3D12 against 21.1 on Native D3D12 (1% lows 18.7 and 1.9); after a fix, Native measured 27.9 on a different route', 'Experimental. Forza Horizon 2 jogado à mão na mesma rota: 29,9 FPS no Xenos D3D12 contra 21,1 no Native D3D12 (1% low de 18,7 e 1,9); depois de uma correção, o Native mediu 27,9 numa rota diferente'),
-        next: both('Gameplay performance is not certified and Xenos results do not transfer; stutter from first-time pipeline creation; Vulkan draw recording', 'Desempenho em gameplay não certificado, e resultados do Xenos não valem para ele; travadas na primeira criação de pipelines; gravação de draws no Vulkan'),
+        next: both('Gameplay performance is not certified and Xenos results do not transfer; an A/A check on 17 Dec found the Forza Horizon 2 replay sample unstable; stutter from first-time pipeline creation', 'Desempenho em gameplay não certificado, e resultados do Xenos não valem para ele; uma checagem A/A em 17/12 achou instável a amostra de replay do Forza Horizon 2; travadas na primeira criação de pipelines'),
+      },
+      {
+        area: both('A World of Keflings (Generic AOT)', 'A World of Keflings (AOT genérico)'),
+        done: both('Main, 19 Dec: Play Game → local profile through the 17559 Guide → New Game → Fire Pit tutorial with avatar; 480 frames in 16 s at 30 FPS', 'Main, 19/12: Play Game → perfil local pelo Guide da 17559 → New Game → tutorial Fire Pit com avatar; 480 quadros em 16 s a 30 FPS'),
+        next: both('Movement and saving', 'Movimento e salvamento'),
+      },
+      {
+        area: both('Skate 3 (Generic AOT)', 'Skate 3 (AOT genérico)'),
+        done: both('Main, 20 Dec: language selection, opening and menu; a controller-connection fix stopped a wrong rumble request', 'Main, 20/12: escolha de idioma, abertura e menu; uma correção na conexão do controle eliminou um pedido errado de vibração'),
+        next: both('Gameplay and in-game rumble', 'Gameplay e vibração em jogo'),
       },
     ],
     highlights: [
+      { date: '2026-12-20', text: both('Per-game recipes removed in favour of generic AOT. Dashboard 17559 ran five verified transitions in a row through Motocross Madness, A World of Keflings and Skate 3; library launches start faster (median 6.0 → 3.8 s before the process is created).', 'Receitas por jogo removidas em favor do AOT genérico. A Dashboard 17559 fez cinco transições verificadas seguidas passando por Motocross Madness, A World of Keflings e Skate 3; iniciar pela biblioteca ficou mais rápido (mediana de 6,0 → 3,8 s antes de criar o processo).') },
       { date: '2026-12-16', text: both('Stable 1.60.1: packages for six platform/architecture pairs with ReXGlue v0.15.0; only Windows x64 has end-to-end evidence. The 17559 avatar editor now uses saved clothing for partial previews.', 'Stable 1.60.1: pacotes para seis combinações de plataforma e arquitetura com ReXGlue v0.15.0; só o Windows x64 tem evidência ponta a ponta. O editor de avatar da 17559 agora usa as roupas salvas nas prévias parciais.') },
       {
         date: '2026-12-14',
@@ -335,7 +346,7 @@ export const projects: Project[] = [
     status: { label: both('Experimental · alpha release', 'Experimental · release alpha'), tone: 'release' },
     stage: {
       release: { en: '0.1.0-alpha.2 (built 7 Dec) for Windows x64: God of War, Shadow of the Colossus and Super Bust-A-Move reached gameplay in developer builds. It still uses the PCSX2 microVU JIT, and Killzone is outside its verified set.', pt: '0.1.0-alpha.2 (compilada em 7/12) para Windows x64: God of War, Shadow of the Colossus e Super Bust-A-Move chegaram ao gameplay em builds de desenvolvimento. Ela ainda usa o JIT microVU do PCSX2, e o Killzone está fora do conjunto verificado.' },
-      main: { en: 'Own VU core and offline VU recompiler (microVU removed on 13 Dec); Black reaches gameplay, up to 29.2 fps of its 30 fps cap from a savestate; Killzone gameplay confirmed by the maintainer, below original speed; clang-cl builds with faster preparation. None of this is in the alpha.', pt: 'Núcleo VU próprio e recompilador VU offline (microVU removido em 13/12); Black chega ao gameplay, até 29,2 fps do limite de 30 fps a partir de um savestate; gameplay do Killzone confirmado pelo mantenedor, abaixo da velocidade original; builds com clang-cl e preparação mais rápida. Nada disso está na alpha.' },
+      main: { en: 'Own VU core and offline VU recompiler (microVU removed on 13 Dec); Black reaches gameplay, up to 29.2 fps of its 30 fps cap from a savestate; Killzone gameplay confirmed by the maintainer, below original speed; the original Browser completes first-boot setup and opens a memory card; one pinned LLVM clang toolchain since 21 Dec; optional RetroAchievements on Windows. None of this is in the alpha.', pt: 'Núcleo VU próprio e recompilador VU offline (microVU removido em 13/12); Black chega ao gameplay, até 29,2 fps do limite de 30 fps a partir de um savestate; gameplay do Killzone confirmado pelo mantenedor, abaixo da velocidade original; o Browser original conclui a configuração inicial e abre um memory card; um só toolchain clang do LLVM fixado desde 21/12; RetroAchievements opcional no Windows. Nada disso está na alpha.' },
       research: { en: 'Full campaigns and broad compatibility, VU1 without interpreted pairs, D3D12/Metal, and platforms beyond Windows x64.', pt: 'Campanhas completas e compatibilidade ampla, VU1 sem pares interpretados, D3D12/Metal e plataformas além do Windows x64.' },
     },
     intro: [
@@ -401,16 +412,18 @@ export const projects: Project[] = [
       },
       {
         area: both('BIOS / Browser', 'BIOS / Browser'),
-        done: both('Original OSDSYS prepared and started in the same runtime; persistent virtual NVM for supported profiles', 'OSDSYS original preparado e iniciado no mesmo runtime; NVM virtual persistente para perfis suportados'),
-        next: both('Validate more firmware revisions and the system → game → system cycle', 'Validar mais revisões de firmware e o ciclo sistema → jogo → sistema'),
+        done: both('Original OSDSYS prepared from the ROM alone, with no learning boot, and started in the same runtime. USA 2.00 (SCPH-70012) completed first-boot setup and, on a second boot, opened memory card 1 and returned to the menu (19 Dec); Browser VU1 now compiled offline (20 Dec)', 'OSDSYS original preparado só a partir da ROM, sem boot de aprendizado, e iniciado no mesmo runtime. A USA 2.00 (SCPH-70012) concluiu a configuração inicial e, num segundo boot, abriu o memory card 1 e voltou ao menu (19/12); o VU1 do Browser agora é compilado offline (20/12)'),
+        next: both('Card formatting, other BIOS revisions and the system → game → system cycle', 'Formatação de cartão, outras revisões de BIOS e o ciclo sistema → jogo → sistema'),
       },
       {
         area: both('Build toolchain', 'Ferramentas de build'),
-        done: both('On main since 16 Dec, Windows x64 builds with clang-cl from a pinned LLVM (MSVC still selectable): preparing six games went from 87 to 58 minutes and from 701 to 248 CPU-minutes, with the same generated code and test results', 'Na main desde 16/12, o Windows x64 compila com clang-cl de um LLVM fixado (o MSVC continua selecionável): preparar seis jogos passou de 87 para 58 minutos e de 701 para 248 minutos de CPU, com o mesmo código gerado e os mesmos resultados de teste'),
-        next: both('This is a preparation gain only: in-game FPS with clang-cl has not been measured', 'É um ganho só de preparação: o FPS em jogo com clang-cl não foi medido'),
+        done: both('Since 21 Dec, main uses one compiler, the same as x360-native: pinned LLVM 23.1.7 clang/clang++ and lld on Windows and Linux, Apple clang on macOS; MSVC and clang-cl were removed. The 16 Dec clang-cl switch had cut preparation of six games from 87 to 58 minutes', 'Desde 21/12, a main usa um só compilador, o mesmo do x360-native: clang/clang++ e lld do LLVM 23.1.7 fixado no Windows e no Linux, Apple clang no macOS; MSVC e clang-cl foram removidos. A troca para clang-cl em 16/12 tinha reduzido a preparação de seis jogos de 87 para 58 minutos'),
+        next: both('Build time and in-game FPS not yet compared on the new compiler; only Windows x64 validated locally, other targets in CI', 'Tempo de build e FPS em jogo ainda não comparados no novo compilador; só o Windows x64 validado localmente, os outros alvos na CI'),
       },
     ],
     highlights: [
+      { date: '2026-12-21', text: both('One compiler on every target, as in x360-native: pinned LLVM 23.1.7 clang (Apple clang on macOS). MSVC and clang-cl are gone; build time and FPS on it are not measured yet.', 'Um só compilador em todos os alvos, como no x360-native: clang do LLVM 23.1.7 fixado (Apple clang no macOS). MSVC e clang-cl saíram; tempo de build e FPS com ele ainda não foram medidos.') },
+      { date: '2026-12-19', text: both('The original Browser, prepared from the USA 2.00 ROM with new virtual NVM, completed first-boot setup; a second boot opened memory card 1 and returned to the menu. Card formatting is not validated.', 'O Browser original, preparado a partir da ROM USA 2.00 com NVM virtual nova, concluiu a configuração inicial; um segundo boot abriu o memory card 1 e voltou ao menu. A formatação de cartão não foi validada.') },
       { date: '2026-12-16', text: both('clang-cl becomes the default Windows x64 compiler: preparing six games fell from 87 to 58 minutes with the same generated code. A build-time gain, not an FPS figure.', 'O clang-cl passa a ser o compilador padrão no Windows x64: preparar seis jogos caiu de 87 para 58 minutos com o mesmo código gerado. É um ganho de tempo de build, não de FPS.') },
       { date: '2026-12-15', text: both('Offline VU discovery reads only the original files: Killzone’s VU1 goes from 0 to 7.4 M compiled pairs in a cold 100-second session, with 6.3% still interpreted.', 'A descoberta offline de VU lê só os arquivos originais: o VU1 do Killzone vai de 0 para 7,4 M de pares compilados numa sessão fria de 100 segundos, com 6,3% ainda interpretados.') },
       {
@@ -529,7 +542,7 @@ export const projects: Project[] = [
     stage: {
       release: null,
       main: { en: 'Development builds on Windows x64 run original ERA titles: Sonic Mania shows Green Hill at about 59 FPS, and Forza Horizon 2 produced a short driving sample at about 2 FPS. A locally recreated dashboard, not the original SystemOS, imports titles, launches them and takes back the real exit result.', pt: 'Builds de desenvolvimento no Windows x64 rodam títulos ERA originais: Sonic Mania mostra Green Hill a cerca de 59 FPS, e Forza Horizon 2 gerou uma amostra curta de direção a cerca de 2 FPS. Uma dashboard recriada localmente, que não é o SystemOS original, importa os títulos, inicia e recebe de volta o resultado real de saída.' },
-      research: { en: 'The original SystemOS dashboard: only XVD header inspection and architecture notes exist, with no original frame. Player control in Forza Horizon 2, commercial gameplay through the recreated dashboard, Linux and macOS.', pt: 'A dashboard original do SystemOS: só há inspeção do cabeçalho XVD e notas de arquitetura, sem nenhum frame original. Controle pelo jogador em Forza Horizon 2, gameplay comercial pela dashboard recriada, Linux e macOS.' },
+      research: { en: 'The original SystemOS dashboard: only XVD header inspection and architecture notes exist, with no original frame. Player control in Forza Horizon 2 (diagnostic runs on 17 Dec did not reproduce the driving image), commercial gameplay through the recreated dashboard, Linux and macOS.', pt: 'A dashboard original do SystemOS: só há inspeção do cabeçalho XVD e notas de arquitetura, sem nenhum frame original. Controle pelo jogador em Forza Horizon 2 (execuções de diagnóstico em 17/12 não reproduziram a imagem de direção), gameplay comercial pela dashboard recriada, Linux e macOS.' },
     },
     intro: [
       both(
@@ -707,7 +720,7 @@ export const projects: Project[] = [
     status: { label: both('Experimental · preview release', 'Experimental · release preview'), tone: 'release' },
     stage: {
       release: { en: '0.1.0-preview.1 for Windows x64 (11 Dec): Angry Birds Trilogy completed Classic 1-1 and kept its save across a restart; God of War I reached controllable combat at about 3 FPS on an RTX 4070. No fullscreen, one USB XInput controller, and validation used a virtual controller. Ascension was not tested in this package.', pt: '0.1.0-preview.1 para Windows x64 (11/12): Angry Birds Trilogy concluiu a Classic 1-1 e manteve o save depois de reiniciar; God of War I chegou ao combate controlável a cerca de 3 FPS numa RTX 4070. Sem tela cheia, com um único controle XInput USB, e a validação usou um controle virtual. Ascension não foi testado neste pacote.' },
-      main: { en: 'God of War: Ascension reaches the prison sequence and inventory with original PAF and virtual input, with severe image artifacts, low frame rate and unverified character control. Most commits since the preview are RSX/SPU performance work measured on Ascension.', pt: 'God of War: Ascension chega à sequência da prisão e ao inventário com o PAF original e entrada virtual, com artefatos graves de imagem, taxa de quadros baixa e controle do personagem não verificado. A maioria dos commits desde o preview é trabalho de desempenho em RSX/SPU medido no Ascension.' },
+      main: { en: 'God of War: Ascension reaches the prison sequence and inventory with original PAF and virtual input, with severe image artifacts, low frame rate and unverified character control; gameplay is still unverified after the depth-bounds fix. Release notes for a second preview, 0.4.49-preview.1, are on main but nothing is published yet: titles prepared with 0.1.0 must be prepared again, Play needs a local user, and Angry Birds was checked with a physical USB Xbox 360 controller.', pt: 'God of War: Ascension chega à sequência da prisão e ao inventário com o PAF original e entrada virtual, com artefatos graves de imagem, taxa de quadros baixa e controle do personagem não verificado; o gameplay continua não verificado depois da correção de depth bounds. As notas de um segundo preview, 0.4.49-preview.1, estão na main, mas nada foi publicado ainda: títulos preparados com a 0.1.0 precisam ser preparados de novo, o Play exige um usuário local, e o Angry Birds foi conferido com um controle USB físico de Xbox 360.' },
       research: { en: 'Original VSH/XMB boot and navigation, full campaigns, audio fidelity, physical controllers and game evidence outside Windows.', pt: 'Boot e navegação do VSH/XMB original, campanhas completas, fidelidade de áudio, controles físicos e evidência com jogos fora do Windows.' },
     },
     intro: [
@@ -778,6 +791,7 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
+      { date: '2026-12-21', text: both('Release notes for 0.4.49-preview.1 added on main, not published yet: re-preparation required, a local user for Play, native 4× MSAA and exact depth bounds; Angry Birds checked with a physical controller, God of War I not revalidated.', 'Notas da 0.4.49-preview.1 adicionadas na main, ainda sem publicação: é preciso preparar de novo, criar um usuário local para o Play, MSAA 4× nativo e depth bounds exatos; Angry Birds conferido com controle físico, God of War I não revalidado.') },
       {
         date: '2026-12-11',
         text: both('0.1.0-preview.1 published for Windows x64: a Qt launcher, verified profiles for Angry Birds Trilogy and God of War I, save export/import and offline trophies. Validated from the extracted package on an RTX 4070.', '0.1.0-preview.1 publicada para Windows x64: launcher Qt, perfis verificados para Angry Birds Trilogy e God of War I, exportação/importação de saves e troféus offline. Validada a partir do pacote extraído numa RTX 4070.'),
@@ -866,7 +880,7 @@ export const projects: Project[] = [
     status: { label: both('Experimental · alpha release', 'Experimental · release alpha'), tone: 'release' },
     stage: {
       release: { en: '0.1.0-alpha.2 for Windows x64: Golden Axe ran 1,800 windowed frames at 59.94 fps; Sonic CD reached its first stage after recorded prepare rounds; Mortal Kombat II (32X) reached its first fight at 35 fps windowed, below the original 60.', pt: '0.1.0-alpha.2 para Windows x64: Golden Axe rodou 1.800 frames em janela a 59,94 fps; Sonic CD chegou à primeira fase depois de rodadas de preparação gravadas; Mortal Kombat II (32X) chegou à primeira luta a 35 fps em janela, abaixo dos 60 originais.' },
-      main: { en: 'Cold Mega-CD preparation derives the disc’s boot programs offline, so Sonic CD reaches its license screen and first disc file with no earlier runs. Controller port 2 and an SDL3 adapter for Linux and macOS, kept as CI candidates and never run interactively.', pt: 'A preparação a frio do Mega-CD deriva offline os programas de boot do disco, e Sonic CD chega à tela de licença e ao primeiro arquivo do disco sem execuções anteriores. Porta de controle 2 e um adaptador SDL3 para Linux e macOS, mantido como candidato de CI e nunca executado de forma interativa.' },
+      main: { en: 'Cold Mega-CD preparation derives the disc’s boot programs and follows its CDC transfers offline: Sonic CD runs 2,400 headless frames with no earlier runs, but still stops before its title program. Controller port 2, optional RetroAchievements for Windows cartridges, and an SDL3 adapter for Linux and macOS kept as CI candidates and never run interactively.', pt: 'A preparação a frio do Mega-CD deriva os programas de boot do disco e segue offline as transferências do CDC: Sonic CD roda 2.400 frames sem janela sem execuções anteriores, mas ainda para antes do programa da tela de título. Porta de controle 2, RetroAchievements opcional para cartuchos no Windows e um adaptador SDL3 para Linux e macOS, mantido como candidato de CI e nunca executado de forma interativa.' },
       research: { en: 'Sonic CD gameplay from a cold preparation, the original 60 fps on 32X from the package, SVP, Mega-CD + 32X and Master System mode.', pt: 'Gameplay de Sonic CD com preparação a frio, os 60 fps originais no 32X a partir do pacote, SVP, Mega-CD + 32X e modo Master System.' },
     },
     intro: [
@@ -912,8 +926,8 @@ export const projects: Project[] = [
       },
       {
         area: both('Mega-CD / Sega CD', 'Mega-CD / Sega CD'),
-        done: both('USA 1.10 BIOS screens, CD Player, backup RAM and CD-DA. Sonic CD (USA) first stage, but only after seven play-then-prepare rounds (alpha.2 regression, 10 Dec). Prepared cold on main since 14 Dec, it runs through its license screen until the first file loaded from the disc (frame 996). Japan 1.00p and Europe 1.00 BIOS menus headless', 'Telas da BIOS USA 1.10, CD Player, backup RAM e CD-DA. Primeira fase de Sonic CD (USA), mas só depois de sete rodadas de jogar e preparar (regressão da alpha.2, 10/12). Preparado a frio na main desde 14/12, ele passa pela tela de licença até o primeiro arquivo carregado do disco (frame 996). Menus das BIOS Japan 1.00p e Europe 1.00 sem janela'),
-        next: both('Sonic CD gameplay from a cold preparation (files loaded through the CDC still stop); Model 2 BIOS beyond its title screen', 'Gameplay de Sonic CD com preparação a frio (arquivos carregados pelo CDC ainda param); BIOS do Model 2 além da tela de título'),
+        done: both('USA 1.10 BIOS screens, CD Player, backup RAM and CD-DA. Sonic CD (USA) first stage, but only after seven play-then-prepare rounds (alpha.2 regression, 10 Dec). Prepared cold on main, it now follows the disc’s CDC transfers: 2,400 headless frames on erased backup RAM, but with formatted backup RAM and Start it stops at frame 1,139 before the title program (19 Dec). Japan 1.00p and Europe 1.00 BIOS menus headless', 'Telas da BIOS USA 1.10, CD Player, backup RAM e CD-DA. Primeira fase de Sonic CD (USA), mas só depois de sete rodadas de jogar e preparar (regressão da alpha.2, 10/12). Preparado a frio na main, agora ele segue as transferências do CDC do disco: 2.400 frames sem janela com a backup RAM apagada, mas com a backup RAM formatada e Start ele para no frame 1.139, antes do programa da tela de título (19/12). Menus das BIOS Japan 1.00p e Europe 1.00 sem janela'),
+        next: both('Sonic CD title and gameplay from a cold preparation; Model 2 BIOS beyond its title screen', 'Tela de título e gameplay de Sonic CD com preparação a frio; BIOS do Model 2 além da tela de título'),
       },
       {
         area: both('32X', '32X'),
@@ -932,6 +946,7 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
+      { date: '2026-12-19', text: both('Cold Mega-CD preparation follows ordered CDC transfers and Word RAM handoffs: Sonic CD runs 2,400 headless frames with no earlier runs, but title and gameplay from a cold preparation remain open.', 'A preparação a frio do Mega-CD segue as transferências ordenadas do CDC e as trocas de Word RAM: Sonic CD roda 2.400 frames sem janela sem execuções anteriores, mas a tela de título e o gameplay com preparação a frio continuam em aberto.') },
       { date: '2026-12-14', text: both('Cold Sonic CD preparation derives the disc’s boot programs offline: the game reaches its license screen and first loaded file (frame 996) with no earlier runs. Gameplay still needs captured variants.', 'A preparação a frio de Sonic CD deriva offline os programas de boot do disco: o jogo chega à tela de licença e ao primeiro arquivo carregado (frame 996) sem execuções anteriores. O gameplay ainda precisa de variantes capturadas.') },
       {
         date: '2026-12-11',
@@ -1010,8 +1025,8 @@ export const projects: Project[] = [
     tech: both('65C816/SPC700 AOT · ares hardware · SDL 3 / Qt launcher', 'AOT 65C816/SPC700 · hardware do ares · launcher SDL 3 / Qt'),
     status: { label: both('Experimental · beta release', 'Experimental · release beta'), tone: 'release' },
     stage: {
-      release: { en: '0.3.3-beta.1 for Windows x64: Super Mario World, both Donkey Kong Country games, Yoshi’s Island (Super FX) and A Link to the Past reached gameplay. Zelda and BS-X show their saves inside the game in a new session; Super Mario World’s save is checked by hash only. SA-1 and DSP-1 games and PAL cartridges are not validated.', pt: '0.3.3-beta.1 para Windows x64: Super Mario World, os dois Donkey Kong Country, Yoshi’s Island (Super FX) e A Link to the Past chegaram ao gameplay. Zelda e BS-X mostram os saves dentro do jogo numa nova sessão; o save de Super Mario World é conferido só por hash. Jogos com SA-1 e DSP-1 e cartuchos PAL não estão validados.' },
-      main: { en: 'Two documentation-only commits since the beta: NTSC and PAL frame rates measured on the owned test cartridge (60.16 and 50.07 fps in a window), and the beta candidate run.', pt: 'Dois commits só de documentação desde a beta: taxas de quadros NTSC e PAL medidas no cartucho de teste próprio (60,16 e 50,07 fps em janela) e a execução do candidato à beta.' },
+      release: { en: '0.3.3-beta.1 for Windows x64: Super Mario World, both Donkey Kong Country games, Yoshi’s Island (Super FX) and A Link to the Past reached gameplay. Zelda and BS-X show their saves inside the game in a new session; a later check could not establish a Super Mario World save. SA-1 and DSP-1 games and PAL cartridges are not validated.', pt: '0.3.3-beta.1 para Windows x64: Super Mario World, os dois Donkey Kong Country, Yoshi’s Island (Super FX) e A Link to the Past chegaram ao gameplay. Zelda e BS-X mostram os saves dentro do jogo numa nova sessão; uma checagem posterior não comprovou o save do Super Mario World. Jogos com SA-1 e DSP-1 e cartuchos PAL não estão validados.' },
+      main: { en: 'Development builds since the beta: a Super Mario World recheck found no save progression, Zelda reached the Lamp and the outdoor guard, BS-X routines built in download RAM are prepared offline, and optional RetroAchievements arrived for Windows cartridges. NTSC and PAL frame rates were measured on the owned test cartridge (60.16 and 50.07 fps in a window).', pt: 'Builds de desenvolvimento depois da beta: uma nova checagem do Super Mario World não achou progresso no save, o Zelda chegou à Lamparina e ao guarda lá fora, as rotinas do BS-X montadas na RAM de download são preparadas offline, e chegou o RetroAchievements opcional para cartuchos no Windows. As taxas de quadros NTSC e PAL foram medidas no cartucho de teste próprio (60,16 e 50,07 fps em janela).' },
       research: { en: 'SA-1, DSP-1 and other coprocessor games, PAL cartridges, Super Mario World showing its save in-game, Yoshi’s Island past the first level, and Linux and macOS outside CI.', pt: 'Jogos com SA-1, DSP-1 e outros coprocessadores, cartuchos PAL, Super Mario World mostrando o save dentro do jogo, Yoshi’s Island além da primeira fase, e Linux e macOS fora da CI.' },
     },
     intro: [
@@ -1052,12 +1067,12 @@ export const projects: Project[] = [
     matrix: [
       {
         area: both('Super Mario World (USA)', 'Super Mario World (USA)'),
-        done: both('Cold preparation; title, file creation and Yoshi’s House; the battery save is written and reloads byte for byte; good picture, audible sound and controls reported by the maintainer', 'Preparação a frio; título, criação de arquivo e Yoshi’s House; o save de bateria é gravado e recarrega byte a byte; boa imagem, som audível e controles relatados pelo mantenedor'),
-        next: both('The game showing that save again in a new session; full campaign', 'O jogo mostrar esse save de novo numa nova sessão; campanha completa'),
+        done: both('Cold preparation; title and intro; good picture, audible sound and controls reported by the maintainer. Yoshi’s House was reported earlier, but a 17 Dec recheck found the SRAM unchanged and three empty slots in a new process, so file creation is not established', 'Preparação a frio; título e introdução; boa imagem, som audível e controles relatados pelo mantenedor. Yoshi’s House foi relatada antes, mas uma nova checagem em 17/12 encontrou a SRAM sem mudança e três slots vazios num novo processo, então a criação de arquivo não está comprovada'),
+        next: both('A save created and shown again by the game; full campaign', 'Um save criado e mostrado de novo pelo jogo; campanha completa'),
       },
       {
         area: both('Yoshi’s Island and A Link to the Past', 'Yoshi’s Island e A Link to the Past'),
-        done: both('Yoshi’s Island (Rev 1, Super FX 2): level 1-1 under recorded input, 270 million native GSU operations in 10,800 frames; 61.5–71.0 fps headless with no frame pacing on an otherwise idle machine. Zelda: name registration and Link’s house; the new file appears in Player Select in a new session', 'Yoshi’s Island (Rev 1, Super FX 2): fase 1-1 com entrada gravada, 270 milhões de operações nativas de GSU em 10.800 frames; 61,5–71,0 fps sem janela e sem limitação de quadros numa máquina sem outras cargas. Zelda: registro do nome e casa do Link; o novo arquivo aparece no Player Select numa nova sessão'),
+        done: both('Yoshi’s Island (Rev 1, Super FX 2) under recorded input: the welcome tutorial was confirmed again on 19 Dec, while an earlier level 1-1 report is not re-established; 61.5–71.0 fps headless with no frame pacing on an otherwise idle machine. Zelda: name registration, the Lamp and the rainy outdoor guard dialogue; the registered file appears in Player Select in a new session', 'Yoshi’s Island (Rev 1, Super FX 2) com entrada gravada: o tutorial de boas-vindas foi confirmado de novo em 19/12, enquanto um relato anterior da fase 1-1 não foi restabelecido; 61,5–71,0 fps sem janela e sem limitação de quadros numa máquina sem outras cargas. Zelda: registro do nome, a Lamparina e o diálogo do guarda na chuva lá fora; o arquivo registrado aparece no Player Select numa nova sessão'),
         next: both('More speed margin for Yoshi’s Island (about 45 fps with a busy CPU); past the first level and past Zelda’s opening', 'Mais margem de velocidade para Yoshi’s Island (cerca de 45 fps com a CPU ocupada); além da primeira fase e além da abertura de Zelda'),
       },
       {
@@ -1087,6 +1102,8 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
+      { date: '2026-12-19', text: both('A Link to the Past reaches the Lamp and the rainy outdoor guard dialogue; only the name registration persists on reload.', 'A Link to the Past chega à Lamparina e ao diálogo do guarda na chuva lá fora; só o registro do nome persiste ao recarregar.') },
+      { date: '2026-12-17', text: both('Super Mario World rechecked: the SRAM did not change and a new process showed three empty slots, so the earlier save result no longer stands.', 'Super Mario World conferido de novo: a SRAM não mudou e um novo processo mostrou três slots vazios, então o resultado anterior de save deixa de valer.') },
       {
         date: '2026-12-14',
         text: both('First beta, 0.3.3-beta.1, for Windows, Linux and macOS on x64 and ARM64. Yoshi’s Island is the first commercial Super FX game to run, The Legend of Zelda: A Link to the Past reaches play and keeps its file, and battery saves are now written every two seconds, so a crash no longer loses progress. Two packaging bugs found on a real PC were fixed before the release.', 'Primeira beta, 0.3.3-beta.1, para Windows, Linux e macOS em x64 e ARM64. Yoshi’s Island é o primeiro jogo comercial de Super FX a rodar, The Legend of Zelda: A Link to the Past chega ao jogo e mantém o arquivo, e os saves de bateria agora são gravados a cada dois segundos, então um travamento não perde mais o progresso. Dois defeitos de empacotamento achados num PC real foram corrigidos antes da release.'),
@@ -1162,8 +1179,8 @@ export const projects: Project[] = [
       'Recompilação offline de Allegrex e VFPU com runtime integrado do PSP.',
     ),
     summary: both(
-      'Translates original PSP modules ahead of time with a pinned MIT PSPRecomp core and runs them on one runtime with its own GE, audio, kernel and Memory Stick. LEGO Batman reaches Gotham gameplay with audio, controls and the grappling hook, and God of War: Chains of Olympus reaches combat in its first level. In development, the original 6.61 XMB, started through a developer probe, launches Chains of Olympus and the original HOME screen returns to it. A Windows preview package is prepared but not published.',
-      'Traduz antecipadamente os módulos originais do PSP com um núcleo PSPRecomp (MIT) em versão fixada e os executa num único runtime com GE, áudio, kernel e Memory Stick próprios. LEGO Batman chega ao gameplay em Gotham com áudio, controles e o gancho, e God of War: Chains of Olympus chega ao combate na primeira fase. Em desenvolvimento, a XMB 6.61 original, iniciada por uma sonda de desenvolvedor, abre Chains of Olympus e a tela HOME original volta para ela. Um pacote de preview para Windows está pronto, mas não foi publicado.',
+      'Translates original PSP modules ahead of time with a pinned MIT PSPRecomp core and runs them on one runtime with its own GE, audio, kernel and Memory Stick. LEGO Batman reaches Gotham gameplay with audio, controls and the grappling hook, and God of War: Chains of Olympus reaches combat in its first level. In development, the launcher’s Start PSP boots the original 6.61 XMB with a disc, which launches games and takes them back through the original HOME screen; this is not yet a POWER ON boot. A Windows preview package is prepared but not published.',
+      'Traduz antecipadamente os módulos originais do PSP com um núcleo PSPRecomp (MIT) em versão fixada e os executa num único runtime com GE, áudio, kernel e Memory Stick próprios. LEGO Batman chega ao gameplay em Gotham com áudio, controles e o gancho, e God of War: Chains of Olympus chega ao combate na primeira fase. Em desenvolvimento, o Start PSP do launcher inicia a XMB 6.61 original com um disco, que abre os jogos e volta para ela pela tela HOME original; isso ainda não é um boot por POWER ON. Um pacote de preview para Windows está pronto, mas não foi publicado.',
     ),
     reached: both(
       'LEGO Batman in Gotham; Chains of Olympus combat; original 6.61 XMB → game → HOME → XMB in development',
@@ -1173,7 +1190,7 @@ export const projects: Project[] = [
     status: { label: both('Experimental · first game playable · no release yet', 'Experimental · primeiro jogo jogável · ainda sem release'), tone: 'research' },
     stage: {
       release: null,
-      main: { en: 'LEGO Batman in Gotham with audio, controls and grappling hook. The original 6.61 XMB, started through a developer probe, is navigated by automated input, launches Chains of Olympus and takes it back through the original HOME screen. In a development run, Chains of Olympus combat reached 26.7 presented frames per second.', pt: 'LEGO Batman em Gotham com áudio, controles e gancho. A XMB 6.61 original, iniciada por uma sonda de desenvolvedor, é navegada por entrada automatizada, abre Chains of Olympus e volta a ele pela tela HOME original. Numa execução de desenvolvimento, o combate de Chains of Olympus chegou a 26,7 quadros apresentados por segundo.' },
+      main: { en: 'LEGO Batman in Gotham with audio, controls and grappling hook. The launcher’s Start PSP boots the original 6.61 XMB with a disc; it launches LEGO Batman, Chains of Olympus, Ghost of Sparta and GTA: Vice City Stories and takes them back through the original HOME screen. Chains of Olympus combat reached 30.4 presented frames per second in a development run, and GTA: Vice City Stories saved and loaded through the original dialog.', pt: 'LEGO Batman em Gotham com áudio, controles e gancho. O Start PSP do launcher inicia a XMB 6.61 original com um disco; ela abre LEGO Batman, Chains of Olympus, Ghost of Sparta e GTA: Vice City Stories e volta para eles pela tela HOME original. O combate de Chains of Olympus chegou a 30,4 quadros apresentados por segundo numa execução de desenvolvimento, e GTA: Vice City Stories salvou e carregou pela caixa de diálogo original.' },
       research: { en: 'POWER ON boot, the full XMB → game → HOME → XMB acceptance with saves, sustained hand-played sessions, other PSP models, Linux and macOS. A Windows preview package is prepared but not published.', pt: 'Boot por POWER ON, o aceite completo XMB → jogo → HOME → XMB com saves, sessões contínuas jogadas à mão, outros modelos de PSP, Linux e macOS. Um pacote de preview para Windows está pronto, mas não foi publicado.' },
     },
     intro: [
@@ -1182,8 +1199,8 @@ export const projects: Project[] = [
         'O psp-native prepara offline os módulos originais do PSP em código nativo compilado, sem JIT e sem fallback silencioso para interpretador; uma variante de executável desconhecida interrompe a sessão. O runtime implementa kernel, threads, display lists do GE, áudio, controles e um Memory Stick virtual para o perfil PSP-1000.',
       ),
       both(
-        'LEGO Batman (ULUS10380), booted directly, goes through its intro, movies and menus into Gotham, and the maintainer confirmed gameplay, controls and the grappling hook. In the testing notes of 14–16 Dec, the fourteen original 6.61 VSH modules, started through a developer direct-VSH probe, show the Sony Computer Entertainment opening, Initial Setup and the original XMB, which automated input navigates. With a region set, the XMB launches Chains of Olympus, and the original HOME screen exits back to it: three launches and two exits ran in one process. This is not a POWER ON boot, an encrypted index file is replaced by a provisional stand-in, and sustained player-controlled play in that flow is unverified. The launcher manages content and never imitates the XMB.',
-        'LEGO Batman (ULUS10380), iniciado diretamente, passa pela intro, pelos vídeos e pelos menus até Gotham, e o mantenedor confirmou gameplay, controles e o gancho. Nas notas de teste de 14 a 16/12, os catorze módulos originais do VSH 6.61, iniciados por uma sonda de desenvolvedor direto no VSH, mostram a abertura da Sony Computer Entertainment, a Configuração Inicial e a XMB original, navegada por entrada automatizada. Com uma região definida, a XMB abre Chains of Olympus, e a tela HOME original volta para ela: três inícios e duas saídas rodaram num único processo. Isso não é um boot por POWER ON, um arquivo de índice criptografado é substituído por um substituto provisório, e o jogo contínuo controlado pelo jogador nesse fluxo não foi verificado. O launcher gerencia o conteúdo e nunca imita a XMB.',
+        'LEGO Batman (ULUS10380), booted directly, goes through its intro, movies and menus into Gotham, and the maintainer confirmed gameplay, controls and the grappling hook. In the testing notes of 14–16 Dec, the fourteen original 6.61 VSH modules, started directly into the VSH (since 20 Dec also from the launcher’s Start PSP), show the Sony Computer Entertainment opening, Initial Setup and the original XMB, which automated input navigates. With a region set, the XMB launches Chains of Olympus, and the original HOME screen exits back to it: three launches and two exits ran in one process. This is not a POWER ON boot, an encrypted index file is replaced by a provisional stand-in, and sustained player-controlled play in that flow is unverified. The launcher manages content and never imitates the XMB.',
+        'LEGO Batman (ULUS10380), iniciado diretamente, passa pela intro, pelos vídeos e pelos menus até Gotham, e o mantenedor confirmou gameplay, controles e o gancho. Nas notas de teste de 14 a 16/12, os catorze módulos originais do VSH 6.61, iniciados direto no VSH (desde 20/12 também pelo Start PSP do launcher), mostram a abertura da Sony Computer Entertainment, a Configuração Inicial e a XMB original, navegada por entrada automatizada. Com uma região definida, a XMB abre Chains of Olympus, e a tela HOME original volta para ela: três inícios e duas saídas rodaram num único processo. Isso não é um boot por POWER ON, um arquivo de índice criptografado é substituído por um substituto provisório, e o jogo contínuo controlado pelo jogador nesse fluxo não foi verificado. O launcher gerencia o conteúdo e nunca imita a XMB.',
       ),
     ],
     goals: [
@@ -1200,7 +1217,7 @@ export const projects: Project[] = [
       },
       {
         title: both('Prepare offline', 'Preparar offline'),
-        body: both('Modules are extracted, analyzed, translated from Allegrex/VFPU and compiled with MSVC. The first preparation of a large game can take hours; later ones reuse the verified result.', 'Os módulos são extraídos, analisados, traduzidos de Allegrex/VFPU e compilados com o MSVC. A primeira preparação de um jogo grande pode levar horas; as seguintes reaproveitam o resultado verificado.'),
+        body: both('Modules are extracted, analyzed, translated from Allegrex/VFPU and compiled with a pinned LLVM clang-cl. The first preparation of a large game can take hours; later ones reuse the verified result.', 'Os módulos são extraídos, analisados, traduzidos de Allegrex/VFPU e compilados com um clang-cl do LLVM fixado. A primeira preparação de um jogo grande pode levar horas; as seguintes reaproveitam o resultado verificado.'),
       },
       {
         title: both('Native session', 'Sessão nativa'),
@@ -1214,17 +1231,17 @@ export const projects: Project[] = [
     matrix: [
       {
         area: both('LEGO Batman (ULUS10380)', 'LEGO Batman (ULUS10380)'),
-        done: both('Intro, movies, menus, Gotham gameplay with audio, controls and grappling hook. Prepared package (10 Dec, checked GE reads, 7–10 busy cores): intro 19.2, standing 15.1 and walking 18.5 fps. Development build with the new GE (16 Dec): 22.5, 21.1 and 22.6 fps', 'Intro, vídeos, menus, gameplay em Gotham com áudio, controles e gancho. Pacote preparado (10/12, leituras verificadas do GE, 7–10 núcleos ocupados): intro 19,2, parado 15,1 e andando 18,5 fps. Build de desenvolvimento com o novo GE (16/12): 22,5, 21,1 e 22,6 fps'),
+        done: both('Intro, movies, menus, Gotham gameplay with audio, controls and grappling hook. Prepared package (10 Dec, checked GE reads, 7–10 busy cores): intro 19.2, standing 15.1 and walking 18.5 fps. Development build (18 Dec, about 2 other busy host threads): intro 20.4, standing 26.4 and walking 28.0 fps; it now also boots from the original XMB', 'Intro, vídeos, menus, gameplay em Gotham com áudio, controles e gancho. Pacote preparado (10/12, leituras verificadas do GE, 7–10 núcleos ocupados): intro 19,2, parado 15,1 e andando 18,5 fps. Build de desenvolvimento (18/12, cerca de 2 outras threads ocupadas no host): intro 20,4, parado 26,4 e andando 28,0 fps; agora também inicia pela XMB original'),
         next: both('Finishing the game, save/reload, full speed', 'Terminar o jogo, save/reload, velocidade total'),
       },
       {
         area: both('God of War (PSP)', 'God of War (PSP)'),
-        done: both('Chains of Olympus (UCUS98653, USA 1.00), encrypted EBOOT prepared offline with an optional tool you supply. Direct boot (13 Dec): a 345-second run reached The Shores of Attica, combat and the red-orb tutorial at 4–5 changed frames per second. Started from the XMB with the new GE (16 Dec, development): that combat measured 26.7 GE lists per second, each list one presented frame (14.4 with the previous GE), as medians over game seconds 180–260 of three interleaved runs. Ghost of Sparta identified only', 'Chains of Olympus (UCUS98653, USA 1.00), EBOOT criptografado preparado offline com uma ferramenta opcional fornecida por você. Boot direto (13/12): uma execução de 345 segundos chegou a The Shores of Attica, ao combate e ao tutorial de orbes vermelhas a 4–5 quadros alterados por segundo. Iniciado pela XMB com o novo GE (16/12, desenvolvimento): esse combate mediu 26,7 listas do GE por segundo, cada lista um quadro apresentado (14,4 com o GE anterior), como medianas dos segundos 180–260 de jogo em três execuções intercaladas. Ghost of Sparta apenas identificado'),
-        next: both('Sustained hand-played sessions, saving and loading, the rest of the game. Later GE changes were measured only by replaying eight captured combat lists, not in a full run', 'Sessões contínuas jogadas à mão, salvar e carregar, o resto do jogo. As mudanças seguintes no GE só foram medidas reproduzindo oito listas de combate capturadas, não numa execução completa'),
+        done: both('Chains of Olympus (UCUS98653, USA 1.00), encrypted EBOOT prepared offline with an optional tool you supply. Direct boot (13 Dec): a 345-second run reached The Shores of Attica, combat and the red-orb tutorial at 4–5 changed frames per second. Started from the XMB in development, that combat measured 26.7 presented frames per second on 16 Dec and 30.4 on 18 Dec (each frame one GE list; medians over game seconds 180–260 of three interleaved runs). Ghost of Sparta launches from the XMB and returns through HOME (20 Dec, launch and return only)', 'Chains of Olympus (UCUS98653, USA 1.00), EBOOT criptografado preparado offline com uma ferramenta opcional fornecida por você. Boot direto (13/12): uma execução de 345 segundos chegou a The Shores of Attica, ao combate e ao tutorial de orbes vermelhas a 4–5 quadros alterados por segundo. Iniciado pela XMB em desenvolvimento, esse combate mediu 26,7 quadros apresentados por segundo em 16/12 e 30,4 em 18/12 (cada quadro uma lista do GE; medianas dos segundos 180–260 de jogo em três execuções intercaladas). Ghost of Sparta abre pela XMB e volta pelo HOME (20/12, só início e retorno)'),
+        next: both('Sustained hand-played sessions, saving and loading, the rest of both games', 'Sessões contínuas jogadas à mão, salvar e carregar, o resto dos dois jogos'),
       },
       {
         area: both('Firmware and XMB', 'Firmware e XMB'),
-        done: both('Developer direct-VSH start, not POWER ON: the 14 original 6.61 (01g) modules show the opening, Initial Setup and the original XMB; automated navigation with the original sounds; launching Chains of Olympus, and the original HOME screen returning to the XMB. The encrypted index file is imported decrypted or replaced by a provisional stand-in', 'Início direto no VSH pela sonda de desenvolvedor, não POWER ON: os 14 módulos originais do 6.61 (01g) mostram a abertura, a Configuração Inicial e a XMB original; navegação automatizada com os sons originais; Chains of Olympus iniciado, e a tela HOME original voltando para a XMB. O arquivo de índice criptografado é importado já descriptografado ou substituído por um substituto provisório'),
+        done: both('The 14 original 6.61 (01g) modules show the opening, Initial Setup and the original XMB, entered directly into the VSH (since 20 Dec from the launcher’s Start PSP with a disc): navigation with the original sounds, launching games, and the original HOME screen returning to the XMB. The encrypted index file is imported decrypted or replaced by a provisional stand-in', 'Os 14 módulos originais do 6.61 (01g) mostram a abertura, a Configuração Inicial e a XMB original, com entrada direta no VSH (desde 20/12 pelo Start PSP do launcher com um disco): navegação com os sons originais, abertura de jogos e a tela HOME original voltando para a XMB. O arquivo de índice criptografado é importado já descriptografado ou substituído por um substituto provisório'),
         next: both('POWER ON from reset; the full XMB → game → HOME → XMB acceptance with save reload across two cycles and an application restart', 'POWER ON a partir do reset; o aceite completo XMB → jogo → HOME → XMB com recarga de save em dois ciclos e reinício do aplicativo'),
       },
       {
@@ -1237,8 +1254,15 @@ export const projects: Project[] = [
         done: both('Qt launcher, one-command import/prepare/play, Windows x64 preview packaging', 'Launcher Qt, importar/preparar/jogar em um comando, empacotamento de preview para Windows x64'),
         next: both('Publish 0.1.0-preview.1 once CI passes', 'Publicar a 0.1.0-preview.1 quando a CI passar'),
       },
+      {
+        area: both('GTA: Vice City Stories', 'GTA: Vice City Stories'),
+        done: both('Development, 21 Dec: boots from the original XMB, renders its 3D opening scene, answers input in its pause menu, and saved and loaded its game through the original savedata dialog after a restart. That dialog needs a reference tool you build and register yourself', 'Desenvolvimento, 21/12: inicia pela XMB original, renderiza a cena de abertura em 3D, responde à entrada no menu de pausa e salvou e carregou o jogo pela caixa de diálogo original de savedata depois de reiniciar. Essa caixa precisa de uma ferramenta de referência que você mesmo compila e registra'),
+        next: both('Gameplay, and saves certified to load on a real PSP', 'Gameplay, e saves certificados para carregar num PSP real'),
+      },
     ],
     highlights: [
+      { date: '2026-12-21', text: both('GTA: Vice City Stories boots from the original XMB and saves and loads through the original savedata dialog. Preparation now compiles with a pinned LLVM clang-cl.', 'GTA: Vice City Stories inicia pela XMB original e salva e carrega pela caixa de diálogo original de savedata. A preparação agora compila com um clang-cl do LLVM fixado.') },
+      { date: '2026-12-20', text: both('The launcher’s Start PSP boots the original XMB with a disc, and R3 sends HOME on XInput controllers. Ghost of Sparta launches from the XMB and returns through HOME.', 'O Start PSP do launcher inicia a XMB original com um disco, e o R3 envia HOME em controles XInput. Ghost of Sparta abre pela XMB e volta pelo HOME.') },
       { date: '2026-12-16', text: both('New software GE: Chains of Olympus combat from the XMB went from 14.4 to 26.7 GE lists per second, one list per presented frame, as medians over game seconds 180–260. The HOME cycle passed again.', 'Novo GE em software: o combate de Chains of Olympus iniciado pela XMB passou de 14,4 para 26,7 listas do GE por segundo, uma lista por quadro apresentado, como medianas dos segundos 180–260 de jogo. O ciclo HOME passou de novo.') },
       { date: '2026-12-15', text: both('The original 6.61 XMB, started through the developer direct-VSH probe, launches Chains of Olympus, and the original HOME screen exits back to it; three launches and two exits ran in one process.', 'A XMB 6.61 original, iniciada pela sonda de desenvolvedor direto no VSH, abre Chains of Olympus, e a tela HOME original volta para ela; três inícios e duas saídas rodaram num único processo.') },
       {
@@ -1327,7 +1351,7 @@ export const projects: Project[] = [
     status: { label: both('Homebrew and early system boot', 'Homebrew e início do boot do sistema'), tone: 'research' },
     stage: {
       release: null,
-      main: { en: 'Unchanged VitaSDK homebrews with picture, input and audio, and the original 3.74 Shell boot logo drawn through its original shaders.', pt: 'Homebrews do VitaSDK sem alterações com imagem, entrada e áudio, e o logo de inicialização do Shell 3.74 original desenhado pelos shaders originais.' },
+      main: { en: 'Unchanged VitaSDK homebrews with picture, input and audio, and the original 3.74 Shell boot logo drawn through its original shaders. The Shell now launches the original InitialSetup as a second process; on 21 Dec a 3.74 boot ran 180 s without a stop and InitialSetup composed its first-boot screen at about 2.7 frames per second, but a black fade cover still hides it.', pt: 'Homebrews do VitaSDK sem alterações com imagem, entrada e áudio, e o logo de inicialização do Shell 3.74 original desenhado pelos shaders originais. O Shell agora inicia o InitialSetup original como um segundo processo; em 21/12 um boot do 3.74 rodou 180 s sem parar e o InitialSetup compôs a tela de primeira inicialização a cerca de 2,7 quadros por segundo, mas uma cobertura preta de fade ainda a esconde.' },
       research: { en: 'Original LiveArea (no pixels yet), any commercial game (LEGO The Hobbit has no game pixels), SNVS and Syscon state (only the firmware version word is read from the PUP), other models and platforms.', pt: 'LiveArea original (ainda sem pixels), qualquer jogo comercial (LEGO The Hobbit não tem pixels de jogo), SNVS e estado do Syscon (só a palavra de versão do firmware é lida do PUP), outros modelos e plataformas.' },
     },
     intro: [
@@ -1374,7 +1398,7 @@ export const projects: Project[] = [
       {
         area: both('GXM / USSE', 'GXM / USSE'),
         done: both('VitaSDK gxm/triangle drawn by its original USSE programs, matching an independent reference; texture addressing, filters and LOD; three original Shell/PAF fragment programs pass a synthetic 960×544 test', 'gxm/triangle do VitaSDK desenhado pelos programas USSE originais, igual a uma referência independente; endereçamento, filtros e LOD de textura; três programas de fragmento originais do Shell/PAF passam num teste sintético de 960×544'),
-        next: both('Texture reads, depth, blending and clipping beyond the boot logo', 'Leitura de texturas, profundidade, blending e recorte além do logo de inicialização'),
+        next: both('Blending into F16 surfaces, stencil and multisampled depth; depth, culling and clipping are in but not hardware-verified (96 of 125 GXP images prepare)', 'Blending em superfícies F16, stencil e profundidade com multisample; profundidade, culling e recorte já existem, mas sem verificação em hardware (96 de 125 imagens GXP são preparadas)'),
       },
       {
         area: both('Original 3.74 SceShell / LiveArea', 'SceShell / LiveArea 3.74 original'),
@@ -1393,6 +1417,7 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
+      { date: '2026-12-21', text: both('A 3.74 boot ran 180 s without a stop: the Shell launched the original InitialSetup, which composed its first-boot screen behind a black fade cover. Nothing beyond the logo is visible yet.', 'Um boot do 3.74 rodou 180 s sem parar: o Shell iniciou o InitialSetup original, que compôs a tela de primeira inicialização atrás de uma cobertura preta de fade. Nada além do logo aparece ainda.') },
       { date: '2026-12-17', text: both('D41 approved: the firmware version comes from one word of your 3.74 PUP, checked against its version.txt. SNVS and other Syscon state are not imported.', 'D41 aprovada: a versão do firmware vem de uma palavra do seu PUP 3.74, conferida com o version.txt dele. SNVS e outros estados do Syscon não são importados.') },
       { date: '2026-12-15', text: both('The original 3.74 Shell draws its boot logo through its own shaders. LiveArea itself is still not drawn.', 'O Shell 3.74 original desenha o logo de inicialização pelos próprios shaders. A LiveArea em si ainda não é desenhada.') },
       {
@@ -1473,19 +1498,19 @@ export const projects: Project[] = [
       'Recompilação estática de MIPS com o código de inicialização original dos cartuchos.',
     ),
     summary: both(
-      'Started on 12 Dec 2026. CPU and RSP code is compiled offline with N64Recomp and runs on one independently written runtime, with the original RDP drawing through paraLLEl-RDP on Vulkan. Ocarina of Time (revision 2) reaches its title screen, file selection and a new save in a window; scripted input walked it to Link’s house. In a visible window with virtual input, that route ran close to console time on a lightly loaded machine and about 8% slower with competing workloads; gameplay with a physical controller is not verified. There is no release.',
-      'Começou em 12/12/2026. O código da CPU e do RSP é compilado offline com o N64Recomp e roda num runtime escrito do zero, com o RDP original desenhando pelo paraLLEl-RDP em Vulkan. Ocarina of Time (revisão 2) chega à tela de título, à seleção de arquivo e a um save novo numa janela; com entrada roteirizada, chegou à casa do Link. Numa janela visível com entrada virtual, essa rota rodou perto do tempo do console numa máquina pouco carregada e cerca de 8% mais devagar com outras cargas concorrentes; o gameplay com controle físico não está verificado. Não há release.',
+      'Started on 12 Dec 2026. CPU and RSP code is compiled offline with N64Recomp and runs on one independently written runtime, with the original RDP drawing through paraLLEl-RDP on Vulkan. Ocarina of Time (revision 2) reaches its title screen, file selection and a new save in a window; scripted input walked it to Link’s house. An in-game save is restored in a new process. Windowed speed varies widely with host load (from matching console time on 17 Dec to a 78.5% median on 18 Dec), so sustained real time is not established, and gameplay with a physical controller is not verified. There is no release.',
+      'Começou em 12/12/2026. O código da CPU e do RSP é compilado offline com o N64Recomp e roda num runtime escrito do zero, com o RDP original desenhando pelo paraLLEl-RDP em Vulkan. Ocarina of Time (revisão 2) chega à tela de título, à seleção de arquivo e a um save novo numa janela; com entrada roteirizada, chegou à casa do Link. Um save feito no jogo é restaurado num novo processo. A velocidade em janela varia muito com a carga do host (de igual ao tempo do console em 17/12 a uma mediana de 78,5% em 18/12), então o tempo real sustentado não está comprovado, e o gameplay com controle físico não está verificado. Não há release.',
     ),
     reached: both(
-      'Ocarina of Time: title, file selection and save creation; scripted route near real time in a window',
-      'Ocarina of Time: título, seleção de arquivo e criação de save; rota roteirizada perto do tempo real numa janela',
+      'Ocarina of Time: title, file selection, an in-game save restored in a new process; Turok 3 Chapter 1',
+      'Ocarina of Time: título, seleção de arquivo, um save feito no jogo restaurado num novo processo; Capítulo 1 de Turok 3',
     ),
     tech: both('N64Recomp offline AOT · RSP translated offline · paraLLEl-RDP on Vulkan · SDL', 'AOT offline com N64Recomp · RSP traduzido offline · paraLLEl-RDP em Vulkan · SDL'),
     status: { label: both('Research · first game boots · no release', 'Pesquisa · primeiro jogo inicia · sem release'), tone: 'research' },
     stage: {
       release: null,
-      main: { en: 'Ocarina of Time (rev 2): title, file selection and save creation. The 19,800-scan scripted route to Link’s house, in a visible window with virtual input, took 331–335 s for 331 s of console time, and 352–361 s with competing workloads. Star Fox 64 and Super Mario 64 run only headless with scripted input.', pt: 'Ocarina of Time (rev 2): título, seleção de arquivo e criação de save. A rota roteirizada de 19.800 varreduras até a casa do Link, numa janela visível com entrada virtual, levou 331–335 s para 331 s de tempo do console, e 352–361 s com outras cargas concorrentes. Star Fox 64 e Super Mario 64 só rodam sem janela, com entrada roteirizada.' },
-      research: { en: 'Gameplay with a physical controller, stable real-time speed under load (windowed timing varies by up to 30% between runs, and audio drops after pauses), reset, more cartridges and platforms beyond Windows x64.', pt: 'Gameplay com controle físico, velocidade estável em tempo real sob carga (o tempo em janela varia até 30% entre execuções, e o áudio falha depois de pausas), reset, mais cartuchos e plataformas além do Windows x64.' },
+      main: { en: 'Ocarina of Time (rev 2): title, file selection and save creation; an in-game save (“Game saved”) is restored with Link at home in a fresh process. Star Fox 64 reaches Corneria in a visible window with audio and scripted input, Turok 3 reaches Chapter 1 headless, and Super Mario 64 shows its title screens. CI builds and checks packages for six targets; Linux x64 also has a local run.', pt: 'Ocarina of Time (rev 2): título, seleção de arquivo e criação de save; um save feito no jogo (“Game saved”) é restaurado com o Link em casa num processo novo. Star Fox 64 chega a Corneria numa janela visível com áudio e entrada roteirizada, Turok 3 chega ao Capítulo 1 sem janela, e Super Mario 64 mostra as telas de título. A CI compila e confere pacotes para seis alvos; o Linux x64 também tem uma execução local.' },
+      research: { en: 'Gameplay with a physical controller, sustained real-time speed (windowed runs vary widely with host load), reset, more cartridges and a published release.', pt: 'Gameplay com controle físico, velocidade de tempo real sustentada (execuções em janela variam muito com a carga do host), reset, mais cartuchos e uma release publicada.' },
     },
     intro: [
       both(
@@ -1534,12 +1559,12 @@ export const projects: Project[] = [
       {
         area: both('Boot', 'Boot'),
         done: both('Ocarina of Time (CZLE revision 2): the original IPL3 reaches the game after about 26 million instructions; the Nintendo 64 logo matches its expected image', 'Ocarina of Time (CZLE revisão 2): o IPL3 original chega ao jogo depois de cerca de 26 milhões de instruções; o logo do Nintendo 64 bate com a imagem esperada'),
-        next: both('Reset; other revisions. Super Mario 64 (rev 0) reaches its title and Mario head screen headless only; Turok 3 has diagnostic stops', 'Reset; outras revisões. Super Mario 64 (rev 0) chega ao título e à tela da cabeça do Mario só sem janela; Turok 3 tem paradas de diagnóstico'),
+        next: both('Reset; other revisions. Super Mario 64 (rev 0) shows its title and Mario head screen, also in a window', 'Reset; outras revisões. Super Mario 64 (rev 0) mostra o título e a tela da cabeça do Mario, também numa janela'),
       },
       {
         area: both('Offline compiler', 'Compilador offline'),
         done: both('CPU and RSP code prepared from the cartridge alone, including overlays relocated to different addresses (25 CPU mappings on the longest route); replays match earlier runs instruction for instruction', 'Código da CPU e do RSP preparado só a partir do cartucho, inclusive overlays realocados em endereços diferentes (25 mapeamentos de CPU na rota mais longa); as repetições batem instrução por instrução com execuções anteriores'),
-        next: both('Steady speed: the windowed route ran at 98.6–99.9% of console time, but windowed timing varies by up to 30% between runs and audio drops under load', 'Velocidade estável: a rota em janela rodou a 98,6–99,9% do tempo do console, mas o tempo em janela varia até 30% entre execuções e o áudio falha sob carga'),
+        next: both('Steady speed: windowed runs went from matching console time (17 Dec) to 385–601 s for 331 s under heavy host load (18 Dec, 78.5% median); sustained real time is not established', 'Velocidade estável: execuções em janela foram de igual ao tempo do console (17/12) a 385–601 s para 331 s com muita carga no host (18/12, mediana de 78,5%); o tempo real sustentado não está comprovado'),
       },
       {
         area: both('Picture, sound, input, saves', 'Imagem, som, controle, saves'),
@@ -1548,16 +1573,23 @@ export const projects: Project[] = [
       },
       {
         area: both('Platforms', 'Plataformas'),
-        done: both('Windows x64 with an RTX 4070: CLI, AOT, Vulkan RDP and SDL sessions', 'Windows x64 com uma RTX 4070: CLI, AOT, RDP em Vulkan e sessões SDL'),
-        next: both('Windows ARM64, Linux and macOS are CI targets; Steam Deck via Linux x64', 'Windows ARM64, Linux e macOS são alvos de CI; Steam Deck via Linux x64'),
+        done: both('Windows x64 with an RTX 4070: CLI, AOT, Vulkan RDP and SDL sessions; Linux x64 run locally under WSL with SRAM and EEPROM restart', 'Windows x64 com uma RTX 4070: CLI, AOT, RDP em Vulkan e sessões SDL; Linux x64 executado localmente no WSL com reinício de SRAM e EEPROM'),
+        next: both('Windows ARM64, Linux and macOS: CI packages, runtime tests and save restarts pass on six targets, without game sessions; Steam Deck via Linux x64', 'Windows ARM64, Linux e macOS: pacotes de CI, testes de runtime e reinícios de save passam nos seis alvos, sem sessões de jogo; Steam Deck via Linux x64'),
       },
       {
         area: both('Star Fox 64 (NFXE)', 'Star Fox 64 (NFXE)'),
-        done: both('Headless with scripted input only: the Corneria briefing, Mission 1, launch and flight with HUD and shield damage, at 133.2% of console time', 'Só sem janela, com entrada roteirizada: o briefing de Corneria, a Missão 1, a decolagem e o voo com HUD e dano no escudo, a 133,2% do tempo do console'),
-        next: both('Windowed play, audio and physical controllers', 'Jogo em janela, áudio e controles físicos'),
+        done: both('Scripted input: the Corneria briefing, Mission 1, launch and flight with HUD and shield damage, headless at 133.2% of console time and in a visible window with audio at 74.40% (202.2 s for 150.4 s)', 'Entrada roteirizada: o briefing de Corneria, a Missão 1, a decolagem e o voo com HUD e dano no escudo, sem janela a 133,2% do tempo do console e numa janela visível com áudio a 74,40% (202,2 s para 150,4 s)'),
+        next: both('Real-time speed and physical controllers', 'Velocidade de tempo real e controles físicos'),
+      },
+      {
+        area: both('Turok 3', 'Turok 3'),
+        done: both('Development, 20 Dec: through the original menus to Chapter 1 with Danielle; headless with scripted input, first-person play, camera turns and axe swings', 'Desenvolvimento, 20/12: pelos menus originais até o Capítulo 1 com Danielle; sem janela e com entrada roteirizada, jogo em primeira pessoa, giro de câmera e golpes de machado'),
+        next: both('Windowed play and physical controllers', 'Jogo em janela e controles físicos'),
       },
     ],
     highlights: [
+      { date: '2026-12-20', text: both('Turok 3 reaches Chapter 1 through its original menus, with first-person play under scripted input (headless). A Qt launcher replaces the Win32 one.', 'Turok 3 chega ao Capítulo 1 pelos menus originais, com jogo em primeira pessoa sob entrada roteirizada (sem janela). Um launcher Qt substitui o Win32.') },
+      { date: '2026-12-18', text: both('Ocarina of Time saves in-game (“Game saved”) and a fresh process restores Link at home. Windowed A/B runs under heavy host load took 385–601 s for 331 s of console time: sustained real time is not established.', 'Ocarina of Time salva no jogo (“Game saved”) e um processo novo restaura o Link em casa. Execuções A/B em janela com muita carga no host levaram 385–601 s para 331 s de tempo do console: o tempo real sustentado não está comprovado.') },
       { date: '2026-12-17', text: both('Ocarina of Time in a window: 331.2 s for 330.9 s of console time; with competing workloads, 352.3 and 360.8 s. Windowed timing varies by up to 30% between runs.', 'Ocarina of Time numa janela: 331,2 s para 330,9 s de tempo do console; com outras cargas concorrentes, 352,3 e 360,8 s. O tempo em janela varia até 30% entre execuções.') },
       { date: '2026-12-15', text: both('Star Fox 64 reaches the Corneria flight headless with scripted input. Windowed play is unverified.', 'Star Fox 64 chega ao voo em Corneria sem janela, com entrada roteirizada. O jogo em janela não foi verificado.') },
       {
