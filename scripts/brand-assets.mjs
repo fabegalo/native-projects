@@ -47,7 +47,7 @@ await writeFile(
 );
 
 // Home OG image: the official banners, each letterboxed (never cropped), in a
-// 3 x 3 grid under a title band. A project without a banner gets a name plate.
+// 3 + 3 + 4 grid under a title band. A project without a banner gets a name plate.
 const W = 1200, H = 630, PAD = 28, GAP = 12, TOP = 150;
 const rowH = (H - TOP - PAD - GAP * 2) / 3;
 const layout = [
@@ -57,15 +57,16 @@ const layout = [
   { slug: 'xone-native', cols: 3, col: 0, row: 1 },
   { slug: 'ps3-native', cols: 3, col: 1, row: 1 },
   { slug: 'n64-native', cols: 3, col: 2, row: 1 },
-  { slug: 'snes-native', cols: 3, col: 0, row: 2 },
-  { slug: 'psp-native', cols: 3, col: 1, row: 2 },
-  { slug: 'psvita-native', cols: 3, col: 2, row: 2 },
+  { slug: 'snes-native', cols: 4, col: 0, row: 2 },
+  { slug: 'psp-native', cols: 4, col: 1, row: 2 },
+  { slug: 'psvita-native', cols: 4, col: 2, row: 2 },
+  { slug: 'ps1-native', cols: 4, col: 3, row: 2, plate: { soft: '#3d4654', accent: '#cbd5e1', isa: 'MIPS' } },
 ].map((t) => {
   const w = (W - PAD * 2 - GAP * (t.cols - 1)) / t.cols;
   return { ...t, w, left: PAD + t.col * (w + GAP), top: TOP + t.row * (rowH + GAP) };
 });
 const plate = (t) => {
-  const w = Math.round(t.w), h = Math.round(rowH);
+  const w = Math.round(t.w), h = Math.round(Math.min(rowH, t.w / 3)); // 3:1, like the banners
   return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}">
   <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${t.plate.soft}"/><stop offset="1" stop-color="#07090b"/></linearGradient></defs>
   <rect width="${w}" height="${h}" fill="url(#g)"/>

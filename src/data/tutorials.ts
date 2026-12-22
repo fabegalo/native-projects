@@ -1,6 +1,6 @@
 /**
  * Getting-started tutorials. Every step and command comes from the project's
- * own README and guides on `main` (reviewed 15 Dec 2026). Do not add steps, platforms or
+ * own README and guides on `main` (reviewed 22 Dec 2026). Do not add steps, platforms or
  * expectations the repositories do not document.
  */
 import type { L, Slug } from './projects';
@@ -336,36 +336,55 @@ export const tutorials: Tutorial[] = [
   },
   {
     slug: 'psp-native',
-    audience: 'developers',
-    platform: both('Windows x64', 'Windows x64'),
+    audience: 'users',
+    platform: both('Windows x64 (packages also exist for Windows ARM64, Linux and macOS)', 'Windows x64 (também há pacotes para Windows ARM64, Linux e macOS)'),
     requirements: [
-      both('Git, PowerShell 7, Python 3.10+, CMake 3.24+, Ninja, Visual Studio 2022 C++ Build Tools with the Windows SDK, and Qt 6.8 for the launcher. Nothing is installed automatically.', 'Git, PowerShell 7, Python 3.10+, CMake 3.24+, Ninja, Visual Studio 2022 C++ Build Tools com o Windows SDK e Qt 6.8 para o launcher. Nada é instalado automaticamente.'),
-      both('A CPU with four or more cores. A first preparation can be long: LEGO Batman took about two hours.', 'Uma CPU com quatro núcleos ou mais. A primeira preparação pode demorar: LEGO Batman levou cerca de duas horas.'),
-      both('A UMD ISO, PBP, ELF or PRX that you dumped yourself.', 'Um ISO de UMD, PBP, ELF ou PRX extraído por você.'),
+      both('Gameplay has only been reached on Windows x64, in development builds. The code of the published version was tried with one game, God of War: Ghost of Sparta; the other systems have only automated tests or an opening movie.', 'O gameplay só foi alcançado no Windows x64, em builds de desenvolvimento. O código da versão publicada foi testado com um jogo, God of War: Ghost of Sparta; os outros sistemas só têm testes automatizados ou um vídeo de abertura.'),
+      both('A CPU with four or more cores, and Windows 10 or 11, a desktop Linux with glibc 2.39 or later (Ubuntu 24.04, Debian 13) or macOS 12 or later.', 'Uma CPU com quatro núcleos ou mais, e Windows 10 ou 11, um Linux de desktop com glibc 2.39 ou mais novo (Ubuntu 24.04, Debian 13) ou macOS 12 ou mais novo.'),
+      both('Internet access to install the tools, and about 1.5 GB for each prepared game.', 'Internet para instalar as ferramentas e cerca de 1,5 GB para cada jogo preparado.'),
+      both('Your own UMD ISO, PBP, ELF or PRX. CSO images are not supported. For the original menu, also the official PSP-1000/2000/3000 6.61 update (EBOOT.PBP).', 'Seu próprio ISO de UMD, PBP, ELF ou PRX. Imagens CSO não são aceitas. Para o menu original, também a atualização oficial 6.61 do PSP-1000/2000/3000 (EBOOT.PBP).'),
     ],
     steps: [
       {
-        title: both('Build and test', 'Compile e teste'),
-        body: both('Run this from an x64 developer shell.', 'Rode isto num shell de desenvolvedor x64.'),
-        code: [
-          {
-            label: 'PowerShell',
-            text: './scripts/bootstrap.ps1\ncmake -S . -B build -G "Visual Studio 17 2022" -A x64 -DCMAKE_PREFIX_PATH=<Qt 6.8 msvc2022_64>\ncmake --build build --config Release --parallel 3\nctest --test-dir build -C Release --output-on-failure',
-          },
-        ],
+        title: both('Download and open the launcher', 'Baixe e abra o launcher'),
+        body: both('Get the package for your system from Releases, extract it anywhere and open psp-native. The macOS app is not notarized, so run the command below on the extracted folder before opening it the first time.', 'Baixe em Releases o pacote do seu sistema, extraia onde quiser e abra o psp-native. O app de macOS não é notarizado, então rode o comando abaixo na pasta extraída antes de abrir pela primeira vez.'),
+        code: [{ label: 'macOS', text: 'xattr -dr com.apple.quarantine <extracted-folder>' }],
       },
       {
-        title: both('Prepare and play a game', 'Prepare e jogue'),
-        body: both('Place games in content/games, ignored by Git. Like the launcher, the script identifies, imports, prepares and starts each game.', 'Coloque os jogos em content/games, pasta ignorada pelo Git. Como o aplicativo, o script identifica, importa, prepara e inicia o jogo.'),
-        code: [{ label: 'shell', text: 'python scripts/psp.py play content/games/your-game.iso' }],
+        title: both('Install the tools', 'Instale as ferramentas'),
+        body: both('Choose Install tools when the home screen offers it. Windows downloads LLVM (about 900 MB) and opens Microsoft’s C++ Build Tools installer if they are missing. Linux downloads a private compiler (about 90 MB) into your user folder. macOS opens Apple’s Command Line Tools installer if they are missing.', 'Escolha Instalar ferramentas quando a tela inicial oferecer. O Windows baixa o LLVM (cerca de 900 MB) e abre o instalador do C++ Build Tools da Microsoft se ele faltar. O Linux baixa um compilador privado (cerca de 90 MB) para a sua pasta de usuário. O macOS abre o instalador do Command Line Tools da Apple se ele faltar.'),
+      },
+      {
+        title: both('Add the PSP system', 'Adicione o sistema do PSP'),
+        body: both('In Console, select the official 6.61 update file. The first start installs the PSP system from it.', 'Em Console, selecione o arquivo oficial de atualização 6.61. O primeiro início instala o sistema do PSP a partir dele.'),
+      },
+      {
+        title: both('Import and prepare a game', 'Importe e prepare um jogo'),
+        body: both('Open Library, import your file and choose Prepare. New preparations use Diagnostic mode, which builds faster and runs slower. Select Release before preparing for more speed.', 'Abra Biblioteca, importe seu arquivo e escolha Preparar. As preparações novas usam o modo Diagnostic, que compila mais rápido e roda mais devagar. Selecione Release antes de preparar para ter mais velocidade.'),
+      },
+      {
+        title: both('Start the PSP', 'Inicie o PSP'),
+        body: both('In Library, use Insert disc. Then select Start PSP and choose Game → UMD in the original menu.', 'Na Biblioteca, use Inserir disco. Depois selecione Iniciar PSP e escolha Jogo → UMD no menu original.'),
       },
     ],
     expect: [
-      both('LEGO Batman reaches Gotham gameplay at about 15–19 FPS. Only the PSP-1000 model is functional.', 'LEGO Batman chega ao gameplay em Gotham a cerca de 15–19 FPS. Só o modelo PSP-1000 funciona.'),
+      both('LEGO Batman, GTA: Vice City Stories and Chains of Olympus have reached gameplay on the PSP-1000 profile. No game has been played to its end.', 'LEGO Batman, GTA: Vice City Stories e Chains of Olympus chegaram ao gameplay no perfil PSP-1000. Nenhum jogo foi jogado até o fim.'),
+      both('Saving through the original dialog needs a separate local tool on Windows, and is not available on Linux and macOS yet.', 'Salvar pela caixa de diálogo original exige uma ferramenta local separada no Windows, e ainda não está disponível no Linux e no macOS.'),
     ],
+    extra: {
+      title: both('Default keyboard', 'Teclado padrão'),
+      rows: [
+        { key: '← ↑ ↓ →', value: both('D-pad', 'Direcional') },
+        { key: 'I / K / J / L', value: both('Analog stick', 'Analógico') },
+        { key: 'Z / X / A / S', value: both('Cross / Circle / Square / Triangle', 'X / Círculo / Quadrado / Triângulo') },
+        { key: 'Q / W', value: both('L / R', 'L / R') },
+        { key: 'Enter / Shift', value: both('START / SELECT', 'START / SELECT') },
+        { key: 'Esc', value: both('HOME', 'HOME') },
+      ],
+    },
     docs: [
+      { label: both('Install (README)', 'Instalação (README)'), path: '#install' },
       { label: both('Build from source (README)', 'Compilar a partir do código (README)'), path: '#build-from-source' },
-      { label: both('Compatibility', 'Compatibilidade'), path: '#compatibility' },
       { label: both('Testing', 'Testes'), path: 'blob/main/docs/testing.md' },
     ],
   },
@@ -445,6 +464,56 @@ export const tutorials: Tutorial[] = [
     docs: [
       { label: both('Build from source (README)', 'Compilar a partir do código (README)'), path: '#build-from-source' },
       { label: both('Project status', 'Status do projeto'), path: 'blob/main/STATUS.md' },
+      { label: both('Architecture', 'Arquitetura'), path: 'blob/main/docs/architecture.md' },
+    ],
+  },
+  {
+    slug: 'ps1-native',
+    audience: 'developers',
+    platform: both('Windows x64 · original menu only, discs do not boot yet', 'Windows x64 · só o menu original, discos ainda não iniciam'),
+    requirements: [
+      both('Python 3.10+, CMake 3.25, Ninja and LLVM 23.1.7. On Windows, also the Visual Studio C++ Build Tools.', 'Python 3.10+, CMake 3.25, Ninja e LLVM 23.1.7. No Windows, também o Visual Studio C++ Build Tools.'),
+      both('A 512 KiB firmware image from your own console. Nothing is bundled.', 'Uma imagem de firmware de 512 KiB do seu próprio console. Nada vem junto.'),
+    ],
+    steps: [
+      {
+        title: both('Get the compiler', 'Obtenha o compilador'),
+        body: both('On Windows, this script downloads LLVM 23.1.7 (900 MB) into .local/toolchains/llvm-23.1.7/bin. Put clang++ on PATH, or set PS1_NATIVE_CLANG to it.', 'No Windows, este script baixa o LLVM 23.1.7 (900 MB) para .local/toolchains/llvm-23.1.7/bin. Coloque o clang++ no PATH ou aponte PS1_NATIVE_CLANG para ele.'),
+        code: [{ label: 'Windows', text: 'python scripts/toolchain.py' }],
+      },
+      {
+        title: both('Add your firmware and build', 'Coloque seu firmware e compile'),
+        body: both('Copy the firmware image into bios/, then build the programs once.', 'Copie a imagem do firmware para bios/ e compile os programas uma vez.'),
+        code: [{ label: 'shell', text: 'cmake -S . -B build -G Ninja -DCMAKE_CXX_COMPILER=clang++\ncmake --build build' }],
+      },
+      {
+        title: both('Start the original menu', 'Inicie o menu original'),
+        body: both('The first start translates the firmware, which takes about a minute. Later starts are immediate. If a screen was not prepared, the session stops, prepares it and asks you to start again.', 'O primeiro início traduz o firmware, o que leva cerca de um minuto. Os seguintes são imediatos. Se uma tela não foi preparada, a sessão para, prepara o código e pede que você inicie de novo.'),
+        code: [{ label: 'shell', text: 'python scripts/play.py bios/your-firmware.bin' }],
+      },
+      {
+        title: both('Inspect a disc (optional)', 'Inspecione um disco (opcional)'),
+        body: both('Keep each CUE sheet and its BIN tracks together in one folder under games/. scan updates .local/catalog.json; inspect reads one image and writes no catalog.', 'Mantenha cada arquivo CUE e suas faixas BIN juntos numa pasta dentro de games/. O scan atualiza .local/catalog.json; o inspect lê uma imagem e não grava catálogo.'),
+        code: [{ label: 'shell', text: 'python scripts/ps1.py scan\npython scripts/ps1.py inspect "games/Disc/Disc.cue"' }],
+      },
+    ],
+    expect: [
+      both('The original boot logo and main menu, with the Memory Card screen and CD Player. Games do not start.', 'O logo de inicialização e o menu principal originais, com a tela de Memory Card e o CD Player. Jogos não iniciam.'),
+      both('Memory cards are kept in .local/cards. Gamepads work too.', 'Os memory cards ficam em .local/cards. Gamepads também funcionam.'),
+    ],
+    extra: {
+      title: both('Keyboard', 'Teclado'),
+      rows: [
+        { key: '← ↑ ↓ →', value: both('Directions', 'Direcionais') },
+        { key: 'Z / X / A / S', value: both('Cross / Circle / Square / Triangle', 'X / Círculo / Quadrado / Triângulo') },
+        { key: 'Q / W / 1 / 2', value: both('L1 / R1 / L2 / R2', 'L1 / R1 / L2 / R2') },
+        { key: 'Enter / Backspace', value: both('Start / Select', 'Start / Select') },
+        { key: 'F11 / Esc', value: both('Fullscreen / quit', 'Tela cheia / sair') },
+      ],
+    },
+    docs: [
+      { label: both('Run the original menu (README)', 'Rodar o menu original (README)'), path: '#run-the-original-menu' },
+      { label: both('Evidence and next test', 'Evidências e próximo teste'), path: 'blob/main/STATUS.md' },
       { label: both('Architecture', 'Arquitetura'), path: 'blob/main/docs/architecture.md' },
     ],
   },

@@ -174,5 +174,9 @@
         "source": "docs/assets/super-mario-64.png"
       }
     }
+  },
+  "ps1-native": {
+    "banner": null,
+    "shots": {}
   }
 }

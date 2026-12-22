@@ -1,6 +1,6 @@
 # Native Projects
 
-Official site for nine experimental, open-source console research projects:
+Official site for ten experimental, open-source console research projects:
 
 | Project | Console | Approach |
 |---|---|---|
@@ -13,6 +13,7 @@ Official site for nine experimental, open-source console research projects:
 | [psp-native](https://github.com/fabegalo/psp-native) | PlayStation Portable | Allegrex offline AOT on a PSPRecomp core, original firmware/XMB goal |
 | [psvita-native](https://github.com/fabegalo/psvita-native) | PlayStation Vita | ARM/Thumb offline AOT, original SceLibKernel, LiveArea goal |
 | [n64-native](https://github.com/fabegalo/n64-native) | Nintendo 64 | VR4300/RSP offline AOT via N64Recomp, paraLLEl-RDP on Vulkan, original IPL3 boot |
+| [ps1-native](https://github.com/fabegalo/ps1-native) | PlayStation | R3000A offline AOT with its own translator, hardware code adapted from ares, original firmware menu |
 
 **Live site:** https://fabegalo.github.io/native-projects/ (English) · https://fabegalo.github.io/native-projects/pt-br/ (Português)
 
@@ -60,7 +61,7 @@ npm run preview
 
 Content must match what the project repositories document. Do not add compatibility, gameplay, FPS, platform or release claims that the repositories do not make; real captures only, with the local xone-native dashboard always labelled as a recreation. Banners and captures come from the project repositories; game and system imagery belongs to its respective owners.
 
-Not affiliated with Microsoft or Sony. Xbox and PlayStation names and marks belong to their owners.
+Not affiliated with Microsoft, Sony, Sega or Nintendo. Console names and marks belong to their owners.
 
 ## License
 

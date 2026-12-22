@@ -2,14 +2,14 @@
  * Project content.
  *
  * Every statement below is taken from the projects' own README, STATUS and
- * docs on `main` (reviewed 21 Dec 2026). Do not add compatibility, gameplay,
+ * docs on `main` (reviewed 22 Dec 2026). Do not add compatibility, gameplay,
  * FPS or platform claims that those documents do not make. Live numbers
  * (stars, releases, dates) come from the build-time GitHub snapshot instead.
  */
 import media from './media.json';
 
 export type L = { en: string; pt: string };
-export type Slug = 'x360-native' | 'ps2-native' | 'xone-native' | 'ps3-native' | 'megadrive-native' | 'snes-native' | 'psp-native' | 'psvita-native' | 'n64-native';
+export type Slug = 'x360-native' | 'ps2-native' | 'xone-native' | 'ps3-native' | 'megadrive-native' | 'snes-native' | 'psp-native' | 'psvita-native' | 'n64-native' | 'ps1-native';
 
 export type PlatformState = 'evidence' | 'package' | 'ci' | 'planned';
 
@@ -197,8 +197,19 @@ export const projects: Project[] = [
         done: both('Main, 20 Dec: language selection, opening and menu; a controller-connection fix stopped a wrong rumble request', 'Main, 20/12: escolha de idioma, abertura e menu; uma correção na conexão do controle eliminou um pedido errado de vibração'),
         next: both('Gameplay and in-game rumble', 'Gameplay e vibração em jogo'),
       },
+      {
+        area: both('Multi-disc games', 'Jogos de vários discos'),
+        done: both('Main, 21 Dec: one library entry per game and a disc tray. A running game asks for the next disc through its own screen, and you insert it from the launcher, with F8 or from the Guide. In Forza Motorsport 3, the maintainer reported installing disc 2; the four copied packages match the disc', 'Main, 21/12: uma entrada por jogo na biblioteca e uma bandeja de disco. O jogo em execução pede o próximo disco pela própria tela, e você o insere pelo launcher, com F8 ou pelo Guide. No Forza Motorsport 3, o mantenedor relatou a instalação do disco 2; os quatro pacotes copiados são iguais aos do disco'),
+        next: both('Gameplay after a disc change is not certified', 'O gameplay depois de uma troca de disco não é certificado'),
+      },
+      {
+        area: both('Forza Motorsport 3', 'Forza Motorsport 3'),
+        done: both('Main, 21 Dec: races driven by hand on Xenos D3D12. The road showed pieces of menu icons, and the maintainer reported it correct after the fix. One measured race at 1280×720 on an RTX 4070 averaged 51.0 FPS with the fix alone', 'Main, 21/12: corridas dirigidas à mão no Xenos D3D12. O asfalto mostrava pedaços de ícones do menu, e o mantenedor relatou a pista correta depois da correção. Uma corrida medida em 1280×720 numa RTX 4070 teve média de 51,0 FPS só com a correção'),
+        next: both('Re-measure after a new preparation: a later change moved the extra work off the command thread. Campaign, save/load', 'Medir de novo depois de outra preparação: uma mudança posterior tirou o trabalho extra da thread de comandos. Campanha, save/load'),
+      },
     ],
     highlights: [
+      { date: '2026-12-21', text: both('Multi-disc games work like on the console: one library entry, a disc tray and disc changes requested by the game itself. Forza Motorsport 3’s road textures are fixed on Xenos.', 'Jogos de vários discos funcionam como no console: uma entrada na biblioteca, uma bandeja de disco e trocas pedidas pelo próprio jogo. As texturas do asfalto do Forza Motorsport 3 foram corrigidas no Xenos.') },
       { date: '2026-12-20', text: both('Per-game recipes removed in favour of generic AOT. Dashboard 17559 ran five verified transitions in a row through Motocross Madness, A World of Keflings and Skate 3; library launches start faster (median 6.0 → 3.8 s before the process is created).', 'Receitas por jogo removidas em favor do AOT genérico. A Dashboard 17559 fez cinco transições verificadas seguidas passando por Motocross Madness, A World of Keflings e Skate 3; iniciar pela biblioteca ficou mais rápido (mediana de 6,0 → 3,8 s antes de criar o processo).') },
       { date: '2026-12-16', text: both('Stable 1.60.1: packages for six platform/architecture pairs with ReXGlue v0.15.0; only Windows x64 has end-to-end evidence. The 17559 avatar editor now uses saved clothing for partial previews.', 'Stable 1.60.1: pacotes para seis combinações de plataforma e arquitetura com ReXGlue v0.15.0; só o Windows x64 tem evidência ponta a ponta. O editor de avatar da 17559 agora usa as roupas salvas nas prévias parciais.') },
       {
@@ -1179,19 +1190,19 @@ export const projects: Project[] = [
       'Recompilação offline de Allegrex e VFPU com runtime integrado do PSP.',
     ),
     summary: both(
-      'Translates original PSP modules ahead of time with a pinned MIT PSPRecomp core and runs them on one runtime with its own GE, audio, kernel and Memory Stick. LEGO Batman reaches Gotham gameplay with audio, controls and the grappling hook, and God of War: Chains of Olympus reaches combat in its first level. In development, the launcher’s Start PSP boots the original 6.61 XMB with a disc, which launches games and takes them back through the original HOME screen; this is not yet a POWER ON boot. A Windows preview package is prepared but not published.',
-      'Traduz antecipadamente os módulos originais do PSP com um núcleo PSPRecomp (MIT) em versão fixada e os executa num único runtime com GE, áudio, kernel e Memory Stick próprios. LEGO Batman chega ao gameplay em Gotham com áudio, controles e o gancho, e God of War: Chains of Olympus chega ao combate na primeira fase. Em desenvolvimento, o Start PSP do launcher inicia a XMB 6.61 original com um disco, que abre os jogos e volta para ela pela tela HOME original; isso ainda não é um boot por POWER ON. Um pacote de preview para Windows está pronto, mas não foi publicado.',
+      'Translates original PSP modules ahead of time with a pinned MIT PSPRecomp core and runs them on one runtime with its own GE, audio, kernel and Memory Stick. The launcher installs the PSP system from your official 6.61 update file and starts the original XMB, which launches games and takes them back through the original HOME screen. LEGO Batman, GTA: Vice City Stories and God of War: Chains of Olympus have reached gameplay from it on Windows x64. The first public previews are out, and no game has been played to its end.',
+      'Traduz antecipadamente os módulos originais do PSP com um núcleo PSPRecomp (MIT) em versão fixada e os executa num único runtime com GE, áudio, kernel e Memory Stick próprios. O launcher instala o sistema do PSP a partir do seu arquivo oficial de atualização 6.61 e inicia a XMB original, que abre os jogos e volta para ela pela tela HOME original. LEGO Batman, GTA: Vice City Stories e God of War: Chains of Olympus chegaram ao gameplay a partir dela no Windows x64. As primeiras previews públicas saíram, e nenhum jogo foi jogado até o fim.',
     ),
     reached: both(
-      'LEGO Batman in Gotham; Chains of Olympus combat; original 6.61 XMB → game → HOME → XMB in development',
-      'LEGO Batman em Gotham; combate de Chains of Olympus; XMB 6.61 original → jogo → HOME → XMB em desenvolvimento',
+      'Original 6.61 XMB → game → HOME → XMB; LEGO Batman, GTA: Vice City Stories and Chains of Olympus reach gameplay',
+      'XMB 6.61 original → jogo → HOME → XMB; LEGO Batman, GTA: Vice City Stories e Chains of Olympus chegam ao gameplay',
     ),
     tech: both('Allegrex/VFPU AOT · PSPRecomp core · software GE · Qt launcher', 'AOT Allegrex/VFPU · núcleo PSPRecomp · GE em software · launcher Qt'),
-    status: { label: both('Experimental · first game playable · no release yet', 'Experimental · primeiro jogo jogável · ainda sem release'), tone: 'research' },
+    status: { label: both('Experimental · technical preview', 'Experimental · preview técnica'), tone: 'release' },
     stage: {
-      release: null,
-      main: { en: 'LEGO Batman in Gotham with audio, controls and grappling hook. The launcher’s Start PSP boots the original 6.61 XMB with a disc; it launches LEGO Batman, Chains of Olympus, Ghost of Sparta and GTA: Vice City Stories and takes them back through the original HOME screen. Chains of Olympus combat reached 30.4 presented frames per second in a development run, and GTA: Vice City Stories saved and loaded through the original dialog.', pt: 'LEGO Batman em Gotham com áudio, controles e gancho. O Start PSP do launcher inicia a XMB 6.61 original com um disco; ela abre LEGO Batman, Chains of Olympus, Ghost of Sparta e GTA: Vice City Stories e volta para eles pela tela HOME original. O combate de Chains of Olympus chegou a 30,4 quadros apresentados por segundo numa execução de desenvolvimento, e GTA: Vice City Stories salvou e carregou pela caixa de diálogo original.' },
-      research: { en: 'POWER ON boot, the full XMB → game → HOME → XMB acceptance with saves, sustained hand-played sessions, other PSP models, Linux and macOS. A Windows preview package is prepared but not published.', pt: 'Boot por POWER ON, o aceite completo XMB → jogo → HOME → XMB com saves, sessões contínuas jogadas à mão, outros modelos de PSP, Linux e macOS. Um pacote de preview para Windows está pronto, mas não foi publicado.' },
+      release: { en: 'Technical preview 0.53.2-preview.1 has packages for Windows, Linux and macOS on x64 and ARM64, and the launcher installs the tools a preparation needs. CI installed each package, then prepared and ran the project’s own test module. On Windows x64, the same code took God of War: Ghost of Sparta from the original XMB to its first scene. Results with other games come from earlier builds.', pt: 'A preview técnica 0.53.2-preview.1 traz pacotes para Windows, Linux e macOS em x64 e ARM64, e o launcher instala as ferramentas que a preparação exige. A CI instalou cada pacote e depois preparou e rodou o módulo de teste do próprio projeto. No Windows x64, o mesmo código levou God of War: Ghost of Sparta da XMB original até a primeira cena. Os resultados com outros jogos vêm de builds anteriores.' },
+      main: { en: 'On Windows x64, the original 6.61 XMB starts from an official update file and launches LEGO Batman, Chains of Olympus, Ghost of Sparta and GTA: Vice City Stories, which return through the original HOME screen. The first 27 seconds of LEGO Batman’s Chemical Works held 29–31 fps with a Release preparation. On Linux x64, the XMB reached Initial Setup at 60 frames per second and LEGO Batman played its opening movie.', pt: 'No Windows x64, a XMB 6.61 original inicia a partir de um arquivo oficial de atualização e abre LEGO Batman, Chains of Olympus, Ghost of Sparta e GTA: Vice City Stories, que voltam pela tela HOME original. Os primeiros 27 segundos de Chemical Works em LEGO Batman ficaram em 29–31 fps com uma preparação Release. No Linux x64, a XMB chegou à Configuração Inicial a 60 quadros por segundo e LEGO Batman tocou o vídeo de abertura.' },
+      research: { en: 'A complete game, long hand-played sessions, a POWER ON boot and other PSP models. On Linux and macOS, saving through the original dialog, protected disc files and RetroAchievements are not available yet. macOS and both ARM64 systems have only run automated tests.', pt: 'Um jogo completo, sessões longas jogadas à mão, o boot por POWER ON e outros modelos de PSP. No Linux e no macOS, salvar pela caixa de diálogo original, arquivos protegidos do disco e RetroAchievements ainda não estão disponíveis. O macOS e os dois sistemas ARM64 só rodaram testes automatizados.' },
     },
     intro: [
       both(
@@ -1199,8 +1210,8 @@ export const projects: Project[] = [
         'O psp-native prepara offline os módulos originais do PSP em código nativo compilado, sem JIT e sem fallback silencioso para interpretador; uma variante de executável desconhecida interrompe a sessão. O runtime implementa kernel, threads, display lists do GE, áudio, controles e um Memory Stick virtual para o perfil PSP-1000.',
       ),
       both(
-        'LEGO Batman (ULUS10380), booted directly, goes through its intro, movies and menus into Gotham, and the maintainer confirmed gameplay, controls and the grappling hook. In the testing notes of 14–16 Dec, the fourteen original 6.61 VSH modules, started directly into the VSH (since 20 Dec also from the launcher’s Start PSP), show the Sony Computer Entertainment opening, Initial Setup and the original XMB, which automated input navigates. With a region set, the XMB launches Chains of Olympus, and the original HOME screen exits back to it: three launches and two exits ran in one process. This is not a POWER ON boot, an encrypted index file is replaced by a provisional stand-in, and sustained player-controlled play in that flow is unverified. The launcher manages content and never imitates the XMB.',
-        'LEGO Batman (ULUS10380), iniciado diretamente, passa pela intro, pelos vídeos e pelos menus até Gotham, e o mantenedor confirmou gameplay, controles e o gancho. Nas notas de teste de 14 a 16/12, os catorze módulos originais do VSH 6.61, iniciados direto no VSH (desde 20/12 também pelo Start PSP do launcher), mostram a abertura da Sony Computer Entertainment, a Configuração Inicial e a XMB original, navegada por entrada automatizada. Com uma região definida, a XMB abre Chains of Olympus, e a tela HOME original volta para ela: três inícios e duas saídas rodaram num único processo. Isso não é um boot por POWER ON, um arquivo de índice criptografado é substituído por um substituto provisório, e o jogo contínuo controlado pelo jogador nesse fluxo não foi verificado. O launcher gerencia o conteúdo e nunca imita a XMB.',
+        'The launcher’s Start PSP goes straight into the original 6.61 system software, which shows the Sony Computer Entertainment opening, Initial Setup and the original XMB. Choosing Game → UMD starts the inserted disc, and the original HOME screen exits back to the XMB. This is not a POWER ON boot yet, and long hand-played sessions in that flow are unverified. The launcher manages content and never imitates the XMB.',
+        'O Iniciar PSP do launcher entra direto no software de sistema 6.61 original, que mostra a abertura da Sony Computer Entertainment, a Configuração Inicial e a XMB original. Escolher Jogo → UMD inicia o disco inserido, e a tela HOME original volta para a XMB. Isso ainda não é um boot por POWER ON, e sessões longas jogadas à mão nesse fluxo não foram verificadas. O launcher gerencia o conteúdo e nunca imita a XMB.',
       ),
     ],
     goals: [
@@ -1208,7 +1219,7 @@ export const projects: Project[] = [
       both('God of War: Chains of Olympus as the second game: its first-level combat runs in development builds, without saves and without sustained hand-played sessions.', 'God of War: Chains of Olympus como segundo jogo: o combate da primeira fase roda em builds de desenvolvimento, sem saves e sem sessões contínuas jogadas à mão.'),
       both('Save/reload and suspend/resume verified, and more games beyond LEGO Batman.', 'Save/reload e suspender/retomar verificados, e mais jogos além de LEGO Batman.'),
       both('PSP-2000, 3000, Go and Street profiles; only PSP-1000 works today.', 'Perfis PSP-2000, 3000, Go e Street; hoje só o PSP-1000 funciona.'),
-      both('Linux x64 and macOS Apple Silicon after Windows x64.', 'Linux x64 e macOS Apple Silicon depois do Windows x64.'),
+      both('Games running on Linux and macOS, beyond the automated tests.', 'Jogos rodando no Linux e no macOS, além dos testes automatizados.'),
     ],
     pipeline: [
       {
@@ -1231,17 +1242,17 @@ export const projects: Project[] = [
     matrix: [
       {
         area: both('LEGO Batman (ULUS10380)', 'LEGO Batman (ULUS10380)'),
-        done: both('Intro, movies, menus, Gotham gameplay with audio, controls and grappling hook. Prepared package (10 Dec, checked GE reads, 7–10 busy cores): intro 19.2, standing 15.1 and walking 18.5 fps. Development build (18 Dec, about 2 other busy host threads): intro 20.4, standing 26.4 and walking 28.0 fps; it now also boots from the original XMB', 'Intro, vídeos, menus, gameplay em Gotham com áudio, controles e gancho. Pacote preparado (10/12, leituras verificadas do GE, 7–10 núcleos ocupados): intro 19,2, parado 15,1 e andando 18,5 fps. Build de desenvolvimento (18/12, cerca de 2 outras threads ocupadas no host): intro 20,4, parado 26,4 e andando 28,0 fps; agora também inicia pela XMB original'),
+        done: both('Movies, menus and Gotham gameplay with sound, controls and grappling hook, from the original XMB. Chemical Works opening, first 27 s: 29–31 fps on a Ryzen 7 5700X3D with a Release preparation (0.49.8-preview.2 notes). Other levels were not measured with that version. On Linux x64 it played its opening movie at 30 pictures per second', 'Vídeos, menus e gameplay em Gotham com som, controles e gancho, a partir da XMB original. Abertura de Chemical Works, primeiros 27 s: 29–31 fps num Ryzen 7 5700X3D com preparação Release (notas da 0.49.8-preview.2). Outras fases não foram medidas nessa versão. No Linux x64, tocou o vídeo de abertura a 30 imagens por segundo'),
         next: both('Finishing the game, save/reload, full speed', 'Terminar o jogo, save/reload, velocidade total'),
       },
       {
         area: both('God of War (PSP)', 'God of War (PSP)'),
-        done: both('Chains of Olympus (UCUS98653, USA 1.00), encrypted EBOOT prepared offline with an optional tool you supply. Direct boot (13 Dec): a 345-second run reached The Shores of Attica, combat and the red-orb tutorial at 4–5 changed frames per second. Started from the XMB in development, that combat measured 26.7 presented frames per second on 16 Dec and 30.4 on 18 Dec (each frame one GE list; medians over game seconds 180–260 of three interleaved runs). Ghost of Sparta launches from the XMB and returns through HOME (20 Dec, launch and return only)', 'Chains of Olympus (UCUS98653, USA 1.00), EBOOT criptografado preparado offline com uma ferramenta opcional fornecida por você. Boot direto (13/12): uma execução de 345 segundos chegou a The Shores of Attica, ao combate e ao tutorial de orbes vermelhas a 4–5 quadros alterados por segundo. Iniciado pela XMB em desenvolvimento, esse combate mediu 26,7 quadros apresentados por segundo em 16/12 e 30,4 em 18/12 (cada quadro uma lista do GE; medianas dos segundos 180–260 de jogo em três execuções intercaladas). Ghost of Sparta abre pela XMB e volta pelo HOME (20/12, só início e retorno)'),
+        done: both('Chains of Olympus (UCUS98653, USA 1.00), encrypted EBOOT prepared offline with an optional tool you supply. Direct boot (13 Dec): a 345-second run reached The Shores of Attica, combat and the red-orb tutorial at 4–5 changed frames per second. Started from the XMB in development, that combat measured 26.7 presented frames per second on 16 Dec and 30.4 on 18 Dec (each frame one GE list; medians over game seconds 180–260 of three interleaved runs). Ghost of Sparta goes from the original XMB and New Game to its first scene on the ship (22 Dec); returning through HOME was checked on 20 Dec', 'Chains of Olympus (UCUS98653, USA 1.00), EBOOT criptografado preparado offline com uma ferramenta opcional fornecida por você. Boot direto (13/12): uma execução de 345 segundos chegou a The Shores of Attica, ao combate e ao tutorial de orbes vermelhas a 4–5 quadros alterados por segundo. Iniciado pela XMB em desenvolvimento, esse combate mediu 26,7 quadros apresentados por segundo em 16/12 e 30,4 em 18/12 (cada quadro uma lista do GE; medianas dos segundos 180–260 de jogo em três execuções intercaladas). Ghost of Sparta vai da XMB original e do New Game até a primeira cena, no navio (22/12); a volta pelo HOME foi conferida em 20/12'),
         next: both('Sustained hand-played sessions, saving and loading, the rest of both games', 'Sessões contínuas jogadas à mão, salvar e carregar, o resto dos dois jogos'),
       },
       {
         area: both('Firmware and XMB', 'Firmware e XMB'),
-        done: both('The 14 original 6.61 (01g) modules show the opening, Initial Setup and the original XMB, entered directly into the VSH (since 20 Dec from the launcher’s Start PSP with a disc): navigation with the original sounds, launching games, and the original HOME screen returning to the XMB. The encrypted index file is imported decrypted or replaced by a provisional stand-in', 'Os 14 módulos originais do 6.61 (01g) mostram a abertura, a Configuração Inicial e a XMB original, com entrada direta no VSH (desde 20/12 pelo Start PSP do launcher com um disco): navegação com os sons originais, abertura de jogos e a tela HOME original voltando para a XMB. O arquivo de índice criptografado é importado já descriptografado ou substituído por um substituto provisório'),
+        done: both('The launcher installs the PSP system from the official PSP-1000/2000/3000 6.61 update and starts the original XMB: opening, Initial Setup, navigation with the original sounds, launching games and the original HOME screen returning to it. On Linux x64 it reached the Initial Setup screen', 'O launcher instala o sistema do PSP a partir da atualização oficial 6.61 do PSP-1000/2000/3000 e inicia a XMB original: abertura, Configuração Inicial, navegação com os sons originais, abertura de jogos e a tela HOME original voltando para ela. No Linux x64, chegou à tela de Configuração Inicial'),
         next: both('POWER ON from reset; the full XMB → game → HOME → XMB acceptance with save reload across two cycles and an application restart', 'POWER ON a partir do reset; o aceite completo XMB → jogo → HOME → XMB com recarga de save em dois ciclos e reinício do aplicativo'),
       },
       {
@@ -1251,16 +1262,18 @@ export const projects: Project[] = [
       },
       {
         area: both('Release', 'Release'),
-        done: both('Qt launcher, one-command import/prepare/play, Windows x64 preview packaging', 'Launcher Qt, importar/preparar/jogar em um comando, empacotamento de preview para Windows x64'),
-        next: both('Publish 0.1.0-preview.1 once CI passes', 'Publicar a 0.1.0-preview.1 quando a CI passar'),
+        done: both('0.53.2-preview.1 for Windows, Linux and macOS on x64 and ARM64: Qt launcher, Install tools, disc library and saves. CI installed every package and ran the project’s own test module; the Linux ones on a clean Debian 13', '0.53.2-preview.1 para Windows, Linux e macOS em x64 e ARM64: launcher Qt, Instalar ferramentas, biblioteca de discos e saves. A CI instalou cada pacote e rodou o módulo de teste do próprio projeto; os de Linux num Debian 13 limpo'),
+        next: both('More games run with the published version; notarized macOS app', 'Mais jogos executados com a versão publicada; app de macOS notarizado'),
       },
       {
         area: both('GTA: Vice City Stories', 'GTA: Vice City Stories'),
         done: both('Development, 21 Dec: boots from the original XMB, renders its 3D opening scene, answers input in its pause menu, and saved and loaded its game through the original savedata dialog after a restart. That dialog needs a reference tool you build and register yourself', 'Desenvolvimento, 21/12: inicia pela XMB original, renderiza a cena de abertura em 3D, responde à entrada no menu de pausa e salvou e carregou o jogo pela caixa de diálogo original de savedata depois de reiniciar. Essa caixa precisa de uma ferramenta de referência que você mesmo compila e registra'),
-        next: both('Gameplay, and saves certified to load on a real PSP', 'Gameplay, e saves certificados para carregar num PSP real'),
+        next: both('A long hand-played session, and saves certified to load on a real PSP', 'Uma sessão longa jogada à mão, e saves certificados para carregar num PSP real'),
       },
     ],
     highlights: [
+      { date: '2026-12-22', text: both('Technical previews for six systems, up to 0.53.2-preview.1. The launcher installs the preparation tools, and Linux and macOS decode H.264 movies. God of War: Ghost of Sparta now finishes preparing and reaches its first scene.', 'Previews técnicas para seis sistemas, até a 0.53.2-preview.1. O launcher instala as ferramentas de preparação, e Linux e macOS decodificam vídeos H.264. God of War: Ghost of Sparta agora termina a preparação e chega à primeira cena.') },
+      { date: '2026-12-21', text: both('The launcher installs the PSP system from the official 6.61 update file, so an extracted flash0 is no longer needed. Sessions now run on Linux, macOS and Windows ARM64 too; on Linux x64 the original XMB reached Initial Setup.', 'O launcher instala o sistema do PSP a partir do arquivo oficial de atualização 6.61, então não é mais preciso ter um flash0 extraído. As sessões agora também rodam no Linux, no macOS e no Windows ARM64; no Linux x64, a XMB original chegou à Configuração Inicial.') },
       { date: '2026-12-21', text: both('GTA: Vice City Stories boots from the original XMB and saves and loads through the original savedata dialog. Preparation now compiles with a pinned LLVM clang-cl.', 'GTA: Vice City Stories inicia pela XMB original e salva e carrega pela caixa de diálogo original de savedata. A preparação agora compila com um clang-cl do LLVM fixado.') },
       { date: '2026-12-20', text: both('The launcher’s Start PSP boots the original XMB with a disc, and R3 sends HOME on XInput controllers. Ghost of Sparta launches from the XMB and returns through HOME.', 'O Start PSP do launcher inicia a XMB original com um disco, e o R3 envia HOME em controles XInput. Ghost of Sparta abre pela XMB e volta pelo HOME.') },
       { date: '2026-12-16', text: both('New software GE: Chains of Olympus combat from the XMB went from 14.4 to 26.7 GE lists per second, one list per presented frame, as medians over game seconds 180–260. The HOME cycle passed again.', 'Novo GE em software: o combate de Chains of Olympus iniciado pela XMB passou de 14,4 para 26,7 listas do GE por segundo, uma lista por quadro apresentado, como medianas dos segundos 180–260 de jogo. O ciclo HOME passou de novo.') },
@@ -1279,7 +1292,7 @@ export const projects: Project[] = [
       },
       {
         date: '2026-12-10',
-        text: both('Qt desktop launcher and one-version CLI automation for import, preparation and sessions; Windows x64 preview packaging added. The preview is not published yet.', 'Launcher Qt de desktop e automação na CLI para importação, preparação e sessões; empacotamento de preview para Windows x64 adicionado. O preview ainda não foi publicado.'),
+        text: both('Qt desktop launcher and one-version CLI automation for import, preparation and sessions; Windows x64 preview packaging added.', 'Launcher Qt de desktop e automação na CLI para importação, preparação e sessões; empacotamento de preview para Windows x64 adicionado.'),
       },
       {
         date: '2026-12-09',
@@ -1295,8 +1308,11 @@ export const projects: Project[] = [
       },
     ],
     platforms: [
-      { name: 'Windows x64', state: 'evidence', note: both('LEGO Batman gameplay; preview not yet published', 'Gameplay de LEGO Batman; preview ainda não publicado') },
-      { name: 'Windows ARM64, Linux, macOS', state: 'ci', note: both('Unpublished CI candidates', 'Candidatos da CI, não publicados') },
+      { name: 'Windows x64', state: 'evidence', note: both('Original XMB and games in development builds', 'XMB original e jogos em builds de desenvolvimento') },
+      { name: 'Linux x64', state: 'evidence', note: both('Original XMB and one opening movie; no gameplay', 'XMB original e um vídeo de abertura; sem gameplay') },
+      { name: 'Windows ARM64', state: 'package', note: both('Automated tests only', 'Só testes automatizados') },
+      { name: 'Linux ARM64', state: 'package', note: both('Automated tests only', 'Só testes automatizados') },
+      { name: 'macOS Intel / Apple Silicon', state: 'package', note: both('Automated tests only', 'Só testes automatizados') },
     ],
     shots: [
       {
@@ -1351,8 +1367,8 @@ export const projects: Project[] = [
     status: { label: both('Homebrew and early system boot', 'Homebrew e início do boot do sistema'), tone: 'research' },
     stage: {
       release: null,
-      main: { en: 'Unchanged VitaSDK homebrews with picture, input and audio, and the original 3.74 Shell boot logo drawn through its original shaders. The Shell now launches the original InitialSetup as a second process; on 21 Dec a 3.74 boot ran 180 s without a stop and InitialSetup composed its first-boot screen at about 2.7 frames per second, but a black fade cover still hides it.', pt: 'Homebrews do VitaSDK sem alterações com imagem, entrada e áudio, e o logo de inicialização do Shell 3.74 original desenhado pelos shaders originais. O Shell agora inicia o InitialSetup original como um segundo processo; em 21/12 um boot do 3.74 rodou 180 s sem parar e o InitialSetup compôs a tela de primeira inicialização a cerca de 2,7 quadros por segundo, mas uma cobertura preta de fade ainda a esconde.' },
-      research: { en: 'Original LiveArea (no pixels yet), any commercial game (LEGO The Hobbit has no game pixels), SNVS and Syscon state (only the firmware version word is read from the PUP), other models and platforms.', pt: 'LiveArea original (ainda sem pixels), qualquer jogo comercial (LEGO The Hobbit não tem pixels de jogo), SNVS e estado do Syscon (só a palavra de versão do firmware é lida do PUP), outros modelos e plataformas.' },
+      main: { en: 'Unchanged VitaSDK homebrews with picture, input and audio, and the original 3.74 Shell boot logo drawn through its original shaders. The Shell also launches the original InitialSetup as a second process. On 21 Dec, with threads sharing three virtual cores, its black cover began to fade: the last frame of a 60-second run shows the first-boot panel, still dim.', pt: 'Homebrews do VitaSDK sem alterações com imagem, entrada e áudio, e o logo de inicialização do Shell 3.74 original desenhado pelos shaders originais. O Shell também inicia o InitialSetup original como um segundo processo. Em 21/12, com as threads dividindo três núcleos virtuais, a cobertura preta dele começou a sumir: o último quadro de uma execução de 60 segundos mostra o painel de primeira inicialização, ainda escuro.' },
+      research: { en: 'Initial setup stops when it opens a pre-installed app that is still encrypted; you would have to decrypt that app yourself. After that: the original LiveArea (no pixels yet), any commercial game (LEGO The Hobbit has no game pixels), SNVS and Syscon state, other models and platforms.', pt: 'A configuração inicial para ao abrir um app pré-instalado ainda criptografado; você mesmo teria de descriptografar esse app. Depois disso: a LiveArea original (ainda sem pixels), qualquer jogo comercial (LEGO The Hobbit não tem pixels de jogo), SNVS e estado do Syscon, outros modelos e plataformas.' },
     },
     intro: [
       both(
@@ -1402,8 +1418,8 @@ export const projects: Project[] = [
       },
       {
         area: both('Original 3.74 SceShell / LiveArea', 'SceShell / LiveArea 3.74 original'),
-        done: both('Direct entry displays the original startup logo. New profiles generate the user name once using the guest process clock.', 'A entrada direta exibe o logotipo original. Perfis novos geram o nome de usuário uma única vez com o relógio do processo do Vita.'),
-        next: both('Complete system initialization and reach LiveArea', 'Concluir a inicialização do sistema e chegar à LiveArea'),
+        done: both('Direct entry shows the original startup logo and launches the original InitialSetup, whose first-boot panel appears dimly at the end of a 60-second run. New profiles generate the user name once using the guest process clock.', 'A entrada direta mostra o logotipo original e inicia o InitialSetup original, cujo painel de primeira inicialização aparece escuro no fim de uma execução de 60 segundos. Perfis novos geram o nome de usuário uma única vez com o relógio do processo do Vita.'),
+        next: both('Get past the encrypted pre-installed app, finish initial setup and reach LiveArea', 'Passar pelo app pré-instalado criptografado, concluir a configuração inicial e chegar à LiveArea'),
       },
       {
         area: both('Commercial games', 'Jogos comerciais'),
@@ -1417,6 +1433,7 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
+      { date: '2026-12-21', text: both('Three virtual user cores let InitialSetup’s fade advance, and the first-boot panel becomes faintly visible. The run then stops at a pre-installed app that is still encrypted.', 'Três núcleos virtuais de usuário fazem o fade do InitialSetup avançar, e o painel de primeira inicialização fica levemente visível. A execução para em seguida num app pré-instalado ainda criptografado.') },
       { date: '2026-12-21', text: both('A 3.74 boot ran 180 s without a stop: the Shell launched the original InitialSetup, which composed its first-boot screen behind a black fade cover. Nothing beyond the logo is visible yet.', 'Um boot do 3.74 rodou 180 s sem parar: o Shell iniciou o InitialSetup original, que compôs a tela de primeira inicialização atrás de uma cobertura preta de fade. Nada além do logo aparece ainda.') },
       { date: '2026-12-17', text: both('D41 approved: the firmware version comes from one word of your 3.74 PUP, checked against its version.txt. SNVS and other Syscon state are not imported.', 'D41 aprovada: a versão do firmware vem de uma palavra do seu PUP 3.74, conferida com o version.txt dele. SNVS e outros estados do Syscon não são importados.') },
       { date: '2026-12-15', text: both('The original 3.74 Shell draws its boot logo through its own shaders. LiveArea itself is still not drawn.', 'O Shell 3.74 original desenha o logo de inicialização pelos próprios shaders. A LiveArea em si ainda não é desenhada.') },
@@ -1647,7 +1664,129 @@ export const projects: Project[] = [
       'N64Recomp, N64ModernRuntime, RT64, RecompFrontend, Turok 2 Recompiled, Zelda64Recomp, ares, Mupen64Plus, paraLLEl-RDP/RSP, simple64 e libdragon foram revisados como referências.',
     ),
   },
-
+  {
+    slug: 'ps1-native',
+    name: 'ps1-native',
+    console: 'PlayStation',
+    maker: 'Sony',
+    year: 1994,
+    silicon: 'MIPS R3000A · GTE · GPU · SPU',
+    isa: 'MIPS',
+    accent: '#cbd5e1',
+    accentSoft: '#3d4654',
+    tagline: both(
+      'Offline R3000A recompilation, starting with the console’s original menu.',
+      'Recompilação offline de R3000A, começando pelo menu original do console.',
+    ),
+    summary: both(
+      'The newest project, started on 20 Dec 2026. Its own translator turns your console’s firmware into a native module, with no interpreter in the product. The original boot logo and main menu run on Windows x64. Discs do not boot yet.',
+      'O projeto mais novo, iniciado em 20/12/2026. Um tradutor próprio transforma o firmware do seu console num módulo nativo, sem interpretador no produto. O logo de inicialização e o menu principal originais rodam no Windows x64. Os discos ainda não iniciam.',
+    ),
+    reached: both(
+      'Original boot logo, main menu, Memory Card screen and CD Player. No disc boots yet.',
+      'Logo de inicialização, menu principal, tela de Memory Card e CD Player originais. Nenhum disco inicia ainda.',
+    ),
+    tech: both('R3000A AOT → C++ · GTE, GPU and SPU adapted from ares · SDL 3', 'AOT R3000A → C++ · GTE, GPU e SPU adaptados do ares · SDL 3'),
+    status: { label: both('Research · original menu runs · no release', 'Pesquisa · menu original roda · sem release'), tone: 'research' },
+    stage: {
+      release: null,
+      main: { en: 'Firmware 3.0 A (US), 4.1 E (Europe) and 1.0 J (Japan) show the original boot logo and main menu, and 4.5 A (PSone) shows its own menu. In a window, 3.0 A took keyboard input and opened the CD Player. Its display interval averaged 16.8 ms over 1,500 frames, against 16.7 ms on the console.', pt: 'Os firmwares 3.0 A (EUA), 4.1 E (Europa) e 1.0 J (Japão) mostram o logo de inicialização e o menu principal originais, e o 4.5 A (PSone) mostra o menu próprio dele. Numa janela, o 3.0 A recebeu o teclado e abriu o CD Player. O intervalo entre quadros ficou em 16,8 ms em média ao longo de 1.500 quadros, contra 16,7 ms no console.' },
+      research: { en: 'Booting a disc: no game code has run. XA-ADPCM audio, MDEC video, analog controllers and GPU drawing time are not done. Every instruction costs a fixed two cycles, so timing is approximate. Linux and macOS have only automated CI checks.', pt: 'Iniciar um disco: nenhum código de jogo rodou. Áudio XA-ADPCM, vídeo MDEC, controles analógicos e o tempo de desenho da GPU não estão feitos. Cada instrução custa dois ciclos fixos, então o timing é aproximado. Linux e macOS só têm verificações automáticas na CI.' },
+    },
+    intro: [
+      both(
+        'ps1-native translates the console’s R3000A code to C++ offline and compiles it into a native module. The PlayStation unpacks and loads programs into RAM while it runs, so each block is identified by its address and its exact bytes. Code that was never prepared stops the session, gets prepared and works on the next start.',
+        'O ps1-native traduz offline o código R3000A do console para C++ e o compila num módulo nativo. O PlayStation descompacta e carrega programas na RAM enquanto roda, então cada bloco é identificado pelo endereço e pelos bytes exatos. Código que nunca foi preparado interrompe a sessão, é preparado e funciona no próximo início.',
+      ),
+      both(
+        'Work starts from the original firmware instead of a replacement BIOS. In 3.0 A, scripted controller input opened the Memory Card screen, formatted a blank card, returned to the menu and opened the CD Player. Firmware, discs, memory cards, graphics, audio and controllers are meant to share one console state.',
+        'O trabalho parte do firmware original, e não de uma BIOS substituta. No 3.0 A, uma entrada roteirizada de controle abriu a tela de Memory Card, formatou um cartão vazio, voltou ao menu e abriu o CD Player. Firmware, discos, memory cards, gráficos, áudio e controles devem compartilhar um único estado de console.',
+      ),
+      both(
+        'A separate interpreter, used only in tests, ran beside the translated code for 629 million instructions, and registers and memory matched. It shares the device code with the runtime, so this validates the translator, not the graphics, sound or disc hardware.',
+        'Um interpretador separado, usado só nos testes, rodou ao lado do código traduzido por 629 milhões de instruções, e registradores e memória bateram. Ele usa o mesmo código de dispositivos do runtime, então isso valida o tradutor, não o hardware gráfico, de som ou de disco.',
+      ),
+    ],
+    goals: [
+      both('Boot an original disc from the original firmware.', 'Iniciar um disco original a partir do firmware original.'),
+      both('XA-ADPCM audio, MDEC video and analog controllers.', 'Áudio XA-ADPCM, vídeo MDEC e controles analógicos.'),
+      both('Closer timing: GPU drawing time and real instruction costs.', 'Timing mais próximo do real: tempo de desenho da GPU e custo real das instruções.'),
+      both('Sessions on Linux and macOS, on x64 and ARM64.', 'Sessões no Linux e no macOS, em x64 e ARM64.'),
+    ],
+    pipeline: [
+      {
+        title: both('Your own firmware', 'Seu próprio firmware'),
+        body: both('A 512 KiB firmware image from your console goes into bios/. Nothing from it is included or uploaded.', 'Uma imagem de firmware de 512 KiB do seu console vai para bios/. Nada dela é incluído nem enviado.'),
+      },
+      {
+        title: both('Translate and compile', 'Traduzir e compilar'),
+        body: both('The translator writes each R3000A block as a C++ function and Clang builds one shared library. Preparing one firmware up to the menu takes about 55 to 60 seconds, nearly all in the compiler.', 'O tradutor escreve cada bloco R3000A como uma função C++, e o Clang gera uma biblioteca compartilhada. Preparar um firmware até o menu leva cerca de 55 a 60 segundos, quase tudo no compilador.'),
+      },
+      {
+        title: both('Run from power-on', 'Rodar desde a energização'),
+        body: both('A headless console runs from power-on, adds any block that was missing and repeats until the run completes.', 'Um console sem janela roda desde a energização, acrescenta os blocos que faltavam e repete até a execução terminar.'),
+      },
+      {
+        title: both('Native session', 'Sessão nativa'),
+        body: both('SDL 3 provides the window, sound, keyboard and gamepads. The runtime compares each block’s bytes with RAM before its first use.', 'O SDL 3 cuida da janela, do som, do teclado e dos gamepads. O runtime compara os bytes de cada bloco com a RAM antes do primeiro uso.'),
+      },
+    ],
+    matrix: [
+      {
+        area: both('Original firmware', 'Firmware original'),
+        done: both('3.0 A (US), 4.1 E (Europe) and 1.0 J (Japan): boot logo and main menu. 4.5 A (PSone): its own menu. Memory Card screen, card formatting and CD Player opened in 3.0 A', '3.0 A (EUA), 4.1 E (Europa) e 1.0 J (Japão): logo de inicialização e menu principal. 4.5 A (PSone): o menu próprio dele. Tela de Memory Card, formatação de cartão e CD Player abertos no 3.0 A'),
+        next: both('Booting a disc from the menu', 'Iniciar um disco pelo menu'),
+      },
+      {
+        area: both('Speed', 'Velocidade'),
+        done: both('3.0 A menu in a window, 1,500 frames: 2.5 ms of work per frame on average, 5.4 ms at worst', 'Menu do 3.0 A numa janela, 1.500 quadros: 2,5 ms de trabalho por quadro em média, 5,4 ms no pior caso'),
+        next: both('Measurements with games, once discs boot', 'Medições com jogos, quando os discos iniciarem'),
+      },
+      {
+        area: both('Translator', 'Tradutor'),
+        done: both('Matched a test-only interpreter over 629 million instructions on 3.0 A and 4.1 E; 36,000 random block cases matched, and five planted defects were detected', 'Bateu com um interpretador só de teste em 629 milhões de instruções no 3.0 A e no 4.1 E; 36.000 casos de blocos aleatórios bateram, e cinco defeitos plantados foram detectados'),
+        next: both('Real instruction timing; every instruction costs two cycles today', 'Timing real das instruções; hoje cada uma custa dois ciclos'),
+      },
+      {
+        area: both('Discs', 'Discos'),
+        done: both('Inspection only: Stuart Little 2 (US) and Tetris Plus (US, 51 audio tracks) identified from CUE/BIN images', 'Só inspeção: Stuart Little 2 (EUA) e Tetris Plus (EUA, 51 faixas de áudio) identificados em imagens CUE/BIN'),
+        next: both('Any game code, XA-ADPCM and MDEC', 'Qualquer código de jogo, XA-ADPCM e MDEC'),
+      },
+      {
+        area: both('Platforms', 'Plataformas'),
+        done: both('Windows x64: original menu in a window with keyboard input', 'Windows x64: menu original numa janela com teclado'),
+        next: both('Linux x64/ARM64 and macOS: CI builds the runtime and runs its tests without a window; no firmware session yet', 'Linux x64/ARM64 e macOS: a CI compila o runtime e roda os testes sem janela; ainda sem sessão com firmware'),
+      },
+    ],
+    highlights: [
+      { date: '2026-12-22', text: both('The original console menu runs. Firmware from three regions shows its boot logo and main menu through offline-translated code, on Windows x64.', 'O menu original do console roda. Firmwares de três regiões mostram o logo de inicialização e o menu principal por código traduzido offline, no Windows x64.') },
+      { date: '2026-12-20', text: both('Repository created, starting with read-only disc inspection for CUE/BIN and ISO images.', 'Repositório criado, começando pela inspeção somente leitura de discos em imagens CUE/BIN e ISO.') },
+    ],
+    platforms: [
+      { name: 'Windows x64', state: 'evidence', note: both('Original menu in a window; built from source', 'Menu original numa janela; compilado a partir do código') },
+      { name: 'Linux x64 / ARM64', state: 'ci', note: both('Runtime tests only', 'Só testes do runtime') },
+      { name: 'macOS', state: 'ci', note: both('Runtime tests only', 'Só testes do runtime') },
+    ],
+    shots: [],
+    videos: [],
+    bannerAlt: both('ps1-native, PlayStation. The project has no official banner yet.', 'ps1-native, PlayStation. O projeto ainda não tem banner oficial.'),
+    bannerIsConcept: false,
+    docs: [
+      { label: both('Evidence and next test', 'Evidências e próximo teste'), path: 'blob/main/STATUS.md' },
+      { label: both('Architecture', 'Arquitetura'), path: 'blob/main/docs/architecture.md' },
+      { label: both('Run the original menu', 'Rodar o menu original'), path: '#run-the-original-menu' },
+      { label: both('Third-party notices', 'Avisos de terceiros'), path: 'blob/main/THIRD_PARTY_NOTICES.md' },
+    ],
+    contributing: null,
+    license: both(
+      'BSD-3-Clause. Parts of the GTE, GPU, SPU and device code are adapted from ares under the ISC license, and SDL 3 is under Zlib. No firmware or game data is distributed.',
+      'BSD-3-Clause. Partes do código de GTE, GPU, SPU e dispositivos são adaptadas do ares sob a licença ISC, e o SDL 3 usa a Zlib. Nenhum firmware ou dado de jogo é distribuído.',
+    ),
+    credits: both(
+      'Hardware code adapted from ares. PS1Recomp, PSXRecomp, RecompOne and ps1-tests were reviewed as references and are not used.',
+      'Código de hardware adaptado do ares. PS1Recomp, PSXRecomp, RecompOne e ps1-tests foram revisados como referências e não são usados.',
+    ),
+  },
 ];
 
 export const projectBySlug = (slug: string) => projects.find((p) => p.slug === slug);

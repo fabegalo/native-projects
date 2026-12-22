@@ -39,7 +39,7 @@ export const Expand = ({ size }: P) => (
   <svg {...base(size)} {...stroke}><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg>
 );
 
-/** Site mark: a nine-core die, one core per project accent. */
+/** Site mark: a nine-core die, in the accents of the first nine projects. */
 export const Mark = ({ size = 28 }: P) => (
   <svg width={size} height={size} viewBox="0 0 32 32" aria-hidden="true" focusable="false">
     <rect x="1.5" y="1.5" width="29" height="29" rx="7" fill="#0b0f15" stroke="rgba(255,255,255,.18)" />
