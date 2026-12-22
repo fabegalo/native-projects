@@ -28,14 +28,15 @@ function useNavigationFocus() {
   const { pathname, hash } = useLocation();
   const first = useRef(true);
   useEffect(() => {
-    if (first.current) {
-      first.current = false;
-      if (!hash) return;
-    }
+    const initial = first.current;
+    first.current = false;
+    if (initial && !hash) return;
     if (hash) {
       const el = document.getElementById(decodeURIComponent(hash.slice(1)));
       if (el) {
-        el.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        // A deep link jumps: a smooth scroll started while the page loads gets cancelled.
+        const jump = initial || matchMedia('(prefers-reduced-motion: reduce)').matches;
+        el.scrollIntoView({ behavior: jump ? 'instant' : 'smooth' });
         el.focus({ preventScroll: true });
         return;
       }
