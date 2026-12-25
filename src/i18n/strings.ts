@@ -160,15 +160,15 @@ const en = {
     silicon: 'Hardware',
   },
   xone: {
-    heading: 'Two dashboards, not to be confused',
-    localTitle: 'Local dashboard (recreation)',
-    localState: 'Works on Windows x64',
-    localBody:
-      'Drawn by the project, in the style of the 2015 New Xbox One Experience, and labelled local_recreation in every frame. It imports, checks and launches titles through the ERA runtime. It is not Microsoft’s interface and has no online services, achievements or licenses.',
-    originalTitle: 'Original SystemOS dashboard',
-    originalState: 'Not running yet',
-    originalBody:
-      'The real Xbox One shell. It needs readable, version-matched SystemOS components, and none of its code has run in xone-native so far. When it does, it will use the same session code as the local dashboard.',
+    heading: 'The original dashboard',
+    runsState: 'Runs on Windows 11 x64',
+    runsTitle: 'What is original',
+    runsBody:
+      'The retail dashboard, Guide, Settings and the console’s own screen compositor. You extract the files from your own console, and each one is verified before use. Titles start from the dashboard, stay in place and can be resumed.',
+    missingState: 'Not working yet',
+    missingTitle: 'What is missing',
+    missingBody:
+      'The SystemOS boot, accounts, network and store. The project answers for the console services that Windows does not have, sometimes with empty values. Several Guide and Settings pages have not been checked. Until 22 December the project drew its own dashboard; it has been removed.',
   },
   snapshot: {
     label: (d: string) => `GitHub data from ${d}`,
@@ -179,7 +179,7 @@ const en = {
     title: 'About',
     lead: 'One maintainer develops all ten projects in the open under these principles.',
     sections: [
-      { title: 'Original software, not look-alikes', body: 'The target is the real dashboard, Browser, SystemOS, XMB or LiveArea. When a project draws its own screen, like xone-native’s local dashboard, it is labelled as a recreation wherever it appears.' },
+      { title: 'Original software, not look-alikes', body: 'The target is the real dashboard, Browser, SystemOS, XMB or LiveArea. A project’s own launcher only manages files and settings; it never pretends to be the console’s screen.' },
       { title: 'Write down what actually happened', body: 'Reports list the date, hardware and stage reached. Import, compilation, boot, rendering, gameplay and playability are separate milestones. A CI build alone cannot establish playability.' },
       { title: 'Correct first, fast second', body: 'No stubs that fake success, no silent fallbacks and no per-game hacks in shared code. Speed work must not change game logic, effects or timing.' },
       { title: 'Versions are never mixed', body: 'Each dashboard, firmware or game revision uses its own matching files, identified by hash. Parts from different versions are not combined to make something look like it works.' },
@@ -234,13 +234,13 @@ const en = {
     title: 'FAQ',
     items: [
       { q: 'Are these emulators?', a: 'Most projects compile game code before launch and emulate graphics, sound, storage and system services at runtime. Xbox One games use x86-64, so xone-native runs their code directly through a compatibility layer.' },
-      { q: 'Can I play games with them today?', a: 'Some, on Windows x64, and none is certified complete. In published releases: God of War, Shadow of the Colossus and Super Bust-A-Move on ps2-native; Angry Birds Trilogy and God of War I on ps3-native (the latter at about 3 FPS); Golden Axe, Sonic CD’s first stage and Mortal Kombat II on 32X on megadrive-native; Super Mario World, Donkey Kong Country, Yoshi’s Island and A Link to the Past on snes-native; and several games started from the original dashboard on x360-native. Only in development builds: LEGO Batman, Chains of Olympus combat and GTA: Vice City Stories started from the original XMB on psp-native, whose published preview has only been checked with the start of Ghost of Sparta; Sonic Mania’s Green Hill at about 59 FPS and a short Forza Horizon 2 driving sample at about 2 FPS on xone-native; Ocarina of Time’s title, file selection and an in-game save on n64-native, below sustained real time; homebrew only on psvita-native. ps1-native runs the original console menu but no game yet.' },
-      { q: 'Where can I download them?', a: 'From each project’s GitHub releases. x360-native has stable releases. snes-native has a beta, ps2-native and megadrive-native have alphas, and ps3-native and psp-native have previews. xone-native, psvita-native, n64-native and ps1-native have to be built from source.' },
+      { q: 'Can I play games with them today?', a: 'Some, on Windows x64, and none is certified complete. In published releases: God of War, Shadow of the Colossus and Super Bust-A-Move on ps2-native; Angry Birds Trilogy and God of War I on ps3-native (the latter at about 3 FPS); Golden Axe, Sonic CD’s first stage and Mortal Kombat II on 32X on megadrive-native; Super Mario World, Donkey Kong Country, Yoshi’s Island and A Link to the Past on snes-native; the first parts of Crash Bandicoot, Tetris Plus, Stuart Little 2 and Driver 2 on ps1-native; and several games started from the original dashboard on x360-native. Only in development builds: LEGO Batman, Chains of Olympus combat and GTA: Vice City Stories started from the original XMB on psp-native, whose published preview has only been checked with the start of Ghost of Sparta; Sonic Mania’s Green Hill at about 59 FPS and driving in Forza Horizon 2 at close to 30 FPS on xone-native; the first parts of Ocarina of Time and Star Fox 64 at console speed on n64-native, with an idle PC; and the first level of LEGO The Hobbit on psvita-native.' },
+      { q: 'Where can I download them?', a: 'From each project’s GitHub releases. x360-native has stable releases. snes-native has a beta, ps1-native, ps2-native and megadrive-native have alphas, and ps3-native and psp-native have previews. xone-native, psvita-native and n64-native have to be built from source.' },
       { q: 'Do the projects include games, firmware or BIOS files?', a: 'No. You need your own copies. The projects never distribute, and never accept, games, firmware, keys or code generated from them.' },
       { q: 'Do all ten use the same engine?', a: 'No. Every console has a different CPU and system design: PowerPC with ReXGlue on Xbox 360, the Emotion Engine with PS2Recomp, PPU/SPU with ps3recomp, Allegrex with a PSPRecomp core, ARM/Thumb on the Vita, N64Recomp for the Nintendo 64’s MIPS code, a translator of its own for the first PlayStation, and 68000, Z80, SH-2, 65C816 and SPC700 on ares hardware for the Sega and Nintendo machines. Xbox One runs its x86-64 code directly.' },
-      { q: 'Which operating systems work?', a: 'Tests used Windows x64. Some projects also publish Windows ARM64, Linux and macOS packages. Check each project’s test results before assuming games run on those systems.' },
-      { q: 'Do I need a compiler?', a: 'Usually yes. Games are compiled on your own machine, and Microsoft does not allow its C++ build tools to be redistributed. The Windows packages check for them and tell you what to install.' },
-      { q: 'Is the xone-native dashboard the real Xbox One dashboard?', a: 'No. It is drawn by the project in the style of the 2015 New Xbox One Experience. Running the original SystemOS dashboard is a goal that hasn’t been reached.' },
+      { q: 'Which operating systems work?', a: 'Almost all game tests used Windows x64; ps1-native and psvita-native have also started a game on Linux x64. Some projects also publish Windows ARM64, Linux and macOS packages. Check each project’s test results before assuming games run on those systems.' },
+      { q: 'Do I need a compiler?', a: 'Usually yes, because games are compiled on your own machine. ps1-native brings its compiler on Windows and Linux, and psp-native can install one for you. Microsoft does not allow its C++ build tools to be redistributed, so the other Windows packages check for them and tell you what to install.' },
+      { q: 'Is the xone-native dashboard the real Xbox One dashboard?', a: 'Yes, since 22 December 2026. It runs from files you extract from your own console. The SystemOS boot, accounts, network and store do not work.' },
       { q: 'Are the projects affiliated with Microsoft, Sony, Sega or Nintendo?', a: 'No. They are independent and not sponsored or endorsed by any of them. Xbox, PlayStation, PSP, PS Vita, Mega Drive, Super Nintendo and Nintendo 64 are trademarks of their owners.' },
       { q: 'How is this site updated?', a: 'The site fetches stars, releases and commit dates from GitHub at build time. The footer shows the snapshot date. Other details come from READMEs and status notes.' },
     ],
@@ -422,15 +422,15 @@ const pt: Strings = {
     silicon: 'Hardware',
   },
   xone: {
-    heading: 'Duas dashboards, que não devem ser confundidas',
-    localTitle: 'Dashboard local (recriação)',
-    localState: 'Funciona no Windows x64',
-    localBody:
-      'Desenhada pelo projeto, no estilo da New Xbox One Experience de 2015, e marcada como local_recreation em todos os frames. Ela importa, verifica e inicia títulos pelo runtime ERA. Não é a interface da Microsoft e não tem serviços online, conquistas ou licenças.',
-    originalTitle: 'Dashboard original do SystemOS',
-    originalState: 'Ainda não roda',
-    originalBody:
-      'O shell real do Xbox One. Ele precisa de componentes do SystemOS legíveis e da mesma versão, e nenhum código dele rodou no xone-native até agora. Quando rodar, vai usar o mesmo código de sessão da dashboard local.',
+    heading: 'A dashboard original',
+    runsState: 'Roda no Windows 11 x64',
+    runsTitle: 'O que é original',
+    runsBody:
+      'A dashboard, o Guide, as Configurações e o compositor de tela do próprio console. Você extrai os arquivos do seu console, e cada um é verificado antes do uso. Os jogos iniciam pela dashboard, continuam abertos e podem ser retomados.',
+    missingState: 'Ainda não funciona',
+    missingTitle: 'O que falta',
+    missingBody:
+      'O boot do SystemOS, contas, rede e loja. O projeto responde pelos serviços do console que o Windows não tem, às vezes com valores vazios. Várias páginas do Guide e das Configurações não foram conferidas. Até 22 de dezembro o projeto desenhava uma dashboard própria; ela foi removida.',
   },
   snapshot: {
     label: (d: string) => `Dados do GitHub de ${d}`,
@@ -441,7 +441,7 @@ const pt: Strings = {
     title: 'Sobre',
     lead: 'Um mantenedor desenvolve os dez projetos em público com estes princípios.',
     sections: [
-      { title: 'Software original, não imitação', body: 'O alvo é a dashboard, o Browser, o SystemOS, a XMB ou a LiveArea de verdade. Quando um projeto desenha uma tela própria, como a dashboard local do xone-native, ela é identificada como recriação onde quer que apareça.' },
+      { title: 'Software original, não imitação', body: 'O alvo é a dashboard, o Browser, o SystemOS, a XMB ou a LiveArea de verdade. O launcher de cada projeto só cuida de arquivos e ajustes; ele nunca finge ser a tela do console.' },
       { title: 'Registrar o que realmente aconteceu', body: 'Os registros indicam a data, o hardware e a etapa alcançada. Importar, compilar, iniciar, renderizar, entrar numa partida e jogar com estabilidade são etapas distintas. A CI sozinha não comprova jogabilidade.' },
       { title: 'Correto primeiro, rápido depois', body: 'Nada de stubs que fingem sucesso, fallbacks silenciosos ou hacks por jogo no código compartilhado. Otimizações não podem mudar a lógica, os efeitos ou a temporização do jogo.' },
       { title: 'Versões nunca são misturadas', body: 'Cada revisão de dashboard, firmware ou jogo usa os próprios arquivos correspondentes, identificados por hash. Peças de versões diferentes não são combinadas para algo parecer funcionar.' },
@@ -496,13 +496,13 @@ const pt: Strings = {
     title: 'Perguntas frequentes',
     items: [
       { q: 'São emuladores?', a: 'A maioria compila o código antes de iniciar e emula gráficos, som, armazenamento e serviços do sistema durante a execução. Como o Xbox One usa x86-64, o xone-native roda o código diretamente com uma camada de compatibilidade.' },
-      { q: 'Já dá para jogar com eles?', a: 'Alguns, no Windows x64, e nenhum é certificado como completo. Em releases publicadas: God of War, Shadow of the Colossus e Super Bust-A-Move no ps2-native; Angry Birds Trilogy e God of War I no ps3-native (este a cerca de 3 FPS); Golden Axe, a primeira fase de Sonic CD e Mortal Kombat II no 32X no megadrive-native; Super Mario World, Donkey Kong Country, Yoshi’s Island e A Link to the Past no snes-native; e vários jogos iniciados pela dashboard original no x360-native. Só em builds de desenvolvimento: LEGO Batman, o combate de Chains of Olympus e GTA: Vice City Stories iniciados pela XMB original no psp-native, cuja preview publicada só foi conferida com o início de Ghost of Sparta; Green Hill do Sonic Mania a cerca de 59 FPS e uma amostra curta de direção em Forza Horizon 2 a cerca de 2 FPS no xone-native; título, seleção de arquivo e um save feito no jogo do Ocarina of Time no n64-native, abaixo do tempo real sustentado; só homebrew no psvita-native. O ps1-native roda o menu original do console, mas ainda nenhum jogo.' },
-      { q: 'Onde posso baixar?', a: 'Nas releases de cada projeto no GitHub. O x360-native tem releases estáveis. O snes-native tem uma beta, ps2-native e megadrive-native têm alphas, e ps3-native e psp-native têm previews. xone-native, psvita-native, n64-native e ps1-native precisam ser compilados a partir do código.' },
+      { q: 'Já dá para jogar com eles?', a: 'Alguns, no Windows x64, e nenhum é certificado como completo. Em releases publicadas: God of War, Shadow of the Colossus e Super Bust-A-Move no ps2-native; Angry Birds Trilogy e God of War I no ps3-native (este a cerca de 3 FPS); Golden Axe, a primeira fase de Sonic CD e Mortal Kombat II no 32X no megadrive-native; Super Mario World, Donkey Kong Country, Yoshi’s Island e A Link to the Past no snes-native; as primeiras partes de Crash Bandicoot, Tetris Plus, Stuart Little 2 e Driver 2 no ps1-native; e vários jogos iniciados pela dashboard original no x360-native. Só em builds de desenvolvimento: LEGO Batman, o combate de Chains of Olympus e GTA: Vice City Stories iniciados pela XMB original no psp-native, cuja preview publicada só foi conferida com o início de Ghost of Sparta; Green Hill do Sonic Mania a cerca de 59 FPS e direção em Forza Horizon 2 perto de 30 FPS no xone-native; as primeiras partes de Ocarina of Time e Star Fox 64 na velocidade do console no n64-native, com o PC ocioso; e a primeira fase de LEGO The Hobbit no psvita-native.' },
+      { q: 'Onde posso baixar?', a: 'Nas releases de cada projeto no GitHub. O x360-native tem releases estáveis. O snes-native tem uma beta, ps1-native, ps2-native e megadrive-native têm alphas, e ps3-native e psp-native têm previews. xone-native, psvita-native e n64-native precisam ser compilados a partir do código.' },
       { q: 'Os projetos incluem jogos, firmware ou BIOS?', a: 'Não. Você precisa das suas próprias cópias. Os projetos nunca distribuem, nem aceitam, jogos, firmware, chaves ou código gerado a partir deles.' },
       { q: 'Os dez usam o mesmo motor?', a: 'Não. Cada console tem CPU e sistema diferentes: PowerPC com ReXGlue no Xbox 360, o Emotion Engine com PS2Recomp, PPU/SPU com ps3recomp, Allegrex com um núcleo PSPRecomp, ARM/Thumb no Vita, N64Recomp para o código MIPS do Nintendo 64, um tradutor próprio no primeiro PlayStation, e 68000, Z80, SH-2, 65C816 e SPC700 sobre o hardware do ares nas máquinas da Sega e da Nintendo. O Xbox One executa seu código x86-64 diretamente.' },
-      { q: 'Quais sistemas operacionais funcionam?', a: 'Os testes usaram Windows x64. Alguns projetos também publicam pacotes para Windows ARM64, Linux e macOS. Consulte os testes de cada projeto para saber onde os jogos já rodaram.' },
-      { q: 'Preciso de um compilador?', a: 'Normalmente sim. Os jogos são compilados na sua própria máquina, e a Microsoft não permite redistribuir as ferramentas de build C++. Os pacotes para Windows verificam isso e dizem o que instalar.' },
-      { q: 'A dashboard do xone-native é a dashboard real do Xbox One?', a: 'Não. Ela é desenhada pelo projeto no estilo da New Xbox One Experience de 2015. Rodar a dashboard original do SystemOS é um objetivo que ainda não foi alcançado.' },
+      { q: 'Quais sistemas operacionais funcionam?', a: 'Quase todos os testes com jogos usaram Windows x64; o ps1-native e o psvita-native também já iniciaram um jogo no Linux x64. Alguns projetos também publicam pacotes para Windows ARM64, Linux e macOS. Consulte os testes de cada projeto para saber onde os jogos já rodaram.' },
+      { q: 'Preciso de um compilador?', a: 'Normalmente sim, porque os jogos são compilados na sua própria máquina. O ps1-native já traz o compilador no Windows e no Linux, e o psp-native pode instalar um para você. A Microsoft não permite redistribuir as ferramentas de build C++, então os outros pacotes para Windows verificam isso e dizem o que instalar.' },
+      { q: 'A dashboard do xone-native é a dashboard real do Xbox One?', a: 'Sim, desde 22 de dezembro de 2026. Ela roda a partir de arquivos que você extrai do seu próprio console. O boot do SystemOS, contas, rede e loja não funcionam.' },
       { q: 'Os projetos são afiliados à Microsoft, à Sony, à Sega ou à Nintendo?', a: 'Não. Eles são independentes e não são patrocinados nem endossados por nenhuma delas. Xbox, PlayStation, PSP, PS Vita, Mega Drive, Super Nintendo e Nintendo 64 são marcas dos seus donos.' },
       { q: 'Como este site é atualizado?', a: 'A cada build, o site busca estrelas, versões e datas de commits no GitHub. A data aparece no rodapé. Os demais dados vêm dos READMEs e das notas dos projetos.' },
     ],

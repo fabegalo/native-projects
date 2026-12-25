@@ -2,7 +2,7 @@
  * Project content.
  *
  * Every statement below is taken from the projects' own README, STATUS and
- * docs on `main` (reviewed 22 Dec 2026). Do not add compatibility, gameplay,
+ * docs on `main` (reviewed 25 Dec 2026). Do not add compatibility, gameplay,
  * FPS or platform claims that those documents do not make. Live numbers
  * (stars, releases, dates) come from the build-time GitHub snapshot instead.
  */
@@ -357,7 +357,7 @@ export const projects: Project[] = [
     status: { label: both('Experimental · alpha release', 'Experimental · release alpha'), tone: 'release' },
     stage: {
       release: { en: '0.1.0-alpha.2 (built 7 Dec) for Windows x64: God of War, Shadow of the Colossus and Super Bust-A-Move reached gameplay in developer builds. It still uses the PCSX2 microVU JIT, and Killzone is outside its verified set.', pt: '0.1.0-alpha.2 (compilada em 7/12) para Windows x64: God of War, Shadow of the Colossus e Super Bust-A-Move chegaram ao gameplay em builds de desenvolvimento. Ela ainda usa o JIT microVU do PCSX2, e o Killzone está fora do conjunto verificado.' },
-      main: { en: 'Own VU core and offline VU recompiler (microVU removed on 13 Dec); Black reaches gameplay, up to 29.2 fps of its 30 fps cap from a savestate; Killzone gameplay confirmed by the maintainer, below original speed; the original Browser completes first-boot setup and opens a memory card; one pinned LLVM clang toolchain since 21 Dec; optional RetroAchievements on Windows. None of this is in the alpha.', pt: 'Núcleo VU próprio e recompilador VU offline (microVU removido em 13/12); Black chega ao gameplay, até 29,2 fps do limite de 30 fps a partir de um savestate; gameplay do Killzone confirmado pelo mantenedor, abaixo da velocidade original; o Browser original conclui a configuração inicial e abre um memory card; um só toolchain clang do LLVM fixado desde 21/12; RetroAchievements opcional no Windows. Nada disso está na alpha.' },
+      main: { en: 'Own VU core and offline VU recompiler (microVU removed on 13 Dec); since 22 Dec, VU and EE float arithmetic follows results measured on real consoles, which slowed Black’s first mission from 28.5 to 15 fps from a savestate; Killzone gameplay confirmed by the maintainer, below original speed; the original Browser completes first-boot setup and opens a memory card; one pinned LLVM clang toolchain since 21 Dec; optional RetroAchievements on Windows. None of this is in the alpha.', pt: 'Núcleo VU próprio e recompilador VU offline (microVU removido em 13/12); desde 22/12, a aritmética de ponto flutuante da VU e do EE segue resultados medidos em consoles reais, o que baixou a primeira missão do Black de 28,5 para 15 fps a partir de um savestate; gameplay do Killzone confirmado pelo mantenedor, abaixo da velocidade original; o Browser original conclui a configuração inicial e abre um memory card; um só toolchain clang do LLVM fixado desde 21/12; RetroAchievements opcional no Windows. Nada disso está na alpha.' },
       research: { en: 'Full campaigns and broad compatibility, VU1 without interpreted pairs, D3D12/Metal, and platforms beyond Windows x64.', pt: 'Campanhas completas e compatibilidade ampla, VU1 sem pares interpretados, D3D12/Metal e plataformas além do Windows x64.' },
     },
     intro: [
@@ -433,6 +433,7 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
+      { date: '2026-12-22', text: both('VU and EE float arithmetic now matches measurements from real consoles; 21 of 22 ps2autotests programs give the console’s result. The exact path is slower for now: Black’s first mission fell from 28.5 to 15 fps.', 'A aritmética de ponto flutuante da VU e do EE agora bate com medidas de consoles reais; 21 de 22 programas do ps2autotests dão o resultado do console. O caminho exato está mais lento por enquanto: a primeira missão do Black caiu de 28,5 para 15 fps.') },
       { date: '2026-12-21', text: both('One compiler on every target, as in x360-native: pinned LLVM 23.1.7 clang (Apple clang on macOS). MSVC and clang-cl are gone; build time and FPS on it are not measured yet.', 'Um só compilador em todos os alvos, como no x360-native: clang do LLVM 23.1.7 fixado (Apple clang no macOS). MSVC e clang-cl saíram; tempo de build e FPS com ele ainda não foram medidos.') },
       { date: '2026-12-19', text: both('The original Browser, prepared from the USA 2.00 ROM with new virtual NVM, completed first-boot setup; a second boot opened memory card 1 and returned to the menu. Card formatting is not validated.', 'O Browser original, preparado a partir da ROM USA 2.00 com NVM virtual nova, concluiu a configuração inicial; um segundo boot abriu o memory card 1 e voltou ao menu. A formatação de cartão não foi validada.') },
       { date: '2026-12-16', text: both('clang-cl becomes the default Windows x64 compiler: preparing six games fell from 87 to 58 minutes with the same generated code. A build-time gain, not an FPS figure.', 'O clang-cl passa a ser o compilador padrão no Windows x64: preparar seis jogos caiu de 87 para 58 minutos com o mesmo código gerado. É um ganho de tempo de build, não de FPS.') },
@@ -537,23 +538,23 @@ export const projects: Project[] = [
     accent: '#3ee8a3',
     accentSoft: '#0f6b4c',
     tagline: both(
-      'ERA executes x86-64 code directly. The original SystemOS dashboard remains a goal.',
-      'O runtime ERA executa código x86-64 diretamente. A dashboard original do SystemOS ainda é uma meta.',
+      'Runs x86-64 titles directly, started from the console’s original dashboard.',
+      'Executa títulos x86-64 diretamente, iniciados pela dashboard original do console.',
     ),
     summary: both(
-      'Runs original ERA titles through partial KernelX / Xbox WinRT services and D3D11.X → D3D12 translation. A locally recreated dashboard drives the same runtime while the original SystemOS remains a future goal.',
-      'Executa títulos ERA originais com serviços parciais de KernelX / Xbox WinRT e tradução D3D11.X → D3D12. Uma dashboard recriada localmente aciona o mesmo runtime, enquanto o SystemOS original continua sendo um objetivo futuro.',
+      'The retail Xbox One dashboard, Guide and Settings run on Windows x64 from console files you extracted yourself, and start ERA titles through a compatibility layer. With the title’s own graphics driver turned on, Forza Horizon 2 drives at close to its 30 FPS limit on an RTX 4070. Accounts, network and store do not work, and there is no release.',
+      'A dashboard, o Guide e as Configurações originais do Xbox One rodam no Windows x64 a partir de arquivos do console extraídos por você e iniciam títulos ERA por uma camada de compatibilidade. Com o driver gráfico do próprio jogo ligado, Forza Horizon 2 dirige perto do limite de 30 FPS dele numa RTX 4070. Contas, rede e loja não funcionam, e não há release.',
     ),
     reached: both(
-      'Sonic Mania’s Green Hill at about 59 FPS; a short Forza Horizon 2 driving sample at about 2 FPS',
-      'Green Hill de Sonic Mania a cerca de 59 FPS; uma amostra curta de direção em Forza Horizon 2 a cerca de 2 FPS',
+      'Original dashboard → Forza Horizon 2 or Sonic Mania → back; Forza Horizon 2 driving at about 30 FPS',
+      'Dashboard original → Forza Horizon 2 ou Sonic Mania → volta; direção em Forza Horizon 2 a cerca de 30 FPS',
     ),
     tech: both('x86-64 ERA runtime · KernelX / WinRT · D3D11.X → D3D12', 'Runtime ERA x86-64 · KernelX / WinRT · D3D11.X → D3D12'),
-    status: { label: both('Runtime research · no public release', 'Pesquisa de runtime · sem release pública'), tone: 'research' },
+    status: { label: both('Experimental · original dashboard runs · no release', 'Experimental · dashboard original roda · sem release'), tone: 'research' },
     stage: {
       release: null,
-      main: { en: 'Development builds on Windows x64 run original ERA titles: Sonic Mania shows Green Hill at about 59 FPS, and Forza Horizon 2 produced a short driving sample at about 2 FPS. A locally recreated dashboard, not the original SystemOS, imports titles, launches them and takes back the real exit result.', pt: 'Builds de desenvolvimento no Windows x64 rodam títulos ERA originais: Sonic Mania mostra Green Hill a cerca de 59 FPS, e Forza Horizon 2 gerou uma amostra curta de direção a cerca de 2 FPS. Uma dashboard recriada localmente, que não é o SystemOS original, importa os títulos, inicia e recebe de volta o resultado real de saída.' },
-      research: { en: 'The original SystemOS dashboard: only XVD header inspection and architecture notes exist, with no original frame. Player control in Forza Horizon 2 (diagnostic runs on 17 Dec did not reproduce the driving image), commercial gameplay through the recreated dashboard, Linux and macOS.', pt: 'A dashboard original do SystemOS: só há inspeção do cabeçalho XVD e notas de arquitetura, sem nenhum frame original. Controle pelo jogador em Forza Horizon 2 (execuções de diagnóstico em 17/12 não reproduziram a imagem de direção), gameplay comercial pela dashboard recriada, Linux e macOS.' },
+      main: { en: 'Dashboard 2111.0.2109.24002 opens on Windows in about 3 seconds, starts Sonic Mania and Forza Horizon 2 and resumes the same session. The console’s own Guide opens over the dashboard or a running title. With the optional original graphics driver, Forza Horizon 2 on autopilot kept 29.8 to 30 FPS per 5-second window for about 27 seconds on 25 Dec, with one frame of 51 ms. Reaching the road still has a frame of 132 to 213 ms.', pt: 'A dashboard 2111.0.2109.24002 abre no Windows em cerca de 3 segundos, inicia Sonic Mania e Forza Horizon 2 e retoma a mesma sessão. O Guide do próprio console abre sobre a dashboard ou sobre um jogo em execução. Com o driver gráfico original, que é opcional, Forza Horizon 2 no piloto automático manteve 29,8 a 30 FPS por janela de 5 segundos durante cerca de 27 segundos em 25/12, com um quadro de 51 ms. A chegada à estrada ainda tem um quadro de 132 a 213 ms.' },
+      research: { en: 'The original SystemOS boot, accounts, network and store. Long sessions, play with a physical controller, more titles, several Guide and Settings pages, and any system other than Windows 11 x64.', pt: 'O boot original do SystemOS, contas, rede e loja. Sessões longas, jogo com controle físico, mais títulos, várias páginas do Guide e das Configurações e qualquer sistema além do Windows 11 x64.' },
     },
     intro: [
       both(
@@ -566,9 +567,9 @@ export const projects: Project[] = [
       ),
     ],
     goals: [
-      both('Launch the original SystemOS shell and dashboard and navigate it with a controller.', 'Inicializar o shell e a dashboard originais do SystemOS e navegá-los com um controle.'),
-      both('Local profiles, Guide and library inside the original shell.', 'Perfis locais, Guide e biblioteca dentro do shell original.'),
-      both('Launch a supported game from that dashboard and return to the original shell.', 'Iniciar um jogo suportado a partir dessa dashboard e retornar ao shell original.'),
+      both('Boot the original SystemOS; today its dashboard starts directly on Windows.', 'Iniciar o SystemOS original; hoje a dashboard dele abre direto no Windows.'),
+      both('The remaining Guide and Settings pages, checked with a physical controller.', 'As páginas restantes do Guide e das Configurações, conferidas com controle físico.'),
+      both('Longer game sessions and more titles started from the original dashboard.', 'Sessões de jogo mais longas e mais títulos iniciados pela dashboard original.'),
       both('GameOS/ERA execution through verified KernelX, Xbox WinRT, graphics, audio and input contracts.', 'Execução GameOS/ERA por contratos verificados de KernelX, Xbox WinRT, gráficos, áudio e entrada.'),
       both('Two graphics directions: Xbox (original fidelity) and Native (measured PC enhancements).', 'Duas direções gráficas: Xbox (fidelidade original) e Native (melhorias medidas para PC).'),
     ],
@@ -579,32 +580,32 @@ export const projects: Project[] = [
       },
       {
         title: both('GameOS / ERA session', 'Sessão GameOS / ERA'),
-        body: both('An ERA x86-64 loader with partial KernelX and Xbox WinRT contracts runs the original title code.', 'Um loader ERA x86-64 com contratos parciais de KernelX e Xbox WinRT executa o código original do título.'),
+        body: both('An x86-64 loader runs the original title code with the libraries of its own package, such as kernelx and the C runtime, over a compatibility layer.', 'Um loader x86-64 executa o código original do título com as bibliotecas do próprio pacote dele, como o kernelx e o runtime C, sobre uma camada de compatibilidade.'),
       },
       {
         title: both('Graphics translation', 'Tradução gráfica'),
-        body: both('The Windows ERA backend translates a subset of D3D11.X to D3D12. Complete renderer coverage is unfinished.', 'O backend ERA para Windows traduz um subconjunto de D3D11.X para D3D12. A cobertura completa do renderizador ainda não está concluída.'),
+        body: both('By default, a subset of D3D11.X is translated to D3D12. An option, off by default, runs the graphics driver from the title’s own package instead.', 'Por padrão, um subconjunto de D3D11.X é traduzido para D3D12. Uma opção, desligada por padrão, usa no lugar o driver gráfico do pacote do próprio título.'),
       },
       {
         title: both('Session supervisor', 'Supervisor de sessão'),
-        body: both('Dashboard → title → Guide → return, sharing console state, catalog and storage. The original SystemOS will plug into the same contracts.', 'Dashboard → título → Guide → retorno, compartilhando estado do console, catálogo e armazenamento. O SystemOS original vai se conectar aos mesmos contratos.'),
+        body: both('Original dashboard → title → Guide → return, in one session. Many system classes are answered by the project instead of the SystemOS.', 'Dashboard original → título → Guide → retorno, numa só sessão. Muitas classes do sistema são respondidas pelo projeto, e não pelo SystemOS.'),
       },
     ],
     matrix: [
       {
         area: both('GameOS / ERA / graphics', 'GameOS / ERA / gráficos'),
-        done: both('Original x86-64 title execution, partial KernelX/Xbox WinRT services and D3D11.X → D3D12 translation. Sonic Mania: Green Hill with characters and HUD at 1920×1080, 59.00 FPS average from 10 to 80 s. Forza Horizon 2, measured separately: a 9-second driving sample in a tunnel at 2.0 FPS, and 1.6–1.9 FPS presentation rate under synthetic input', 'Execução de títulos x86-64 originais, serviços parciais de KernelX/Xbox WinRT e tradução D3D11.X → D3D12. Sonic Mania: Green Hill com personagens e HUD em 1920×1080, média de 59,00 FPS entre 10 e 80 s. Forza Horizon 2, medido à parte: uma amostra de 9 segundos dirigindo num túnel a 2,0 FPS, e taxa de apresentação de 1,6–1,9 FPS com entrada sintética'),
-        next: both('Sonic Mania: comparison with a reference, manual controls, A/V sync, simulation speed. Forza Horizon 2: proof of player control, 5 sustained FPS', 'Sonic Mania: comparação com referência, controles à mão, sincronia de áudio e vídeo, velocidade da simulação. Forza Horizon 2: prova de controle pelo jogador, 5 FPS sustentados'),
+        done: both('Sonic Mania: Green Hill at 1920×1080, 59.00 FPS average from 10 to 80 s (13 Dec, default graphics path). Forza Horizon 2 with the optional original driver, on autopilot: 29.8 to 30 FPS per 5-second window for about 27 s (25 Dec, RTX 4070). The default path measured 2.7 FPS in a short driving sample', 'Sonic Mania: Green Hill em 1920×1080, média de 59,00 FPS entre 10 e 80 s (13/12, caminho gráfico padrão). Forza Horizon 2 com o driver original opcional, no piloto automático: 29,8 a 30 FPS por janela de 5 s durante cerca de 27 s (25/12, RTX 4070). O caminho padrão mediu 2,7 FPS numa amostra curta de direção'),
+        next: both('Isolated stutters, up to 0.85 s pauses while the opening loads, long sessions and other titles', 'Engasgos isolados, pausas de até 0,85 s enquanto a abertura carrega, sessões longas e outros títulos'),
       },
       {
-        area: both('Local dashboard (recreation)', 'Dashboard local (recriação)'),
-        done: both('NXOE 2015-style Home, Guide and library layout; local profiles, My games & apps, settings, keyboard and XInput navigation, UI sounds; folder import by manifest + SHA-256; launch and return with the real exit result', 'Home, Guide e biblioteca no estilo da NXOE de 2015; perfis locais, Meus jogos e apps, configurações, navegação por teclado e XInput, sons de interface; importação de pasta por manifesto + SHA-256; iniciar e retornar com o resultado real de saída'),
-        next: both('Commercial gameplay through it; Linux/macOS host adapters; physical-controller validation', 'Gameplay comercial por ela; adaptadores de host para Linux/macOS; validação com controle físico'),
+        area: both('Launcher', 'Launcher'),
+        done: both('A window to add games, choose the profile, prepare the original dashboard, choose the graphics driver and start a title through the dashboard. It replaced the recreated dashboard, which was removed on 22 Dec', 'Uma janela para adicionar jogos, escolher o perfil, preparar a dashboard original, escolher o driver gráfico e iniciar um jogo por ela. Substituiu a dashboard recriada, removida em 22/12'),
+        next: both('A physical controller in the launcher', 'Controle físico no launcher'),
       },
       {
         area: both('SystemOS / original dashboard', 'SystemOS / dashboard original'),
-        done: both('Architecture and obstacles documented', 'Arquitetura e obstáculos documentados'),
-        next: both('Original frame, boot, navigation, Guide, profiles', 'Frame original, boot, navegação, Guide, perfis'),
+        done: both('Retail dashboard, Guide and Settings run from your own console files, verified by hash. Launching a title, Home, resuming it and Alt+Tab passed with a keyboard and a simulated Xbox button', 'A dashboard, o Guide e as Configurações originais rodam a partir dos arquivos do seu console, verificados por hash. Iniciar um jogo, Home, retomar e Alt+Tab passaram com teclado e um botão Xbox simulado'),
+        next: both('SystemOS boot; accounts, network and store; profile, power and social pages; the on-screen keyboard', 'Boot do SystemOS; contas, rede e loja; páginas de perfil, energia e sociais; o teclado virtual'),
       },
       {
         area: both('XVD inspection', 'Inspeção de XVD'),
@@ -618,6 +619,9 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
+      { date: '2026-12-25', text: both('Forza Horizon 2 drives at 29.8 to 30 FPS on the original driver after fixes to saves and graphics memory. A management launcher was added the day before.', 'Forza Horizon 2 dirige a 29,8 a 30 FPS no driver original depois de correções nos saves e na memória gráfica. No dia anterior entrou um launcher de gerenciamento.') },
+      { date: '2026-12-23', text: both('The original Settings application opens. Titles can run on the graphics driver of their own package.', 'O aplicativo original de Configurações abre. Os jogos podem rodar com o driver gráfico do próprio pacote.') },
+      { date: '2026-12-22', text: both('The console’s original dashboard and Guide run on Windows, and titles start from them. The dashboard drawn by the project was removed.', 'A dashboard e o Guide originais do console rodam no Windows, e os jogos iniciam por eles. A dashboard desenhada pelo projeto foi removida.') },
       {
         date: '2026-12-13',
         text: both('Sonic Mania ran 4,130 frames between 10 and 80 seconds at an average of 59 FPS, with Green Hill, characters and HUD on screen at 1920 × 1080. Controls, audio sync and simulation speed have not been checked against the original yet.', 'Sonic Mania rodou 4.130 quadros entre 10 e 80 segundos com média de 59 FPS, com Green Hill, personagens e HUD na tela em 1920 × 1080. Controles, sincronia de áudio e velocidade da simulação ainda não foram comparados com o original.'),
@@ -656,7 +660,7 @@ export const projects: Project[] = [
       },
     ],
     platforms: [
-      { name: 'Windows x64', state: 'evidence', note: both('Local dashboard and ERA runtime, local sessions', 'Dashboard local e runtime ERA, sessões locais') },
+      { name: 'Windows x64', state: 'evidence', note: both('Original dashboard and ERA titles; Windows 11', 'Dashboard original e títulos ERA; Windows 11') },
       { name: 'Windows / Linux / macOS host builds', state: 'ci', note: both('CI builds and tests; not runtime support', 'Build e testes em CI; não é suporte de runtime') },
       { name: 'Windows ARM64', state: 'planned' },
       { name: 'Linux x64 / Steam Deck', state: 'planned' },
@@ -675,12 +679,6 @@ export const projects: Project[] = [
         kind: 'capture',
         title: both('Forza Horizon 2 · original title screen', 'Forza Horizon 2 · tela de título original'),
         caption: both('Shown in the xone-era window on Windows x64, with the game set to Brazilian Portuguese. Gameplay not certified.', 'Exibida na janela do xone-era no Windows x64, com o jogo em português do Brasil. Gameplay não certificado.'),
-      },
-      {
-        id: 'local-dashboard-home',
-        kind: 'local-recreation',
-        title: both('Local dashboard · Home after title return', 'Dashboard local · Home após o retorno do título'),
-        caption: both('Output of the locally recreated dashboard (local_recreation), inspired by the 2015 NXOE. This is not the original SystemOS.', 'Saída da dashboard recriada localmente (local_recreation), inspirada na NXOE de 2015. Não é o SystemOS original.'),
       },
     ],
     videos: [],
@@ -731,8 +729,8 @@ export const projects: Project[] = [
     status: { label: both('Experimental · preview release', 'Experimental · release preview'), tone: 'release' },
     stage: {
       release: { en: '0.1.0-preview.1 for Windows x64 (11 Dec): Angry Birds Trilogy completed Classic 1-1 and kept its save across a restart; God of War I reached controllable combat at about 3 FPS on an RTX 4070. No fullscreen, one USB XInput controller, and validation used a virtual controller. Ascension was not tested in this package.', pt: '0.1.0-preview.1 para Windows x64 (11/12): Angry Birds Trilogy concluiu a Classic 1-1 e manteve o save depois de reiniciar; God of War I chegou ao combate controlável a cerca de 3 FPS numa RTX 4070. Sem tela cheia, com um único controle XInput USB, e a validação usou um controle virtual. Ascension não foi testado neste pacote.' },
-      main: { en: 'God of War: Ascension reaches the prison sequence and inventory with original PAF and virtual input, with severe image artifacts, low frame rate and unverified character control; gameplay is still unverified after the depth-bounds fix. Release notes for a second preview, 0.4.49-preview.1, are on main but nothing is published yet: titles prepared with 0.1.0 must be prepared again, Play needs a local user, and Angry Birds was checked with a physical USB Xbox 360 controller.', pt: 'God of War: Ascension chega à sequência da prisão e ao inventário com o PAF original e entrada virtual, com artefatos graves de imagem, taxa de quadros baixa e controle do personagem não verificado; o gameplay continua não verificado depois da correção de depth bounds. As notas de um segundo preview, 0.4.49-preview.1, estão na main, mas nada foi publicado ainda: títulos preparados com a 0.1.0 precisam ser preparados de novo, o Play exige um usuário local, e o Angry Birds foi conferido com um controle USB físico de Xbox 360.' },
-      research: { en: 'Original VSH/XMB boot and navigation, full campaigns, audio fidelity, physical controllers and game evidence outside Windows.', pt: 'Boot e navegação do VSH/XMB original, campanhas completas, fidelidade de áudio, controles físicos e evidência com jogos fora do Windows.' },
+      main: { en: 'The original 4.93 XMB opens as a development diagnostic in about 33 seconds: it finishes the cold boot, shows its wave, clock, categories, lists and settings, and plays its sound. It does not start titles. God of War: Ascension reaches the prison sequence and inventory with severe image artifacts and unverified character control. A second preview, 0.4.49-preview.1, has release notes but is not published.', pt: 'A XMB 4.93 original abre como diagnóstico de desenvolvimento em cerca de 33 segundos: conclui a inicialização a frio, mostra a onda, o relógio, as categorias, as listas e os ajustes, e toca o som. Ela não inicia jogos. God of War: Ascension chega à sequência da prisão e ao inventário com artefatos graves de imagem e controle do personagem não verificado. Um segundo preview, 0.4.49-preview.1, tem notas de release, mas não foi publicado.' },
+      research: { en: 'Starting a game from the original XMB and returning to it, full campaigns, audio fidelity and game evidence outside Windows.', pt: 'Iniciar um jogo pela XMB original e voltar para ela, campanhas completas, fidelidade de áudio e evidência com jogos fora do Windows.' },
     },
     intro: [
       both(
@@ -745,7 +743,7 @@ export const projects: Project[] = [
       ),
     ],
     goals: [
-      both('Complete original VSH/XMB boot, navigation and system/game return.', 'Boot completo do VSH/XMB original, navegação e retorno sistema/jogo.'),
+      both('Start a game from the original XMB and return to it.', 'Iniciar um jogo pela XMB original e voltar para ela.'),
       both('Broader compatibility (full campaigns and more titles) through shared fixes with reusable regressions.', 'Compatibilidade mais ampla (campanhas completas e mais títulos) com correções compartilhadas e regressões reutilizáveis.'),
       both('Audio fidelity and physical-controller validation.', 'Validação de fidelidade de áudio e de controles físicos.'),
       both('Runtime evidence on Linux, macOS, ARM64 and Steam Deck.', 'Evidência de runtime no Linux, macOS, ARM64 e Steam Deck.'),
@@ -792,8 +790,8 @@ export const projects: Project[] = [
       },
       {
         area: both('Original VSH/XMB', 'VSH/XMB original'),
-        done: both('Partial original firmware execution through AOT', 'Execução parcial do firmware original via AOT'),
-        next: both('Complete boot, navigation and system/game return', 'Boot completo, navegação e retorno sistema/jogo'),
+        done: both('Development only: with your own firmware 4.93, the original VSH boots and stays open in the XMB, with categories, lists, settings, wave and sound. The controller moves through it', 'Só em desenvolvimento: com o seu firmware 4.93, o VSH original inicia e permanece aberto na XMB, com categorias, listas, ajustes, onda e som. O controle navega por ela'),
+        next: both('Starting titles and returning; the published preview does not include it', 'Iniciar jogos e voltar; o preview publicado não a inclui'),
       },
       {
         area: both('Runtime and platforms', 'Runtime e plataformas'),
@@ -802,6 +800,7 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
+      { date: '2026-12-22', text: both('The original 4.93 XMB runs as a diagnostic, with its wave, categories, settings and sound. Reaching it takes about 33 seconds, down from 125. It does not start games yet.', 'A XMB 4.93 original roda como diagnóstico, com a onda, as categorias, os ajustes e o som. Chegar a ela leva cerca de 33 segundos, antes 125. Ela ainda não inicia jogos.') },
       { date: '2026-12-21', text: both('Release notes for 0.4.49-preview.1 added on main, not published yet: re-preparation required, a local user for Play, native 4× MSAA and exact depth bounds; Angry Birds checked with a physical controller, God of War I not revalidated.', 'Notas da 0.4.49-preview.1 adicionadas na main, ainda sem publicação: é preciso preparar de novo, criar um usuário local para o Play, MSAA 4× nativo e depth bounds exatos; Angry Birds conferido com controle físico, God of War I não revalidado.') },
       {
         date: '2026-12-11',
@@ -1359,16 +1358,22 @@ export const projects: Project[] = [
       'Recompilação offline de ARM/Thumb com foco no firmware original e na LiveArea.',
     ),
     summary: both(
-      'Unchanged VitaSDK homebrews run on Windows x64 through offline AOT, with video, input and audio, and a GXM sample draws through its original USSE shaders. The original SceShell 3.74 displays its startup logo. LiveArea is still in development. No commercial game runs.',
-      'Homebrews do VitaSDK sem alterações rodam no Windows x64 por AOT offline, com vídeo, entrada e áudio, e um exemplo de GXM desenha pelos shaders USSE originais. O SceShell 3.74 original exibe o logotipo de inicialização. A LiveArea continua em desenvolvimento. Nenhum jogo comercial roda.',
+      'The original 3.74 shell reaches its home screen and LiveArea and answers to touch. From there, an installed copy of LEGO The Hobbit starts, saves and plays in its first level, at 30 frames per second in one Windows test. VitaSDK homebrews also run. There is no release, and no commercial game is certified.',
+      'O shell 3.74 original chega à tela inicial e à LiveArea e responde ao toque. A partir dali, uma cópia instalada de LEGO The Hobbit inicia, salva e roda na primeira fase, a 30 quadros por segundo num teste no Windows. Homebrews do VitaSDK também rodam. Não há release, e nenhum jogo comercial é certificado.',
     ),
-    reached: both('VitaSDK homebrews with sound and input. SceShell 3.74 displays the startup logo.', 'Homebrews do VitaSDK com áudio e controle. O SceShell 3.74 exibe o logotipo de inicialização.'),
-    tech: both('ARM/Thumb AOT · original SceLibKernel · software GXM/USSE', 'AOT ARM/Thumb · SceLibKernel original · GXM/USSE em software'),
-    status: { label: both('Homebrew and early system boot', 'Homebrew e início do boot do sistema'), tone: 'research' },
+    reached: both(
+      'Original home screen and LiveArea; LEGO The Hobbit in its first level',
+      'Tela inicial e LiveArea originais; LEGO The Hobbit na primeira fase',
+    ),
+    tech: both(
+      'ARM/Thumb AOT · original SceLibKernel · GXM/USSE on Vulkan',
+      'AOT ARM/Thumb · SceLibKernel original · GXM/USSE em Vulkan',
+    ),
+    status: { label: both('Experimental · first retail game · no release', 'Experimental · primeiro jogo comercial · sem release'), tone: 'research' },
     stage: {
       release: null,
-      main: { en: 'Unchanged VitaSDK homebrews with picture, input and audio, and the original 3.74 Shell boot logo drawn through its original shaders. The Shell also launches the original InitialSetup as a second process. On 21 Dec, with threads sharing three virtual cores, its black cover began to fade: the last frame of a 60-second run shows the first-boot panel, still dim.', pt: 'Homebrews do VitaSDK sem alterações com imagem, entrada e áudio, e o logo de inicialização do Shell 3.74 original desenhado pelos shaders originais. O Shell também inicia o InitialSetup original como um segundo processo. Em 21/12, com as threads dividindo três núcleos virtuais, a cobertura preta dele começou a sumir: o último quadro de uma execução de 60 segundos mostra o painel de primeira inicialização, ainda escuro.' },
-      research: { en: 'Initial setup stops when it opens a pre-installed app that is still encrypted; you would have to decrypt that app yourself. After that: the original LiveArea (no pixels yet), any commercial game (LEGO The Hobbit has no game pixels), SNVS and Syscon state, other models and platforms.', pt: 'A configuração inicial para ao abrir um app pré-instalado ainda criptografado; você mesmo teria de descriptografar esse app. Depois disso: a LiveArea original (ainda sem pixels), qualquer jogo comercial (LEGO The Hobbit não tem pixels de jogo), SNVS e estado do Syscon, outros modelos e plataformas.' },
+      main: { en: 'On Windows x64, the original InitialSetup runs by touch to its end, and the 3.74 shell shows its home pages, LiveArea and Settings. LEGO The Hobbit starts from its LiveArea, saves and enters its first level. With scripted input and the Vulkan renderer, one 150-second run held 30 frames per second; another fell to between 27.7 and 29.8 near its end. On Linux x64 (WSL), the same path reached the level’s introduction video.', pt: 'No Windows x64, o InitialSetup original vai até o fim por toque, e o shell 3.74 mostra as páginas iniciais, a LiveArea e as Configurações. LEGO The Hobbit inicia pela LiveArea dele, salva e entra na primeira fase. Com entrada roteirizada e o renderizador Vulkan, uma execução de 150 segundos manteve 30 quadros por segundo; outra caiu para entre 27,7 e 29,8 perto do fim. No Linux x64 (WSL), o mesmo caminho chegou ao vídeo de introdução da fase.' },
+      research: { en: 'The rest of LEGO The Hobbit and any other retail game, a full power-on sequence, several Settings pages, network, sleep, sound checked on speakers in the game, other models, and execution on macOS and ARM64.', pt: 'O resto de LEGO The Hobbit e qualquer outro jogo comercial, a sequência completa de energização, várias páginas das Configurações, rede, repouso, som do jogo conferido em alto-falantes, outros modelos e execução no macOS e em ARM64.' },
     },
     intro: [
       both(
@@ -1381,16 +1386,16 @@ export const projects: Project[] = [
       ),
     ],
     goals: [
-      both('Original LiveArea pixels, then launching a prepared app and returning with the PS button.', 'Pixels da LiveArea original, depois iniciar um app preparado e voltar com o botão PS.'),
-      both('GXM depth, blending, clipping and textures, beyond the first triangle.', 'Profundidade, blending, recorte e texturas no GXM, além do primeiro triângulo.'),
-      both('Multicore scheduling, NGS/codecs and module lifecycle.', 'Escalonamento multicore, NGS/codecs e ciclo de vida de módulos.'),
-      both('Commercial games, starting from verified package and module inventories.', 'Jogos comerciais, começando por inventários verificados de pacotes e módulos.'),
-      both('PCH-2000, PlayStation TV, Linux x64 and macOS Apple Silicon.', 'PCH-2000, PlayStation TV, Linux x64 e macOS Apple Silicon.'),
+      both('Play the first retail game beyond its first level, and start others.', 'Avançar no primeiro jogo comercial além da primeira fase e iniciar outros.'),
+      both('A full power-on sequence through the original firmware.', 'A sequência completa de energização pelo firmware original.'),
+      both('The remaining Settings pages, sleep and network services.', 'As páginas restantes das Configurações, o repouso e os serviços de rede.'),
+      both('Games checked with a hand-held controller and real speakers.', 'Jogos conferidos com controle na mão e alto-falantes reais.'),
+      both('PCH-2000, PlayStation TV and macOS.', 'PCH-2000, PlayStation TV e macOS.'),
     ],
     pipeline: [
       {
         title: both('Import', 'Importar'),
-        body: both('SELF files are parsed and identified by hash. PKG and PUP import currently identifies containers only.', 'Arquivos SELF são lidos e identificados por hash. A importação de PKG e PUP por enquanto só identifica os contêineres.'),
+        body: both('SELF files are identified by hash. Your own package is installed offline with its license file, and the launcher converts the firmware files you choose.', 'Arquivos SELF são identificados por hash. O seu próprio pacote é instalado offline com o arquivo de licença, e o launcher converte os arquivos de firmware que você escolher.'),
       },
       {
         title: both('Prepare from real entries', 'Preparar a partir de entradas reais'),
@@ -1413,26 +1418,28 @@ export const projects: Project[] = [
       },
       {
         area: both('GXM / USSE', 'GXM / USSE'),
-        done: both('VitaSDK gxm/triangle drawn by its original USSE programs, matching an independent reference; texture addressing, filters and LOD; three original Shell/PAF fragment programs pass a synthetic 960×544 test', 'gxm/triangle do VitaSDK desenhado pelos programas USSE originais, igual a uma referência independente; endereçamento, filtros e LOD de textura; três programas de fragmento originais do Shell/PAF passam num teste sintético de 960×544'),
-        next: both('Blending into F16 surfaces, stencil and multisampled depth; depth, culling and clipping are in but not hardware-verified (96 of 125 GXP images prepare)', 'Blending em superfícies F16, stencil e profundidade com multisample; profundidade, culling e recorte já existem, mas sem verificação em hardware (96 de 125 imagens GXP são preparadas)'),
+        done: both('Original USSE shaders are lowered offline to SPIR-V and drawn with Vulkan 1.3; the software renderer stays as the reference. In LEGO The Hobbit’s first level no draw was declined, where the software renderer showed about 5 frames per second', 'Os shaders USSE originais são convertidos offline para SPIR-V e desenhados com Vulkan 1.3; o renderizador em software continua como referência. Na primeira fase de LEGO The Hobbit nenhum desenho foi recusado, e o renderizador em software mostrava cerca de 5 quadros por segundo'),
+        next: both('Other GPUs and other games', 'Outras GPUs e outros jogos'),
       },
       {
         area: both('Original 3.74 SceShell / LiveArea', 'SceShell / LiveArea 3.74 original'),
-        done: both('Direct entry shows the original startup logo and launches the original InitialSetup, whose first-boot panel appears dimly at the end of a 60-second run. New profiles generate the user name once using the guest process clock.', 'A entrada direta mostra o logotipo original e inicia o InitialSetup original, cujo painel de primeira inicialização aparece escuro no fim de uma execução de 60 segundos. Perfis novos geram o nome de usuário uma única vez com o relógio do processo do Vita.'),
-        next: both('Get past the encrypted pre-installed app, finish initial setup and reach LiveArea', 'Passar pelo app pré-instalado criptografado, concluir a configuração inicial e chegar à LiveArea'),
+        done: both('InitialSetup from first to last page by touch, lock screen, home pages and LiveArea. Settings opens, scrolls and shows six of its pages; the PS button suspends and resumes it. System screens drew slowly with the software renderer (65 to 150 ms per frame)', 'InitialSetup da primeira à última página por toque, tela de bloqueio, páginas iniciais e LiveArea. As Configurações abrem, rolam e mostram seis páginas; o botão PS suspende e retoma. As telas do sistema eram lentas no renderizador em software (65 a 150 ms por quadro)'),
+        next: both('The Network, Sound & Display, System, Devices and Notifications pages stop; sleep and display-off end the session', 'As páginas de Rede, Som e Tela, Sistema, Dispositivos e Notificações param; o repouso e o desligamento da tela encerram a sessão'),
       },
       {
         area: both('Commercial games', 'Jogos comerciais'),
-        done: both('One package identified from its public PARAM.SFO', 'Um pacote identificado pelo PARAM.SFO público'),
-        next: both('Entitlement, module inventory, game instructions', 'Entitlement, inventário de módulos, instruções do jogo'),
+        done: both('LEGO The Hobbit (PCSB00503, 1.00), installed from your own package and license: logos, title, menu, save and reload, introduction video with sound, and the first level, The Mines of Erebor, with movement, attacks and camera under scripted input', 'LEGO The Hobbit (PCSB00503, 1.00), instalado a partir do seu próprio pacote e licença: logos, título, menu, salvar e recarregar, vídeo de introdução com som e a primeira fase, The Mines of Erebor, com movimento, ataques e câmera sob entrada roteirizada'),
+        next: both('The rest of the game; any other title', 'O resto do jogo; qualquer outro título'),
       },
       {
         area: both('Models and platforms', 'Modelos e plataformas'),
-        done: both('PCH-1000 semantics on Windows x64', 'Semântica do PCH-1000 no Windows x64'),
-        next: both('PCH-2000, PS TV, Linux, macOS', 'PCH-2000, PS TV, Linux, macOS'),
+        done: both('PCH-1000 semantics. Windows x64: launcher, shell and game. Linux x64: the same path from the command line, in WSL with a software Vulkan driver', 'Semântica do PCH-1000. Windows x64: launcher, shell e jogo. Linux x64: o mesmo caminho pela linha de comando, no WSL com um driver Vulkan em software'),
+        next: both('PCH-2000 and PS TV; macOS and ARM64 only compile', 'PCH-2000 e PS TV; macOS e ARM64 só compilam'),
       },
     ],
     highlights: [
+      { date: '2026-12-24', text: both('First retail game: LEGO The Hobbit starts from the original LiveArea and reaches its first level, with a new Vulkan renderer. The new launcher installs its own tools and guides the console setup.', 'Primeiro jogo comercial: LEGO The Hobbit inicia pela LiveArea original e chega à primeira fase, com um novo renderizador Vulkan. O novo launcher instala as próprias ferramentas e guia a preparação do console.') },
+      { date: '2026-12-22', text: both('The original shell reaches its home screen and LiveArea, and the original Settings application opens, suspends with the PS button and resumes.', 'O shell original chega à tela inicial e à LiveArea, e o aplicativo original de Configurações abre, é suspenso pelo botão PS e retoma.') },
       { date: '2026-12-21', text: both('Three virtual user cores let InitialSetup’s fade advance, and the first-boot panel becomes faintly visible. The run then stops at a pre-installed app that is still encrypted.', 'Três núcleos virtuais de usuário fazem o fade do InitialSetup avançar, e o painel de primeira inicialização fica levemente visível. A execução para em seguida num app pré-instalado ainda criptografado.') },
       { date: '2026-12-21', text: both('A 3.74 boot ran 180 s without a stop: the Shell launched the original InitialSetup, which composed its first-boot screen behind a black fade cover. Nothing beyond the logo is visible yet.', 'Um boot do 3.74 rodou 180 s sem parar: o Shell iniciou o InitialSetup original, que compôs a tela de primeira inicialização atrás de uma cobertura preta de fade. Nada além do logo aparece ainda.') },
       { date: '2026-12-17', text: both('D41 approved: the firmware version comes from one word of your 3.74 PUP, checked against its version.txt. SNVS and other Syscon state are not imported.', 'D41 aprovada: a versão do firmware vem de uma palavra do seu PUP 3.74, conferida com o version.txt dele. SNVS e outros estados do Syscon não são importados.') },
@@ -1467,16 +1474,16 @@ export const projects: Project[] = [
       },
     ],
     platforms: [
-      { name: 'Windows x64', state: 'evidence', note: both('Homebrew execution; built from source', 'Execução de homebrew; compilado a partir do código') },
-      { name: 'Linux x64', state: 'planned' },
-      { name: 'macOS Apple Silicon', state: 'planned' },
+      { name: 'Windows x64', state: 'evidence', note: both('Original shell and one retail game; built from source', 'Shell original e um jogo comercial; compilado a partir do código') },
+      { name: 'Linux x64', state: 'evidence', note: both('Command line in WSL, up to the level’s introduction video', 'Linha de comando no WSL, até o vídeo de introdução da fase') },
+      { name: 'macOS, Linux ARM64, Windows ARM64', state: 'planned', note: both('Compiles; nothing executed', 'Compila; nada foi executado') },
     ],
     shots: [{
       id: 'sceshell-374',
       kind: 'capture',
       originalPng: true,
       title: both('SceShell 3.74 boot', 'Inicialização do SceShell 3.74'),
-      caption: both('Direct entry into the original system shell on Windows x64 reaches the startup logo. LiveArea is still in progress.', 'A entrada direta no sistema original mostra o logotipo no Windows x64. A LiveArea continua em desenvolvimento.'),
+      caption: both('Direct entry into the original system shell on Windows x64 reaches the startup logo. Later builds reach the home screen and LiveArea.', 'A entrada direta no sistema original mostra o logotipo no Windows x64. Builds posteriores chegam à tela inicial e à LiveArea.'),
     }],
     videos: [],
     bannerAlt: both('Official psvita-native banner: concept art of a PS Vita handheld, an ARM chip and an offline AOT flow; not a screenshot of firmware, LiveArea or a game.', 'Banner oficial do psvita-native: arte conceitual de um portátil PS Vita, um chip ARM e um fluxo de AOT offline; não é uma captura de firmware, LiveArea ou jogo.'),
@@ -1491,8 +1498,8 @@ export const projects: Project[] = [
     ],
     contributing: 'blob/main/CONTRIBUTING.md',
     license: both(
-      'Own code and documentation are BSD-3-Clause. Only a pinned MIT offline decoder is integrated; no firmware, games or keys are distributed.',
-      'O código e a documentação próprios são BSD-3-Clause. Só um decodificador offline (MIT) em versão fixada é integrado; nenhum firmware, jogo ou chave é distribuído.',
+      'Own code and documentation are BSD-3-Clause. The ATRAC9 (MIT), H.264 (BSD) and AAC (Apache) decoders are included under their own licenses, and the launcher uses Qt 6 (LGPL-3.0). No firmware, games or keys are distributed.',
+      'O código e a documentação próprios são BSD-3-Clause. Os decodificadores de ATRAC9 (MIT), H.264 (BSD) e AAC (Apache) vêm sob as próprias licenças, e o launcher usa o Qt 6 (LGPL-3.0). Nenhum firmware, jogo ou chave é distribuído.',
     ),
     credits: both(
       'Vita3K, vitarecomp, Project Nativ and VitaRT are technical references; VitaSDK samples (CC0) are the first test corpus.',
@@ -1515,19 +1522,19 @@ export const projects: Project[] = [
       'Recompilação estática de MIPS com o código de inicialização original dos cartuchos.',
     ),
     summary: both(
-      'Started on 12 Dec 2026. CPU and RSP code is compiled offline with N64Recomp and runs on one independently written runtime, with the original RDP drawing through paraLLEl-RDP on Vulkan. Ocarina of Time (revision 2) reaches its title screen, file selection and a new save in a window; scripted input walked it to Link’s house. An in-game save is restored in a new process. Windowed speed varies widely with host load (from matching console time on 17 Dec to a 78.5% median on 18 Dec), so sustained real time is not established, and gameplay with a physical controller is not verified. There is no release.',
-      'Começou em 12/12/2026. O código da CPU e do RSP é compilado offline com o N64Recomp e roda num runtime escrito do zero, com o RDP original desenhando pelo paraLLEl-RDP em Vulkan. Ocarina of Time (revisão 2) chega à tela de título, à seleção de arquivo e a um save novo numa janela; com entrada roteirizada, chegou à casa do Link. Um save feito no jogo é restaurado num novo processo. A velocidade em janela varia muito com a carga do host (de igual ao tempo do console em 17/12 a uma mediana de 78,5% em 18/12), então o tempo real sustentado não está comprovado, e o gameplay com controle físico não está verificado. Não há release.',
+      'CPU and RSP code is compiled offline with N64Recomp and runs on one independently written runtime, with the original RDP drawing through paraLLEl-RDP on Vulkan. Ocarina of Time, Star Fox 64 and Super Mario 64 kept 99 to 100% of console speed in windowed tests on 22 Dec, with sound and scripted input. There is little margin when other programs use the CPU, and a physical controller is not verified. The first alpha is prepared but not published.',
+      'O código da CPU e do RSP é compilado offline com o N64Recomp e roda num runtime escrito do zero, com o RDP original desenhando pelo paraLLEl-RDP em Vulkan. Ocarina of Time, Star Fox 64 e Super Mario 64 mantiveram 99 a 100% da velocidade do console em testes em janela em 22/12, com som e entrada roteirizada. Há pouca margem quando outros programas usam a CPU, e o controle físico não foi verificado. A primeira alpha está preparada, mas não foi publicada.',
     ),
     reached: both(
-      'Ocarina of Time: title, file selection, an in-game save restored in a new process; Turok 3 Chapter 1',
-      'Ocarina of Time: título, seleção de arquivo, um save feito no jogo restaurado num novo processo; Capítulo 1 de Turok 3',
+      'Ocarina of Time and Star Fox 64 at console speed in a window; Turok 3 Chapter 1',
+      'Ocarina of Time e Star Fox 64 na velocidade do console em janela; Capítulo 1 de Turok 3',
     ),
     tech: both('N64Recomp offline AOT · RSP translated offline · paraLLEl-RDP on Vulkan · SDL', 'AOT offline com N64Recomp · RSP traduzido offline · paraLLEl-RDP em Vulkan · SDL'),
-    status: { label: both('Research · first game boots · no release', 'Pesquisa · primeiro jogo inicia · sem release'), tone: 'research' },
+    status: { label: both('Research · four games run · no release', 'Pesquisa · quatro jogos rodam · sem release'), tone: 'research' },
     stage: {
       release: null,
-      main: { en: 'Ocarina of Time (rev 2): title, file selection and save creation; an in-game save (“Game saved”) is restored with Link at home in a fresh process. Star Fox 64 reaches Corneria in a visible window with audio and scripted input, Turok 3 reaches Chapter 1 headless, and Super Mario 64 shows its title screens. CI builds and checks packages for six targets; Linux x64 also has a local run.', pt: 'Ocarina of Time (rev 2): título, seleção de arquivo e criação de save; um save feito no jogo (“Game saved”) é restaurado com o Link em casa num processo novo. Star Fox 64 chega a Corneria numa janela visível com áudio e entrada roteirizada, Turok 3 chega ao Capítulo 1 sem janela, e Super Mario 64 mostra as telas de título. A CI compila e confere pacotes para seis alvos; o Linux x64 também tem uma execução local.' },
-      research: { en: 'Gameplay with a physical controller, sustained real-time speed (windowed runs vary widely with host load), reset, more cartridges and a published release.', pt: 'Gameplay com controle físico, velocidade de tempo real sustentada (execuções em janela variam muito com a carga do host), reset, mais cartuchos e uma release publicada.' },
+      main: { en: 'On an idle Ryzen 7 5700X3D with an RTX 4070, windowed runs with sound and scripted input held 100.0% speed in Ocarina of Time (6,000 fields) and Star Fox 64 (3,600), and 99.3% in Super Mario 64 (3,600). Ocarina of Time restores an in-game save in a new process, and Turok 3 reaches Chapter 1 headless. The launcher prepared and started Super Mario 64 from an extracted package.', pt: 'Num Ryzen 7 5700X3D ocioso com uma RTX 4070, execuções em janela com som e entrada roteirizada mantiveram 100,0% da velocidade em Ocarina of Time (6.000 campos) e Star Fox 64 (3.600), e 99,3% em Super Mario 64 (3.600). Ocarina of Time restaura num processo novo um save feito no jogo, e Turok 3 chega ao Capítulo 1 sem janela. O launcher preparou e iniciou Super Mario 64 a partir de um pacote extraído.' },
+      research: { en: 'Speed under load: with other builds running, the same Ocarina of Time route fell to 84.4%, and to 43.8% in its heaviest part. Physical controllers, sound quality, long sessions, other cartridges and the first published release are open.', pt: 'Velocidade com carga: com outras compilações rodando, a mesma rota de Ocarina of Time caiu para 84,4%, e para 43,8% no trecho mais pesado. Controles físicos, qualidade do som, sessões longas, outros cartuchos e a primeira release publicada estão em aberto.' },
     },
     intro: [
       both(
@@ -1539,12 +1546,12 @@ export const projects: Project[] = [
         'As decisões principais foram aprovadas já no primeiro dia: N64Recomp para a compilação offline, um runtime BSD-3-Clause escrito do zero com HLE seletivo, o IPL3 do próprio cartucho para o boot, tradução offline das tarefas originais do RSP e paraLLEl-RDP para os gráficos originais. O N64ModernRuntime serve só como referência de comportamento, e nenhum código GPL entra no projeto.',
       ),
       both(
-        'Ocarina of Time is the first game to boot. With your own console’s IPL2 bytes and the cartridge’s IPL3, the CPU reaches the game after about 26 million instructions, and the Nintendo 64 logo matches its expected image byte for byte. No game-specific source, ELF or symbol map is used: code, including overlays loaded at different addresses, is found and compiled from the cartridge itself. Super Mario 64 also produces video in a controlled run.',
-        'Ocarina of Time é o primeiro jogo a iniciar. Com os bytes do IPL2 do seu próprio console e o IPL3 do cartucho, a CPU chega ao jogo depois de cerca de 26 milhões de instruções, e o logo do Nintendo 64 bate byte a byte com a imagem esperada. Nenhum código-fonte, ELF ou mapa de símbolos do jogo é usado: o código, inclusive overlays carregados em endereços diferentes, é encontrado e compilado a partir do próprio cartucho. Super Mario 64 também produz imagem em uma execução controlada.',
+        'Ocarina of Time is the first game to boot. With your own console’s IPL2 bytes and the cartridge’s IPL3, the CPU reaches the game after about 26 million instructions, and the Nintendo 64 logo matches its expected image byte for byte. No game-specific source, ELF or symbol map is used: code, including overlays loaded at different addresses, is found and compiled from the cartridge itself. Super Mario 64 was also imported, prepared and run from an extracted package.',
+        'Ocarina of Time é o primeiro jogo a iniciar. Com os bytes do IPL2 do seu próprio console e o IPL3 do cartucho, a CPU chega ao jogo depois de cerca de 26 milhões de instruções, e o logo do Nintendo 64 bate byte a byte com a imagem esperada. Nenhum código-fonte, ELF ou mapa de símbolos do jogo é usado: o código, inclusive overlays carregados em endereços diferentes, é encontrado e compilado a partir do próprio cartucho. Super Mario 64 também foi importado, preparado e executado a partir de um pacote extraído.',
       ),
     ],
     goals: [
-      both('Real-time speed through gameplay, without changing game logic, timing, audio or effects.', 'Velocidade de tempo real durante o gameplay, sem mudar lógica, timing, áudio ou efeitos do jogo.'),
+      both('More speed margin, so that other programs do not slow the game.', 'Mais margem de velocidade, para outros programas não deixarem o jogo lento.'),
       both('Controls and live audio checked on physical devices.', 'Controles e áudio ao vivo conferidos em dispositivos físicos.'),
       both('Reset, other revisions and other cartridges, each validated on its own.', 'Reset, outras revisões e outros cartuchos, cada um validado separadamente.'),
       both('An enhanced native renderer next to the original one, sharing memory, timing and saves.', 'Um renderizador nativo melhorado ao lado do original, compartilhando memória, timing e saves.'),
@@ -1581,12 +1588,12 @@ export const projects: Project[] = [
       {
         area: both('Offline compiler', 'Compilador offline'),
         done: both('CPU and RSP code prepared from the cartridge alone, including overlays relocated to different addresses (25 CPU mappings on the longest route); replays match earlier runs instruction for instruction', 'Código da CPU e do RSP preparado só a partir do cartucho, inclusive overlays realocados em endereços diferentes (25 mapeamentos de CPU na rota mais longa); as repetições batem instrução por instrução com execuções anteriores'),
-        next: both('Steady speed: windowed runs went from matching console time (17 Dec) to 385–601 s for 331 s under heavy host load (18 Dec, 78.5% median); sustained real time is not established', 'Velocidade estável: execuções em janela foram de igual ao tempo do console (17/12) a 385–601 s para 331 s com muita carga no host (18/12, mediana de 78,5%); o tempo real sustentado não está comprovado'),
+        next: both('Code that preparation did not find stops the session until you prepare again. Windows builds use only the pinned LLVM 23.1.7 since 22 Dec', 'Código que a preparação não encontrou para a sessão até você preparar de novo. No Windows, as compilações usam só o LLVM 23.1.7 fixado desde 22/12'),
       },
       {
         area: both('Picture, sound, input, saves', 'Imagem, som, controle, saves'),
         done: both('Title screen, file selection and save creation in an SDL window; 32 KiB SRAM written on exit; scripted input reached Link’s house over 19,800 video frames; a live session confirmed gamepad and audio', 'Tela de título, seleção de arquivo e criação de save numa janela SDL; 32 KiB de SRAM gravados ao sair; entrada roteirizada chegou à casa do Link em 19.800 quadros de vídeo; uma sessão ao vivo confirmou controle e áudio'),
-        next: both('Real-time gameplay, live audio and physical controllers', 'Gameplay em tempo real, áudio ao vivo e controles físicos'),
+        next: both('Longer sessions, sound quality and physical controllers', 'Sessões mais longas, qualidade do som e controles físicos'),
       },
       {
         area: both('Platforms', 'Plataformas'),
@@ -1595,8 +1602,8 @@ export const projects: Project[] = [
       },
       {
         area: both('Star Fox 64 (NFXE)', 'Star Fox 64 (NFXE)'),
-        done: both('Scripted input: the Corneria briefing, Mission 1, launch and flight with HUD and shield damage, headless at 133.2% of console time and in a visible window with audio at 74.40% (202.2 s for 150.4 s)', 'Entrada roteirizada: o briefing de Corneria, a Missão 1, a decolagem e o voo com HUD e dano no escudo, sem janela a 133,2% do tempo do console e numa janela visível com áudio a 74,40% (202,2 s para 150,4 s)'),
-        next: both('Real-time speed and physical controllers', 'Velocidade de tempo real e controles físicos'),
+        done: both('Scripted input: the Corneria briefing, Mission 1, launch and flight with HUD and shield damage. In a window with sound, 3,600 fields ran at 100.0% speed on an idle PC and 81.9% with other builds running (22 Dec)', 'Entrada roteirizada: o briefing de Corneria, a Missão 1, a decolagem e o voo com HUD e dano no escudo. Numa janela com som, 3.600 campos rodaram a 100,0% da velocidade num PC ocioso e a 81,9% com outras compilações rodando (22/12)'),
+        next: both('Physical controllers and longer play', 'Controles físicos e jogo mais longo'),
       },
       {
         area: both('Turok 3', 'Turok 3'),
@@ -1605,6 +1612,7 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
+      { date: '2026-12-22', text: both('Ocarina of Time and Star Fox 64 hold full speed in a window on an idle PC. The first alpha, 0.25.3-alpha.1 for Windows x64, is prepared but not published.', 'Ocarina of Time e Star Fox 64 mantêm a velocidade total em janela num PC ocioso. A primeira alpha, 0.25.3-alpha.1 para Windows x64, está preparada, mas não foi publicada.') },
       { date: '2026-12-20', text: both('Turok 3 reaches Chapter 1 through its original menus, with first-person play under scripted input (headless). A Qt launcher replaces the Win32 one.', 'Turok 3 chega ao Capítulo 1 pelos menus originais, com jogo em primeira pessoa sob entrada roteirizada (sem janela). Um launcher Qt substitui o Win32.') },
       { date: '2026-12-18', text: both('Ocarina of Time saves in-game (“Game saved”) and a fresh process restores Link at home. Windowed A/B runs under heavy host load took 385–601 s for 331 s of console time: sustained real time is not established.', 'Ocarina of Time salva no jogo (“Game saved”) e um processo novo restaura o Link em casa. Execuções A/B em janela com muita carga no host levaram 385–601 s para 331 s de tempo do console: o tempo real sustentado não está comprovado.') },
       { date: '2026-12-17', text: both('Ocarina of Time in a window: 331.2 s for 330.9 s of console time; with competing workloads, 352.3 and 360.8 s. Windowed timing varies by up to 30% between runs.', 'Ocarina of Time numa janela: 331,2 s para 330,9 s de tempo do console; com outras cargas concorrentes, 352,3 e 360,8 s. O tempo em janela varia até 30% entre execuções.') },
@@ -1675,23 +1683,23 @@ export const projects: Project[] = [
     accent: '#cbd5e1',
     accentSoft: '#3d4654',
     tagline: both(
-      'Offline R3000A recompilation, starting with the console’s original menu.',
-      'Recompilação offline de R3000A, começando pelo menu original do console.',
+      'Offline R3000A recompilation, with games started from the console’s original menu.',
+      'Recompilação offline de R3000A, com jogos iniciados pelo menu original do console.',
     ),
     summary: both(
-      'The newest project, started on 20 Dec 2026. Its own translator turns your console’s firmware into a native module, with no interpreter in the product. The original boot logo and main menu run on Windows x64. Discs do not boot yet.',
-      'O projeto mais novo, iniciado em 20/12/2026. Um tradutor próprio transforma o firmware do seu console num módulo nativo, sem interpretador no produto. O logo de inicialização e o menu principal originais rodam no Windows x64. Os discos ainda não iniciam.',
+      'Its own translator turns your console’s firmware and discs into native code before they start, with no interpreter in the product. Crash Bandicoot, Tetris Plus, Stuart Little 2 and Driver 2 start from the original menu; only their first parts have been tried. The first alpha is out for Windows, Linux and macOS, and brings its own compiler on Windows and Linux.',
+      'Um tradutor próprio transforma o firmware e os discos do seu console em código nativo antes de iniciar, sem interpretador no produto. Crash Bandicoot, Tetris Plus, Stuart Little 2 e Driver 2 iniciam pelo menu original; só as primeiras partes foram testadas. A primeira alpha saiu para Windows, Linux e macOS e já traz o compilador no Windows e no Linux.',
     ),
     reached: both(
-      'Original boot logo, main menu, Memory Card screen and CD Player. No disc boots yet.',
-      'Logo de inicialização, menu principal, tela de Memory Card e CD Player originais. Nenhum disco inicia ainda.',
+      'Crash Bandicoot’s first level, Driver 2 in Chicago, Stuart Little 2’s training and Tetris Plus',
+      'Primeira fase de Crash Bandicoot, Driver 2 em Chicago, treino de Stuart Little 2 e Tetris Plus',
     ),
     tech: both('R3000A AOT → C++ · GTE, GPU and SPU adapted from ares · SDL 3', 'AOT R3000A → C++ · GTE, GPU e SPU adaptados do ares · SDL 3'),
-    status: { label: both('Research · original menu runs · no release', 'Pesquisa · menu original roda · sem release'), tone: 'research' },
+    status: { label: both('Experimental · alpha release', 'Experimental · release alpha'), tone: 'release' },
     stage: {
-      release: null,
-      main: { en: 'Firmware 3.0 A (US), 4.1 E (Europe) and 1.0 J (Japan) show the original boot logo and main menu, and 4.5 A (PSone) shows its own menu. In a window, 3.0 A took keyboard input and opened the CD Player. Its display interval averaged 16.8 ms over 1,500 frames, against 16.7 ms on the console.', pt: 'Os firmwares 3.0 A (EUA), 4.1 E (Europa) e 1.0 J (Japão) mostram o logo de inicialização e o menu principal originais, e o 4.5 A (PSone) mostra o menu próprio dele. Numa janela, o 3.0 A recebeu o teclado e abriu o CD Player. O intervalo entre quadros ficou em 16,8 ms em média ao longo de 1.500 quadros, contra 16,7 ms no console.' },
-      research: { en: 'Booting a disc: no game code has run. XA-ADPCM audio, MDEC video, analog controllers and GPU drawing time are not done. Every instruction costs a fixed two cycles, so timing is approximate. Linux and macOS have only automated CI checks.', pt: 'Iniciar um disco: nenhum código de jogo rodou. Áudio XA-ADPCM, vídeo MDEC, controles analógicos e o tempo de desenho da GPU não estão feitos. Cada instrução custa dois ciclos fixos, então o timing é aproximado. Linux e macOS só têm verificações automáticas na CI.' },
+      release: { en: '0.1.0-alpha.1 (24 Dec) for Windows x64, Linux x64 and ARM64, and macOS on Apple silicon. From the package’s launcher, firmware 3.0 A and Crash Bandicoot were prepared and started on Windows 11 and on Ubuntu 26.04 (WSL). Linux ARM64 and macOS ran automated tests, with no game. The programs are not signed.', pt: '0.1.0-alpha.1 (24/12) para Windows x64, Linux x64 e ARM64 e macOS em Apple Silicon. Pelo launcher do pacote, o firmware 3.0 A e o Crash Bandicoot foram preparados e iniciados no Windows 11 e no Ubuntu 26.04 (WSL). O Linux ARM64 e o macOS rodaram testes automatizados, sem nenhum jogo. Os programas não são assinados.' },
+      main: { en: 'Four US games start from the original menu on Windows x64. Crash Bandicoot is playable in N. Sanity Beach at the console’s pace, with 2.1 ms of work per frame on average. Driver 2 drives in Chicago and changes discs, and Tetris Plus kept its saved options after a restart. All 13 firmware images tried show their boot logo and menu.', pt: 'Quatro jogos americanos iniciam pelo menu original no Windows x64. Crash Bandicoot é jogável em N. Sanity Beach no ritmo do console, com 2,1 ms de trabalho por quadro em média. Driver 2 dirige em Chicago e troca de disco, e Tetris Plus manteve as opções salvas depois de reiniciar. As 13 imagens de firmware testadas mostram o logo de inicialização e o menu.' },
+      research: { en: 'Playing any game to its end, European and Japanese games, and games that compress their code. Analog sticks, vibration and widescreen are not done. Timing is approximate and has not been compared with a real console.', pt: 'Jogar qualquer jogo até o fim, jogos europeus e japoneses e jogos que comprimem o código. Analógicos, vibração e widescreen não estão feitos. O timing é aproximado e não foi comparado com um console real.' },
     },
     intro: [
       both(
@@ -1699,28 +1707,28 @@ export const projects: Project[] = [
         'O ps1-native traduz offline o código R3000A do console para C++ e o compila num módulo nativo. O PlayStation descompacta e carrega programas na RAM enquanto roda, então cada bloco é identificado pelo endereço e pelos bytes exatos. Código que nunca foi preparado interrompe a sessão, é preparado e funciona no próximo início.',
       ),
       both(
-        'Work starts from the original firmware instead of a replacement BIOS. In 3.0 A, scripted controller input opened the Memory Card screen, formatted a blank card, returned to the menu and opened the CD Player. Firmware, discs, memory cards, graphics, audio and controllers are meant to share one console state.',
-        'O trabalho parte do firmware original, e não de uma BIOS substituta. No 3.0 A, uma entrada roteirizada de controle abriu a tela de Memory Card, formatou um cartão vazio, voltou ao menu e abriu o CD Player. Firmware, discos, memory cards, gráficos, áudio e controles devem compartilhar um único estado de console.',
+        'Work starts from the original firmware instead of a replacement BIOS. The launcher adds your BIOS and games, prepares each one once and starts the console with or without a disc. In the original menu you can insert a disc, manage memory cards or open the CD Player.',
+        'O trabalho parte do firmware original, e não de uma BIOS substituta. O launcher adiciona sua BIOS e seus jogos, prepara cada um uma única vez e liga o console com ou sem disco. No menu original dá para inserir um disco, gerenciar os memory cards ou abrir o CD Player.',
       ),
       both(
-        'A separate interpreter, used only in tests, ran beside the translated code for 629 million instructions, and registers and memory matched. It shares the device code with the runtime, so this validates the translator, not the graphics, sound or disc hardware.',
-        'Um interpretador separado, usado só nos testes, rodou ao lado do código traduzido por 629 milhões de instruções, e registradores e memória bateram. Ele usa o mesmo código de dispositivos do runtime, então isso valida o tradutor, não o hardware gráfico, de som ou de disco.',
+        'The Fidelity picture is the original one. Enhanced draws the game’s own commands again on your graphics card, at 2, 4 or 8 times the resolution, with steady shapes and straight textures. A tube television effect works with either. A separate interpreter, used only in tests, matched the native code in all four games, over 6 billion instructions; it shares the device code, so this validates the translator.',
+        'A imagem Fidelity é a original. A Enhanced desenha de novo os comandos do próprio jogo na sua placa de vídeo, a 2, 4 ou 8 vezes a resolução, com formas estáveis e texturas retas. Um efeito de TV de tubo funciona com as duas. Um interpretador separado, usado só nos testes, bateu com o código nativo nos quatro jogos, em mais de 6 bilhões de instruções; ele usa o mesmo código de dispositivos, então isso valida o tradutor.',
       ),
     ],
     goals: [
-      both('Boot an original disc from the original firmware.', 'Iniciar um disco original a partir do firmware original.'),
-      both('XA-ADPCM audio, MDEC video and analog controllers.', 'Áudio XA-ADPCM, vídeo MDEC e controles analógicos.'),
-      both('Closer timing: GPU drawing time and real instruction costs.', 'Timing mais próximo do real: tempo de desenho da GPU e custo real das instruções.'),
-      both('Sessions on Linux and macOS, on x64 and ARM64.', 'Sessões no Linux e no macOS, em x64 e ARM64.'),
+      both('Play a game from start to end, with its saves.', 'Jogar um jogo do começo ao fim, com os saves.'),
+      both('More games, including European and Japanese ones and those that compress their code.', 'Mais jogos, inclusive europeus e japoneses e os que comprimem o código.'),
+      both('Analog sticks, vibration and closer timing.', 'Analógicos, vibração e timing mais próximo do real.'),
+      both('Games on Linux ARM64 and macOS, and Enhanced on a Linux graphics card.', 'Jogos no Linux ARM64 e no macOS, e a imagem Enhanced numa placa de vídeo no Linux.'),
     ],
     pipeline: [
       {
-        title: both('Your own firmware', 'Seu próprio firmware'),
-        body: both('A 512 KiB firmware image from your console goes into bios/. Nothing from it is included or uploaded.', 'Uma imagem de firmware de 512 KiB do seu console vai para bios/. Nada dela é incluído nem enviado.'),
+        title: both('Your own firmware and discs', 'Seu próprio firmware e discos'),
+        body: both('You add a 512 KiB firmware image and the CUE sheet of a disc. Nothing from them is included or uploaded.', 'Você adiciona uma imagem de firmware de 512 KiB e o arquivo CUE de um disco. Nada deles é incluído nem enviado.'),
       },
       {
         title: both('Translate and compile', 'Traduzir e compilar'),
-        body: both('The translator writes each R3000A block as a C++ function and Clang builds one shared library. Preparing one firmware up to the menu takes about 55 to 60 seconds, nearly all in the compiler.', 'O tradutor escreve cada bloco R3000A como uma função C++, e o Clang gera uma biblioteca compartilhada. Preparar um firmware até o menu leva cerca de 55 a 60 segundos, quase tudo no compilador.'),
+        body: both('The translator writes each R3000A block as a C++ function and Clang builds one shared library. Each firmware or game is prepared once, which takes one to two minutes.', 'O tradutor escreve cada bloco R3000A como uma função C++, e o Clang gera uma biblioteca compartilhada. Cada firmware ou jogo é preparado uma única vez, em um a dois minutos.'),
       },
       {
         title: both('Run from power-on', 'Rodar desde a energização'),
@@ -1734,38 +1742,46 @@ export const projects: Project[] = [
     matrix: [
       {
         area: both('Original firmware', 'Firmware original'),
-        done: both('3.0 A (US), 4.1 E (Europe) and 1.0 J (Japan): boot logo and main menu. 4.5 A (PSone): its own menu. Memory Card screen, card formatting and CD Player opened in 3.0 A', '3.0 A (EUA), 4.1 E (Europa) e 1.0 J (Japão): logo de inicialização e menu principal. 4.5 A (PSone): o menu próprio dele. Tela de Memory Card, formatação de cartão e CD Player abertos no 3.0 A'),
-        next: both('Booting a disc from the menu', 'Iniciar um disco pelo menu'),
+        done: both('All 13 images tried, from 1.0 to 4.5 A in US, European and Japanese versions: boot logo, menu, memory card screen and CD Player', 'As 13 imagens testadas, da 1.0 à 4.5 A, em versões americanas, europeias e japonesas: logo de inicialização, menu, tela de memory card e CD Player'),
+        next: both('Saving, sound and the window on firmware other than 3.0 A', 'Saves, som e janela em firmwares além do 3.0 A'),
       },
       {
         area: both('Speed', 'Velocidade'),
-        done: both('3.0 A menu in a window, 1,500 frames: 2.5 ms of work per frame on average, 5.4 ms at worst', 'Menu do 3.0 A numa janela, 1.500 quadros: 2,5 ms de trabalho por quadro em média, 5,4 ms no pior caso'),
-        next: both('Measurements with games, once discs boot', 'Medições com jogos, quando os discos iniciarem'),
+        done: both('Crash Bandicoot in a window, 5,100 frames: 2.1 ms of work per frame on average, 7.3 ms at worst, at the console’s rate. The other three games averaged 2.6 to 3.2 ms from power-on', 'Crash Bandicoot numa janela, 5.100 quadros: 2,1 ms de trabalho por quadro em média, 7,3 ms no pior caso, no ritmo do console. Os outros três jogos ficaram em 2,6 a 3,2 ms em média desde a energização'),
+        next: both('Longer sessions and slower PCs', 'Sessões mais longas e PCs mais lentos'),
       },
       {
         area: both('Translator', 'Tradutor'),
-        done: both('Matched a test-only interpreter over 629 million instructions on 3.0 A and 4.1 E; 36,000 random block cases matched, and five planted defects were detected', 'Bateu com um interpretador só de teste em 629 milhões de instruções no 3.0 A e no 4.1 E; 36.000 casos de blocos aleatórios bateram, e cinco defeitos plantados foram detectados'),
-        next: both('Real instruction timing; every instruction costs two cycles today', 'Timing real das instruções; hoje cada uma custa dois ciclos'),
+        done: both('Matched a test-only interpreter in the four games, over 6 billion instructions, and for 1,300 frames on each of the 13 firmware images', 'Bateu com um interpretador só de teste nos quatro jogos, em mais de 6 bilhões de instruções, e por 1.300 quadros em cada uma das 13 imagens de firmware'),
+        next: both('Real instruction timing; games that compress their code', 'Timing real das instruções; jogos que comprimem o código'),
       },
       {
-        area: both('Discs', 'Discos'),
-        done: both('Inspection only: Stuart Little 2 (US) and Tetris Plus (US, 51 audio tracks) identified from CUE/BIN images', 'Só inspeção: Stuart Little 2 (EUA) e Tetris Plus (EUA, 51 faixas de áudio) identificados em imagens CUE/BIN'),
-        next: both('Any game code, XA-ADPCM and MDEC', 'Qualquer código de jogo, XA-ADPCM e MDEC'),
+        area: both('Games', 'Jogos'),
+        done: both('Crash Bandicoot: N. Sanity Beach played with the keyboard. Driver 2: Chicago, the first mission on foot and disc changes. Stuart Little 2: first training level. Tetris Plus: Classic mode, first Puzzle stage and saving. Opening videos and XA sound work', 'Crash Bandicoot: N. Sanity Beach jogada no teclado. Driver 2: Chicago, a primeira missão a pé e trocas de disco. Stuart Little 2: primeiro nível de treino. Tetris Plus: modo Classic, primeira fase de Puzzle e save. Vídeos de abertura e som XA funcionam'),
+        next: both('The rest of each game; saving in Crash Bandicoot, Stuart Little 2 and Driver 2', 'O resto de cada jogo; saves em Crash Bandicoot, Stuart Little 2 e Driver 2'),
       },
       {
         area: both('Platforms', 'Plataformas'),
-        done: both('Windows x64: original menu in a window with keyboard input', 'Windows x64: menu original numa janela com teclado'),
-        next: both('Linux x64/ARM64 and macOS: CI builds the runtime and runs its tests without a window; no firmware session yet', 'Linux x64/ARM64 e macOS: a CI compila o runtime e roda os testes sem janela; ainda sem sessão com firmware'),
+        done: both('Windows x64: the four games. Linux x64: the start of Crash Bandicoot, in WSL without a hardware GPU', 'Windows x64: os quatro jogos. Linux x64: o início de Crash Bandicoot, no WSL e sem GPU física'),
+        next: both('Linux ARM64 and macOS: packages pass automated tests, with no game yet', 'Linux ARM64 e macOS: os pacotes passam nos testes automatizados, ainda sem jogo'),
+      },
+      {
+        area: both('Enhanced picture and tube TV', 'Imagem Enhanced e TV de tubo'),
+        done: both('2, 4 or 8 times the resolution in 24-bit colour, tried on one NVIDIA card. 147 original frames of three games, and their memory cards, were identical with and without it. Composite and RGB cable effects', '2, 4 ou 8 vezes a resolução em cor de 24 bits, testada numa placa NVIDIA. 147 quadros originais de três jogos e os memory cards foram idênticos com e sem ela. Efeitos de cabo composto e RGB'),
+        next: both('Widescreen and texture filtering; other graphics cards', 'Widescreen e filtro de textura; outras placas de vídeo'),
       },
     ],
     highlights: [
+      { date: '2026-12-24', text: both('First release: 0.1.0-alpha.1 for Windows, Linux and macOS. Nothing else has to be installed on Windows and Linux. A tube television effect was added.', 'Primeira release: 0.1.0-alpha.1 para Windows, Linux e macOS. No Windows e no Linux não é preciso instalar mais nada. Entrou um efeito de TV de tubo.') },
+      { date: '2026-12-22', text: both('First games: Crash Bandicoot, Tetris Plus, Stuart Little 2 and Driver 2 start from the original menu. A launcher and the Enhanced picture were added the same day.', 'Primeiros jogos: Crash Bandicoot, Tetris Plus, Stuart Little 2 e Driver 2 iniciam pelo menu original. No mesmo dia entraram o launcher e a imagem Enhanced.') },
       { date: '2026-12-22', text: both('The original console menu runs. Firmware from three regions shows its boot logo and main menu through offline-translated code, on Windows x64.', 'O menu original do console roda. Firmwares de três regiões mostram o logo de inicialização e o menu principal por código traduzido offline, no Windows x64.') },
       { date: '2026-12-20', text: both('Repository created, starting with read-only disc inspection for CUE/BIN and ISO images.', 'Repositório criado, começando pela inspeção somente leitura de discos em imagens CUE/BIN e ISO.') },
     ],
     platforms: [
-      { name: 'Windows x64', state: 'evidence', note: both('Original menu in a window; built from source', 'Menu original numa janela; compilado a partir do código') },
-      { name: 'Linux x64 / ARM64', state: 'ci', note: both('Runtime tests only', 'Só testes do runtime') },
-      { name: 'macOS', state: 'ci', note: both('Runtime tests only', 'Só testes do runtime') },
+      { name: 'Windows x64', state: 'evidence', note: both('Four games, in their first parts', 'Quatro jogos, nas primeiras partes') },
+      { name: 'Linux x64', state: 'evidence', note: both('Start of Crash Bandicoot, in WSL', 'Início de Crash Bandicoot, no WSL') },
+      { name: 'Linux ARM64', state: 'package', note: both('Automated tests only', 'Só testes automatizados') },
+      { name: 'macOS Apple Silicon', state: 'package', note: both('Automated tests only', 'Só testes automatizados') },
     ],
     shots: [],
     videos: [],
@@ -1774,13 +1790,13 @@ export const projects: Project[] = [
     docs: [
       { label: both('Evidence and next test', 'Evidências e próximo teste'), path: 'blob/main/STATUS.md' },
       { label: both('Architecture', 'Arquitetura'), path: 'blob/main/docs/architecture.md' },
-      { label: both('Run the original menu', 'Rodar o menu original'), path: '#run-the-original-menu' },
+      { label: both('Install', 'Instalação'), path: '#install' },
       { label: both('Third-party notices', 'Avisos de terceiros'), path: 'blob/main/THIRD_PARTY_NOTICES.md' },
     ],
     contributing: null,
     license: both(
-      'BSD-3-Clause. Parts of the GTE, GPU, SPU and device code are adapted from ares under the ISC license, and SDL 3 is under Zlib. No firmware or game data is distributed.',
-      'BSD-3-Clause. Partes do código de GTE, GPU, SPU e dispositivos são adaptadas do ares sob a licença ISC, e o SDL 3 usa a Zlib. Nenhum firmware ou dado de jogo é distribuído.',
+      'BSD-3-Clause. Parts of the GTE, GPU, SPU and device code are adapted from ares under the ISC license, and SDL 3 is under Zlib. The packages also include Dear ImGui, Noto fonts, Python and parts of LLVM under their own licenses. No firmware or game data is distributed.',
+      'BSD-3-Clause. Partes do código de GTE, GPU, SPU e dispositivos são adaptadas do ares sob a licença ISC, e o SDL 3 usa a Zlib. Os pacotes também incluem Dear ImGui, fontes Noto, Python e partes do LLVM, sob as próprias licenças. Nenhum firmware ou dado de jogo é distribuído.',
     ),
     credits: both(
       'Hardware code adapted from ares. PS1Recomp, PSXRecomp, RecompOne and ps1-tests were reviewed as references and are not used.',

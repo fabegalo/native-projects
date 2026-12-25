@@ -1,6 +1,6 @@
 /**
  * Getting-started tutorials. Every step and command comes from the project's
- * own README and guides on `main` (reviewed 22 Dec 2026). Do not add steps, platforms or
+ * own README and guides on `main` (reviewed 25 Dec 2026). Do not add steps, platforms or
  * expectations the repositories do not document.
  */
 import type { L, Slug } from './projects';
@@ -155,9 +155,10 @@ export const tutorials: Tutorial[] = [
   {
     slug: 'xone-native',
     audience: 'developers',
-    platform: both('Local dashboard on Windows x64', 'Dashboard local no Windows x64'),
+    platform: both('Windows 11 x64 · original dashboard from your own console files', 'Windows 11 x64 · dashboard original com os arquivos do seu console'),
     requirements: [
-      both('CMake and a C++20 compiler. Use MSVC x64 for the dashboard and xone-era.', 'CMake e compilador C++20. Use MSVC x64 para a dashboard e o xone-era.'),
+      both('Windows 11 x64 with Developer Mode on, Python 3, CMake and MSVC x64 (C++20).', 'Windows 11 x64 com o Modo de Desenvolvedor ligado, Python 3, CMake e MSVC x64 (C++20).'),
+      both('The system files extracted from your own Xbox One.', 'Os arquivos de sistema extraídos do seu próprio Xbox One.'),
       both('Extracted title packages (each with its AppxManifest.xml) and files that you lawfully possess and are authorized to analyze.', 'Pacotes de títulos extraídos (cada um com seu AppxManifest.xml) e arquivos que você possui legalmente e tem autorização para analisar.'),
     ],
     steps: [
@@ -172,13 +173,14 @@ export const tutorials: Tutorial[] = [
         ],
       },
       {
-        title: both('Open the local dashboard', 'Abra a dashboard local'),
-        body: both('Run xone-native with no arguments or use xone-native dashboard. Create a profile in the local recreation. The original SystemOS is unavailable.', 'Execute xone-native sem argumentos ou use xone-native dashboard. Crie um perfil na recriação local. O SystemOS original ainda está indisponível.'),
-        code: [{ label: 'Windows', text: 'build\\Release\\xone-native.exe' }],
+        title: both('Prepare the original dashboard', 'Prepare a dashboard original'),
+        body: both('Point the script at the console files you extracted. It checks each file and prepares the dashboard once.', 'Aponte o script para os arquivos do console que você extraiu. Ele confere cada arquivo e prepara a dashboard uma única vez.'),
+        code: [{ label: 'Windows', text: 'python tools/systemos_shell.py /path/to/extracted/Xbox' }],
       },
       {
-        title: both('Import a title folder', 'Importe uma pasta de títulos'),
-        body: both('In My games & apps → Import folder, select the extracted packages. The launcher checks each manifest and SHA-256 hash. xone-era launches each title or reports the runtime error.', 'Em Meus jogos e apps → Importar pasta, selecione os pacotes extraídos. O aplicativo verifica o manifesto e o SHA-256. O xone-era inicia cada título ou informa o erro de execução.'),
+        title: both('Add a profile and your games, then start', 'Adicione um perfil e seus jogos e inicie'),
+        body: both('xone-launcher does the same from a window: it adds games, chooses the profile and the graphics driver, and starts a title through the dashboard.', 'O xone-launcher faz o mesmo por uma janela: adiciona jogos, escolhe o perfil e o driver gráfico e inicia um jogo pela dashboard.'),
+        code: [{ label: 'Windows', text: 'xone-native profile "Player"\nxone-native import /path/to/games\nxone-native' }],
       },
       {
         title: both('Inspect files (optional)', 'Inspecione arquivos (opcional)'),
@@ -187,25 +189,19 @@ export const tutorials: Tutorial[] = [
       },
     ],
     extra: {
-      title: both('Keyboard controls', 'Controles no teclado'),
+      title: both('Controls', 'Controles'),
       rows: [
-        { key: '← ↑ → ↓', value: both('Navigate', 'Navegar') },
-        { key: 'Enter', value: both('A', 'A') },
-        { key: 'Esc', value: both('B', 'B') },
-        { key: 'Del', value: both('X', 'X') },
-        { key: 'F2', value: both('Menu', 'Menu') },
-        { key: 'Home', value: both('Guide (Ctrl+Home while a title has focus)', 'Guide (Ctrl+Home com um título em foco)') },
-        { key: 'PageUp / PageDown', value: both('Bumpers', 'Bumpers') },
-        { key: '[ / ]', value: both('LT / RT (RT jumps to Pins)', 'LT / RT (RT vai para Pins)') },
+        { key: 'Home', value: both('Back to the dashboard', 'Voltar à dashboard') },
+        { key: 'Xbox', value: both('Open the console’s own Guide', 'Abrir o Guide do próprio console') },
       ],
     },
     expect: [
       both('The source archive is not a playable application.', 'O arquivo de código-fonte não é um aplicativo pronto para jogar.'),
-      both('Commercial gameplay is not certified, and the original SystemOS dashboard has not been executed.', 'O gameplay comercial não é certificado, e a dashboard original do SystemOS não foi executada.'),
+      both('Sonic Mania and Forza Horizon 2 start from the original dashboard. Neither is certified, and accounts, network and store do not work.', 'Sonic Mania e Forza Horizon 2 iniciam pela dashboard original. Nenhum é certificado, e contas, rede e loja não funcionam.'),
       both('Profiles, settings, the library and title saves live in %LOCALAPPDATA%\\xone-native (override with XONE_NATIVE_HOME).', 'Perfis, configurações, biblioteca e saves dos títulos ficam em %LOCALAPPDATA%\\xone-native (altere com XONE_NATIVE_HOME).'),
     ],
     docs: [
-      { label: both('Try it (README)', 'Experimente (README)'), path: '#try-the-current-m0-inspector' },
+      { label: both('Try it (README)', 'Experimente (README)'), path: '#original-dashboard' },
       { label: both('Next task and evidence', 'Próxima tarefa e evidências'), path: 'blob/main/docs/NEXT-TASK.md' },
       { label: both('Project status', 'Status do projeto'), path: 'blob/main/STATUS.md' },
       { label: both('Contributing', 'Como contribuir'), path: 'blob/main/CONTRIBUTING.md' },
@@ -391,35 +387,52 @@ export const tutorials: Tutorial[] = [
   {
     slug: 'psvita-native',
     audience: 'developers',
-    platform: both('Windows x64 · homebrew only', 'Windows x64 · apenas homebrew'),
+    platform: both('Windows x64 · Linux x64 from the command line', 'Windows x64 · Linux x64 pela linha de comando'),
     requirements: [
-      both('C++20, CMake 3.24+, Ninja, Python 3.11+ and clang-cl on PATH.', 'C++20, CMake 3.24+, Ninja, Python 3.11+ e clang-cl no PATH.'),
-      both('A VitaSDK homebrew .self to try. Commercial games and package installation are not implemented.', 'Um homebrew .self feito com o VitaSDK para testar. Jogos comerciais e instalação de pacotes não estão implementados.'),
+      both('A C++20 toolchain, CMake 3.24+, Ninja and Python 3.11+. On Windows, a developer shell with clang-cl on PATH, and Qt 6.4+ for the launcher.', 'Um compilador C++20, CMake 3.24+, Ninja e Python 3.11+. No Windows, um shell de desenvolvedor com clang-cl no PATH, e Qt 6.4+ para o launcher.'),
+      both('Your own game package with its license file, or a VitaSDK homebrew. The launcher links to the firmware files at Sony.', 'Seu próprio pacote de jogo com o arquivo de licença, ou um homebrew do VitaSDK. O launcher aponta para os arquivos de firmware na Sony.'),
+      both('Internet for the first preparation, which downloads its own tools into the project folder: about 1 GB on Windows and 2.1 GB on Linux.', 'Internet na primeira preparação, que baixa as próprias ferramentas para a pasta do projeto: cerca de 1 GB no Windows e 2,1 GB no Linux.'),
     ],
     steps: [
       {
         title: both('Build and test', 'Compile e teste'),
-        body: both('The preparation script expects this single-configuration layout.', 'O script de preparação espera este layout de configuração única.'),
+        body: both('With Qt found, this also builds the launcher at build/launcher/psvita-native.exe.', 'Com o Qt encontrado, isto também compila o launcher em build/launcher/psvita-native.exe.'),
         code: [
           {
             label: 'PowerShell',
-            text: 'cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=clang-cl -DCMAKE_CXX_COMPILER=clang-cl\ncmake --build build --parallel 3\nctest --test-dir build --output-on-failure',
+            text: 'cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=clang-cl -DCMAKE_CXX_COMPILER=clang-cl -DCMAKE_PREFIX_PATH=<Qt folder>\ncmake --build build --parallel 3\nctest --test-dir build --output-on-failure\npython -m unittest discover -s tests -v',
           },
         ],
       },
       {
-        title: both('Import, prepare and run a homebrew', 'Importe, prepare e rode um homebrew'),
-        body: both('run checks an existing preparation and never prepares missing code.', 'O run verifica uma preparação existente e nunca prepara código que falta.'),
+        title: both('Set up the console and a game', 'Prepare o console e um jogo'),
+        body: both('In the launcher, the Console page converts the firmware files you choose and creates a console with a memory card. Then install the package, prepare it and open the original home screen. The same steps work from a terminal.', 'No launcher, a página Console converte os arquivos de firmware que você escolher e cria um console com cartão de memória. Depois instale o pacote, prepare o jogo e abra a tela inicial original. Os mesmos passos funcionam no terminal.'),
+        code: [{ label: 'shell', text: 'python scripts/session.py setup PSVUPDAT.PUP SYSTEMDATA.PUP\npython scripts/session.py install content/games/game.pkg\npython scripts/session.py prepare PCSB00000\npython scripts/session.py play PCSB00000' }],
+      },
+      {
+        title: both('Or try a homebrew', 'Ou teste um homebrew'),
+        body: both('Replace example.self with your own file. run checks an existing preparation and never prepares missing code.', 'Troque example.self pelo seu arquivo. O run verifica uma preparação existente e nunca prepara código que falta.'),
         code: [{ label: 'shell', text: 'python scripts/psvn.py import content/homebrew/example.self\npython scripts/psvn.py prepare content/homebrew/example.self\npython scripts/psvn.py run content/homebrew/example.self --seconds 10' }],
       },
     ],
     expect: [
-      both('VitaSDK samples run with video, audio and input. GXM draws a triangle with the original shaders. A separate SceShell 3.74 test reaches the startup logo. LiveArea remains unverified.', 'Os exemplos do VitaSDK rodam com vídeo, áudio e controle. O GXM desenha um triângulo com os shaders originais. Em teste separado, o SceShell 3.74 exibe o logotipo inicial. A LiveArea ainda não foi validada.'),
-      both('Controls while the window is focused: arrows, Z/X/C/V, Enter, Space and Q/E.', 'Controles com a janela em foco: setas, Z/X/C/V, Enter, Espaço e Q/E.'),
+      both('The original home screen and LiveArea, by touch. LEGO The Hobbit is the only retail game tried, up to its first level.', 'A tela inicial e a LiveArea originais, por toque. LEGO The Hobbit é o único jogo comercial testado, até a primeira fase.'),
+      both('Preparing a game takes a while the first time. Sleep, network and several Settings pages are not available.', 'Preparar um jogo demora na primeira vez. Repouso, rede e várias páginas das Configurações não estão disponíveis.'),
     ],
+    extra: {
+      title: both('Keyboard', 'Teclado'),
+      rows: [
+        { key: '← ↑ ↓ →', value: both('D-pad', 'Direcional') },
+        { key: 'Z / X / C / V', value: both('Cross / Circle / Square / Triangle', 'X / Círculo / Quadrado / Triângulo') },
+        { key: 'Q / E', value: both('L / R', 'L / R') },
+        { key: 'Enter / Space', value: both('Start / Select', 'Start / Select') },
+        { key: 'Home', value: both('PS button', 'Botão PS') },
+      ],
+    },
     docs: [
+      { label: both('Launcher (README)', 'Launcher (README)'), path: '#launcher' },
       { label: both('Build and run (README)', 'Compilar e rodar (README)'), path: '#build-and-run' },
-      { label: both('Status and blockers', 'Status e bloqueios'), path: 'blob/main/docs/compatibility.md' },
+      { label: both('Compatibility', 'Compatibilidade'), path: 'blob/main/docs/compatibility.md' },
       { label: both('Testing', 'Testes'), path: 'blob/main/docs/testing.md' },
     ],
   },
@@ -435,9 +448,9 @@ export const tutorials: Tutorial[] = [
     steps: [
       {
         title: both('Build and test', 'Compile e teste'),
-        body: both('On Windows, run these from PowerShell at the repository root.', 'No Windows, rode estes comandos no PowerShell a partir da raiz do repositório.'),
+        body: both('On Windows, run these from PowerShell at the repository root. The first command installs the pinned LLVM inside the project folder.', 'No Windows, rode estes comandos no PowerShell a partir da raiz do repositório. O primeiro instala o LLVM fixado dentro da pasta do projeto.'),
         code: [
-          { label: 'Windows · PowerShell', text: '.\\scripts\\devshell.cmd cmake --preset release\n.\\scripts\\devshell.cmd cmake --build --preset release\nctest --preset release\n.\\.local\\build\\release\\n64-native.exe --version' },
+          { label: 'Windows · PowerShell', text: 'python scripts/bootstrap_llvm.py\n.\\scripts\\devshell.cmd cmake --preset release\n.\\scripts\\devshell.cmd cmake --build --preset release\nctest --preset release\n.\\.local\\build\\release\\n64-native.exe --version' },
           { label: 'Linux / macOS', text: 'cmake --preset release\ncmake --build --preset release\nctest --preset release\n./.local/build/release/n64-native --version' },
         ],
       },
@@ -458,7 +471,7 @@ export const tutorials: Tutorial[] = [
       },
     ],
     expect: [
-      both('Ocarina of Time (CZLE revision 2) has been taken through boot, title, file selection and an in-game save restored in a new process; Star Fox 64, Super Mario 64 and Turok 3 reach their first screens or levels with scripted input. Windowed speed varies widely with host load, and gameplay with a physical controller is not verified. Other cartridges may stop at an explicit boundary (exit 3).', 'O Ocarina of Time (CZLE revisão 2) foi levado pelo boot, título, seleção de arquivo e um save feito no jogo restaurado num novo processo; Star Fox 64, Super Mario 64 e Turok 3 chegam às primeiras telas ou fases com entrada roteirizada. A velocidade em janela varia muito com a carga do host, e o gameplay com controle físico não está verificado. Outros cartuchos podem parar num limite explícito (saída 3).'),
+      both('Ocarina of Time (CZLE revision 2) has been taken through boot, title, file selection and an in-game save restored in a new process; Star Fox 64, Super Mario 64 and Turok 3 reach their first screens or levels with scripted input. On an idle Ryzen 7 5700X3D with an RTX 4070, Ocarina of Time and Star Fox 64 held full speed in a window; other programs using the CPU can slow them. Gameplay with a physical controller is not verified. Other cartridges may stop at an explicit boundary (exit 3).', 'O Ocarina of Time (CZLE revisão 2) foi levado pelo boot, título, seleção de arquivo e um save feito no jogo restaurado num novo processo; Star Fox 64, Super Mario 64 e Turok 3 chegam às primeiras telas ou fases com entrada roteirizada. Num Ryzen 7 5700X3D ocioso com uma RTX 4070, Ocarina of Time e Star Fox 64 mantiveram a velocidade total em janela; outros programas usando a CPU podem deixá-los lentos. O gameplay com controle físico não está verificado. Outros cartuchos podem parar num limite explícito (saída 3).'),
       both('Keep .local/aot/ and .local/saves/ private: they hold translated code, observed microcode and your saves. Only run files you trust.', 'Mantenha .local/aot/ e .local/saves/ privadas: elas guardam código traduzido, microcódigo observado e seus saves. Só rode arquivos confiáveis.'),
     ],
     docs: [
@@ -469,37 +482,36 @@ export const tutorials: Tutorial[] = [
   },
   {
     slug: 'ps1-native',
-    audience: 'developers',
-    platform: both('Windows x64 · original menu only, discs do not boot yet', 'Windows x64 · só o menu original, discos ainda não iniciam'),
+    audience: 'users',
+    platform: both('Windows x64 (packages also exist for Linux and macOS on Apple silicon)', 'Windows x64 (também há pacotes para Linux e macOS em Apple Silicon)'),
     requirements: [
-      both('Python 3.10+, CMake 3.25, Ninja and LLVM 23.1.7. On Windows, also the Visual Studio C++ Build Tools.', 'Python 3.10+, CMake 3.25, Ninja e LLVM 23.1.7. No Windows, também o Visual Studio C++ Build Tools.'),
-      both('A 512 KiB firmware image from your own console. Nothing is bundled.', 'Uma imagem de firmware de 512 KiB do seu próprio console. Nada vem junto.'),
+      both('Windows 10 or 11 x64, Linux with glibc 2.35 or later on x64 or ARM64, or macOS 13.3 or later on Apple silicon. Games have started on Windows x64 and Linux x64.', 'Windows 10 ou 11 x64, Linux com glibc 2.35 ou mais novo em x64 ou ARM64, ou macOS 13.3 ou mais novo em Apple Silicon. Jogos já iniciaram no Windows x64 e no Linux x64.'),
+      both('The original firmware of your console, a 512 KiB file. Nothing is bundled.', 'O firmware original do seu console, um arquivo de 512 KiB. Nada vem junto.'),
+      both('Your own games as CUE sheets with their BIN tracks, with raw 2352-byte sectors.', 'Seus próprios jogos em arquivos CUE com as faixas BIN, com setores brutos de 2352 bytes.'),
     ],
     steps: [
       {
-        title: both('Get the compiler', 'Obtenha o compilador'),
-        body: both('On Windows, this script downloads LLVM 23.1.7 (900 MB) into .local/toolchains/llvm-23.1.7/bin. Put clang++ on PATH, or set PS1_NATIVE_CLANG to it.', 'No Windows, este script baixa o LLVM 23.1.7 (900 MB) para .local/toolchains/llvm-23.1.7/bin. Coloque o clang++ no PATH ou aponte PS1_NATIVE_CLANG para ele.'),
-        code: [{ label: 'Windows', text: 'python scripts/toolchain.py' }],
+        title: both('Download and open the launcher', 'Baixe e abra o launcher'),
+        body: both('Get the package for your system from Releases, extract all of it to a folder of your own and open ps1-native. The programs are not signed: SmartScreen may ask before the first start, and Windows 11 with Smart App Control turned on blocks them. On macOS, run these commands first.', 'Baixe em Releases o pacote do seu sistema, extraia tudo numa pasta sua e abra o ps1-native. Os programas não são assinados: o SmartScreen pode perguntar antes da primeira abertura, e o Windows 11 com o Controle Inteligente de Aplicativos ligado bloqueia os programas. No macOS, rode antes estes comandos.'),
+        code: [{ label: 'macOS', text: 'xcode-select --install\nxattr -dr com.apple.quarantine <extracted-folder>' }],
       },
       {
-        title: both('Add your firmware and build', 'Coloque seu firmware e compile'),
-        body: both('Copy the firmware image into bios/, then build the programs once.', 'Copie a imagem do firmware para bios/ e compile os programas uma vez.'),
-        code: [{ label: 'shell', text: 'cmake -S . -B build -G Ninja -DCMAKE_CXX_COMPILER=clang++\ncmake --build build' }],
+        title: both('Add your BIOS', 'Adicione sua BIOS'),
+        body: both('Choose Add BIOS and pick your firmware file. Then choose Prepare the console, which takes about a minute, once.', 'Escolha Adicionar BIOS e selecione o arquivo de firmware. Depois escolha Preparar o console, o que leva cerca de um minuto, uma única vez.'),
       },
       {
-        title: both('Start the original menu', 'Inicie o menu original'),
-        body: both('The first start translates the firmware, which takes about a minute. Later starts are immediate. If a screen was not prepared, the session stops, prepares it and asks you to start again.', 'O primeiro início traduz o firmware, o que leva cerca de um minuto. Os seguintes são imediatos. Se uma tela não foi preparada, a sessão para, prepara o código e pede que você inicie de novo.'),
-        code: [{ label: 'shell', text: 'python scripts/play.py bios/your-firmware.bin' }],
+        title: both('Add and prepare a game', 'Adicione e prepare um jogo'),
+        body: both('Choose Add game and pick its CUE sheet, or drop the game’s folder on the window. Prepare it once, which takes one to two minutes, then choose Play. No internet is used on Windows and Linux.', 'Escolha Adicionar jogo e selecione o arquivo CUE, ou solte a pasta do jogo na janela. Prepare uma única vez, o que leva de um a dois minutos, e escolha Jogar. No Windows e no Linux, nada disso usa a internet.'),
       },
       {
-        title: both('Inspect a disc (optional)', 'Inspecione um disco (opcional)'),
-        body: both('Keep each CUE sheet and its BIN tracks together in one folder under games/. scan updates .local/catalog.json; inspect reads one image and writes no catalog.', 'Mantenha cada arquivo CUE e suas faixas BIN juntos numa pasta dentro de games/. O scan atualiza .local/catalog.json; o inspect lê uma imagem e não grava catálogo.'),
-        code: [{ label: 'shell', text: 'python scripts/ps1.py scan\npython scripts/ps1.py inspect "games/Disc/Disc.cue"' }],
+        title: both('Choose the picture (optional)', 'Escolha a imagem (opcional)'),
+        body: both('Fidelity is the original picture and the default. In the settings, Enhanced draws at 2, 4 or 8 times the resolution, and the tube television effect imitates a composite or RGB cable.', 'Fidelity é a imagem original e o padrão. Nos ajustes, Enhanced desenha a 2, 4 ou 8 vezes a resolução, e o efeito de TV de tubo imita um cabo composto ou RGB.'),
       },
     ],
     expect: [
-      both('The original boot logo and main menu, with the Memory Card screen and CD Player. Games do not start.', 'O logo de inicialização e o menu principal originais, com a tela de Memory Card e o CD Player. Jogos não iniciam.'),
-      both('Memory cards are kept in .local/cards. Gamepads work too.', 'Os memory cards ficam em .local/cards. Gamepads também funcionam.'),
+      both('Crash Bandicoot, Tetris Plus, Stuart Little 2 and Driver 2 (US) reached their first levels. Other games may stop with a message, mainly those that compress their code.', 'Crash Bandicoot, Tetris Plus, Stuart Little 2 e Driver 2 (EUA) chegaram às primeiras fases. Outros jogos podem parar com uma mensagem, principalmente os que comprimem o código.'),
+      both('If a game reaches code that was not prepared, the session stops, prepares it and asks you to start again.', 'Se o jogo chegar a um código que não foi preparado, a sessão para, prepara esse código e pede que você inicie de novo.'),
+      both('To update, extract the new version over the old folder, or move .local (saves and preparations), bios and games to the new one.', 'Para atualizar, extraia a versão nova sobre a pasta antiga, ou mova .local (saves e preparações), bios e games para a nova.'),
     ],
     extra: {
       title: both('Keyboard', 'Teclado'),
@@ -508,13 +520,17 @@ export const tutorials: Tutorial[] = [
         { key: 'Z / X / A / S', value: both('Cross / Circle / Square / Triangle', 'X / Círculo / Quadrado / Triângulo') },
         { key: 'Q / W / 1 / 2', value: both('L1 / R1 / L2 / R2', 'L1 / R1 / L2 / R2') },
         { key: 'Enter / Backspace', value: both('Start / Select', 'Start / Select') },
+        { key: 'F10', value: both('Open or close the lid', 'Abrir ou fechar a tampa') },
+        { key: 'F9', value: both('Next disc of the game', 'Próximo disco do jogo') },
+        { key: 'F8', value: both('Compare Enhanced with the original', 'Comparar Enhanced com a original') },
+        { key: 'F7', value: both('Tube television: composite, RGB, off', 'TV de tubo: composto, RGB, desligada') },
         { key: 'F11 / Esc', value: both('Fullscreen / quit', 'Tela cheia / sair') },
       ],
     },
     docs: [
-      { label: both('Run the original menu (README)', 'Rodar o menu original (README)'), path: '#run-the-original-menu' },
-      { label: both('Evidence and next test', 'Evidências e próximo teste'), path: 'blob/main/STATUS.md' },
-      { label: both('Architecture', 'Arquitetura'), path: 'blob/main/docs/architecture.md' },
+      { label: both('Install (README)', 'Instalação (README)'), path: '#install' },
+      { label: both('What was tested', 'O que foi testado'), path: 'blob/main/STATUS.md' },
+      { label: both('Build from source (README)', 'Compilar a partir do código (README)'), path: '#build-from-source' },
     ],
   },
 ];

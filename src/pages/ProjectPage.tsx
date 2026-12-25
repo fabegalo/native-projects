@@ -144,15 +144,15 @@ function XoneDashboards() {
       <div className="container">
         <SectionHeader id="xone-dash" title={t.xone.heading} />
         <div className="dash-compare">
-          <article className="dash-card dash-card--local">
-            <p className="dash-card__state">{t.xone.localState}</p>
-            <h3>{t.xone.localTitle}</h3>
-            <p>{t.xone.localBody}</p>
+          <article className="dash-card dash-card--runs">
+            <p className="dash-card__state">{t.xone.runsState}</p>
+            <h3>{t.xone.runsTitle}</h3>
+            <p>{t.xone.runsBody}</p>
           </article>
-          <article className="dash-card dash-card--original">
-            <p className="dash-card__state">{t.xone.originalState}</p>
-            <h3>{t.xone.originalTitle}</h3>
-            <p>{t.xone.originalBody}</p>
+          <article className="dash-card dash-card--missing">
+            <p className="dash-card__state">{t.xone.missingState}</p>
+            <h3>{t.xone.missingTitle}</h3>
+            <p>{t.xone.missingBody}</p>
           </article>
         </div>
       </div>

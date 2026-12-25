@@ -620,10 +620,10 @@ html:has(.pnav) { scroll-padding-top: calc(var(--header-h) + 64px); }
 .dash-card h3 { font-size: 1.2rem; margin: 10px 0 12px; }
 .dash-card p:last-child { color: var(--text-2); }
 .dash-card__state { font-size: 0.85rem; font-weight: 600; }
-.dash-card--local { border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
-.dash-card--local .dash-card__state { color: var(--accent); }
-.dash-card--original { border-style: dashed; border-color: rgba(245, 184, 74, 0.45); }
-.dash-card--original .dash-card__state { color: var(--warn); }
+.dash-card--runs { border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.dash-card--runs .dash-card__state { color: var(--accent); }
+.dash-card--missing { border-style: dashed; border-color: rgba(245, 184, 74, 0.45); }
+.dash-card--missing .dash-card__state { color: var(--warn); }
 @media (max-width: 719px) { .dash-compare { grid-template-columns: 1fr; } }
 
 .pipeline { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; counter-reset: s; }

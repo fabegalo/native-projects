@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-22T06:10:16.178Z",
+  "generatedAt": "2026-12-25T13:31:47.435Z",
   "repos": {
     "x360-native": {
       "name": "x360-native",
       "url": "https://github.com/fabegalo/x360-native",
       "description": "An open-source Xbox 360 recompilation project bringing original games and the authentic dashboard to modern PCs. Experimental and actively developed.",
-      "stars": 11,
+      "stars": 16,
       "forks": 1,
       "openIssues": 1,
       "language": "C++",
@@ -170,8 +170,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-21T16:43:32Z",
-      "lastCommitAt": "2026-12-21T09:39:29Z",
+      "pushedAt": "2026-12-22T21:06:17Z",
+      "lastCommitAt": "2026-12-22T20:45:04Z",
       "releases": [
         {
           "tag": "v0.1.0-alpha.2",
@@ -237,8 +237,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-20T18:20:36Z",
-      "lastCommitAt": "2026-12-20T18:19:29Z",
+      "pushedAt": "2026-12-25T04:50:16Z",
+      "lastCommitAt": "2026-12-25T04:50:13Z",
       "releases": [],
       "stale": false
     },
@@ -267,8 +267,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-21T07:37:49Z",
-      "lastCommitAt": "2026-12-21T07:37:47Z",
+      "pushedAt": "2026-12-23T01:55:45Z",
+      "lastCommitAt": "2026-12-22T22:35:20Z",
       "releases": [
         {
           "tag": "v0.1.0-preview.1",
@@ -486,45 +486,6 @@
               "url": "https://github.com/fabegalo/psp-native/releases/download/v0.53.2-preview.1/psp-native-0.53.2-preview.1-windows-x64.zip"
             }
           ]
-        },
-        {
-          "tag": "v0.53.1-preview.1",
-          "name": "psp-native v0.53.1-preview.1 — Technical Preview",
-          "url": "https://github.com/fabegalo/psp-native/releases/tag/v0.53.1-preview.1",
-          "publishedAt": "2026-12-22T04:56:39Z",
-          "prerelease": true,
-          "assets": [
-            {
-              "name": "psp-native-0.53.1-preview.1-linux-arm64.tar.gz",
-              "size": 66521637,
-              "url": "https://github.com/fabegalo/psp-native/releases/download/v0.53.1-preview.1/psp-native-0.53.1-preview.1-linux-arm64.tar.gz"
-            },
-            {
-              "name": "psp-native-0.53.1-preview.1-linux-x64.tar.gz",
-              "size": 69999793,
-              "url": "https://github.com/fabegalo/psp-native/releases/download/v0.53.1-preview.1/psp-native-0.53.1-preview.1-linux-x64.tar.gz"
-            },
-            {
-              "name": "psp-native-0.53.1-preview.1-macos-arm64.zip",
-              "size": 81231505,
-              "url": "https://github.com/fabegalo/psp-native/releases/download/v0.53.1-preview.1/psp-native-0.53.1-preview.1-macos-arm64.zip"
-            },
-            {
-              "name": "psp-native-0.53.1-preview.1-macos-x64.zip",
-              "size": 81375946,
-              "url": "https://github.com/fabegalo/psp-native/releases/download/v0.53.1-preview.1/psp-native-0.53.1-preview.1-macos-x64.zip"
-            },
-            {
-              "name": "psp-native-0.53.1-preview.1-windows-arm64.zip",
-              "size": 44845436,
-              "url": "https://github.com/fabegalo/psp-native/releases/download/v0.53.1-preview.1/psp-native-0.53.1-preview.1-windows-arm64.zip"
-            },
-            {
-              "name": "psp-native-0.53.1-preview.1-windows-x64.zip",
-              "size": 49945117,
-              "url": "https://github.com/fabegalo/psp-native/releases/download/v0.53.1-preview.1/psp-native-0.53.1-preview.1-windows-x64.zip"
-            }
-          ]
         }
       ],
       "stale": false
@@ -542,8 +503,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-22T04:08:12Z",
-      "lastCommitAt": "2026-12-21T21:28:05Z",
+      "pushedAt": "2026-12-24T22:06:25Z",
+      "lastCommitAt": "2026-12-24T22:06:21Z",
       "releases": [],
       "stale": false
     },
@@ -560,8 +521,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-21T06:55:04Z",
-      "lastCommitAt": "2026-12-21T06:54:15Z",
+      "pushedAt": "2026-12-22T08:25:51Z",
+      "lastCommitAt": "2026-12-22T08:25:49Z",
       "releases": [],
       "stale": false
     },
@@ -578,9 +539,39 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-22T04:38:32Z",
-      "lastCommitAt": "2026-12-22T04:38:30Z",
-      "releases": [],
+      "pushedAt": "2026-12-24T21:05:19Z",
+      "lastCommitAt": "2026-12-24T20:56:20Z",
+      "releases": [
+        {
+          "tag": "v0.1.0-alpha.1",
+          "name": "ps1-native v0.1.0-alpha.1 — Alpha Release",
+          "url": "https://github.com/fabegalo/ps1-native/releases/tag/v0.1.0-alpha.1",
+          "publishedAt": "2026-12-24T21:18:28Z",
+          "prerelease": true,
+          "assets": [
+            {
+              "name": "ps1-native-0.1.0-alpha.1-linux-arm64.tar.gz",
+              "size": 231927182,
+              "url": "https://github.com/fabegalo/ps1-native/releases/download/v0.1.0-alpha.1/ps1-native-0.1.0-alpha.1-linux-arm64.tar.gz"
+            },
+            {
+              "name": "ps1-native-0.1.0-alpha.1-linux-x64.tar.gz",
+              "size": 212102346,
+              "url": "https://github.com/fabegalo/ps1-native/releases/download/v0.1.0-alpha.1/ps1-native-0.1.0-alpha.1-linux-x64.tar.gz"
+            },
+            {
+              "name": "ps1-native-0.1.0-alpha.1-macos-arm64.tar.gz",
+              "size": 47660648,
+              "url": "https://github.com/fabegalo/ps1-native/releases/download/v0.1.0-alpha.1/ps1-native-0.1.0-alpha.1-macos-arm64.tar.gz"
+            },
+            {
+              "name": "ps1-native-0.1.0-alpha.1-windows-x64.zip",
+              "size": 112503769,
+              "url": "https://github.com/fabegalo/ps1-native/releases/download/v0.1.0-alpha.1/ps1-native-0.1.0-alpha.1-windows-x64.zip"
+            }
+          ]
+        }
+      ],
       "stale": false
     }
   }
