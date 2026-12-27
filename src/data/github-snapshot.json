@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-25T13:31:47.435Z",
+  "generatedAt": "2026-12-27T22:56:59.948Z",
   "repos": {
     "x360-native": {
       "name": "x360-native",
       "url": "https://github.com/fabegalo/x360-native",
       "description": "An open-source Xbox 360 recompilation project bringing original games and the authentic dashboard to modern PCs. Experimental and actively developed.",
-      "stars": 16,
+      "stars": 17,
       "forks": 1,
       "openIssues": 1,
       "language": "C++",
@@ -237,8 +237,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-25T04:50:16Z",
-      "lastCommitAt": "2026-12-25T04:50:13Z",
+      "pushedAt": "2026-12-27T22:27:29Z",
+      "lastCommitAt": "2026-12-27T22:27:26Z",
       "releases": [],
       "stale": false
     },
@@ -494,7 +494,7 @@
       "name": "psvita-native",
       "url": "https://github.com/fabegalo/psvita-native",
       "description": "Research into generic offline PS Vita AOT, one integrated runtime and original LiveArea; reference audit and architecture proposals.",
-      "stars": 1,
+      "stars": 2,
       "forks": 0,
       "openIssues": 0,
       "language": "C++",
@@ -503,9 +503,24 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-24T22:06:25Z",
-      "lastCommitAt": "2026-12-24T22:06:21Z",
-      "releases": [],
+      "pushedAt": "2026-12-27T22:48:19Z",
+      "lastCommitAt": "2026-12-27T22:48:15Z",
+      "releases": [
+        {
+          "tag": "v0.276.0-preview.1",
+          "name": "psvita-native v0.276.0-preview.1 — Technical Preview",
+          "url": "https://github.com/fabegalo/psvita-native/releases/tag/v0.276.0-preview.1",
+          "publishedAt": "2026-12-25T14:57:35Z",
+          "prerelease": true,
+          "assets": [
+            {
+              "name": "psvita-native-0.276.0-preview.1-windows-x64.zip",
+              "size": 30307745,
+              "url": "https://github.com/fabegalo/psvita-native/releases/download/v0.276.0-preview.1/psvita-native-0.276.0-preview.1-windows-x64.zip"
+            }
+          ]
+        }
+      ],
       "stale": false
     },
     "n64-native": {
@@ -539,9 +554,38 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-24T21:05:19Z",
-      "lastCommitAt": "2026-12-24T20:56:20Z",
+      "pushedAt": "2026-12-27T22:48:49Z",
+      "lastCommitAt": "2026-12-27T22:48:46Z",
       "releases": [
+        {
+          "tag": "v0.1.0-alpha.2",
+          "name": "ps1-native v0.1.0-alpha.2 — Alpha Release",
+          "url": "https://github.com/fabegalo/ps1-native/releases/tag/v0.1.0-alpha.2",
+          "publishedAt": "2026-12-25T15:31:51Z",
+          "prerelease": true,
+          "assets": [
+            {
+              "name": "ps1-native-0.1.0-alpha.2-linux-arm64.tar.gz",
+              "size": 231945522,
+              "url": "https://github.com/fabegalo/ps1-native/releases/download/v0.1.0-alpha.2/ps1-native-0.1.0-alpha.2-linux-arm64.tar.gz"
+            },
+            {
+              "name": "ps1-native-0.1.0-alpha.2-linux-x64.tar.gz",
+              "size": 212118769,
+              "url": "https://github.com/fabegalo/ps1-native/releases/download/v0.1.0-alpha.2/ps1-native-0.1.0-alpha.2-linux-x64.tar.gz"
+            },
+            {
+              "name": "ps1-native-0.1.0-alpha.2-macos-arm64.tar.gz",
+              "size": 47657902,
+              "url": "https://github.com/fabegalo/ps1-native/releases/download/v0.1.0-alpha.2/ps1-native-0.1.0-alpha.2-macos-arm64.tar.gz"
+            },
+            {
+              "name": "ps1-native-0.1.0-alpha.2-windows-x64.zip",
+              "size": 112512384,
+              "url": "https://github.com/fabegalo/ps1-native/releases/download/v0.1.0-alpha.2/ps1-native-0.1.0-alpha.2-windows-x64.zip"
+            }
+          ]
+        },
         {
           "tag": "v0.1.0-alpha.1",
           "name": "ps1-native v0.1.0-alpha.1 — Alpha Release",

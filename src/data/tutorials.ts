@@ -1,6 +1,6 @@
 /**
  * Getting-started tutorials. Every step and command comes from the project's
- * own README and guides on `main` (reviewed 25 Dec 2026). Do not add steps, platforms or
+ * own README and guides on `main` (reviewed 27 Dec 2026). Do not add steps, platforms or
  * expectations the repositories do not document.
  */
 import type { L, Slug } from './projects';
@@ -386,42 +386,41 @@ export const tutorials: Tutorial[] = [
   },
   {
     slug: 'psvita-native',
-    audience: 'developers',
-    platform: both('Windows x64 · Linux x64 from the command line', 'Windows x64 · Linux x64 pela linha de comando'),
+    audience: 'users',
+    platform: both('Windows 10 or 11 x64', 'Windows 10 ou 11 x64'),
     requirements: [
-      both('A C++20 toolchain, CMake 3.24+, Ninja and Python 3.11+. On Windows, a developer shell with clang-cl on PATH, and Qt 6.4+ for the launcher.', 'Um compilador C++20, CMake 3.24+, Ninja e Python 3.11+. No Windows, um shell de desenvolvedor com clang-cl no PATH, e Qt 6.4+ para o launcher.'),
-      both('Your own game package with its license file, or a VitaSDK homebrew. The launcher links to the firmware files at Sony.', 'Seu próprio pacote de jogo com o arquivo de licença, ou um homebrew do VitaSDK. O launcher aponta para os arquivos de firmware na Sony.'),
-      both('Internet for the first preparation, which downloads its own tools into the project folder: about 1 GB on Windows and 2.1 GB on Linux.', 'Internet na primeira preparação, que baixa as próprias ferramentas para a pasta do projeto: cerca de 1 GB no Windows e 2,1 GB no Linux.'),
+      both('Windows 10 or 11, 64-bit. The game test used an 8-core PC with a discrete graphics card.', 'Windows 10 ou 11 de 64 bits. O teste com o jogo usou um PC de 8 núcleos com placa de vídeo dedicada.'),
+      both('Internet at the first start: the launcher downloads about 1 GB of tools into its own folder. Nothing is installed in Windows.', 'Internet na primeira abertura: o launcher baixa cerca de 1 GB de ferramentas para a própria pasta. Nada é instalado no Windows.'),
+      both('Your own game package with its license file. The launcher links to the firmware files at Sony. Nothing is bundled.', 'Seu próprio pacote de jogo com o arquivo de licença. O launcher aponta para os arquivos de firmware na Sony. Nada vem junto.'),
     ],
     steps: [
       {
-        title: both('Build and test', 'Compile e teste'),
-        body: both('With Qt found, this also builds the launcher at build/launcher/psvita-native.exe.', 'Com o Qt encontrado, isto também compila o launcher em build/launcher/psvita-native.exe.'),
-        code: [
-          {
-            label: 'PowerShell',
-            text: 'cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=clang-cl -DCMAKE_CXX_COMPILER=clang-cl -DCMAKE_PREFIX_PATH=<Qt folder>\ncmake --build build --parallel 3\nctest --test-dir build --output-on-failure\npython -m unittest discover -s tests -v',
-          },
-        ],
+        title: both('Download and open the launcher', 'Baixe e abra o launcher'),
+        body: both('Get the Windows x64 file from Releases, extract it to a folder where you can write and open psvita-native.exe. The program is not signed, so Windows may ask for confirmation the first time. The launcher then downloads its tools.', 'Baixe em Releases o arquivo para Windows x64, extraia numa pasta em que você possa gravar e abra o psvita-native.exe. O programa não é assinado, então o Windows pode pedir confirmação na primeira vez. Depois o launcher baixa as ferramentas.'),
       },
       {
-        title: both('Set up the console and a game', 'Prepare o console e um jogo'),
-        body: both('In the launcher, the Console page converts the firmware files you choose and creates a console with a memory card. Then install the package, prepare it and open the original home screen. The same steps work from a terminal.', 'No launcher, a página Console converte os arquivos de firmware que você escolher e cria um console com cartão de memória. Depois instale o pacote, prepare o jogo e abra a tela inicial original. Os mesmos passos funcionam no terminal.'),
-        code: [{ label: 'shell', text: 'python scripts/session.py setup PSVUPDAT.PUP SYSTEMDATA.PUP\npython scripts/session.py install content/games/game.pkg\npython scripts/session.py prepare PCSB00000\npython scripts/session.py play PCSB00000' }],
+        title: both('Create the console', 'Crie o console'),
+        body: both('The Console page links to the firmware files at Sony. Choose the files you downloaded, and it creates a console with a memory card.', 'A página Console aponta para os arquivos de firmware na Sony. Escolha os arquivos que você baixou, e ela cria um console com cartão de memória.'),
       },
       {
-        title: both('Or try a homebrew', 'Ou teste um homebrew'),
-        body: both('Replace example.self with your own file. run checks an existing preparation and never prepares missing code.', 'Troque example.self pelo seu arquivo. O run verifica uma preparação existente e nunca prepara código que falta.'),
-        code: [{ label: 'shell', text: 'python scripts/psvn.py import content/homebrew/example.self\npython scripts/psvn.py prepare content/homebrew/example.self\npython scripts/psvn.py run content/homebrew/example.self --seconds 10' }],
+        title: both('Add a game', 'Adicione um jogo'),
+        body: both('Add your package with its license file, then install and prepare it. The first preparation takes a while.', 'Adicione o seu pacote com o arquivo de licença, depois instale e prepare. A primeira preparação demora.'),
+      },
+      {
+        title: both('Play from the original home screen', 'Jogue pela tela inicial original'),
+        body: both('Open the console and start the game from its LiveArea, using the mouse as touch. Controllers work as soon as they are connected.', 'Abra o console e inicie o jogo pela LiveArea dele, usando o mouse como toque. Controles funcionam assim que são conectados.'),
       },
     ],
     expect: [
-      both('The original home screen and LiveArea, by touch. LEGO The Hobbit is the only retail game tried, up to its first level.', 'A tela inicial e a LiveArea originais, por toque. LEGO The Hobbit é o único jogo comercial testado, até a primeira fase.'),
-      both('Preparing a game takes a while the first time. Sleep, network and several Settings pages are not available.', 'Preparar um jogo demora na primeira vez. Repouso, rede e várias páginas das Configurações não estão disponíveis.'),
+      both('LEGO The Hobbit (PCSB00503) is the only retail game tried, up to its first level, mostly at 30 frames per second. It was tested with the same source code, not with this package.', 'LEGO The Hobbit (PCSB00503) é o único jogo comercial testado, até a primeira fase, quase sempre a 30 quadros por segundo. O teste usou o mesmo código-fonte, e não este pacote.'),
+      both('Other games may stop and show the reason. In this version some Settings pages stop, and leaving the console idle ends the session.', 'Outros jogos podem parar e mostrar o motivo. Nesta versão, algumas páginas das Configurações param, e deixar o console parado encerra a sessão.'),
+      both('The rear touch pad, motion sensors, cameras, microphone and network are not connected, and controls cannot be changed.', 'O painel de toque traseiro, os sensores de movimento, as câmeras, o microfone e a rede não estão ligados, e os controles não podem ser alterados.'),
     ],
     extra: {
       title: both('Keyboard', 'Teclado'),
       rows: [
+        { key: 'W A S D', value: both('Left stick', 'Analógico esquerdo') },
+        { key: 'I J K L', value: both('Right stick', 'Analógico direito') },
         { key: '← ↑ ↓ →', value: both('D-pad', 'Direcional') },
         { key: 'Z / X / C / V', value: both('Cross / Circle / Square / Triangle', 'X / Círculo / Quadrado / Triângulo') },
         { key: 'Q / E', value: both('L / R', 'L / R') },
@@ -430,10 +429,9 @@ export const tutorials: Tutorial[] = [
       ],
     },
     docs: [
-      { label: both('Launcher (README)', 'Launcher (README)'), path: '#launcher' },
-      { label: both('Build and run (README)', 'Compilar e rodar (README)'), path: '#build-and-run' },
+      { label: both('Download (README)', 'Download (README)'), path: '#download' },
       { label: both('Compatibility', 'Compatibilidade'), path: 'blob/main/docs/compatibility.md' },
-      { label: both('Testing', 'Testes'), path: 'blob/main/docs/testing.md' },
+      { label: both('Build from source (README)', 'Compilar a partir do código (README)'), path: '#build-and-run' },
     ],
   },
   {
@@ -505,11 +503,12 @@ export const tutorials: Tutorial[] = [
       },
       {
         title: both('Choose the picture (optional)', 'Escolha a imagem (opcional)'),
-        body: both('Fidelity is the original picture and the default. In the settings, Enhanced draws at 2, 4 or 8 times the resolution, and the tube television effect imitates a composite or RGB cable.', 'Fidelity é a imagem original e o padrão. Nos ajustes, Enhanced desenha a 2, 4 ou 8 vezes a resolução, e o efeito de TV de tubo imita um cabo composto ou RGB.'),
+        body: both('Fidelity is the original picture and the default. In the settings, Enhanced draws at 2, 4 or 8 times the resolution with smooth textures, and the tube television effect imitates a composite or RGB cable.', 'Fidelity é a imagem original e o padrão. Nos ajustes, Enhanced desenha a 2, 4 ou 8 vezes a resolução com texturas suaves, e o efeito de TV de tubo imita um cabo composto ou RGB.'),
       },
     ],
     expect: [
       both('Crash Bandicoot, Tetris Plus, Stuart Little 2 and Driver 2 (US) reached their first levels. Other games may stop with a message, mainly those that compress their code.', 'Crash Bandicoot, Tetris Plus, Stuart Little 2 e Driver 2 (EUA) chegaram às primeiras fases. Outros jogos podem parar com uma mensagem, principalmente os que comprimem o código.'),
+      both('The first gamepad shares controller 1 with the keyboard, and a second one is controller 2. In this version they are digital, without sticks or vibration.', 'O primeiro gamepad divide o controle 1 com o teclado, e um segundo é o controle 2. Nesta versão eles são digitais, sem analógicos nem vibração.'),
       both('If a game reaches code that was not prepared, the session stops, prepares it and asks you to start again.', 'Se o jogo chegar a um código que não foi preparado, a sessão para, prepara esse código e pede que você inicie de novo.'),
       both('To update, extract the new version over the old folder, or move .local (saves and preparations), bios and games to the new one.', 'Para atualizar, extraia a versão nova sobre a pasta antiga, ou mova .local (saves e preparações), bios e games para a nova.'),
     ],
@@ -522,6 +521,7 @@ export const tutorials: Tutorial[] = [
         { key: 'Enter / Backspace', value: both('Start / Select', 'Start / Select') },
         { key: 'F10', value: both('Open or close the lid', 'Abrir ou fechar a tampa') },
         { key: 'F9', value: both('Next disc of the game', 'Próximo disco do jogo') },
+        { key: 'F6', value: both('Smooth textures in Enhanced', 'Texturas suaves na Enhanced') },
         { key: 'F8', value: both('Compare Enhanced with the original', 'Comparar Enhanced com a original') },
         { key: 'F7', value: both('Tube television: composite, RGB, off', 'TV de tubo: composto, RGB, desligada') },
         { key: 'F11 / Esc', value: both('Fullscreen / quit', 'Tela cheia / sair') },

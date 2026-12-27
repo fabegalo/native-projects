@@ -2,7 +2,7 @@
  * Project content.
  *
  * Every statement below is taken from the projects' own README, STATUS and
- * docs on `main` (reviewed 25 Dec 2026). Do not add compatibility, gameplay,
+ * docs on `main` (reviewed 27 Dec 2026). Do not add compatibility, gameplay,
  * FPS or platform claims that those documents do not make. Live numbers
  * (stars, releases, dates) come from the build-time GitHub snapshot instead.
  */
@@ -553,7 +553,7 @@ export const projects: Project[] = [
     status: { label: both('Experimental · original dashboard runs · no release', 'Experimental · dashboard original roda · sem release'), tone: 'research' },
     stage: {
       release: null,
-      main: { en: 'Dashboard 2111.0.2109.24002 opens on Windows in about 3 seconds, starts Sonic Mania and Forza Horizon 2 and resumes the same session. The console’s own Guide opens over the dashboard or a running title. With the optional original graphics driver, Forza Horizon 2 on autopilot kept 29.8 to 30 FPS per 5-second window for about 27 seconds on 25 Dec, with one frame of 51 ms. Reaching the road still has a frame of 132 to 213 ms.', pt: 'A dashboard 2111.0.2109.24002 abre no Windows em cerca de 3 segundos, inicia Sonic Mania e Forza Horizon 2 e retoma a mesma sessão. O Guide do próprio console abre sobre a dashboard ou sobre um jogo em execução. Com o driver gráfico original, que é opcional, Forza Horizon 2 no piloto automático manteve 29,8 a 30 FPS por janela de 5 segundos durante cerca de 27 segundos em 25/12, com um quadro de 51 ms. A chegada à estrada ainda tem um quadro de 132 a 213 ms.' },
+      main: { en: 'Dashboard 2111.0.2109.24002 opens on Windows in about 3 seconds, starts Sonic Mania and Forza Horizon 2 and resumes the same session. The console’s own Guide opens over the dashboard or a running title. With the optional original graphics driver, Forza Horizon 2 on autopilot drove for 60 seconds at 30 FPS on 27 Dec; the worst frame was 38 ms, apart from one of 75 ms. Entering the road scene still pauses for 0.44 seconds.', pt: 'A dashboard 2111.0.2109.24002 abre no Windows em cerca de 3 segundos, inicia Sonic Mania e Forza Horizon 2 e retoma a mesma sessão. O Guide do próprio console abre sobre a dashboard ou sobre um jogo em execução. Com o driver gráfico original, que é opcional, Forza Horizon 2 no piloto automático dirigiu por 60 segundos a 30 FPS em 27/12; o pior quadro levou 38 ms, fora um de 75 ms. A entrada na cena da estrada ainda para por 0,44 segundo.' },
       research: { en: 'The original SystemOS boot, accounts, network and store. Long sessions, play with a physical controller, more titles, several Guide and Settings pages, and any system other than Windows 11 x64.', pt: 'O boot original do SystemOS, contas, rede e loja. Sessões longas, jogo com controle físico, mais títulos, várias páginas do Guide e das Configurações e qualquer sistema além do Windows 11 x64.' },
     },
     intro: [
@@ -594,8 +594,8 @@ export const projects: Project[] = [
     matrix: [
       {
         area: both('GameOS / ERA / graphics', 'GameOS / ERA / gráficos'),
-        done: both('Sonic Mania: Green Hill at 1920×1080, 59.00 FPS average from 10 to 80 s (13 Dec, default graphics path). Forza Horizon 2 with the optional original driver, on autopilot: 29.8 to 30 FPS per 5-second window for about 27 s (25 Dec, RTX 4070). The default path measured 2.7 FPS in a short driving sample', 'Sonic Mania: Green Hill em 1920×1080, média de 59,00 FPS entre 10 e 80 s (13/12, caminho gráfico padrão). Forza Horizon 2 com o driver original opcional, no piloto automático: 29,8 a 30 FPS por janela de 5 s durante cerca de 27 s (25/12, RTX 4070). O caminho padrão mediu 2,7 FPS numa amostra curta de direção'),
-        next: both('Isolated stutters, up to 0.85 s pauses while the opening loads, long sessions and other titles', 'Engasgos isolados, pausas de até 0,85 s enquanto a abertura carrega, sessões longas e outros títulos'),
+        done: both('Sonic Mania: Green Hill at 1920×1080, 59.00 FPS average from 10 to 80 s (13 Dec, default graphics path). Forza Horizon 2 with the optional original driver, on autopilot: 60 s of driving at 30 FPS (27 Dec, one run). The default path measured 2.7 FPS in a short driving sample', 'Sonic Mania: Green Hill em 1920×1080, média de 59,00 FPS entre 10 e 80 s (13/12, caminho gráfico padrão). Forza Horizon 2 com o driver original opcional, no piloto automático: 60 s de direção a 30 FPS (27/12, uma execução). O caminho padrão mediu 2,7 FPS numa amostra curta de direção'),
+        next: both('Isolated stutters, pauses of up to 0.37 s while the opening loads and 0.44 s before the road, long sessions and other titles', 'Engasgos isolados, pausas de até 0,37 s enquanto a abertura carrega e de 0,44 s antes da estrada, sessões longas e outros títulos'),
       },
       {
         area: both('Launcher', 'Launcher'),
@@ -619,6 +619,7 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
+      { date: '2026-12-27', text: both('Loading pauses in Forza Horizon 2 were cut by about half, and the original driver path now draws tessellated surfaces.', 'As pausas de carregamento em Forza Horizon 2 caíram cerca de metade, e o caminho do driver original agora desenha superfícies com tesselação.') },
       { date: '2026-12-25', text: both('Forza Horizon 2 drives at 29.8 to 30 FPS on the original driver after fixes to saves and graphics memory. A management launcher was added the day before.', 'Forza Horizon 2 dirige a 29,8 a 30 FPS no driver original depois de correções nos saves e na memória gráfica. No dia anterior entrou um launcher de gerenciamento.') },
       { date: '2026-12-23', text: both('The original Settings application opens. Titles can run on the graphics driver of their own package.', 'O aplicativo original de Configurações abre. Os jogos podem rodar com o driver gráfico do próprio pacote.') },
       { date: '2026-12-22', text: both('The console’s original dashboard and Guide run on Windows, and titles start from them. The dashboard drawn by the project was removed.', 'A dashboard e o Guide originais do console rodam no Windows, e os jogos iniciam por eles. A dashboard desenhada pelo projeto foi removida.') },
@@ -1354,12 +1355,12 @@ export const projects: Project[] = [
     accent: '#fbbf24',
     accentSoft: '#6b4a0c',
     tagline: both(
-      'Offline ARM/Thumb recompilation targeting the original firmware and LiveArea.',
-      'Recompilação offline de ARM/Thumb com foco no firmware original e na LiveArea.',
+      'Offline ARM/Thumb recompilation, with games started from the original LiveArea.',
+      'Recompilação offline de ARM/Thumb, com jogos iniciados pela LiveArea original.',
     ),
     summary: both(
-      'The original 3.74 shell reaches its home screen and LiveArea and answers to touch. From there, an installed copy of LEGO The Hobbit starts, saves and plays in its first level, at 30 frames per second in one Windows test. VitaSDK homebrews also run. There is no release, and no commercial game is certified.',
-      'O shell 3.74 original chega à tela inicial e à LiveArea e responde ao toque. A partir dali, uma cópia instalada de LEGO The Hobbit inicia, salva e roda na primeira fase, a 30 quadros por segundo num teste no Windows. Homebrews do VitaSDK também rodam. Não há release, e nenhum jogo comercial é certificado.',
+      'The original 3.74 shell shows its home screen and LiveArea and answers to touch. From there, your own copy of LEGO The Hobbit starts, saves and plays in its first level, mostly at 30 frames per second in tests on Windows. The first technical preview is out for Windows x64. No other retail game has been tried.',
+      'O shell 3.74 original mostra a tela inicial e a LiveArea e responde ao toque. A partir dali, a sua própria cópia de LEGO The Hobbit inicia, salva e roda na primeira fase, quase sempre a 30 quadros por segundo nos testes no Windows. A primeira prévia técnica saiu para Windows x64. Nenhum outro jogo comercial foi testado.',
     ),
     reached: both(
       'Original home screen and LiveArea; LEGO The Hobbit in its first level',
@@ -1369,11 +1370,11 @@ export const projects: Project[] = [
       'ARM/Thumb AOT · original SceLibKernel · GXM/USSE on Vulkan',
       'AOT ARM/Thumb · SceLibKernel original · GXM/USSE em Vulkan',
     ),
-    status: { label: both('Experimental · first retail game · no release', 'Experimental · primeiro jogo comercial · sem release'), tone: 'research' },
+    status: { label: both('Experimental · technical preview', 'Experimental · prévia técnica'), tone: 'release' },
     stage: {
-      release: null,
-      main: { en: 'On Windows x64, the original InitialSetup runs by touch to its end, and the 3.74 shell shows its home pages, LiveArea and Settings. LEGO The Hobbit starts from its LiveArea, saves and enters its first level. With scripted input and the Vulkan renderer, one 150-second run held 30 frames per second; another fell to between 27.7 and 29.8 near its end. On Linux x64 (WSL), the same path reached the level’s introduction video.', pt: 'No Windows x64, o InitialSetup original vai até o fim por toque, e o shell 3.74 mostra as páginas iniciais, a LiveArea e as Configurações. LEGO The Hobbit inicia pela LiveArea dele, salva e entra na primeira fase. Com entrada roteirizada e o renderizador Vulkan, uma execução de 150 segundos manteve 30 quadros por segundo; outra caiu para entre 27,7 e 29,8 perto do fim. No Linux x64 (WSL), o mesmo caminho chegou ao vídeo de introdução da fase.' },
-      research: { en: 'The rest of LEGO The Hobbit and any other retail game, a full power-on sequence, several Settings pages, network, sleep, sound checked on speakers in the game, other models, and execution on macOS and ARM64.', pt: 'O resto de LEGO The Hobbit e qualquer outro jogo comercial, a sequência completa de energização, várias páginas das Configurações, rede, repouso, som do jogo conferido em alto-falantes, outros modelos e execução no macOS e em ARM64.' },
+      release: { en: '0.276.0-preview.1 (25 Dec) for Windows x64. The launcher downloads its own tools, creates the console from Sony’s firmware files and installs your package. Controllers work with both sticks. The package itself was checked with a small test module; LEGO The Hobbit was tested with the same source code. The program is not signed.', pt: '0.276.0-preview.1 (25/12) para Windows x64. O launcher baixa as próprias ferramentas, cria o console a partir dos arquivos de firmware da Sony e instala o seu pacote. Controles funcionam com os dois analógicos. O pacote em si foi conferido com um pequeno módulo de teste; LEGO The Hobbit foi testado com o mesmo código-fonte. O programa não é assinado.' },
+      main: { en: 'Since the preview, the console sleeps and wakes instead of ending the session, and more Settings pages open: Flight Mode, Network, Devices, Sound & Display, Theme & Background and System. In LEGO The Hobbit’s first level, one 150-second scripted run held 30 frames per second; another fell to between 27.7 and 29.8 near its end. On Linux x64 (WSL), built from source, the game reached the level’s introduction video.', pt: 'Depois da prévia, o console entra em repouso e desperta em vez de encerrar a sessão, e mais páginas das Configurações abrem: Modo Avião, Rede, Dispositivos, Som e Tela, Tema e Fundo e Sistema. Na primeira fase de LEGO The Hobbit, uma execução roteirizada de 150 segundos manteve 30 quadros por segundo; outra caiu para entre 27,7 e 29,8 perto do fim. No Linux x64 (WSL), compilado a partir do código, o jogo chegou ao vídeo de introdução da fase.' },
+      research: { en: 'The rest of LEGO The Hobbit and any other retail game, a full power-on sequence, network services, a full session with a real controller, other models, and execution on macOS and ARM64.', pt: 'O resto de LEGO The Hobbit e qualquer outro jogo comercial, a sequência completa de energização, serviços de rede, uma sessão completa com um controle real, outros modelos e execução no macOS e em ARM64.' },
     },
     intro: [
       both(
@@ -1388,8 +1389,8 @@ export const projects: Project[] = [
     goals: [
       both('Play the first retail game beyond its first level, and start others.', 'Avançar no primeiro jogo comercial além da primeira fase e iniciar outros.'),
       both('A full power-on sequence through the original firmware.', 'A sequência completa de energização pelo firmware original.'),
-      both('The remaining Settings pages, sleep and network services.', 'As páginas restantes das Configurações, o repouso e os serviços de rede.'),
-      both('Games checked with a hand-held controller and real speakers.', 'Jogos conferidos com controle na mão e alto-falantes reais.'),
+      both('Network services and the system applications that do not open yet.', 'Serviços de rede e os aplicativos do sistema que ainda não abrem.'),
+      both('A full game session with a real controller and speakers.', 'Uma sessão completa de jogo com controle e alto-falantes reais.'),
       both('PCH-2000, PlayStation TV and macOS.', 'PCH-2000, PlayStation TV e macOS.'),
     ],
     pipeline: [
@@ -1423,8 +1424,8 @@ export const projects: Project[] = [
       },
       {
         area: both('Original 3.74 SceShell / LiveArea', 'SceShell / LiveArea 3.74 original'),
-        done: both('InitialSetup from first to last page by touch, lock screen, home pages and LiveArea. Settings opens, scrolls and shows six of its pages; the PS button suspends and resumes it. System screens drew slowly with the software renderer (65 to 150 ms per frame)', 'InitialSetup da primeira à última página por toque, tela de bloqueio, páginas iniciais e LiveArea. As Configurações abrem, rolam e mostram seis páginas; o botão PS suspende e retoma. As telas do sistema eram lentas no renderizador em software (65 a 150 ms por quadro)'),
-        next: both('The Network, Sound & Display, System, Devices and Notifications pages stop; sleep and display-off end the session', 'As páginas de Rede, Som e Tela, Sistema, Dispositivos e Notificações param; o repouso e o desligamento da tela encerram a sessão'),
+        done: both('InitialSetup from first to last page by touch, lock screen, home pages, LiveArea and Settings; the PS button suspends and resumes. On main since 27 Dec: sleep and wake, the quick menu and almost every Settings page. System screens drew slowly with the software renderer (65 to 150 ms per frame)', 'InitialSetup da primeira à última página por toque, tela de bloqueio, páginas iniciais, LiveArea e Configurações; o botão PS suspende e retoma. Na main desde 27/12: repouso e despertar, o menu rápido e quase todas as páginas das Configurações. As telas do sistema eram lentas no renderizador em software (65 a 150 ms por quadro)'),
+        next: both('The Notifications page, the Browser and other system applications stop', 'A página de Notificações, o Browser e outros aplicativos do sistema param'),
       },
       {
         area: both('Commercial games', 'Jogos comerciais'),
@@ -1433,11 +1434,18 @@ export const projects: Project[] = [
       },
       {
         area: both('Models and platforms', 'Modelos e plataformas'),
-        done: both('PCH-1000 semantics. Windows x64: launcher, shell and game. Linux x64: the same path from the command line, in WSL with a software Vulkan driver', 'Semântica do PCH-1000. Windows x64: launcher, shell e jogo. Linux x64: o mesmo caminho pela linha de comando, no WSL com um driver Vulkan em software'),
+        done: both('PCH-1000 semantics. Windows x64: published package, launcher, shell and game. Linux x64: the same path from the command line, in WSL with a software Vulkan driver', 'Semântica do PCH-1000. Windows x64: pacote publicado, launcher, shell e jogo. Linux x64: o mesmo caminho pela linha de comando, no WSL com um driver Vulkan em software'),
         next: both('PCH-2000 and PS TV; macOS and ARM64 only compile', 'PCH-2000 e PS TV; macOS e ARM64 só compilam'),
+      },
+      {
+        area: both('Controllers', 'Controles'),
+        done: both('Buttons and both sticks moved, fought and used objects in LEGO The Hobbit with a virtual controller; an 8BitDo controller was recognized', 'Os botões e os dois analógicos moveram, lutaram e usaram objetos em LEGO The Hobbit com um controle virtual; um controle 8BitDo foi reconhecido'),
+        next: both('A full session with a real controller; remapping, rear touch and motion sensors', 'Uma sessão completa com um controle real; remapeamento, toque traseiro e sensores de movimento'),
       },
     ],
     highlights: [
+      { date: '2026-12-27', text: both('On main, the console sleeps and wakes, and almost every Settings page opens.', 'Na main, o console entra em repouso e desperta, e quase todas as páginas das Configurações abrem.') },
+      { date: '2026-12-25', text: both('First release: technical preview 0.276.0-preview.1 for Windows x64, with game controllers and the analog sticks.', 'Primeira release: prévia técnica 0.276.0-preview.1 para Windows x64, com controles e os dois analógicos.') },
       { date: '2026-12-24', text: both('First retail game: LEGO The Hobbit starts from the original LiveArea and reaches its first level, with a new Vulkan renderer. The new launcher installs its own tools and guides the console setup.', 'Primeiro jogo comercial: LEGO The Hobbit inicia pela LiveArea original e chega à primeira fase, com um novo renderizador Vulkan. O novo launcher instala as próprias ferramentas e guia a preparação do console.') },
       { date: '2026-12-22', text: both('The original shell reaches its home screen and LiveArea, and the original Settings application opens, suspends with the PS button and resumes.', 'O shell original chega à tela inicial e à LiveArea, e o aplicativo original de Configurações abre, é suspenso pelo botão PS e retoma.') },
       { date: '2026-12-21', text: both('Three virtual user cores let InitialSetup’s fade advance, and the first-boot panel becomes faintly visible. The run then stops at a pre-installed app that is still encrypted.', 'Três núcleos virtuais de usuário fazem o fade do InitialSetup avançar, e o painel de primeira inicialização fica levemente visível. A execução para em seguida num app pré-instalado ainda criptografado.') },
@@ -1474,8 +1482,8 @@ export const projects: Project[] = [
       },
     ],
     platforms: [
-      { name: 'Windows x64', state: 'evidence', note: both('Original shell and one retail game; built from source', 'Shell original e um jogo comercial; compilado a partir do código') },
-      { name: 'Linux x64', state: 'evidence', note: both('Command line in WSL, up to the level’s introduction video', 'Linha de comando no WSL, até o vídeo de introdução da fase') },
+      { name: 'Windows x64', state: 'evidence', note: both('Original shell and one retail game', 'Shell original e um jogo comercial') },
+      { name: 'Linux x64', state: 'evidence', note: both('Built from source, in WSL, up to the level’s introduction video', 'Compilado a partir do código, no WSL, até o vídeo de introdução da fase') },
       { name: 'macOS, Linux ARM64, Windows ARM64', state: 'planned', note: both('Compiles; nothing executed', 'Compila; nada foi executado') },
     ],
     shots: [{
@@ -1490,6 +1498,7 @@ export const projects: Project[] = [
     bannerIsConcept: true,
     docs: [
       { label: both('Compatibility and blockers', 'Compatibilidade e bloqueios'), path: 'blob/main/docs/compatibility.md' },
+      { label: both('Download', 'Download'), path: '#download' },
       { label: both('Build and run', 'Build e execução'), path: '#build-and-run' },
       { label: both('Approved decisions', 'Decisões aprovadas'), path: 'blob/main/docs/architecture.md#approved-decisions' },
       { label: both('Testing', 'Testes'), path: 'blob/main/docs/testing.md' },
@@ -1687,8 +1696,8 @@ export const projects: Project[] = [
       'Recompilação offline de R3000A, com jogos iniciados pelo menu original do console.',
     ),
     summary: both(
-      'Its own translator turns your console’s firmware and discs into native code before they start, with no interpreter in the product. Crash Bandicoot, Tetris Plus, Stuart Little 2 and Driver 2 start from the original menu; only their first parts have been tried. The first alpha is out for Windows, Linux and macOS, and brings its own compiler on Windows and Linux.',
-      'Um tradutor próprio transforma o firmware e os discos do seu console em código nativo antes de iniciar, sem interpretador no produto. Crash Bandicoot, Tetris Plus, Stuart Little 2 e Driver 2 iniciam pelo menu original; só as primeiras partes foram testadas. A primeira alpha saiu para Windows, Linux e macOS e já traz o compilador no Windows e no Linux.',
+      'Its own translator turns your console’s firmware and discs into native code before they start, with no interpreter in the product. Crash Bandicoot, Tetris Plus, Stuart Little 2 and Driver 2 start from the original menu; only their first parts have been tried. The second alpha is out for Windows, Linux and macOS, now with two controllers, and brings its own compiler on Windows and Linux.',
+      'Um tradutor próprio transforma o firmware e os discos do seu console em código nativo antes de iniciar, sem interpretador no produto. Crash Bandicoot, Tetris Plus, Stuart Little 2 e Driver 2 iniciam pelo menu original; só as primeiras partes foram testadas. A segunda alpha saiu para Windows, Linux e macOS, agora com dois controles, e já traz o compilador no Windows e no Linux.',
     ),
     reached: both(
       'Crash Bandicoot’s first level, Driver 2 in Chicago, Stuart Little 2’s training and Tetris Plus',
@@ -1697,9 +1706,9 @@ export const projects: Project[] = [
     tech: both('R3000A AOT → C++ · GTE, GPU and SPU adapted from ares · SDL 3', 'AOT R3000A → C++ · GTE, GPU e SPU adaptados do ares · SDL 3'),
     status: { label: both('Experimental · alpha release', 'Experimental · release alpha'), tone: 'release' },
     stage: {
-      release: { en: '0.1.0-alpha.1 (24 Dec) for Windows x64, Linux x64 and ARM64, and macOS on Apple silicon. From the package’s launcher, firmware 3.0 A and Crash Bandicoot were prepared and started on Windows 11 and on Ubuntu 26.04 (WSL). Linux ARM64 and macOS ran automated tests, with no game. The programs are not signed.', pt: '0.1.0-alpha.1 (24/12) para Windows x64, Linux x64 e ARM64 e macOS em Apple Silicon. Pelo launcher do pacote, o firmware 3.0 A e o Crash Bandicoot foram preparados e iniciados no Windows 11 e no Ubuntu 26.04 (WSL). O Linux ARM64 e o macOS rodaram testes automatizados, sem nenhum jogo. Os programas não são assinados.' },
-      main: { en: 'Four US games start from the original menu on Windows x64. Crash Bandicoot is playable in N. Sanity Beach at the console’s pace, with 2.1 ms of work per frame on average. Driver 2 drives in Chicago and changes discs, and Tetris Plus kept its saved options after a restart. All 13 firmware images tried show their boot logo and menu.', pt: 'Quatro jogos americanos iniciam pelo menu original no Windows x64. Crash Bandicoot é jogável em N. Sanity Beach no ritmo do console, com 2,1 ms de trabalho por quadro em média. Driver 2 dirige em Chicago e troca de disco, e Tetris Plus manteve as opções salvas depois de reiniciar. As 13 imagens de firmware testadas mostram o logo de inicialização e o menu.' },
-      research: { en: 'Playing any game to its end, European and Japanese games, and games that compress their code. Analog sticks, vibration and widescreen are not done. Timing is approximate and has not been compared with a real console.', pt: 'Jogar qualquer jogo até o fim, jogos europeus e japoneses e jogos que comprimem o código. Analógicos, vibração e widescreen não estão feitos. O timing é aproximado e não foi comparado com um console real.' },
+      release: { en: '0.1.0-alpha.2 (25 Dec) for Windows x64, Linux x64 and ARM64, and macOS on Apple silicon. It adds a second controller and smooth textures in Enhanced. Firmware 3.0 A and Crash Bandicoot were prepared and started from the package on Windows 11 and on Ubuntu 26.04 (WSL). Linux ARM64 and macOS ran automated tests, with no game. Controllers are digital, and the programs are not signed.', pt: '0.1.0-alpha.2 (25/12) para Windows x64, Linux x64 e ARM64 e macOS em Apple Silicon. Traz o segundo controle e texturas suaves na imagem Enhanced. O firmware 3.0 A e o Crash Bandicoot foram preparados e iniciados pelo pacote no Windows 11 e no Ubuntu 26.04 (WSL). O Linux ARM64 e o macOS rodaram testes automatizados, sem nenhum jogo. Os controles são digitais, e os programas não são assinados.' },
+      main: { en: 'Since the alpha: DualShock sticks and vibration, widescreen (16:9, 21:9 and 32:9), smooth edges, cleaner films, 16 times the resolution, and options for a faster disc drive and processor. With virtual gamepads, the stick walks in Stuart Little 2 and steers in Driver 2, which also starts the motors in a crash. Crash Bandicoot goes back to 4:3 by itself. All of it was tried in scripted runs on Windows x64 with one NVIDIA card.', pt: 'Depois da alpha: analógicos e vibração do DualShock, widescreen (16:9, 21:9 e 32:9), bordas suaves, vídeos mais limpos, 16 vezes a resolução e opções de leitor de disco e processador mais rápidos. Com controles virtuais, o analógico anda em Stuart Little 2 e dirige em Driver 2, que também aciona os motores numa batida. Crash Bandicoot volta sozinho para 4:3. Tudo foi testado em execuções roteirizadas no Windows x64 com uma placa NVIDIA.' },
+      research: { en: 'Playing any game to its end, European and Japanese games, and games that compress their code. Real gamepads, HDR screens and slower graphics cards have not been tried. Timing is approximate and has not been compared with a real console.', pt: 'Jogar qualquer jogo até o fim, jogos europeus e japoneses e jogos que comprimem o código. Controles reais, telas HDR e placas de vídeo mais lentas não foram testados. O timing é aproximado e não foi comparado com um console real.' },
     },
     intro: [
       both(
@@ -1711,14 +1720,14 @@ export const projects: Project[] = [
         'O trabalho parte do firmware original, e não de uma BIOS substituta. O launcher adiciona sua BIOS e seus jogos, prepara cada um uma única vez e liga o console com ou sem disco. No menu original dá para inserir um disco, gerenciar os memory cards ou abrir o CD Player.',
       ),
       both(
-        'The Fidelity picture is the original one. Enhanced draws the game’s own commands again on your graphics card, at 2, 4 or 8 times the resolution, with steady shapes and straight textures. A tube television effect works with either. A separate interpreter, used only in tests, matched the native code in all four games, over 6 billion instructions; it shares the device code, so this validates the translator.',
-        'A imagem Fidelity é a original. A Enhanced desenha de novo os comandos do próprio jogo na sua placa de vídeo, a 2, 4 ou 8 vezes a resolução, com formas estáveis e texturas retas. Um efeito de TV de tubo funciona com as duas. Um interpretador separado, usado só nos testes, bateu com o código nativo nos quatro jogos, em mais de 6 bilhões de instruções; ele usa o mesmo código de dispositivos, então isso valida o tradutor.',
+        'The Fidelity picture is the original one. Enhanced draws the game’s own commands again on your graphics card, at 2, 4 or 8 times the resolution, with steady shapes and straight, smooth textures. A tube television effect works with either. A separate interpreter, used only in tests, matched the native code in all four games, over 6 billion instructions; it shares the device code, so this validates the translator.',
+        'A imagem Fidelity é a original. A Enhanced desenha de novo os comandos do próprio jogo na sua placa de vídeo, a 2, 4 ou 8 vezes a resolução, com formas estáveis e texturas retas e suaves. Um efeito de TV de tubo funciona com as duas. Um interpretador separado, usado só nos testes, bateu com o código nativo nos quatro jogos, em mais de 6 bilhões de instruções; ele usa o mesmo código de dispositivos, então isso valida o tradutor.',
       ),
     ],
     goals: [
       both('Play a game from start to end, with its saves.', 'Jogar um jogo do começo ao fim, com os saves.'),
       both('More games, including European and Japanese ones and those that compress their code.', 'Mais jogos, inclusive europeus e japoneses e os que comprimem o código.'),
-      both('Analog sticks, vibration and closer timing.', 'Analógicos, vibração e timing mais próximo do real.'),
+      both('Sticks and vibration checked on real gamepads, and closer timing.', 'Analógicos e vibração conferidos em controles reais, e timing mais próximo do real.'),
       both('Games on Linux ARM64 and macOS, and Enhanced on a Linux graphics card.', 'Jogos no Linux ARM64 e no macOS, e a imagem Enhanced numa placa de vídeo no Linux.'),
     ],
     pipeline: [
@@ -1767,11 +1776,23 @@ export const projects: Project[] = [
       },
       {
         area: both('Enhanced picture and tube TV', 'Imagem Enhanced e TV de tubo'),
-        done: both('2, 4 or 8 times the resolution in 24-bit colour, tried on one NVIDIA card. 147 original frames of three games, and their memory cards, were identical with and without it. Composite and RGB cable effects', '2, 4 ou 8 vezes a resolução em cor de 24 bits, testada numa placa NVIDIA. 147 quadros originais de três jogos e os memory cards foram idênticos com e sem ela. Efeitos de cabo composto e RGB'),
-        next: both('Widescreen and texture filtering; other graphics cards', 'Widescreen e filtro de textura; outras placas de vídeo'),
+        done: both('2, 4 or 8 times the resolution in 24-bit colour, with smooth textures, tried on one NVIDIA card. Original frames and memory cards stayed identical with and without them. Composite and RGB cable effects. On main: 16 times, smooth edges, cleaner films, FSR 1, sharpness, glow and HDR', '2, 4 ou 8 vezes a resolução em cor de 24 bits, com texturas suaves, testada numa placa NVIDIA. Os quadros originais e os memory cards ficaram idênticos com e sem elas. Efeitos de cabo composto e RGB. Na main: 16 vezes, bordas suaves, vídeos mais limpos, FSR 1, nitidez, brilho e HDR'),
+        next: both('Slower graphics cards and a real HDR screen', 'Placas de vídeo mais lentas e uma tela HDR real'),
+      },
+      {
+        area: both('Widescreen', 'Widescreen'),
+        done: both('On main, off by default. Stuart Little 2 and Driver 2 draw the new sides themselves, and their letters and maps keep their proportions. Menus and films stay 4:3', 'Na main, desligado por padrão. Stuart Little 2 e Driver 2 desenham eles mesmos as novas laterais, e as letras e os mapas mantêm a proporção. Menus e vídeos ficam em 4:3'),
+        next: both('Games that draw only what a 4:3 screen shows, such as Crash Bandicoot', 'Jogos que só desenham o que cabe em 4:3, como Crash Bandicoot'),
+      },
+      {
+        area: both('Controllers', 'Controles'),
+        done: both('Two controllers in the package; a VS match in Tetris Plus ran with scripted input for both. On main, both are DualShocks with sticks and vibration', 'Dois controles no pacote; uma partida VS em Tetris Plus rodou com entrada roteirizada para os dois. Na main, os dois são DualShock, com analógicos e vibração'),
+        next: both('Real gamepads; Linux and macOS', 'Controles reais; Linux e macOS'),
       },
     ],
     highlights: [
+      { date: '2026-12-27', text: both('On main: DualShock sticks and vibration, widescreen, smooth edges, and options for loading, processor speed and sound.', 'Na main: analógicos e vibração do DualShock, widescreen, bordas suaves e opções de carregamento, velocidade do processador e som.') },
+      { date: '2026-12-25', text: both('0.1.0-alpha.2 adds a second controller and smooth textures in the Enhanced picture.', 'A 0.1.0-alpha.2 traz o segundo controle e texturas suaves na imagem Enhanced.') },
       { date: '2026-12-24', text: both('First release: 0.1.0-alpha.1 for Windows, Linux and macOS. Nothing else has to be installed on Windows and Linux. A tube television effect was added.', 'Primeira release: 0.1.0-alpha.1 para Windows, Linux e macOS. No Windows e no Linux não é preciso instalar mais nada. Entrou um efeito de TV de tubo.') },
       { date: '2026-12-22', text: both('First games: Crash Bandicoot, Tetris Plus, Stuart Little 2 and Driver 2 start from the original menu. A launcher and the Enhanced picture were added the same day.', 'Primeiros jogos: Crash Bandicoot, Tetris Plus, Stuart Little 2 e Driver 2 iniciam pelo menu original. No mesmo dia entraram o launcher e a imagem Enhanced.') },
       { date: '2026-12-22', text: both('The original console menu runs. Firmware from three regions shows its boot logo and main menu through offline-translated code, on Windows x64.', 'O menu original do console roda. Firmwares de três regiões mostram o logo de inicialização e o menu principal por código traduzido offline, no Windows x64.') },
