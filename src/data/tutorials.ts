@@ -21,6 +21,8 @@ export interface Step {
   body: L;
   code?: Code[];
   links?: StepLink[];
+  /** Exact files to look for, with their size in bytes. */
+  files?: { name: string; size: number }[];
   /** Short caveat shown under the links. */
   note?: L;
 }
@@ -32,6 +34,10 @@ export interface Tutorial {
   steps: Step[];
   /** What a successful run means and what it does not. */
   expect: L[];
+  /** Something the reader has to know before starting. */
+  warning?: { title: L; body: L };
+  /** Messages the program shows, and what to do about each. */
+  trouble?: { message: L; fix: L }[];
   extra?: { title: L; rows: { key: string; value: L }[] };
   docs: { label: L; path: string }[];
 }
@@ -43,10 +49,14 @@ export const tutorials: Tutorial[] = [
     slug: 'x360-native',
     audience: 'users',
     platform: both('Windows x64 (packages also exist for Windows ARM64, Linux and macOS)', 'Windows x64 (também há pacotes para Windows ARM64, Linux e macOS)'),
+    warning: {
+      title: both('Two fonts are missing from Microsoft’s download', 'Faltam duas fontes no download da Microsoft'),
+      body: both('The dashboard needs XenonJKLatin.xtt and XenonCLatin.xtt, which stay in the console’s own memory and are not in the update. There is no official download for them. Without both, the launcher cannot prepare the dashboard, and games start from it. Make sure you can get them from your console before you begin.', 'A dashboard precisa de XenonJKLatin.xtt e XenonCLatin.xtt, que ficam na memória do próprio console e não vêm na atualização. Não existe download oficial delas. Sem as duas, o aplicativo não consegue preparar a dashboard, e é por ela que os jogos iniciam. Antes de começar, veja se você consegue obtê-las do seu console.'),
+    },
     requirements: [
       both('Only Windows x64 has a verified dashboard-to-game session. Other packages pass build checks.', 'Só o Windows x64 tem uma sessão validada da dashboard ao jogo. Os demais pacotes passaram nos testes de compilação.'),
       both('A Direct3D 12 GPU for Xenos, the primary renderer. The Native renderer is experimental.', 'GPU com Direct3D 12 para o Xenos, renderizador principal. O Native é experimental.'),
-      both('Dashboard 17559, two fonts from your console (step 3) and games you own and may use. The package includes no Xbox content.', 'Dashboard 17559, duas fontes do seu console (passo 3) e jogos próprios de uso autorizado. O pacote não inclui conteúdo do Xbox.'),
+      both('Dashboard 17559 (step 3), two fonts from your own console (step 4) and games you own and may use. The package includes no Xbox content.', 'Dashboard 17559 (passo 3), duas fontes do seu próprio console (passo 4) e jogos próprios de uso autorizado. O pacote não inclui conteúdo do Xbox.'),
       both('Internet access for the first preparation. The launcher asks before downloading the pinned build tools.', 'Internet na primeira preparação. O aplicativo pede autorização antes de baixar as versões fixadas das ferramentas.'),
       both('For missing C++ components, the launcher offers Microsoft’s official installer.', 'Se faltarem componentes C++, o aplicativo oferece o instalador oficial da Microsoft.'),
     ],
@@ -64,8 +74,8 @@ export const tutorials: Tutorial[] = [
         ],
       },
       {
-        title: both('Get the Dashboard 17559 files', 'Consiga os arquivos da Dashboard 17559'),
-        body: both('Download Microsoft’s USB update (17559, November 2019) and keep the ZIP intact. The update omits XenonJKLatin.xtt and XenonCLatin.xtt. Obtain both fonts from your own console’s flash memory. Microsoft offers no official download for them.', 'Baixe a atualização USB da Microsoft (17559, novembro de 2019) e mantenha o ZIP intacto. Obtenha XenonJKLatin.xtt e XenonCLatin.xtt da memória flash do seu console. As fontes não vêm na atualização nem têm download oficial.'),
+        title: both('Download the Dashboard 17559 update', 'Baixe a atualização da Dashboard 17559'),
+        body: both('Download Microsoft’s USB update (17559, November 2019) and keep the ZIP intact. It has everything the dashboard needs except the two fonts in the next step.', 'Baixe a atualização USB da Microsoft (17559, novembro de 2019) e mantenha o ZIP intacto. Ela tem tudo de que a dashboard precisa, menos as duas fontes do próximo passo.'),
         links: [
           {
             label: both('How to get a new Xbox 360 update', 'Como obter uma nova atualização do Xbox 360'),
@@ -78,11 +88,20 @@ export const tutorials: Tutorial[] = [
             meta: both('Direct from Microsoft · about 116 MB', 'Direto da Microsoft · cerca de 116 MB'),
           },
         ],
-        note: both('The Microsoft links cover only the update. This site hosts no Xbox files. Avoid third-party copies. The launcher accepts only SHA-256 hashes matching profile 17559.', 'Os links da Microsoft cobrem só a atualização. Este site não hospeda arquivos do Xbox. Evite cópias de terceiros. O aplicativo só aceita arquivos com SHA-256 correspondente ao perfil 17559.'),
+        note: both('This site hosts no Xbox files. Avoid third-party copies.', 'Este site não hospeda arquivos do Xbox. Evite cópias de terceiros.'),
       },
       {
-        title: both('Import the dashboard, then your games', 'Importe a dashboard e depois seus jogos'),
-        body: both('Add the ZIP or extracted $SystemUpdate folder and both fonts. Then import disc images, extracted discs or STFS packages. The launcher checks SHA-256 hashes and lists missing files. Preparation requires the complete dashboard.', 'Adicione o ZIP ou a pasta $SystemUpdate extraída e as duas fontes. Importe imagens de disco, discos extraídos ou pacotes STFS. O aplicativo verifica os hashes SHA-256 e lista os arquivos ausentes. A preparação exige a dashboard completa.'),
+        title: both('Get the two missing fonts', 'Consiga as duas fontes que faltam'),
+        body: both('Copy these two files from the flash memory of your own console. They have to be the complete base fonts of the 17559 set, with exactly these sizes. Upper or lower case in the name does not matter.', 'Copie estes dois arquivos da memória flash do seu próprio console. Eles precisam ser as fontes base completas do conjunto da 17559, com exatamente estes tamanhos. Letras maiúsculas ou minúsculas no nome não fazem diferença.'),
+        files: [
+          { name: 'XenonJKLatin.xtt', size: 1736704 },
+          { name: 'XenonCLatin.xtt', size: 1159168 },
+        ],
+        note: both('The update does have two files with almost the same name, ending in .xttp. They only complement the fonts and are much smaller. Renaming them to .xtt does not work. This site and the project do not provide the fonts.', 'A atualização até traz dois arquivos com quase o mesmo nome, terminados em .xttp. Eles só complementam as fontes e são bem menores. Renomear para .xtt não funciona. Este site e o projeto não fornecem as fontes.'),
+      },
+      {
+        title: both('Import the dashboard, the fonts and your games', 'Importe a dashboard, as fontes e seus jogos'),
+        body: both('Add the ZIP or the extracted $SystemUpdate folder, then the two fonts. They can go in separately. When the launcher says the import is finished, add your games as disc images, extracted discs or STFS packages.', 'Adicione o ZIP ou a pasta $SystemUpdate extraída e depois as duas fontes. Eles podem entrar separados. Quando o aplicativo mostrar “Importação concluída”, adicione os jogos como imagens de disco, discos extraídos ou pacotes STFS.'),
       },
       {
         title: both('Prepare', 'Prepare'),
@@ -91,6 +110,20 @@ export const tutorials: Tutorial[] = [
       {
         title: both('Start the original dashboard', 'Inicie a dashboard original'),
         body: both('Start the Xbox 360 from the launcher. After the original intro, open My Games and select a prepared game. To return, choose Xbox Home in the Guide.', 'Inicie o Xbox 360 pelo aplicativo. Após a abertura original, entre em My Games e escolha um jogo preparado. Para voltar, selecione Xbox Home no Guia.'),
+      },
+    ],
+    trouble: [
+      {
+        message: both('Partial import · Component not found: xenonjklatin.xtt or xenonclatin.xtt', 'Importação parcial · Componente não encontrado: xenonjklatin.xtt ou xenonclatin.xtt'),
+        fix: both('The update went in, but the fonts are still missing. Import the two complete fonts (step 4). What was already imported is kept.', 'A atualização entrou, mas ainda faltam as fontes. Importe as duas fontes completas (passo 4). O que já foi importado é mantido.'),
+      },
+      {
+        message: both('Component differs from the verified set', 'Componente diferente do conjunto verificado'),
+        fix: both('The name is right, but the content is not. It may be a renamed .xttp file, an incomplete copy or a font from another dashboard version. Check the size in step 4.', 'O nome está certo, mas o conteúdo não. Pode ser um arquivo .xttp renomeado, uma cópia incompleta ou uma fonte de outra versão da dashboard. Confira o tamanho no passo 4.'),
+      },
+      {
+        message: both('Available in the package: font update xenonjklatin.xttp', 'Disponível no pacote: atualização de fonte xenonjklatin.xttp'),
+        fix: both('This is not an error in your download. The launcher found the complement and still needs the matching .xtt font.', 'Não é erro no seu download. O aplicativo achou o complemento e ainda precisa da fonte .xtt correspondente.'),
       },
     ],
     expect: [

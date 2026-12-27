@@ -1016,6 +1016,14 @@ html:has(.pnav) { scroll-padding-top: calc(var(--header-h) + 64px); }
 .step__link-text strong { font-weight: 600; font-size: 0.92rem; overflow-wrap: anywhere; }
 .step__link-text small { font-family: var(--font-mono); font-size: 0.72rem; color: var(--muted); }
 .step__content p.step__note { margin-top: 10px; font-size: 0.88rem; color: var(--muted); }
+.step__files { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 6px; }
+.step__files li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 16px; padding: 9px 14px; border: 1px solid var(--line-2); border-radius: var(--radius-sm); background: var(--bg); font-size: 0.9rem; }
+.step__files code { font-family: var(--font-mono); color: var(--text); overflow-wrap: anywhere; }
+.step__files span { color: var(--muted); font-variant-numeric: tabular-nums; }
+.trouble { display: grid; gap: 10px; margin: 0 0 24px; }
+.trouble div { padding: 12px 14px; border: 1px solid var(--line-2); border-radius: var(--radius-sm); }
+.trouble dt { font-weight: 600; color: var(--text); font-size: 0.95rem; overflow-wrap: anywhere; }
+.trouble dd { margin: 4px 0 0; color: var(--text-2); font-size: 0.95rem; }
 .code { margin: 12px 0 0; border: 1px solid var(--line-2); border-radius: var(--radius-sm); background: var(--bg); overflow: hidden; }
 .code__bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 6px 8px 6px 12px; border-bottom: 1px solid var(--line); font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
 .code__copy { display: inline-flex; align-items: center; gap: 6px; font: inherit; color: var(--text-2); background: transparent; border: 1px solid var(--line-2); border-radius: 6px; padding: 4px 8px; cursor: pointer; }

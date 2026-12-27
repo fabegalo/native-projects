@@ -34,7 +34,7 @@ function CodeBlock({ code }: { code: Code }) {
 }
 
 function Guide({ tutorial, project }: { tutorial: Tutorial; project: Project }) {
-  const { t, l, to } = useI18n();
+  const { t, l, to, lang } = useI18n();
   const release = latestRelease(project.slug);
   const headId = `${project.slug}-title`;
   return (
@@ -56,6 +56,7 @@ function Guide({ tutorial, project }: { tutorial: Tutorial; project: Project }) 
           </Link>
         </div>
         {tutorial.audience === 'developers' && <p className="guide__norelease">{t.tutorials.noRelease}</p>}
+        {tutorial.warning && <Notice title={l(tutorial.warning.title)}>{l(tutorial.warning.body)}</Notice>}
       </header>
 
       <div className="guide__body">
@@ -78,6 +79,16 @@ function Guide({ tutorial, project }: { tutorial: Tutorial; project: Project }) 
                   <h4 className="step__title">{l(s.title)}</h4>
                   <p>{l(s.body)}</p>
                   {s.code?.map((c) => <CodeBlock key={c.label} code={c} />)}
+                  {s.files && (
+                    <ul className="step__files">
+                      {s.files.map((f) => (
+                        <li key={f.name}>
+                          <code>{f.name}</code>
+                          <span>{t.tutorials.bytes(f.size.toLocaleString(lang === 'pt' ? 'pt-BR' : 'en-US'))}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                   {s.links && (
                     <ul className="step__links">
                       {s.links.map((lk) => (
@@ -98,6 +109,20 @@ function Guide({ tutorial, project }: { tutorial: Tutorial; project: Project }) 
               </li>
             ))}
           </ol>
+
+          {tutorial.trouble && (
+            <>
+              <h3 className="h4">{t.tutorials.trouble}</h3>
+              <dl className="trouble">
+                {tutorial.trouble.map((x) => (
+                  <div key={x.message.en}>
+                    <dt>{l(x.message)}</dt>
+                    <dd>{l(x.fix)}</dd>
+                  </div>
+                ))}
+              </dl>
+            </>
+          )}
 
           {tutorial.extra && (
             <>
