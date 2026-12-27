@@ -1806,8 +1806,8 @@ export const projects: Project[] = [
     ],
     shots: [],
     videos: [],
-    bannerAlt: both('ps1-native, PlayStation. The project has no official banner yet.', 'ps1-native, PlayStation. O projeto ainda não tem banner oficial.'),
-    bannerIsConcept: false,
+    bannerAlt: both('A PlayStation connected by light trails to a PC processor through the AOT compiler.', 'Um PlayStation ligado por trilhas de luz ao processador de um PC pelo compilador AOT.'),
+    bannerIsConcept: true,
     docs: [
       { label: both('Evidence and next test', 'Evidências e próximo teste'), path: 'blob/main/STATUS.md' },
       { label: both('Architecture', 'Arquitetura'), path: 'blob/main/docs/architecture.md' },

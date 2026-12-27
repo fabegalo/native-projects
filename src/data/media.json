@@ -171,7 +171,11 @@
     }
   },
   "ps1-native": {
-    "banner": null,
+    "banner": {
+      "width": 2000,
+      "height": 667,
+      "source": "docs/assets/ps1-native-banner.png"
+    },
     "shots": {}
   }
 }

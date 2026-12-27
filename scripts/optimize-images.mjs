@@ -2,7 +2,7 @@
 // live in the project repositories into web-optimized assets. Only the slugs
 // listed in `sources` are (re)imported; other manifest entries are kept.
 //
-// Usage: node scripts/optimize-images.mjs <dir-with-the-clones>
+// Usage: node scripts/optimize-images.mjs <dir-with-the-clones> [project ...]
 //
 // The output (public/media/**) and its manifest (src/data/media.json) are
 // committed, so the regular build never needs this script or network access.
@@ -21,6 +21,7 @@ const out = path.join(root, 'public', 'media');
 
 /** Every image here exists in the named repository; nothing is generated. */
 const sources = {
+  'ps1-native': { banner: 'docs/assets/ps1-native-banner.png', shots: {} },
   'x360-native': { banner: 'docs/assets/x360-native-banner.png', shots: {} },
   'ps2-native': { banner: 'docs/assets/ps2-native-banner.png', shots: {} },
   'xone-native': { banner: 'docs/assets/xone-native-banner.png', shots: {} },
@@ -36,6 +37,7 @@ const manifestPath = path.join(root, 'src', 'data', 'media.json');
 const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
 
 for (const [slug, def] of Object.entries(sources)) {
+  if (process.argv.length > 3 && !process.argv.slice(3).includes(slug)) continue;
   const dir = path.join(out, slug);
   await mkdir(dir, { recursive: true });
   // Captures not listed in `shots` keep their existing manifest entries.
