@@ -21,6 +21,7 @@ const out = path.join(root, 'public', 'media');
 
 /** Every image here exists in the named repository; nothing is generated. */
 const sources = {
+  'xbox-native': { banner: 'docs/assets/xbox-native-banner.png', shots: {} },
   'ps1-native': { banner: 'docs/assets/ps1-native-banner.png', shots: {} },
   'x360-native': { banner: 'docs/assets/x360-native-banner.png', shots: {} },
   'ps2-native': { banner: 'docs/assets/ps2-native-banner.png', shots: {} },

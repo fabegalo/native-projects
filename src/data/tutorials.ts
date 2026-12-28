@@ -566,4 +566,42 @@ export const tutorials: Tutorial[] = [
       { label: both('Build from source (README)', 'Compilar a partir do código (README)'), path: '#build-from-source' },
     ],
   },
+  {
+    slug: 'xbox-native',
+    audience: 'developers',
+    platform: both('Command-line tool for Windows, Linux and macOS · no game runs yet', 'Ferramenta de linha de comando para Windows, Linux e macOS · nenhum jogo roda ainda'),
+    requirements: [
+      both('CMake 3.20 or newer and a C++20 compiler. The commands below use Ninja.', 'CMake 3.20 ou mais novo e um compilador C++20. Os comandos abaixo usam o Ninja.'),
+      both('On Linux, the OpenSSL development package (libcrypto 1.1 or newer).', 'No Linux, o pacote de desenvolvimento do OpenSSL (libcrypto 1.1 ou mais novo).'),
+      both('Your own games, as extracted folders or uncompressed XDVDFS images. Nothing is bundled.', 'Seus próprios jogos, em pastas extraídas ou imagens XDVDFS sem compressão. Nada vem junto.'),
+    ],
+    steps: [
+      {
+        title: both('Build and test', 'Compile e teste'),
+        body: both('Run these from the root of the repository.', 'Rode estes comandos na raiz do repositório.'),
+        code: [
+          { label: 'Ninja', text: 'git clone https://github.com/fabegalo/xbox-native.git\ncd xbox-native\ncmake -S . -B .local/build -G Ninja -DCMAKE_BUILD_TYPE=Release\ncmake --build .local/build\nctest --test-dir .local/build --output-on-failure' },
+          { label: 'Visual Studio', text: 'cmake -S . -B .local/build\ncmake --build .local/build --config Release\nctest --test-dir .local/build -C Release --output-on-failure' },
+        ],
+      },
+      {
+        title: both('Create the library', 'Crie a biblioteca'),
+        body: both('This makes the games/ and bios/ folders. Use another path in place of the dot to keep them elsewhere. With Visual Studio, the program is in .local/build/Release.', 'Isto cria as pastas games/ e bios/. Para usar outro lugar, troque o ponto pelo caminho. Com o Visual Studio, o programa fica em .local/build/Release.'),
+        code: [{ label: 'shell', text: '.local/build/xbox-native init .' }],
+      },
+      {
+        title: both('Identify a game', 'Identifique um jogo'),
+        body: both('Both commands accept an XBE, a folder with default.xbe or a disc image. inspect shows the title, ID, version and region; identify gives the SHA-256 of the executable.', 'Os dois comandos aceitam um XBE, uma pasta com default.xbe ou uma imagem de disco. O inspect mostra título, ID, versão e região; o identify informa o SHA-256 do executável.'),
+        code: [{ label: 'shell', text: '.local/build/xbox-native inspect <path>\n.local/build/xbox-native identify <path>' }],
+      },
+    ],
+    expect: [
+      both('The tool only identifies files. It does not boot the console or run games.', 'A ferramenta só identifica arquivos. Ela não inicia o console nem roda jogos.'),
+      both('Originals are read in place and never changed.', 'Os originais são lidos onde estão e nunca são alterados.'),
+    ],
+    docs: [
+      { label: both('Set up a library (README)', 'Criar a biblioteca (README)'), path: '#set-up-a-library' },
+      { label: both('Development status', 'Estado do projeto'), path: 'blob/main/STATUS.md' },
+    ],
+  },
 ];

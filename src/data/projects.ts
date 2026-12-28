@@ -9,7 +9,7 @@
 import media from './media.json';
 
 export type L = { en: string; pt: string };
-export type Slug = 'x360-native' | 'ps2-native' | 'xone-native' | 'ps3-native' | 'megadrive-native' | 'snes-native' | 'psp-native' | 'psvita-native' | 'n64-native' | 'ps1-native';
+export type Slug = 'x360-native' | 'ps2-native' | 'xone-native' | 'ps3-native' | 'megadrive-native' | 'snes-native' | 'psp-native' | 'psvita-native' | 'n64-native' | 'ps1-native' | 'xbox-native';
 
 export type PlatformState = 'evidence' | 'package' | 'ci' | 'planned';
 
@@ -542,8 +542,8 @@ export const projects: Project[] = [
       'Executa títulos x86-64 diretamente, iniciados pela dashboard original do console.',
     ),
     summary: both(
-      'The retail Xbox One dashboard, Guide and Settings run on Windows x64 from console files you extracted yourself, and start ERA titles through a compatibility layer. With the title’s own graphics driver turned on, Forza Horizon 2 drives at close to its 30 FPS limit on an RTX 4070. Accounts, network and store do not work, and there is no release.',
-      'A dashboard, o Guide e as Configurações originais do Xbox One rodam no Windows x64 a partir de arquivos do console extraídos por você e iniciam títulos ERA por uma camada de compatibilidade. Com o driver gráfico do próprio jogo ligado, Forza Horizon 2 dirige perto do limite de 30 FPS dele numa RTX 4070. Contas, rede e loja não funcionam, e não há release.',
+      'The retail Xbox One dashboard, Guide and Settings run on Windows x64 from console files you extracted yourself, and start ERA titles through a compatibility layer. With the title’s own graphics driver, now the default, Forza Horizon 2 drives at close to its 30 FPS limit on an RTX 4070. Accounts, network and store do not work, and there is no release.',
+      'A dashboard, o Guide e as Configurações originais do Xbox One rodam no Windows x64 a partir de arquivos do console extraídos por você e iniciam títulos ERA por uma camada de compatibilidade. Com o driver gráfico do próprio jogo, agora o padrão, Forza Horizon 2 dirige perto do limite de 30 FPS dele numa RTX 4070. Contas, rede e loja não funcionam, e não há release.',
     ),
     reached: both(
       'Original dashboard → Forza Horizon 2 or Sonic Mania → back; Forza Horizon 2 driving at about 30 FPS',
@@ -553,7 +553,7 @@ export const projects: Project[] = [
     status: { label: both('Experimental · original dashboard runs · no release', 'Experimental · dashboard original roda · sem release'), tone: 'research' },
     stage: {
       release: null,
-      main: { en: 'Dashboard 2111.0.2109.24002 opens on Windows in about 3 seconds, starts Sonic Mania and Forza Horizon 2 and resumes the same session. The console’s own Guide opens over the dashboard or a running title. With the optional original graphics driver, Forza Horizon 2 on autopilot drove for 60 seconds at 30 FPS on 27 Dec; the worst frame was 38 ms, apart from one of 75 ms. Entering the road scene still pauses for 0.44 seconds.', pt: 'A dashboard 2111.0.2109.24002 abre no Windows em cerca de 3 segundos, inicia Sonic Mania e Forza Horizon 2 e retoma a mesma sessão. O Guide do próprio console abre sobre a dashboard ou sobre um jogo em execução. Com o driver gráfico original, que é opcional, Forza Horizon 2 no piloto automático dirigiu por 60 segundos a 30 FPS em 27/12; o pior quadro levou 38 ms, fora um de 75 ms. A entrada na cena da estrada ainda para por 0,44 segundo.' },
+      main: { en: 'Dashboard 2111.0.2109.24002 opens on Windows in about 3 seconds, starts Sonic Mania and Forza Horizon 2 and resumes the same session. The console’s own Guide opens over the dashboard or a running title. Titles use the original graphics driver of their own package by default since 27 Dec. With it, Forza Horizon 2 on autopilot drove for 60 seconds at 30 FPS, and a 10-minute session kept stable memory and unbroken sound. Entering the road scene still pauses for 0.44 seconds, and another heavy program on the graphics card lowers it to about 20 FPS.', pt: 'A dashboard 2111.0.2109.24002 abre no Windows em cerca de 3 segundos, inicia Sonic Mania e Forza Horizon 2 e retoma a mesma sessão. O Guide do próprio console abre sobre a dashboard ou sobre um jogo em execução. Desde 27/12, os jogos usam por padrão o driver gráfico original do próprio pacote. Com ele, Forza Horizon 2 no piloto automático dirigiu por 60 segundos a 30 FPS, e uma sessão de 10 minutos manteve memória estável e som sem interrupção. A entrada na cena da estrada ainda para por 0,44 segundo, e outro programa pesado na placa de vídeo baixa o jogo para cerca de 20 FPS.' },
       research: { en: 'The original SystemOS boot, accounts, network and store. Long sessions, play with a physical controller, more titles, several Guide and Settings pages, and any system other than Windows 11 x64.', pt: 'O boot original do SystemOS, contas, rede e loja. Sessões longas, jogo com controle físico, mais títulos, várias páginas do Guide e das Configurações e qualquer sistema além do Windows 11 x64.' },
     },
     intro: [
@@ -584,7 +584,7 @@ export const projects: Project[] = [
       },
       {
         title: both('Graphics translation', 'Tradução gráfica'),
-        body: both('By default, a subset of D3D11.X is translated to D3D12. An option, off by default, runs the graphics driver from the title’s own package instead.', 'Por padrão, um subconjunto de D3D11.X é traduzido para D3D12. Uma opção, desligada por padrão, usa no lugar o driver gráfico do pacote do próprio título.'),
+        body: both('The title’s own graphics driver runs unchanged and produces commands for the Xbox GPU, which are translated to Direct3D 12. Packages without a verified driver use an older path that translates part of D3D11.X.', 'O driver gráfico do próprio título roda sem alteração e produz comandos para a GPU do Xbox, que são traduzidos para Direct3D 12. Pacotes sem um driver verificado usam um caminho anterior, que traduz parte do D3D11.X.'),
       },
       {
         title: both('Session supervisor', 'Supervisor de sessão'),
@@ -594,7 +594,7 @@ export const projects: Project[] = [
     matrix: [
       {
         area: both('GameOS / ERA / graphics', 'GameOS / ERA / gráficos'),
-        done: both('Sonic Mania: Green Hill at 1920×1080, 59.00 FPS average from 10 to 80 s (13 Dec, default graphics path). Forza Horizon 2 with the optional original driver, on autopilot: 60 s of driving at 30 FPS (27 Dec, one run). The default path measured 2.7 FPS in a short driving sample', 'Sonic Mania: Green Hill em 1920×1080, média de 59,00 FPS entre 10 e 80 s (13/12, caminho gráfico padrão). Forza Horizon 2 com o driver original opcional, no piloto automático: 60 s de direção a 30 FPS (27/12, uma execução). O caminho padrão mediu 2,7 FPS numa amostra curta de direção'),
+        done: both('Sonic Mania: Green Hill at 1920×1080, 59.00 FPS average from 10 to 80 s (13 Dec, older graphics path). Forza Horizon 2 with the original driver, on autopilot: 60 s of driving at 30 FPS (27 Dec, one run). The older path measured 2.7 FPS in a short driving sample', 'Sonic Mania: Green Hill em 1920×1080, média de 59,00 FPS entre 10 e 80 s (13/12, caminho gráfico anterior). Forza Horizon 2 com o driver original, no piloto automático: 60 s de direção a 30 FPS (27/12, uma execução). O caminho anterior mediu 2,7 FPS numa amostra curta de direção'),
         next: both('Isolated stutters, pauses of up to 0.37 s while the opening loads and 0.44 s before the road, long sessions and other titles', 'Engasgos isolados, pausas de até 0,37 s enquanto a abertura carrega e de 0,44 s antes da estrada, sessões longas e outros títulos'),
       },
       {
@@ -619,7 +619,7 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
-      { date: '2026-12-27', text: both('Loading pauses in Forza Horizon 2 were cut by about half, and the original driver path now draws tessellated surfaces.', 'As pausas de carregamento em Forza Horizon 2 caíram cerca de metade, e o caminho do driver original agora desenha superfícies com tesselação.') },
+      { date: '2026-12-27', text: both('Loading pauses in Forza Horizon 2 were cut by about half, and titles now use their own graphics driver by default.', 'As pausas de carregamento em Forza Horizon 2 caíram cerca de metade, e os jogos agora usam por padrão o próprio driver gráfico.') },
       { date: '2026-12-25', text: both('Forza Horizon 2 drives at 29.8 to 30 FPS on the original driver after fixes to saves and graphics memory. A management launcher was added the day before.', 'Forza Horizon 2 dirige a 29,8 a 30 FPS no driver original depois de correções nos saves e na memória gráfica. No dia anterior entrou um launcher de gerenciamento.') },
       { date: '2026-12-23', text: both('The original Settings application opens. Titles can run on the graphics driver of their own package.', 'O aplicativo original de Configurações abre. Os jogos podem rodar com o driver gráfico do próprio pacote.') },
       { date: '2026-12-22', text: both('The console’s original dashboard and Guide run on Windows, and titles start from them. The dashboard drawn by the project was removed.', 'A dashboard e o Guide originais do console rodam no Windows, e os jogos iniciam por eles. A dashboard desenhada pelo projeto foi removida.') },
@@ -1823,6 +1823,104 @@ export const projects: Project[] = [
       'Hardware code adapted from ares. PS1Recomp, PSXRecomp, RecompOne and ps1-tests were reviewed as references and are not used.',
       'Código de hardware adaptado do ares. PS1Recomp, PSXRecomp, RecompOne e ps1-tests foram revisados como referências e não são usados.',
     ),
+  },
+  {
+    slug: 'xbox-native',
+    name: 'xbox-native',
+    console: 'Xbox',
+    maker: 'Microsoft',
+    year: 2001,
+    silicon: 'x86 · NV2A · MCPX',
+    isa: 'x86',
+    accent: '#c6f432',
+    accentSoft: '#4c5f0a',
+    tagline: both(
+      'Offline recompilation for the original Xbox, in its first steps.',
+      'Recompilação offline para o Xbox original, nos primeiros passos.',
+    ),
+    summary: both(
+      'Started on 27 Dec 2026. A command-line tool creates a library for your games and BIOS dumps and identifies original Xbox executables, in a folder or on a disc image. Booting the console, preparing executables and playing games are still ahead.',
+      'Começou em 27/12/2026. Uma ferramenta de linha de comando cria uma biblioteca para os seus jogos e BIOS e identifica executáveis do Xbox original, numa pasta ou numa imagem de disco. Iniciar o console, preparar executáveis e rodar jogos ainda estão por fazer.',
+    ),
+    reached: both(
+      'Identifies games on disc or in a folder; nothing runs yet',
+      'Identifica jogos no disco ou na pasta; nada roda ainda',
+    ),
+    tech: both('C++20 · XBE and XDVDFS readers · no execution backend chosen yet', 'C++20 · leitores de XBE e XDVDFS · backend de execução ainda não escolhido'),
+    status: { label: both('Early development · no release', 'Desenvolvimento inicial · sem release'), tone: 'research' },
+    stage: {
+      release: null,
+      main: { en: 'The library and the read-only identification of standalone XBEs, extracted games and uncompressed XDVDFS images. The tool reads the title, ID, version, region mask and section count, and gives the SHA-256 of the executable, which is the same in a folder or on a disc.', pt: 'A biblioteca e a identificação somente leitura de XBEs avulsos, jogos extraídos e imagens XDVDFS sem compressão. A ferramenta lê título, ID, versão, máscara de região e número de seções e informa o SHA-256 do executável, que é o mesmo na pasta ou no disco.' },
+      research: { en: 'A generic way to prepare executables offline, tested with independent games before a backend is adopted. The original dashboard, gameplay and performance are unverified on every platform.', pt: 'Uma forma genérica de preparar executáveis offline, testada com jogos independentes antes de adotar um backend. A dashboard original, o gameplay e o desempenho não foram verificados em nenhuma plataforma.' },
+    },
+    intro: [
+      both(
+        'xbox-native aims to start games from the original Xbox dashboard, preserve saves and return to the same session. It follows the same structure as the other projects: code is prepared offline, and the rest of the console is provided by one shared runtime.',
+        'O xbox-native quer iniciar os jogos pela dashboard original do Xbox, preservar os saves e voltar à mesma sessão. Ele segue a mesma estrutura dos outros projetos: o código é preparado offline, e o resto do console fica por conta de um runtime compartilhado.',
+      ),
+      both(
+        'For now it only looks at files. Your originals are read in place and never changed, and nothing is extracted from the disc. Identifying a game does not mean that it is playable.',
+        'Por enquanto, ele só examina arquivos. Os seus originais são lidos onde estão e nunca são alterados, e nada é extraído do disco. Identificar um jogo não significa que ele roda.',
+      ),
+    ],
+    goals: [
+      both('Compare ways to prepare x86 code offline and choose a backend.', 'Comparar formas de preparar código x86 offline e escolher um backend.'),
+      both('Boot the original dashboard.', 'Iniciar a dashboard original.'),
+      both('Start a game from it, keep the saves and return to the same session.', 'Iniciar um jogo por ela, manter os saves e voltar à mesma sessão.'),
+    ],
+    pipeline: [
+      {
+        title: both('Create the library', 'Criar a biblioteca'),
+        body: both('init makes one folder for games and one for BIOS dumps. Running it again keeps what is already there.', 'O init cria uma pasta para os jogos e outra para as BIOS. Repetir o comando mantém o que já existe.'),
+      },
+      {
+        title: both('Inspect', 'Examinar'),
+        body: both('inspect reads an XBE, a folder with default.xbe or an uncompressed XDVDFS image, and checks the certificate and the limits of each section.', 'O inspect lê um XBE, uma pasta com default.xbe ou uma imagem XDVDFS sem compressão e confere o certificado e os limites de cada seção.'),
+      },
+      {
+        title: both('Identify', 'Identificar'),
+        body: both('identify gives the SHA-256 of the executable alone, so the same game revision is recognized in any container.', 'O identify informa o SHA-256 só do executável, para reconhecer a mesma revisão do jogo em qualquer formato.'),
+      },
+      {
+        title: both('Prepare and run (planned)', 'Preparar e rodar (planejado)'),
+        body: both('Offline preparation and the runtime do not exist yet.', 'A preparação offline e o runtime ainda não existem.'),
+      },
+    ],
+    matrix: [
+      {
+        area: both('Library', 'Biblioteca'),
+        done: both('Folders for games and BIOS dumps, in the project or in any path you choose', 'Pastas para jogos e BIOS, no projeto ou em qualquer caminho que você escolher'),
+        next: both('A launcher', 'Um launcher'),
+      },
+      {
+        area: both('Executables and discs', 'Executáveis e discos'),
+        done: both('XBE metadata and SHA-256 from a file, an extracted game or an uncompressed XDVDFS image', 'Metadados e SHA-256 do XBE a partir de um arquivo, de um jogo extraído ou de uma imagem XDVDFS sem compressão'),
+        next: both('Executables are not authenticated', 'Os executáveis não são autenticados'),
+      },
+      {
+        area: both('Dashboard and games', 'Dashboard e jogos'),
+        done: both('Nothing runs yet', 'Nada roda ainda'),
+        next: both('Offline preparation, then the original dashboard', 'Preparação offline e, depois, a dashboard original'),
+      },
+    ],
+    highlights: [
+      { date: '2026-12-27', text: both('Repository created. The tool creates the library and identifies Xbox executables on disk or in disc images.', 'Repositório criado. A ferramenta cria a biblioteca e identifica executáveis do Xbox no computador ou em imagens de disco.') },
+    ],
+    platforms: [
+      { name: 'Windows / Linux', state: 'ci', note: both('Command-line tool builds and passes its tests; no console code runs', 'A ferramenta de linha de comando compila e passa nos testes; nenhum código do console roda') },
+      { name: 'macOS', state: 'ci', note: both('Library creation passed; the identification commands had not finished testing on 27 Dec', 'A criação da biblioteca passou; os comandos de identificação ainda não tinham terminado os testes em 27/12') },
+    ],
+    shots: [],
+    videos: [],
+    bannerAlt: both('An original Xbox and its controller beside the xbox-native name, in green light.', 'Um Xbox original e seu controle ao lado do nome xbox-native, em luz verde.'),
+    bannerIsConcept: true,
+    docs: [
+      { label: both('Development status', 'Estado do projeto'), path: 'blob/main/STATUS.md' },
+      { label: both('Set up a library', 'Criar a biblioteca'), path: '#set-up-a-library' },
+    ],
+    contributing: null,
+    license: both('BSD-3-Clause. No games, BIOS files or system software are distributed.', 'BSD-3-Clause. Nenhum jogo, BIOS ou software do sistema é distribuído.'),
+    credits: both('No third-party execution code has been adopted yet. Linux builds use OpenSSL’s libcrypto for SHA-256.', 'Nenhum código de execução de terceiros foi adotado até agora. No Linux, o SHA-256 usa a libcrypto do OpenSSL.'),
   },
 ];
 

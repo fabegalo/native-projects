@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T22:56:59.948Z",
+  "generatedAt": "2026-12-28T00:41:21.033Z",
   "repos": {
     "x360-native": {
       "name": "x360-native",
@@ -24,8 +24,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-22T04:08:02Z",
-      "lastCommitAt": "2026-12-22T02:29:34Z",
+      "pushedAt": "2026-12-27T23:55:11Z",
+      "lastCommitAt": "2026-12-27T23:55:04Z",
       "releases": [
         {
           "tag": "v1.60.1",
@@ -237,8 +237,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-27T22:27:29Z",
-      "lastCommitAt": "2026-12-27T22:27:26Z",
+      "pushedAt": "2026-12-28T00:07:58Z",
+      "lastCommitAt": "2026-12-28T00:07:54Z",
       "releases": [],
       "stale": false
     },
@@ -445,8 +445,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-22T05:55:39Z",
-      "lastCommitAt": "2026-12-22T05:42:56Z",
+      "pushedAt": "2026-12-27T23:52:45Z",
+      "lastCommitAt": "2026-12-27T23:52:40Z",
       "releases": [
         {
           "tag": "v0.53.2-preview.1",
@@ -503,8 +503,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-27T22:48:19Z",
-      "lastCommitAt": "2026-12-27T22:48:15Z",
+      "pushedAt": "2026-12-28T00:08:28Z",
+      "lastCommitAt": "2026-12-28T00:08:24Z",
       "releases": [
         {
           "tag": "v0.276.0-preview.1",
@@ -554,8 +554,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-27T22:48:49Z",
-      "lastCommitAt": "2026-12-27T22:48:46Z",
+      "pushedAt": "2026-12-28T00:07:50Z",
+      "lastCommitAt": "2026-12-28T00:07:46Z",
       "releases": [
         {
           "tag": "v0.1.0-alpha.2",
@@ -616,6 +616,24 @@
           ]
         }
       ],
+      "stale": false
+    },
+    "xbox-native": {
+      "name": "xbox-native",
+      "url": "https://github.com/fabegalo/xbox-native",
+      "description": "Offline native recompilation for the original Xbox. Early development.",
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "language": "CMake",
+      "license": "BSD-3-Clause",
+      "topics": [],
+      "hasIssues": true,
+      "hasDiscussions": false,
+      "defaultBranch": "main",
+      "pushedAt": "2026-12-28T00:30:36Z",
+      "lastCommitAt": "2026-12-28T00:30:28Z",
+      "releases": [],
       "stale": false
     }
   }

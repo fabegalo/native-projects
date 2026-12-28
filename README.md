@@ -1,6 +1,6 @@
 # Native Projects
 
-Official site for ten experimental, open-source console research projects:
+Official site for eleven experimental, open-source console research projects:
 
 | Project | Console | Approach |
 |---|---|---|
@@ -14,6 +14,7 @@ Official site for ten experimental, open-source console research projects:
 | [psvita-native](https://github.com/fabegalo/psvita-native) | PlayStation Vita | ARM/Thumb offline AOT, original SceLibKernel, home screen and LiveArea |
 | [n64-native](https://github.com/fabegalo/n64-native) | Nintendo 64 | VR4300/RSP offline AOT via N64Recomp, paraLLEl-RDP on Vulkan, original IPL3 boot |
 | [ps1-native](https://github.com/fabegalo/ps1-native) | PlayStation | R3000A offline AOT with its own translator, hardware code adapted from ares, games started from the original menu |
+| [xbox-native](https://github.com/fabegalo/xbox-native) | Xbox | Early development: identifies XBE executables and XDVDFS discs; execution backend not chosen yet |
 
 **Live site:** https://fabegalo.github.io/native-projects/ (English) · https://fabegalo.github.io/native-projects/pt-br/ (Português)
 

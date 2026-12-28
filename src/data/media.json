@@ -177,5 +177,13 @@
       "source": "docs/assets/ps1-native-banner.png"
     },
     "shots": {}
+  },
+  "xbox-native": {
+    "banner": {
+      "width": 2000,
+      "height": 667,
+      "source": "docs/assets/xbox-native-banner.png"
+    },
+    "shots": {}
   }
 }

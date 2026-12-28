@@ -9,7 +9,7 @@ const en = {
     siteName: 'Native Projects',
     homeTitle: 'Native Projects: console games recompiled to run natively on PC',
     homeDescription:
-      'Ten experimental open-source projects that recompile original console software ahead of time: Xbox 360, PlayStation 2, Xbox One, PlayStation 3, Mega Drive, Super Nintendo, PSP, PS Vita, Nintendo 64 and the original PlayStation.',
+      'Eleven experimental open-source projects that recompile original console software ahead of time: Xbox 360, PlayStation 2, Xbox One, PlayStation 3, Mega Drive, Super Nintendo, PSP, PS Vita, Nintendo 64, the original PlayStation and the original Xbox.',
     projectTitle: (name: string, consoleName: string) => `${name}: ${consoleName} native recompilation`,
     aboutTitle: 'About',
     aboutDescription: 'The rules every native project follows: original software only, dated evidence, no per-game hacks and nothing proprietary distributed.',
@@ -66,7 +66,7 @@ const en = {
     statLatest: 'latest release',
     statCommit: 'last commit',
     logTitle: 'Recent changes',
-    logIntro: 'Recent updates from the ten repositories.',
+    logIntro: 'Recent updates from the eleven repositories.',
     howTitle: 'How it works',
     how: [
       { title: 'Translate first, then run', body: 'Your PC translates the game’s CPU code to C or C++ and compiles it. If the game reaches untranslated code, it stops and reports the gap without switching to an interpreter.' },
@@ -177,7 +177,7 @@ const en = {
   },
   about: {
     title: 'About',
-    lead: 'One maintainer develops all ten projects in the open under these principles.',
+    lead: 'One maintainer develops all eleven projects in the open under these principles.',
     sections: [
       { title: 'Original software, not look-alikes', body: 'The target is the real dashboard, Browser, SystemOS, XMB or LiveArea. A project’s own launcher only manages files and settings; it never pretends to be the console’s screen.' },
       { title: 'Write down what actually happened', body: 'Reports list the date, hardware and stage reached. Import, compilation, boot, rendering, gameplay and playability are separate milestones. A CI build alone cannot establish playability.' },
@@ -190,7 +190,7 @@ const en = {
   },
   contribute: {
     title: 'Contribute',
-    lead: 'All ten projects welcome contributions, including reproducible bug reports.',
+    lead: 'All eleven projects welcome contributions, including reproducible bug reports.',
     waysTitle: 'Ways to help',
     ways: [
       { title: 'Bug reports', body: 'Exact game version or hash, project commit, OS and GPU, steps, and a log with personal data removed.' },
@@ -236,10 +236,10 @@ const en = {
     title: 'FAQ',
     items: [
       { q: 'Are these emulators?', a: 'Most projects compile game code before launch and emulate graphics, sound, storage and system services at runtime. Xbox One games use x86-64, so xone-native runs their code directly through a compatibility layer.' },
-      { q: 'Can I play games with them today?', a: 'Some, on Windows x64, and none is certified complete. In published releases: God of War, Shadow of the Colossus and Super Bust-A-Move on ps2-native; Angry Birds Trilogy and God of War I on ps3-native (the latter at about 3 FPS); Golden Axe, Sonic CD’s first stage and Mortal Kombat II on 32X on megadrive-native; Super Mario World, Donkey Kong Country, Yoshi’s Island and A Link to the Past on snes-native; the first parts of Crash Bandicoot, Tetris Plus, Stuart Little 2 and Driver 2 on ps1-native; and several games started from the original dashboard on x360-native. Only in development builds: LEGO Batman, Chains of Olympus combat and GTA: Vice City Stories started from the original XMB on psp-native, whose published preview has only been checked with the start of Ghost of Sparta; Sonic Mania’s Green Hill at about 59 FPS and driving in Forza Horizon 2 at close to 30 FPS on xone-native; the first parts of Ocarina of Time and Star Fox 64 at console speed on n64-native, with an idle PC; and the first level of LEGO The Hobbit on psvita-native, tested with the source code of its published preview but not with the package.' },
-      { q: 'Where can I download them?', a: 'From each project’s GitHub releases. x360-native has stable releases. snes-native has a beta, ps1-native, ps2-native and megadrive-native have alphas, and ps3-native, psp-native and psvita-native have previews. xone-native and n64-native have to be built from source.' },
+      { q: 'Can I play games with them today?', a: 'Some, on Windows x64, and none is certified complete. In published releases: God of War, Shadow of the Colossus and Super Bust-A-Move on ps2-native; Angry Birds Trilogy and God of War I on ps3-native (the latter at about 3 FPS); Golden Axe, Sonic CD’s first stage and Mortal Kombat II on 32X on megadrive-native; Super Mario World, Donkey Kong Country, Yoshi’s Island and A Link to the Past on snes-native; the first parts of Crash Bandicoot, Tetris Plus, Stuart Little 2 and Driver 2 on ps1-native; and several games started from the original dashboard on x360-native. Only in development builds: LEGO Batman, Chains of Olympus combat and GTA: Vice City Stories started from the original XMB on psp-native, whose published preview has only been checked with the start of Ghost of Sparta; Sonic Mania’s Green Hill at about 59 FPS and driving in Forza Horizon 2 at close to 30 FPS on xone-native; the first parts of Ocarina of Time and Star Fox 64 at console speed on n64-native, with an idle PC; and the first level of LEGO The Hobbit on psvita-native, tested with the source code of its published preview but not with the package. xbox-native does not run games yet.' },
+      { q: 'Where can I download them?', a: 'From each project’s GitHub releases. x360-native has stable releases. snes-native has a beta, ps1-native, ps2-native and megadrive-native have alphas, and ps3-native, psp-native and psvita-native have previews. xone-native and n64-native have to be built from source, and so does xbox-native, which only identifies files for now.' },
       { q: 'Do the projects include games, firmware or BIOS files?', a: 'No. You need your own copies. The projects never distribute, and never accept, games, firmware, keys or code generated from them.' },
-      { q: 'Do all ten use the same engine?', a: 'No. Every console has a different CPU and system design: PowerPC with ReXGlue on Xbox 360, the Emotion Engine with PS2Recomp, PPU/SPU with ps3recomp, Allegrex with a PSPRecomp core, ARM/Thumb on the Vita, N64Recomp for the Nintendo 64’s MIPS code, a translator of its own for the first PlayStation, and 68000, Z80, SH-2, 65C816 and SPC700 on ares hardware for the Sega and Nintendo machines. Xbox One runs its x86-64 code directly.' },
+      { q: 'Do all eleven use the same engine?', a: 'No. Every console has a different CPU and system design: PowerPC with ReXGlue on Xbox 360, the Emotion Engine with PS2Recomp, PPU/SPU with ps3recomp, Allegrex with a PSPRecomp core, ARM/Thumb on the Vita, N64Recomp for the Nintendo 64’s MIPS code, a translator of its own for the first PlayStation, and 68000, Z80, SH-2, 65C816 and SPC700 on ares hardware for the Sega and Nintendo machines. Xbox One runs its x86-64 code directly. The original Xbox project has not chosen how to run x86 code yet.' },
       { q: 'Which operating systems work?', a: 'Almost all game tests used Windows x64; ps1-native and psvita-native have also started a game on Linux x64. Some projects also publish Windows ARM64, Linux and macOS packages. Check each project’s test results before assuming games run on those systems.' },
       { q: 'Do I need a compiler?', a: 'Usually yes, because games are compiled on your own machine. ps1-native brings its compiler on Windows and Linux, and psp-native and psvita-native can download one for you. Microsoft does not allow its C++ build tools to be redistributed, so the other Windows packages check for them and tell you what to install.' },
       { q: 'Why does x360-native say that fonts are missing?', a: 'Microsoft’s 17559 update does not include XenonJKLatin.xtt and XenonCLatin.xtt, because they stay in the console’s own memory. There is no official download, so you need both complete files from your own console. The .xttp files inside the update do not replace them, even if renamed. The x360-native tutorial lists their exact sizes.' },
@@ -274,7 +274,7 @@ const pt: Strings = {
     siteName: 'Native Projects',
     homeTitle: 'Native Projects: jogos de console recompilados para rodar nativamente no PC',
     homeDescription:
-      'Dez projetos open-source experimentais que recompilam antecipadamente software original de consoles: Xbox 360, PlayStation 2, Xbox One, PlayStation 3, Mega Drive, Super Nintendo, PSP, PS Vita, Nintendo 64 e o PlayStation original.',
+      'Onze projetos open-source experimentais que recompilam antecipadamente software original de consoles: Xbox 360, PlayStation 2, Xbox One, PlayStation 3, Mega Drive, Super Nintendo, PSP, PS Vita, Nintendo 64, o PlayStation original e o Xbox original.',
     projectTitle: (name: string, consoleName: string) => `${name}: recompilação nativa de ${consoleName}`,
     aboutTitle: 'Sobre',
     aboutDescription: 'As regras que todo projeto nativo segue: só software original, evidências com data, nada de hacks por jogo e nada proprietário distribuído.',
@@ -331,7 +331,7 @@ const pt: Strings = {
     statLatest: 'última release',
     statCommit: 'último commit',
     logTitle: 'Mudanças recentes',
-    logIntro: 'Atualizações recentes dos dez repositórios.',
+    logIntro: 'Atualizações recentes dos onze repositórios.',
     howTitle: 'Como funciona',
     how: [
       { title: 'Primeiro traduz, depois roda', body: 'O PC traduz o código da CPU do jogo para C ou C++ e o compila. Se o jogo chega a um trecho sem tradução, a execução para e indica a falha, sem recorrer a um interpretador.' },
@@ -442,7 +442,7 @@ const pt: Strings = {
   },
   about: {
     title: 'Sobre',
-    lead: 'Um mantenedor desenvolve os dez projetos em público com estes princípios.',
+    lead: 'Um mantenedor desenvolve os onze projetos em público com estes princípios.',
     sections: [
       { title: 'Software original, não imitação', body: 'O alvo é a dashboard, o Browser, o SystemOS, a XMB ou a LiveArea de verdade. O launcher de cada projeto só cuida de arquivos e ajustes; ele nunca finge ser a tela do console.' },
       { title: 'Registrar o que realmente aconteceu', body: 'Os registros indicam a data, o hardware e a etapa alcançada. Importar, compilar, iniciar, renderizar, entrar numa partida e jogar com estabilidade são etapas distintas. A CI sozinha não comprova jogabilidade.' },
@@ -455,7 +455,7 @@ const pt: Strings = {
   },
   contribute: {
     title: 'Contribua',
-    lead: 'Os dez projetos aceitam contribuições, inclusive relatos de erros reproduzíveis.',
+    lead: 'Os onze projetos aceitam contribuições, inclusive relatos de erros reproduzíveis.',
     waysTitle: 'Como ajudar',
     ways: [
       { title: 'Relatos de bug', body: 'Versão exata do jogo ou hash, commit do projeto, sistema e GPU, passos e um log sem dados pessoais.' },
@@ -501,10 +501,10 @@ const pt: Strings = {
     title: 'Perguntas frequentes',
     items: [
       { q: 'São emuladores?', a: 'A maioria compila o código antes de iniciar e emula gráficos, som, armazenamento e serviços do sistema durante a execução. Como o Xbox One usa x86-64, o xone-native roda o código diretamente com uma camada de compatibilidade.' },
-      { q: 'Já dá para jogar com eles?', a: 'Alguns, no Windows x64, e nenhum é certificado como completo. Em releases publicadas: God of War, Shadow of the Colossus e Super Bust-A-Move no ps2-native; Angry Birds Trilogy e God of War I no ps3-native (este a cerca de 3 FPS); Golden Axe, a primeira fase de Sonic CD e Mortal Kombat II no 32X no megadrive-native; Super Mario World, Donkey Kong Country, Yoshi’s Island e A Link to the Past no snes-native; as primeiras partes de Crash Bandicoot, Tetris Plus, Stuart Little 2 e Driver 2 no ps1-native; e vários jogos iniciados pela dashboard original no x360-native. Só em builds de desenvolvimento: LEGO Batman, o combate de Chains of Olympus e GTA: Vice City Stories iniciados pela XMB original no psp-native, cuja preview publicada só foi conferida com o início de Ghost of Sparta; Green Hill do Sonic Mania a cerca de 59 FPS e direção em Forza Horizon 2 perto de 30 FPS no xone-native; as primeiras partes de Ocarina of Time e Star Fox 64 na velocidade do console no n64-native, com o PC ocioso; e a primeira fase de LEGO The Hobbit no psvita-native, testada com o código-fonte da prévia publicada, mas não com o pacote.' },
-      { q: 'Onde posso baixar?', a: 'Nas releases de cada projeto no GitHub. O x360-native tem releases estáveis. O snes-native tem uma beta, ps1-native, ps2-native e megadrive-native têm alphas, e ps3-native, psp-native e psvita-native têm previews. xone-native e n64-native precisam ser compilados a partir do código.' },
+      { q: 'Já dá para jogar com eles?', a: 'Alguns, no Windows x64, e nenhum é certificado como completo. Em releases publicadas: God of War, Shadow of the Colossus e Super Bust-A-Move no ps2-native; Angry Birds Trilogy e God of War I no ps3-native (este a cerca de 3 FPS); Golden Axe, a primeira fase de Sonic CD e Mortal Kombat II no 32X no megadrive-native; Super Mario World, Donkey Kong Country, Yoshi’s Island e A Link to the Past no snes-native; as primeiras partes de Crash Bandicoot, Tetris Plus, Stuart Little 2 e Driver 2 no ps1-native; e vários jogos iniciados pela dashboard original no x360-native. Só em builds de desenvolvimento: LEGO Batman, o combate de Chains of Olympus e GTA: Vice City Stories iniciados pela XMB original no psp-native, cuja preview publicada só foi conferida com o início de Ghost of Sparta; Green Hill do Sonic Mania a cerca de 59 FPS e direção em Forza Horizon 2 perto de 30 FPS no xone-native; as primeiras partes de Ocarina of Time e Star Fox 64 na velocidade do console no n64-native, com o PC ocioso; e a primeira fase de LEGO The Hobbit no psvita-native, testada com o código-fonte da prévia publicada, mas não com o pacote. O xbox-native ainda não roda jogos.' },
+      { q: 'Onde posso baixar?', a: 'Nas releases de cada projeto no GitHub. O x360-native tem releases estáveis. O snes-native tem uma beta, ps1-native, ps2-native e megadrive-native têm alphas, e ps3-native, psp-native e psvita-native têm previews. xone-native e n64-native precisam ser compilados a partir do código, assim como o xbox-native, que por enquanto só identifica arquivos.' },
       { q: 'Os projetos incluem jogos, firmware ou BIOS?', a: 'Não. Você precisa das suas próprias cópias. Os projetos nunca distribuem, nem aceitam, jogos, firmware, chaves ou código gerado a partir deles.' },
-      { q: 'Os dez usam o mesmo motor?', a: 'Não. Cada console tem CPU e sistema diferentes: PowerPC com ReXGlue no Xbox 360, o Emotion Engine com PS2Recomp, PPU/SPU com ps3recomp, Allegrex com um núcleo PSPRecomp, ARM/Thumb no Vita, N64Recomp para o código MIPS do Nintendo 64, um tradutor próprio no primeiro PlayStation, e 68000, Z80, SH-2, 65C816 e SPC700 sobre o hardware do ares nas máquinas da Sega e da Nintendo. O Xbox One executa seu código x86-64 diretamente.' },
+      { q: 'Os onze usam o mesmo motor?', a: 'Não. Cada console tem CPU e sistema diferentes: PowerPC com ReXGlue no Xbox 360, o Emotion Engine com PS2Recomp, PPU/SPU com ps3recomp, Allegrex com um núcleo PSPRecomp, ARM/Thumb no Vita, N64Recomp para o código MIPS do Nintendo 64, um tradutor próprio no primeiro PlayStation, e 68000, Z80, SH-2, 65C816 e SPC700 sobre o hardware do ares nas máquinas da Sega e da Nintendo. O Xbox One executa seu código x86-64 diretamente. O projeto do Xbox original ainda não escolheu como rodar código x86.' },
       { q: 'Quais sistemas operacionais funcionam?', a: 'Quase todos os testes com jogos usaram Windows x64; o ps1-native e o psvita-native também já iniciaram um jogo no Linux x64. Alguns projetos também publicam pacotes para Windows ARM64, Linux e macOS. Consulte os testes de cada projeto para saber onde os jogos já rodaram.' },
       { q: 'Preciso de um compilador?', a: 'Normalmente sim, porque os jogos são compilados na sua própria máquina. O ps1-native já traz o compilador no Windows e no Linux, e o psp-native e o psvita-native podem baixar um para você. A Microsoft não permite redistribuir as ferramentas de build C++, então os outros pacotes para Windows verificam isso e dizem o que instalar.' },
       { q: 'Por que o x360-native diz que faltam fontes?', a: 'A atualização 17559 da Microsoft não traz XenonJKLatin.xtt e XenonCLatin.xtt, porque elas ficam na memória do próprio console. Não existe download oficial, então você precisa dos dois arquivos completos do seu console. Os arquivos .xttp que vêm na atualização não substituem as fontes, nem renomeados. O tutorial do x360-native mostra os tamanhos exatos.' },
