@@ -14,7 +14,7 @@ Official site for eleven experimental, open-source console research projects:
 | [psvita-native](https://github.com/fabegalo/psvita-native) | PlayStation Vita | ARM/Thumb offline AOT, original SceLibKernel, home screen and LiveArea |
 | [n64-native](https://github.com/fabegalo/n64-native) | Nintendo 64 | VR4300/RSP offline AOT via N64Recomp, paraLLEl-RDP on Vulkan, original IPL3 boot |
 | [ps1-native](https://github.com/fabegalo/ps1-native) | PlayStation | R3000A offline AOT with its own translator, hardware code adapted from ares, games started from the original menu |
-| [xbox-native](https://github.com/fabegalo/xbox-native) | Xbox | Early development: identifies XBE executables and XDVDFS discs; execution backend not chosen yet |
+| [xbox-native](https://github.com/fabegalo/xbox-native) | Xbox | x86 offline AOT with a fork of xboxrecomp on Direct3D 11, original dashboard and first games on Windows x64 |
 
 **Live site:** https://fabegalo.github.io/native-projects/ (English) · https://fabegalo.github.io/native-projects/pt-br/ (Português)
 

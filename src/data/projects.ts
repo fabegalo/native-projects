@@ -2,7 +2,7 @@
  * Project content.
  *
  * Every statement below is taken from the projects' own README, STATUS and
- * docs on `main` (reviewed 27 Dec 2026). Do not add compatibility, gameplay,
+ * docs on `main` (reviewed 28 Dec 2026). Do not add compatibility, gameplay,
  * FPS or platform claims that those documents do not make. Live numbers
  * (stars, releases, dates) come from the build-time GitHub snapshot instead.
  */
@@ -97,14 +97,14 @@ export const projects: Project[] = [
     tech: both('PowerPC AOT → C++ · ReXGlue · Xenos → D3D12', 'AOT PowerPC → C++ · ReXGlue · Xenos → D3D12'),
     status: { label: both('Experimental · public releases', 'Experimental · releases públicas'), tone: 'release' },
     stage: {
-      release: { en: 'Stable 1.60.1 ships packages for Windows, Linux and macOS on x64 and ARM64, with ReXGlue v0.15.0. Only Windows x64 has end-to-end evidence; the other five packages were built and checked on GitHub-hosted runners, with no dashboard or game flow shown on them.', pt: 'A Stable 1.60.1 traz pacotes para Windows, Linux e macOS em x64 e ARM64, com ReXGlue v0.15.0. Só o Windows x64 tem evidência ponta a ponta; os outros cinco pacotes foram compilados e conferidos em runners do GitHub, sem nenhum fluxo de dashboard ou jogo demonstrado neles.' },
-      main: { en: 'Dashboard 17559: original intro and audio, navigation, My Games, local profiles, Guide, launching a game and returning. On 20 Dec, with every per-game recipe removed in favour of generic AOT, the dashboard ran five verified transitions in a row (Motocross Madness, A World of Keflings, Skate 3); the return from Skate 3 and gameplay during that cycle are unconfirmed. Each game stops at the limits in the table below.', pt: 'Dashboard 17559: intro e áudio originais, navegação, My Games, perfis locais, Guide, iniciar um jogo e retornar. Em 20/12, com todas as receitas por jogo removidas em favor do AOT genérico, a dashboard fez cinco transições verificadas seguidas (Motocross Madness, A World of Keflings, Skate 3); o retorno do Skate 3 e a jogabilidade nesse ciclo não foram confirmados. Cada jogo para nos limites da tabela abaixo.' },
+      release: { en: 'Stable 1.66.4 (28 Dec) has packages for Windows and Linux on x64 and ARM64 and for macOS on Intel. The one for Apple silicon will be added after its checks. It uses ReXGlue v0.16.1, corrects graphics in both renderers, prepares imported games again and no longer asks for a GitHub sign-in. Dashboard and game results come from Windows x64 only.', pt: 'A Stable 1.66.4 (28/12) traz pacotes para Windows e Linux em x64 e ARM64 e para macOS em Intel. O de Apple Silicon entra depois das verificações. Ela usa o ReXGlue v0.16.1, corrige gráficos nos dois renderizadores, volta a preparar os jogos importados e não pede mais login do GitHub. Os resultados com a dashboard e os jogos são só do Windows x64.' },
+      main: { en: 'Dashboard 17559: original intro and audio, navigation, My Games, local profiles, Guide, launching a game and returning. On 20 Dec, with every per-game recipe removed in favour of generic AOT, the dashboard ran five verified transitions in a row (Motocross Madness, A World of Keflings, Skate 3); the return from Skate 3 and gameplay during that cycle are unconfirmed. Each game stops at the limits in the table below. Since 1.66.4, the launcher can also install add-ons for a game.', pt: 'Dashboard 17559: intro e áudio originais, navegação, My Games, perfis locais, Guide, iniciar um jogo e retornar. Em 20/12, com todas as receitas por jogo removidas em favor do AOT genérico, a dashboard fez cinco transições verificadas seguidas (Motocross Madness, A World of Keflings, Skate 3); o retorno do Skate 3 e a jogabilidade nesse ciclo não foram confirmados. Cada jogo para nos limites da tabela abaixo. Depois da 1.66.4, o launcher também instala conteúdo adicional (DLC) de um jogo.' },
       research: { en: 'No game is certified as playable: campaigns and save/load are open for every title. Other dashboard revisions (7357 and 9199 do not reach Home), Native D3D12/Vulkan gameplay performance and runtime evidence on Linux, macOS and ARM64.', pt: 'Nenhum jogo é certificado como jogável: campanhas e save/load estão em aberto em todos os títulos. Outras revisões da dashboard (7357 e 9199 não chegam à Home), desempenho de gameplay no Native D3D12/Vulkan e evidência de runtime no Linux, macOS e ARM64.' },
     },
     intro: [
       both(
-        'x360-native is an open research platform for running Xbox 360 software through static PowerPC recompilation. No JIT or instruction interpreter runs in the main path; a compatibility runtime built on ReXGlue (v0.15.0 in Stable 1.60.1 and on main) still recreates console services and translates Xenos graphics work to the host GPU.',
-        'O x360-native é uma plataforma aberta de pesquisa para rodar software de Xbox 360 por recompilação estática de PowerPC. Nenhum JIT ou interpretador de instruções roda no caminho principal; um runtime de compatibilidade baseado no ReXGlue (v0.15.0 na Stable 1.60.1 e na main) ainda recria os serviços do console e traduz o trabalho gráfico do Xenos para a GPU do host.',
+        'x360-native is an open research platform for running Xbox 360 software through static PowerPC recompilation. No JIT or instruction interpreter runs in the main path; a compatibility runtime built on ReXGlue (v0.16.1) still recreates console services and translates Xenos graphics work to the host GPU.',
+        'O x360-native é uma plataforma aberta de pesquisa para rodar software de Xbox 360 por recompilação estática de PowerPC. Nenhum JIT ou interpretador de instruções roda no caminho principal; um runtime de compatibilidade baseado no ReXGlue (v0.16.1) ainda recria os serviços do console e traduz o trabalho gráfico do Xenos para a GPU do host.',
       ),
       both(
         'The original Xbox 360 dashboard is a target in its own right. Boot, navigation, My Games, launching a prepared game and returning to the dashboard are tracked as compatibility flows. The desktop app imports and prepares your local content; it does not replace the dashboard.',
@@ -209,6 +209,7 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
+      { date: '2026-12-28', text: both('Stable 1.66.4: ReXGlue v0.16.1, graphics corrections in both renderers and a fix for imported games that stopped during preparation, such as Motocross Madness.', 'Stable 1.66.4: ReXGlue v0.16.1, correções gráficas nos dois renderizadores e uma correção para jogos importados que paravam na preparação, como Motocross Madness.') },
       { date: '2026-12-21', text: both('Multi-disc games work like on the console: one library entry, a disc tray and disc changes requested by the game itself. Forza Motorsport 3’s road textures are fixed on Xenos.', 'Jogos de vários discos funcionam como no console: uma entrada na biblioteca, uma bandeja de disco e trocas pedidas pelo próprio jogo. As texturas do asfalto do Forza Motorsport 3 foram corrigidas no Xenos.') },
       { date: '2026-12-20', text: both('Per-game recipes removed in favour of generic AOT. Dashboard 17559 ran five verified transitions in a row through Motocross Madness, A World of Keflings and Skate 3; library launches start faster (median 6.0 → 3.8 s before the process is created).', 'Receitas por jogo removidas em favor do AOT genérico. A Dashboard 17559 fez cinco transições verificadas seguidas passando por Motocross Madness, A World of Keflings e Skate 3; iniciar pela biblioteca ficou mais rápido (mediana de 6,0 → 3,8 s antes de criar o processo).') },
       { date: '2026-12-16', text: both('Stable 1.60.1: packages for six platform/architecture pairs with ReXGlue v0.15.0; only Windows x64 has end-to-end evidence. The 17559 avatar editor now uses saved clothing for partial previews.', 'Stable 1.60.1: pacotes para seis combinações de plataforma e arquitetura com ReXGlue v0.15.0; só o Windows x64 tem evidência ponta a ponta. O editor de avatar da 17559 agora usa as roupas salvas nas prévias parciais.') },
@@ -246,7 +247,7 @@ export const projects: Project[] = [
       { name: 'Windows ARM64', state: 'package' },
       { name: 'Linux x64 / Steam Deck', state: 'package' },
       { name: 'Linux ARM64', state: 'package' },
-      { name: 'macOS Apple Silicon', state: 'package' },
+      { name: 'macOS Apple Silicon', state: 'ci', note: both('Not in 1.66.4 yet; added after its checks', 'Ainda fora da 1.66.4; entra depois das verificações') },
       { name: 'macOS Intel', state: 'package' },
     ],
     shots: [
@@ -350,14 +351,14 @@ export const projects: Project[] = [
       'Traduz antecipadamente o código do Emotion Engine para C++20 com um PS2Recomp fixado e com patches, e o liga a um runtime compartilhado: HLE de kernel/IOP, paraLLEl-GS no Vulkan, núcleo VU0/VU1 próprio com recompilador VU offline, SPU2 e IPU. Três jogos comerciais rodam com imagem, som e controle; a compatibilidade ainda é restrita.',
     ),
     reached: both(
-      'God of War, Shadow of the Colossus and Super Bust-A-Move in gameplay (alpha); Black and Killzone on main',
-      'God of War, Shadow of the Colossus e Super Bust-A-Move em gameplay (alpha); Black e Killzone na main',
+      'God of War, Shadow of the Colossus and Super Bust-A-Move in gameplay; Black and Killzone run slowly',
+      'God of War, Shadow of the Colossus e Super Bust-A-Move em gameplay; Black e Killzone rodam devagar',
     ),
     tech: both('EE AOT · PS2Recomp · paraLLEl-GS (Vulkan) · own VU recompiler', 'AOT do EE · PS2Recomp · paraLLEl-GS (Vulkan) · recompilador VU próprio'),
     status: { label: both('Experimental · alpha release', 'Experimental · release alpha'), tone: 'release' },
     stage: {
-      release: { en: '0.1.0-alpha.2 (built 7 Dec) for Windows x64: God of War, Shadow of the Colossus and Super Bust-A-Move reached gameplay in developer builds. It still uses the PCSX2 microVU JIT, and Killzone is outside its verified set.', pt: '0.1.0-alpha.2 (compilada em 7/12) para Windows x64: God of War, Shadow of the Colossus e Super Bust-A-Move chegaram ao gameplay em builds de desenvolvimento. Ela ainda usa o JIT microVU do PCSX2, e o Killzone está fora do conjunto verificado.' },
-      main: { en: 'Own VU core and offline VU recompiler (microVU removed on 13 Dec); since 22 Dec, VU and EE float arithmetic follows results measured on real consoles, which slowed Black’s first mission from 28.5 to 15 fps from a savestate; Killzone gameplay confirmed by the maintainer, below original speed; the original Browser completes first-boot setup and opens a memory card; one pinned LLVM clang toolchain since 21 Dec; optional RetroAchievements on Windows. None of this is in the alpha.', pt: 'Núcleo VU próprio e recompilador VU offline (microVU removido em 13/12); desde 22/12, a aritmética de ponto flutuante da VU e do EE segue resultados medidos em consoles reais, o que baixou a primeira missão do Black de 28,5 para 15 fps a partir de um savestate; gameplay do Killzone confirmado pelo mantenedor, abaixo da velocidade original; o Browser original conclui a configuração inicial e abre um memory card; um só toolchain clang do LLVM fixado desde 21/12; RetroAchievements opcional no Windows. Nada disso está na alpha.' },
+      release: { en: '0.15.1-alpha.1 (28 Dec) has packages for Windows, Linux and macOS on x64 and ARM64 and brings its own Python, CMake and Ninja. It is the first release with the project’s own VU recompiler. Games were tested in development builds on Windows x64; no game test with this package is documented.', pt: 'A 0.15.1-alpha.1 (28/12) traz pacotes para Windows, Linux e macOS em x64 e ARM64, já com Python, CMake e Ninja. É a primeira release com o recompilador VU do próprio projeto. Os jogos foram testados em builds de desenvolvimento no Windows x64; não há teste de jogo documentado com este pacote.' },
+      main: { en: 'Own VU core and offline VU recompiler (microVU removed on 13 Dec); since 22 Dec, VU and EE float arithmetic follows results measured on real consoles, which slowed Black’s first mission from 28.5 to 15 fps from a savestate; Killzone gameplay confirmed by the maintainer, below original speed; the original Browser completes first-boot setup and opens a memory card; one pinned LLVM clang toolchain since 21 Dec; optional RetroAchievements on Windows. The new alpha includes all of this.', pt: 'Núcleo VU próprio e recompilador VU offline (microVU removido em 13/12); desde 22/12, a aritmética de ponto flutuante da VU e do EE segue resultados medidos em consoles reais, o que baixou a primeira missão do Black de 28,5 para 15 fps a partir de um savestate; gameplay do Killzone confirmado pelo mantenedor, abaixo da velocidade original; o Browser original conclui a configuração inicial e abre um memory card; um só toolchain clang do LLVM fixado desde 21/12; RetroAchievements opcional no Windows. A nova alpha inclui tudo isso.' },
       research: { en: 'Full campaigns and broad compatibility, VU1 without interpreted pairs, D3D12/Metal, and platforms beyond Windows x64.', pt: 'Campanhas completas e compatibilidade ampla, VU1 sem pares interpretados, D3D12/Metal e plataformas além do Windows x64.' },
     },
     intro: [
@@ -366,8 +367,8 @@ export const projects: Project[] = [
         'O objetivo é rodar os jogos e a BIOS/Browser originais do PlayStation 2 em computadores modernos, seguindo o modelo do x360-native: o código do jogo é traduzido estaticamente (AOT) para código nativo, e o resto do console é fornecido por um runtime compartilhado com serviços HLE nativos. Cada jogo passa por um único pipeline genérico (Importar → Preparar → Jogar), e não por um porte específico: quando um novo título falha, a correção vai para o componente compartilhado.',
       ),
       both(
-        'It is experimental, but already running commercial games: God of War, Shadow of the Colossus and Super Bust-A-Move boot from the user’s own disc, are recompiled ahead of time and run natively with picture, sound and controller input. Compatibility is still narrow and speed varies by scene. The first alpha, 0.1.0-alpha.2, is out for testing.',
-        'É experimental, mas já roda jogos comerciais: God of War, Shadow of the Colossus e Super Bust-A-Move iniciam a partir do disco do próprio usuário, são recompilados antecipadamente e rodam nativamente com imagem, som e controle. A compatibilidade ainda é restrita e a velocidade varia por cena. A primeira alpha, 0.1.0-alpha.2, já saiu para testes.',
+        'It is experimental, but already running commercial games: God of War, Shadow of the Colossus and Super Bust-A-Move boot from the user’s own disc, are recompiled ahead of time and run natively with picture, sound and controller input. Compatibility is still narrow and speed varies by scene. The alpha is out for testing.',
+        'É experimental, mas já roda jogos comerciais: God of War, Shadow of the Colossus e Super Bust-A-Move iniciam a partir do disco do próprio usuário, são recompilados antecipadamente e rodam nativamente com imagem, som e controle. A compatibilidade ainda é restrita e a velocidade varia por cena. A alpha já saiu para testes.',
       ),
     ],
     goals: [
@@ -404,7 +405,7 @@ export const projects: Project[] = [
       {
         area: both('VU0 / VU1', 'VU0 / VU1'),
         done: both('On main since 13–14 Dec: own VU0/VU1 core and ps2xVu, an offline recompiler that turns a game’s microprograms into C++ with SSE (x64) and NEON (ARM64) kernels; the PCSX2 microVU JIT was removed. Offline discovery now finds Killzone’s VU1 routines: 0 → 7.4 M compiled pairs in a cold 100-second session, 6.3% still interpreted', 'Na main desde 13–14/12: núcleo VU0/VU1 próprio e o ps2xVu, um recompilador offline que transforma os microprogramas do jogo em C++ com kernels SSE (x64) e NEON (ARM64); o JIT microVU do PCSX2 foi removido. A descoberta offline agora encontra as rotinas de VU1 do Killzone: 0 → 7,4 M de pares compilados numa sessão fria de 100 segundos, 6,3% ainda interpretados'),
-        next: both('The remaining interpreted pairs; release 0.1.0-alpha.2 still ships the PCSX2 microVU JIT', 'Os pares que ainda são interpretados; a release 0.1.0-alpha.2 ainda usa o JIT microVU do PCSX2'),
+        next: both('The remaining interpreted pairs', 'Os pares que ainda são interpretados'),
       },
       {
         area: both('Graphics', 'Gráficos'),
@@ -433,6 +434,7 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
+      { date: '2026-12-28', text: both('0.15.1-alpha.1 for six systems. The launcher sets up the missing tools on Windows, Ubuntu 24.04 and macOS.', '0.15.1-alpha.1 para seis sistemas. O launcher configura as ferramentas que faltam no Windows, no Ubuntu 24.04 e no macOS.') },
       { date: '2026-12-22', text: both('VU and EE float arithmetic now matches measurements from real consoles; 21 of 22 ps2autotests programs give the console’s result. The exact path is slower for now: Black’s first mission fell from 28.5 to 15 fps.', 'A aritmética de ponto flutuante da VU e do EE agora bate com medidas de consoles reais; 21 de 22 programas do ps2autotests dão o resultado do console. O caminho exato está mais lento por enquanto: a primeira missão do Black caiu de 28,5 para 15 fps.') },
       { date: '2026-12-21', text: both('One compiler on every target, as in x360-native: pinned LLVM 23.1.7 clang (Apple clang on macOS). MSVC and clang-cl are gone; build time and FPS on it are not measured yet.', 'Um só compilador em todos os alvos, como no x360-native: clang do LLVM 23.1.7 fixado (Apple clang no macOS). MSVC e clang-cl saíram; tempo de build e FPS com ele ainda não foram medidos.') },
       { date: '2026-12-19', text: both('The original Browser, prepared from the USA 2.00 ROM with new virtual NVM, completed first-boot setup; a second boot opened memory card 1 and returned to the menu. Card formatting is not validated.', 'O Browser original, preparado a partir da ROM USA 2.00 com NVM virtual nova, concluiu a configuração inicial; um segundo boot abriu o memory card 1 e voltou ao menu. A formatação de cartão não foi validada.') },
@@ -542,17 +544,17 @@ export const projects: Project[] = [
       'Executa títulos x86-64 diretamente, iniciados pela dashboard original do console.',
     ),
     summary: both(
-      'The retail Xbox One dashboard, Guide and Settings run on Windows x64 from console files you extracted yourself, and start ERA titles through a compatibility layer. With the title’s own graphics driver, now the default, Forza Horizon 2 drives at close to its 30 FPS limit on an RTX 4070. Accounts, network and store do not work, and there is no release.',
-      'A dashboard, o Guide e as Configurações originais do Xbox One rodam no Windows x64 a partir de arquivos do console extraídos por você e iniciam títulos ERA por uma camada de compatibilidade. Com o driver gráfico do próprio jogo, agora o padrão, Forza Horizon 2 dirige perto do limite de 30 FPS dele numa RTX 4070. Contas, rede e loja não funcionam, e não há release.',
+      'The retail Xbox One dashboard, Guide and Settings run on Windows x64 from console files you extracted yourself, and start ERA titles through a compatibility layer. With the title’s own graphics driver, now the default, Forza Horizon 2 drives at close to its 30 FPS limit on an RTX 4070. Accounts, network and store do not work. The first technical preview is out for Windows 11 x64.',
+      'A dashboard, o Guide e as Configurações originais do Xbox One rodam no Windows x64 a partir de arquivos do console extraídos por você e iniciam títulos ERA por uma camada de compatibilidade. Com o driver gráfico do próprio jogo, agora o padrão, Forza Horizon 2 dirige perto do limite de 30 FPS dele numa RTX 4070. Contas, rede e loja não funcionam. A primeira prévia técnica saiu para Windows 11 x64.',
     ),
     reached: both(
       'Original dashboard → Forza Horizon 2 or Sonic Mania → back; Forza Horizon 2 driving at about 30 FPS',
       'Dashboard original → Forza Horizon 2 ou Sonic Mania → volta; direção em Forza Horizon 2 a cerca de 30 FPS',
     ),
     tech: both('x86-64 ERA runtime · KernelX / WinRT · D3D11.X → D3D12', 'Runtime ERA x86-64 · KernelX / WinRT · D3D11.X → D3D12'),
-    status: { label: both('Experimental · original dashboard runs · no release', 'Experimental · dashboard original roda · sem release'), tone: 'research' },
+    status: { label: both('Experimental · technical preview', 'Experimental · prévia técnica'), tone: 'release' },
     stage: {
-      release: null,
+      release: { en: '0.94.0-preview.1 (28 Dec), the first release, is for Windows 11 x64. It has the launcher, profiles, the game list and the tools that prepare the original dashboard, with Python included. It does not certify gameplay, sound or a complete SystemOS boot. The results below come from development builds, and no game test with this package is documented.', pt: 'A 0.94.0-preview.1 (28/12), primeira release, é para Windows 11 x64. Traz o launcher, os perfis, a lista de jogos e as ferramentas que preparam a dashboard original, com o Python incluído. Ela não certifica gameplay, som nem um boot completo do SystemOS. Os resultados abaixo vêm de builds de desenvolvimento, e não há teste de jogo documentado com este pacote.' },
       main: { en: 'Dashboard 2111.0.2109.24002 opens on Windows in about 3 seconds, starts Sonic Mania and Forza Horizon 2 and resumes the same session. The console’s own Guide opens over the dashboard or a running title. Titles use the original graphics driver of their own package by default since 27 Dec. With it, Forza Horizon 2 on autopilot drove for 60 seconds at 30 FPS, and a 10-minute session kept stable memory and unbroken sound. Entering the road scene still pauses for 0.44 seconds, and another heavy program on the graphics card lowers it to about 20 FPS.', pt: 'A dashboard 2111.0.2109.24002 abre no Windows em cerca de 3 segundos, inicia Sonic Mania e Forza Horizon 2 e retoma a mesma sessão. O Guide do próprio console abre sobre a dashboard ou sobre um jogo em execução. Desde 27/12, os jogos usam por padrão o driver gráfico original do próprio pacote. Com ele, Forza Horizon 2 no piloto automático dirigiu por 60 segundos a 30 FPS, e uma sessão de 10 minutos manteve memória estável e som sem interrupção. A entrada na cena da estrada ainda para por 0,44 segundo, e outro programa pesado na placa de vídeo baixa o jogo para cerca de 20 FPS.' },
       research: { en: 'The original SystemOS boot, accounts, network and store. Long sessions, play with a physical controller, more titles, several Guide and Settings pages, and any system other than Windows 11 x64.', pt: 'O boot original do SystemOS, contas, rede e loja. Sessões longas, jogo com controle físico, mais títulos, várias páginas do Guide e das Configurações e qualquer sistema além do Windows 11 x64.' },
     },
@@ -619,6 +621,7 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
+      { date: '2026-12-28', text: both('First release: technical preview 0.94.0-preview.1 for Windows 11 x64.', 'Primeira release: prévia técnica 0.94.0-preview.1 para Windows 11 x64.') },
       { date: '2026-12-27', text: both('Loading pauses in Forza Horizon 2 were cut by about half, and titles now use their own graphics driver by default.', 'As pausas de carregamento em Forza Horizon 2 caíram cerca de metade, e os jogos agora usam por padrão o próprio driver gráfico.') },
       { date: '2026-12-25', text: both('Forza Horizon 2 drives at 29.8 to 30 FPS on the original driver after fixes to saves and graphics memory. A management launcher was added the day before.', 'Forza Horizon 2 dirige a 29,8 a 30 FPS no driver original depois de correções nos saves e na memória gráfica. No dia anterior entrou um launcher de gerenciamento.') },
       { date: '2026-12-23', text: both('The original Settings application opens. Titles can run on the graphics driver of their own package.', 'O aplicativo original de Configurações abre. Os jogos podem rodar com o driver gráfico do próprio pacote.') },
@@ -719,8 +722,8 @@ export const projects: Project[] = [
       'Prévia para Windows com recompilação de PPU e SPU via ps3recomp e gráficos do RSX em D3D12.',
     ),
     summary: both(
-      'Translates original PPU/SPU code ahead of time and runs the compiled native modules with ps3recomp’s compatibility runtime, LV2/HLE services and RSX graphics, with no JIT or interpreter fallback. The 0.1.0-preview.1 package for Windows x64 has verified profiles for Angry Birds Trilogy, which clears levels, and God of War I, which reaches controllable first-level combat at about 3 FPS. God of War: Ascension has progressed only in development builds.',
-      'Traduz antecipadamente o código original de PPU/SPU e executa os módulos nativos compilados com o runtime de compatibilidade do ps3recomp, serviços LV2/HLE e gráficos RSX, sem JIT nem fallback para interpretador. O pacote 0.1.0-preview.1 para Windows x64 tem perfis verificados para Angry Birds Trilogy, que conclui fases, e God of War I, que chega ao combate controlável da primeira fase a cerca de 3 FPS. God of War: Ascension só avançou em builds de desenvolvimento.',
+      'Translates original PPU/SPU code ahead of time and runs the compiled native modules with ps3recomp’s compatibility runtime, LV2/HLE services and RSX graphics, with no JIT or interpreter fallback. The package for Windows x64 has verified profiles for Angry Birds Trilogy, which clears levels, and God of War I, which reaches controllable first-level combat at about 3 FPS. God of War: Ascension has progressed only in development builds.',
+      'Traduz antecipadamente o código original de PPU/SPU e executa os módulos nativos compilados com o runtime de compatibilidade do ps3recomp, serviços LV2/HLE e gráficos RSX, sem JIT nem fallback para interpretador. O pacote para Windows x64 tem perfis verificados para Angry Birds Trilogy, que conclui fases, e God of War I, que chega ao combate controlável da primeira fase a cerca de 3 FPS. God of War: Ascension só avançou em builds de desenvolvimento.',
     ),
     reached: both(
       'Preview: Angry Birds Trilogy level cleared; God of War I combat at about 3 FPS',
@@ -729,8 +732,8 @@ export const projects: Project[] = [
     tech: both('PPU/SPU AOT · ps3recomp · RSX → D3D12 · Qt launcher', 'AOT PPU/SPU · ps3recomp · RSX → D3D12 · launcher Qt'),
     status: { label: both('Experimental · preview release', 'Experimental · release preview'), tone: 'release' },
     stage: {
-      release: { en: '0.1.0-preview.1 for Windows x64 (11 Dec): Angry Birds Trilogy completed Classic 1-1 and kept its save across a restart; God of War I reached controllable combat at about 3 FPS on an RTX 4070. No fullscreen, one USB XInput controller, and validation used a virtual controller. Ascension was not tested in this package.', pt: '0.1.0-preview.1 para Windows x64 (11/12): Angry Birds Trilogy concluiu a Classic 1-1 e manteve o save depois de reiniciar; God of War I chegou ao combate controlável a cerca de 3 FPS numa RTX 4070. Sem tela cheia, com um único controle XInput USB, e a validação usou um controle virtual. Ascension não foi testado neste pacote.' },
-      main: { en: 'The original 4.93 XMB opens as a development diagnostic in about 33 seconds: it finishes the cold boot, shows its wave, clock, categories, lists and settings, and plays its sound. It does not start titles. God of War: Ascension reaches the prison sequence and inventory with severe image artifacts and unverified character control. A second preview, 0.4.49-preview.1, has release notes but is not published.', pt: 'A XMB 4.93 original abre como diagnóstico de desenvolvimento em cerca de 33 segundos: conclui a inicialização a frio, mostra a onda, o relógio, as categorias, as listas e os ajustes, e toca o som. Ela não inicia jogos. God of War: Ascension chega à sequência da prisão e ao inventário com artefatos graves de imagem e controle do personagem não verificado. Um segundo preview, 0.4.49-preview.1, tem notas de release, mas não foi publicado.' },
+      release: { en: '0.47.1-preview.1 (28 Dec) for Windows x64. The launcher offers to install the missing Microsoft tools, HDMI audio routing was corrected, and the Cell and RSX runtimes are newer. The documented game results come from the previous preview: Angry Birds Trilogy completed Classic 1-1 and kept its save across a restart, and God of War I reached controllable combat at about 3 FPS on an RTX 4070.', pt: '0.47.1-preview.1 (28/12) para Windows x64. O launcher oferece a instalação das ferramentas da Microsoft que faltarem, o roteamento do áudio HDMI foi corrigido, e os runtimes de Cell e RSX são mais novos. Os resultados documentados com jogos são do preview anterior: Angry Birds Trilogy concluiu a Classic 1-1 e manteve o save depois de reiniciar, e God of War I chegou ao combate controlável a cerca de 3 FPS numa RTX 4070.' },
+      main: { en: 'The original 4.93 XMB opens as a development diagnostic in about 33 seconds: it finishes the cold boot, shows its wave, clock, categories, lists and settings, and plays its sound. It does not start titles. God of War: Ascension reaches the prison sequence and inventory with severe image artifacts and unverified character control.', pt: 'A XMB 4.93 original abre como diagnóstico de desenvolvimento em cerca de 33 segundos: conclui a inicialização a frio, mostra a onda, o relógio, as categorias, as listas e os ajustes, e toca o som. Ela não inicia jogos. God of War: Ascension chega à sequência da prisão e ao inventário com artefatos graves de imagem e controle do personagem não verificado.' },
       research: { en: 'Starting a game from the original XMB and returning to it, full campaigns, audio fidelity and game evidence outside Windows.', pt: 'Iniciar um jogo pela XMB original e voltar para ela, campanhas completas, fidelidade de áudio e evidência com jogos fora do Windows.' },
     },
     intro: [
@@ -801,8 +804,9 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
+      { date: '2026-12-28', text: both('0.47.1-preview.1 for Windows x64: Prepare can now install the missing C++ tools and then continue.', '0.47.1-preview.1 para Windows x64: o Prepare agora consegue instalar as ferramentas C++ que faltam e continuar.') },
       { date: '2026-12-22', text: both('The original 4.93 XMB runs as a diagnostic, with its wave, categories, settings and sound. Reaching it takes about 33 seconds, down from 125. It does not start games yet.', 'A XMB 4.93 original roda como diagnóstico, com a onda, as categorias, os ajustes e o som. Chegar a ela leva cerca de 33 segundos, antes 125. Ela ainda não inicia jogos.') },
-      { date: '2026-12-21', text: both('Release notes for 0.4.49-preview.1 added on main, not published yet: re-preparation required, a local user for Play, native 4× MSAA and exact depth bounds; Angry Birds checked with a physical controller, God of War I not revalidated.', 'Notas da 0.4.49-preview.1 adicionadas na main, ainda sem publicação: é preciso preparar de novo, criar um usuário local para o Play, MSAA 4× nativo e depth bounds exatos; Angry Birds conferido com controle físico, God of War I não revalidado.') },
+      { date: '2026-12-21', text: both('Release notes for 0.4.49-preview.1, a version that did not go out: re-preparation required, a local user for Play, native 4× MSAA and exact depth bounds; Angry Birds checked with a physical controller, God of War I not revalidated.', 'Notas da 0.4.49-preview.1, versão que não chegou a sair: é preciso preparar de novo, criar um usuário local para o Play, MSAA 4× nativo e depth bounds exatos; Angry Birds conferido com controle físico, God of War I não revalidado.') },
       {
         date: '2026-12-11',
         text: both('0.1.0-preview.1 published for Windows x64: a Qt launcher, verified profiles for Angry Birds Trilogy and God of War I, save export/import and offline trophies. Validated from the extracted package on an RTX 4070.', '0.1.0-preview.1 publicada para Windows x64: launcher Qt, perfis verificados para Angry Birds Trilogy e God of War I, exportação/importação de saves e troféus offline. Validada a partir do pacote extraído numa RTX 4070.'),
@@ -833,7 +837,7 @@ export const projects: Project[] = [
       },
     ],
     platforms: [
-      { name: 'Windows x64', state: 'evidence', note: both('Published package, validated with original software', 'Pacote publicado, validado com software original') },
+      { name: 'Windows x64', state: 'evidence', note: both('Previous package validated with original software', 'Pacote anterior validado com software original') },
       { name: 'Linux x64', state: 'ci', note: both('Builds and passes tests; no game evidence', 'Compila e passa nos testes; sem evidência com jogos') },
       { name: 'Windows ARM64, Linux ARM64, macOS', state: 'ci', note: both('Unpublished CI candidates', 'Candidatos da CI, não publicados') },
     ],
@@ -880,8 +884,8 @@ export const projects: Project[] = [
       'Runtime baseado no ares com recompilação offline de 68000, Z80 e SH-2 para Mega Drive, Mega-CD e 32X.',
     ),
     summary: both(
-      'Translates cartridge and disc code ahead of time and runs it on one native machine built from pinned ares hardware. Golden Axe, the Sega CD BIOS, the first stage of Sonic CD (after several play-then-prepare rounds) and the first fight of Mortal Kombat II (32X) have run on Windows x64. The 0.1.0-alpha.2 package is out for Windows.',
-      'Traduz antecipadamente o código de cartuchos e discos e o executa em uma única máquina nativa montada com o hardware do ares em versão fixada. Golden Axe, a BIOS do Sega CD, a primeira fase de Sonic CD (depois de várias rodadas de jogar e preparar) e a primeira luta de Mortal Kombat II (32X) já rodaram no Windows x64. O pacote 0.1.0-alpha.2 está disponível para Windows.',
+      'Translates cartridge and disc code ahead of time and runs it on one native machine built from pinned ares hardware. Golden Axe, the Sega CD BIOS, the first stage of Sonic CD (after several play-then-prepare rounds) and the first fight of Mortal Kombat II (32X) have run on Windows x64. The alpha is out for Windows.',
+      'Traduz antecipadamente o código de cartuchos e discos e o executa em uma única máquina nativa montada com o hardware do ares em versão fixada. Golden Axe, a BIOS do Sega CD, a primeira fase de Sonic CD (depois de várias rodadas de jogar e preparar) e a primeira luta de Mortal Kombat II (32X) já rodaram no Windows x64. A alpha está disponível para Windows.',
     ),
     reached: both(
       'Golden Axe at 59.94 fps, Sonic CD first stage after prepare rounds, Mortal Kombat II 32X first fight',
@@ -890,7 +894,7 @@ export const projects: Project[] = [
     tech: both('68000/Z80/SH-2 AOT · ares hardware · Qt launcher', 'AOT 68000/Z80/SH-2 · hardware do ares · launcher Qt'),
     status: { label: both('Experimental · alpha release', 'Experimental · release alpha'), tone: 'release' },
     stage: {
-      release: { en: '0.1.0-alpha.2 for Windows x64: Golden Axe ran 1,800 windowed frames at 59.94 fps; Sonic CD reached its first stage after recorded prepare rounds; Mortal Kombat II (32X) reached its first fight at 35 fps windowed, below the original 60.', pt: '0.1.0-alpha.2 para Windows x64: Golden Axe rodou 1.800 frames em janela a 59,94 fps; Sonic CD chegou à primeira fase depois de rodadas de preparação gravadas; Mortal Kombat II (32X) chegou à primeira luta a 35 fps em janela, abaixo dos 60 originais.' },
+      release: { en: '0.9.1-alpha.1 (28 Dec) for Windows x64 and ARM64 adds optional RetroAchievements for cartridges and offers to install the missing Microsoft components. The documented game results come from the previous alpha on Windows x64: Golden Axe ran at 59.94 fps, Sonic CD reached its first stage after several prepare rounds, and Mortal Kombat II (32X) reached its first fight at 35 fps, below the original 60.', pt: 'A 0.9.1-alpha.1 (28/12) para Windows x64 e ARM64 traz RetroAchievements opcional para cartuchos e oferece a instalação dos componentes da Microsoft que faltarem. Os resultados documentados com jogos são da alpha anterior no Windows x64: Golden Axe rodou a 59,94 fps, Sonic CD chegou à primeira fase depois de várias rodadas de preparação, e Mortal Kombat II (32X) chegou à primeira luta a 35 fps, abaixo dos 60 originais.' },
       main: { en: 'Cold Mega-CD preparation derives the disc’s boot programs and follows its CDC transfers offline: Sonic CD runs 2,400 headless frames with no earlier runs, but still stops before its title program. Controller port 2, optional RetroAchievements for Windows cartridges, and an SDL3 adapter for Linux and macOS kept as CI candidates and never run interactively.', pt: 'A preparação a frio do Mega-CD deriva os programas de boot do disco e segue offline as transferências do CDC: Sonic CD roda 2.400 frames sem janela sem execuções anteriores, mas ainda para antes do programa da tela de título. Porta de controle 2, RetroAchievements opcional para cartuchos no Windows e um adaptador SDL3 para Linux e macOS, mantido como candidato de CI e nunca executado de forma interativa.' },
       research: { en: 'Sonic CD gameplay from a cold preparation, the original 60 fps on 32X from the package, SVP, Mega-CD + 32X and Master System mode.', pt: 'Gameplay de Sonic CD com preparação a frio, os 60 fps originais no 32X a partir do pacote, SVP, Mega-CD + 32X e modo Master System.' },
     },
@@ -953,10 +957,11 @@ export const projects: Project[] = [
       {
         area: both('Not implemented', 'Não implementado'),
         done: both('Refused with a reason at preparation', 'Recusado com motivo na preparação'),
-        next: both('SVP, Mega-CD + 32X, multitaps, light guns, Master System mode (controller port 2 is on main since 14 Dec, after alpha.2)', 'SVP, Mega-CD + 32X, multitaps, pistolas de luz, modo Master System (a porta de controle 2 está na main desde 14/12, depois da alpha.2)'),
+        next: both('SVP, Mega-CD + 32X, multitaps, light guns, Master System mode', 'SVP, Mega-CD + 32X, multitaps, pistolas de luz, modo Master System'),
       },
     ],
     highlights: [
+      { date: '2026-12-28', text: both('0.9.1-alpha.1 for Windows x64 and ARM64, with optional RetroAchievements and automatic setup of the build tools.', '0.9.1-alpha.1 para Windows x64 e ARM64, com RetroAchievements opcional e configuração automática das ferramentas.') },
       { date: '2026-12-19', text: both('Cold Mega-CD preparation follows ordered CDC transfers and Word RAM handoffs: Sonic CD runs 2,400 headless frames with no earlier runs, but title and gameplay from a cold preparation remain open.', 'A preparação a frio do Mega-CD segue as transferências ordenadas do CDC e as trocas de Word RAM: Sonic CD roda 2.400 frames sem janela sem execuções anteriores, mas a tela de título e o gameplay com preparação a frio continuam em aberto.') },
       { date: '2026-12-14', text: both('Cold Sonic CD preparation derives the disc’s boot programs offline: the game reaches its license screen and first loaded file (frame 996) with no earlier runs. Gameplay still needs captured variants.', 'A preparação a frio de Sonic CD deriva offline os programas de boot do disco: o jogo chega à tela de licença e ao primeiro arquivo carregado (frame 996) sem execuções anteriores. O gameplay ainda precisa de variantes capturadas.') },
       {
@@ -981,7 +986,7 @@ export const projects: Project[] = [
       },
     ],
     platforms: [
-      { name: 'Windows x64', state: 'evidence', note: both('Package validated with original software', 'Pacote validado com software original') },
+      { name: 'Windows x64', state: 'evidence', note: both('Previous package validated with original software', 'Pacote anterior validado com software original') },
       { name: 'Windows ARM64', state: 'package', note: both('Published, never run on ARM64 hardware', 'Publicado, nunca rodou em hardware ARM64') },
       { name: 'Linux x64 / ARM64', state: 'ci', note: both('CI candidates with an SDL 3 adapter; not run interactively, not published', 'Candidatos da CI com adaptador SDL 3; sem sessão interativa, não publicados') },
       { name: 'macOS Intel / Apple Silicon', state: 'ci', note: both('CI candidates with an SDL 3 adapter; not run interactively, not published', 'Candidatos da CI com adaptador SDL 3; sem sessão interativa, não publicados') },
@@ -1029,15 +1034,15 @@ export const projects: Project[] = [
       'Recompilação offline de 65C816 e SPC700 com runtime de hardware integrado.',
     ),
     summary: both(
-      'Prepares address-bound 65C816 and SPC700 operations ahead of time and runs them with one pinned ares hardware state. On Windows x64, Super Mario World, both Donkey Kong Country games, Yoshi’s Island (Super FX) and A Link to the Past reached gameplay, and the maintainer reported good picture, sound and controls in the first two. The first beta, 0.3.3-beta.1, has packages for six platforms; only Windows x64 is validated.',
-      'Prepara antecipadamente operações de 65C816 e SPC700 ligadas a endereços e as executa com um único estado de hardware do ares em versão fixada. No Windows x64, Super Mario World, os dois Donkey Kong Country, Yoshi’s Island (Super FX) e A Link to the Past chegaram ao gameplay, e o mantenedor relatou boa imagem, som e controles nos dois primeiros. A primeira beta, 0.3.3-beta.1, tem pacotes para seis plataformas; só o Windows x64 está validado.',
+      'Prepares address-bound 65C816 and SPC700 operations ahead of time and runs them with one pinned ares hardware state. On Windows x64, Super Mario World, both Donkey Kong Country games, Yoshi’s Island (Super FX) and A Link to the Past reached gameplay, and the maintainer reported good picture, sound and controls in the first two. The beta has packages for six platforms; only Windows x64 is validated.',
+      'Prepara antecipadamente operações de 65C816 e SPC700 ligadas a endereços e as executa com um único estado de hardware do ares em versão fixada. No Windows x64, Super Mario World, os dois Donkey Kong Country, Yoshi’s Island (Super FX) e A Link to the Past chegaram ao gameplay, e o mantenedor relatou boa imagem, som e controles nos dois primeiros. A beta tem pacotes para seis plataformas; só o Windows x64 está validado.',
     ),
     reached: both('Super Mario World, Donkey Kong Country, Yoshi’s Island and A Link to the Past in gameplay', 'Super Mario World, Donkey Kong Country, Yoshi’s Island e A Link to the Past em gameplay'),
     tech: both('65C816/SPC700 AOT · ares hardware · SDL 3 / Qt launcher', 'AOT 65C816/SPC700 · hardware do ares · launcher SDL 3 / Qt'),
     status: { label: both('Experimental · beta release', 'Experimental · release beta'), tone: 'release' },
     stage: {
-      release: { en: '0.3.3-beta.1 for Windows x64: Super Mario World, both Donkey Kong Country games, Yoshi’s Island (Super FX) and A Link to the Past reached gameplay. Zelda and BS-X show their saves inside the game in a new session; a later check could not establish a Super Mario World save. SA-1 and DSP-1 games and PAL cartridges are not validated.', pt: '0.3.3-beta.1 para Windows x64: Super Mario World, os dois Donkey Kong Country, Yoshi’s Island (Super FX) e A Link to the Past chegaram ao gameplay. Zelda e BS-X mostram os saves dentro do jogo numa nova sessão; uma checagem posterior não comprovou o save do Super Mario World. Jogos com SA-1 e DSP-1 e cartuchos PAL não estão validados.' },
-      main: { en: 'Development builds since the beta: a Super Mario World recheck found no save progression, Zelda reached the Lamp and the outdoor guard, BS-X routines built in download RAM are prepared offline, and optional RetroAchievements arrived for Windows cartridges. NTSC and PAL frame rates were measured on the owned test cartridge (60.16 and 50.07 fps in a window).', pt: 'Builds de desenvolvimento depois da beta: uma nova checagem do Super Mario World não achou progresso no save, o Zelda chegou à Lamparina e ao guarda lá fora, as rotinas do BS-X montadas na RAM de download são preparadas offline, e chegou o RetroAchievements opcional para cartuchos no Windows. As taxas de quadros NTSC e PAL foram medidas no cartucho de teste próprio (60,16 e 50,07 fps em janela).' },
+      release: { en: '0.6.1-beta.1 (28 Dec) has packages for Windows, Linux and macOS on x64 and ARM64, all with Python, CMake and Ninja, and the launcher asks before installing what is missing. The documented game results come from the previous beta on Windows x64: Super Mario World, both Donkey Kong Country games, Yoshi’s Island (Super FX) and A Link to the Past reached gameplay. SA-1 and DSP-1 games and PAL cartridges are not validated.', pt: 'A 0.6.1-beta.1 (28/12) traz pacotes para Windows, Linux e macOS em x64 e ARM64, todos com Python, CMake e Ninja, e o launcher pergunta antes de instalar o que faltar. Os resultados documentados com jogos são da beta anterior no Windows x64: Super Mario World, os dois Donkey Kong Country, Yoshi’s Island (Super FX) e A Link to the Past chegaram ao gameplay. Jogos com SA-1 e DSP-1 e cartuchos PAL não estão validados.' },
+      main: { en: 'Since the first beta: a Super Mario World recheck found no save progression, Zelda reached the Lamp and the outdoor guard, BS-X routines built in download RAM are prepared offline, and optional RetroAchievements arrived for Windows cartridges. NTSC and PAL frame rates were measured on the owned test cartridge (60.16 and 50.07 fps in a window).', pt: 'Depois da primeira beta: uma nova checagem do Super Mario World não achou progresso no save, o Zelda chegou à Lamparina e ao guarda lá fora, as rotinas do BS-X montadas na RAM de download são preparadas offline, e chegou o RetroAchievements opcional para cartuchos no Windows. As taxas de quadros NTSC e PAL foram medidas no cartucho de teste próprio (60,16 e 50,07 fps em janela).' },
       research: { en: 'SA-1, DSP-1 and other coprocessor games, PAL cartridges, Super Mario World showing its save in-game, Yoshi’s Island past the first level, and Linux and macOS outside CI.', pt: 'Jogos com SA-1, DSP-1 e outros coprocessadores, cartuchos PAL, Super Mario World mostrando o save dentro do jogo, Yoshi’s Island além da primeira fase, e Linux e macOS fora da CI.' },
     },
     intro: [
@@ -1113,6 +1118,7 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
+      { date: '2026-12-28', text: both('0.6.1-beta.1 for six systems. The launcher requests the missing compiler on Windows, Linux and macOS.', '0.6.1-beta.1 para seis sistemas. O launcher solicita o compilador que faltar no Windows, no Linux e no macOS.') },
       { date: '2026-12-19', text: both('A Link to the Past reaches the Lamp and the rainy outdoor guard dialogue; only the name registration persists on reload.', 'A Link to the Past chega à Lamparina e ao diálogo do guarda na chuva lá fora; só o registro do nome persiste ao recarregar.') },
       { date: '2026-12-17', text: both('Super Mario World rechecked: the SRAM did not change and a new process showed three empty slots, so the earlier save result no longer stands.', 'Super Mario World conferido de novo: a SRAM não mudou e um novo processo mostrou três slots vazios, então o resultado anterior de save deixa de valer.') },
       {
@@ -1137,7 +1143,7 @@ export const projects: Project[] = [
       },
     ],
     platforms: [
-      { name: 'Windows x64', state: 'evidence', note: both('Package validated with original software', 'Pacote validado com software original') },
+      { name: 'Windows x64', state: 'evidence', note: both('Previous package validated with original software', 'Pacote anterior validado com software original') },
       { name: 'Windows ARM64', state: 'package', note: both('Published, not run on ARM64 hardware', 'Publicado, não rodou em hardware ARM64') },
       { name: 'Linux x64 / ARM64', state: 'package', note: both('Published; CI dummy drivers only', 'Publicado; só drivers dummy da CI') },
       { name: 'macOS Intel / Apple Silicon', state: 'package', note: both('Published; CI dummy drivers only', 'Publicado; só drivers dummy da CI') },
@@ -1200,7 +1206,7 @@ export const projects: Project[] = [
     tech: both('Allegrex/VFPU AOT · PSPRecomp core · software GE · Qt launcher', 'AOT Allegrex/VFPU · núcleo PSPRecomp · GE em software · launcher Qt'),
     status: { label: both('Experimental · technical preview', 'Experimental · preview técnica'), tone: 'release' },
     stage: {
-      release: { en: 'Technical preview 0.53.2-preview.1 has packages for Windows, Linux and macOS on x64 and ARM64, and the launcher installs the tools a preparation needs. CI installed each package, then prepared and ran the project’s own test module. On Windows x64, the same code took God of War: Ghost of Sparta from the original XMB to its first scene. Results with other games come from earlier builds.', pt: 'A preview técnica 0.53.2-preview.1 traz pacotes para Windows, Linux e macOS em x64 e ARM64, e o launcher instala as ferramentas que a preparação exige. A CI instalou cada pacote e depois preparou e rodou o módulo de teste do próprio projeto. No Windows x64, o mesmo código levou God of War: Ghost of Sparta da XMB original até a primeira cena. Os resultados com outros jogos vêm de builds anteriores.' },
+      release: { en: '0.53.3-preview.1 (28 Dec) only adds missing Windows icon sizes to 0.53.2. There are packages for Windows, Linux and macOS on x64 and ARM64, and the launcher installs the tools a preparation needs. CI installed each package, then prepared and ran the project’s own test module. On Windows x64, the same code took God of War: Ghost of Sparta from the original XMB to its first scene. Results with other games come from earlier builds.', pt: 'A 0.53.3-preview.1 (28/12) só acrescenta tamanhos de ícone que faltavam no Windows em relação à 0.53.2. Há pacotes para Windows, Linux e macOS em x64 e ARM64, e o launcher instala as ferramentas que a preparação exige. A CI instalou cada pacote e depois preparou e rodou o módulo de teste do próprio projeto. No Windows x64, o mesmo código levou God of War: Ghost of Sparta da XMB original até a primeira cena. Os resultados com outros jogos vêm de builds anteriores.' },
       main: { en: 'On Windows x64, the original 6.61 XMB starts from an official update file and launches LEGO Batman, Chains of Olympus, Ghost of Sparta and GTA: Vice City Stories, which return through the original HOME screen. The first 27 seconds of LEGO Batman’s Chemical Works held 29–31 fps with a Release preparation. On Linux x64, the XMB reached Initial Setup at 60 frames per second and LEGO Batman played its opening movie.', pt: 'No Windows x64, a XMB 6.61 original inicia a partir de um arquivo oficial de atualização e abre LEGO Batman, Chains of Olympus, Ghost of Sparta e GTA: Vice City Stories, que voltam pela tela HOME original. Os primeiros 27 segundos de Chemical Works em LEGO Batman ficaram em 29–31 fps com uma preparação Release. No Linux x64, a XMB chegou à Configuração Inicial a 60 quadros por segundo e LEGO Batman tocou o vídeo de abertura.' },
       research: { en: 'A complete game, long hand-played sessions, a POWER ON boot and other PSP models. On Linux and macOS, saving through the original dialog, protected disc files and RetroAchievements are not available yet. macOS and both ARM64 systems have only run automated tests.', pt: 'Um jogo completo, sessões longas jogadas à mão, o boot por POWER ON e outros modelos de PSP. No Linux e no macOS, salvar pela caixa de diálogo original, arquivos protegidos do disco e RetroAchievements ainda não estão disponíveis. O macOS e os dois sistemas ARM64 só rodaram testes automatizados.' },
     },
@@ -1262,7 +1268,7 @@ export const projects: Project[] = [
       },
       {
         area: both('Release', 'Release'),
-        done: both('0.53.2-preview.1 for Windows, Linux and macOS on x64 and ARM64: Qt launcher, Install tools, disc library and saves. CI installed every package and ran the project’s own test module; the Linux ones on a clean Debian 13', '0.53.2-preview.1 para Windows, Linux e macOS em x64 e ARM64: launcher Qt, Instalar ferramentas, biblioteca de discos e saves. A CI instalou cada pacote e rodou o módulo de teste do próprio projeto; os de Linux num Debian 13 limpo'),
+        done: both('Technical previews for Windows, Linux and macOS on x64 and ARM64: Qt launcher, Install tools, disc library and saves. CI installed every package and ran the project’s own test module; the Linux ones on a clean Debian 13', 'Prévias técnicas para Windows, Linux e macOS em x64 e ARM64: launcher Qt, Instalar ferramentas, biblioteca de discos e saves. A CI instalou cada pacote e rodou o módulo de teste do próprio projeto; os de Linux num Debian 13 limpo'),
         next: both('More games run with the published version; notarized macOS app', 'Mais jogos executados com a versão publicada; app de macOS notarizado'),
       },
       {
@@ -1359,8 +1365,8 @@ export const projects: Project[] = [
       'Recompilação offline de ARM/Thumb, com jogos iniciados pela LiveArea original.',
     ),
     summary: both(
-      'The original 3.74 shell shows its home screen and LiveArea and answers to touch. From there, your own copy of LEGO The Hobbit starts, saves and plays in its first level, mostly at 30 frames per second in tests on Windows. The first technical preview is out for Windows x64. No other retail game has been tried.',
-      'O shell 3.74 original mostra a tela inicial e a LiveArea e responde ao toque. A partir dali, a sua própria cópia de LEGO The Hobbit inicia, salva e roda na primeira fase, quase sempre a 30 quadros por segundo nos testes no Windows. A primeira prévia técnica saiu para Windows x64. Nenhum outro jogo comercial foi testado.',
+      'The original 3.74 shell shows its home screen and LiveArea and answers to touch. From there, your own copy of LEGO The Hobbit starts, saves and plays in its first level, mostly at 30 frames per second in tests on Windows. A technical preview is out for Windows x64. No other retail game has been tried.',
+      'O shell 3.74 original mostra a tela inicial e a LiveArea e responde ao toque. A partir dali, a sua própria cópia de LEGO The Hobbit inicia, salva e roda na primeira fase, quase sempre a 30 quadros por segundo nos testes no Windows. Há uma prévia técnica para Windows x64. Nenhum outro jogo comercial foi testado.',
     ),
     reached: both(
       'Original home screen and LiveArea; LEGO The Hobbit in its first level',
@@ -1372,8 +1378,8 @@ export const projects: Project[] = [
     ),
     status: { label: both('Experimental · technical preview', 'Experimental · prévia técnica'), tone: 'release' },
     stage: {
-      release: { en: '0.276.0-preview.1 (25 Dec) for Windows x64. The launcher downloads its own tools, creates the console from Sony’s firmware files and installs your package. Controllers work with both sticks. The package itself was checked with a small test module; LEGO The Hobbit was tested with the same source code. The program is not signed.', pt: '0.276.0-preview.1 (25/12) para Windows x64. O launcher baixa as próprias ferramentas, cria o console a partir dos arquivos de firmware da Sony e instala o seu pacote. Controles funcionam com os dois analógicos. O pacote em si foi conferido com um pequeno módulo de teste; LEGO The Hobbit foi testado com o mesmo código-fonte. O programa não é assinado.' },
-      main: { en: 'Since the preview, the console sleeps and wakes instead of ending the session, and more Settings pages open: Flight Mode, Network, Devices, Sound & Display, Theme & Background and System. In LEGO The Hobbit’s first level, one 150-second scripted run held 30 frames per second; another fell to between 27.7 and 29.8 near its end. On Linux x64 (WSL), built from source, the game reached the level’s introduction video.', pt: 'Depois da prévia, o console entra em repouso e desperta em vez de encerrar a sessão, e mais páginas das Configurações abrem: Modo Avião, Rede, Dispositivos, Som e Tela, Tema e Fundo e Sistema. Na primeira fase de LEGO The Hobbit, uma execução roteirizada de 150 segundos manteve 30 quadros por segundo; outra caiu para entre 27,7 e 29,8 perto do fim. No Linux x64 (WSL), compilado a partir do código, o jogo chegou ao vídeo de introdução da fase.' },
+      release: { en: '0.278.0-preview.1 (28 Dec) for Windows x64. The original home screen now opens Trophies, Parental Controls, Content Manager and game manuals, more Settings pages work and the console can sleep. The launcher downloads its own tools, creates the console from Sony’s firmware files and installs your package. LEGO The Hobbit was tested in development builds, and no game test with this package is documented. The program is not signed.', pt: '0.278.0-preview.1 (28/12) para Windows x64. A tela inicial original agora abre Troféus, Controle dos Pais, Gerenciador de Conteúdo e os manuais dos jogos, mais páginas das Configurações funcionam e o console pode entrar em repouso. O launcher baixa as próprias ferramentas, cria o console a partir dos arquivos de firmware da Sony e instala o seu pacote. LEGO The Hobbit foi testado em builds de desenvolvimento, e não há teste de jogo documentado com este pacote. O programa não é assinado.' },
+      main: { en: 'The PS button suspends and resumes Settings, Content Manager, Trophies, Parental Controls and LEGO The Hobbit, also one after the other. Content Manager lists the installed game, but deleting and copying content were not tried. In LEGO The Hobbit’s first level, one 150-second scripted run held 30 frames per second; another fell to between 27.7 and 29.8 near its end. On Linux x64 (WSL), built from source, the game reached the level’s introduction video.', pt: 'O botão PS suspende e retoma as Configurações, o Gerenciador de Conteúdo, os Troféus, o Controle dos Pais e LEGO The Hobbit, inclusive um depois do outro. O Gerenciador de Conteúdo lista o jogo instalado, mas apagar e copiar conteúdo não foram testados. Na primeira fase de LEGO The Hobbit, uma execução roteirizada de 150 segundos manteve 30 quadros por segundo; outra caiu para entre 27,7 e 29,8 perto do fim. No Linux x64 (WSL), compilado a partir do código, o jogo chegou ao vídeo de introdução da fase.' },
       research: { en: 'The rest of LEGO The Hobbit and any other retail game, a full power-on sequence, network services, a full session with a real controller, other models, and execution on macOS and ARM64.', pt: 'O resto de LEGO The Hobbit e qualquer outro jogo comercial, a sequência completa de energização, serviços de rede, uma sessão completa com um controle real, outros modelos e execução no macOS e em ARM64.' },
     },
     intro: [
@@ -1424,7 +1430,7 @@ export const projects: Project[] = [
       },
       {
         area: both('Original 3.74 SceShell / LiveArea', 'SceShell / LiveArea 3.74 original'),
-        done: both('InitialSetup from first to last page by touch, lock screen, home pages, LiveArea and Settings; the PS button suspends and resumes. On main since 27 Dec: sleep and wake, the quick menu and almost every Settings page. System screens drew slowly with the software renderer (65 to 150 ms per frame)', 'InitialSetup da primeira à última página por toque, tela de bloqueio, páginas iniciais, LiveArea e Configurações; o botão PS suspende e retoma. Na main desde 27/12: repouso e despertar, o menu rápido e quase todas as páginas das Configurações. As telas do sistema eram lentas no renderizador em software (65 a 150 ms por quadro)'),
+        done: both('InitialSetup from first to last page by touch, lock screen, home pages, LiveArea and Settings; the PS button suspends and resumes. Since 27 Dec: sleep and wake, the quick menu and almost every Settings page. Since 28 Dec: Trophies, Parental Controls up to its keypad, Content Manager and game manuals. System screens drew slowly with the software renderer (65 to 150 ms per frame)', 'InitialSetup da primeira à última página por toque, tela de bloqueio, páginas iniciais, LiveArea e Configurações; o botão PS suspende e retoma. Desde 27/12: repouso e despertar, o menu rápido e quase todas as páginas das Configurações. Desde 28/12: Troféus, Controle dos Pais até o teclado da senha, Gerenciador de Conteúdo e manuais dos jogos. As telas do sistema eram lentas no renderizador em software (65 a 150 ms por quadro)'),
         next: both('The Notifications page, the Browser and other system applications stop', 'A página de Notificações, o Browser e outros aplicativos do sistema param'),
       },
       {
@@ -1444,6 +1450,7 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
+      { date: '2026-12-28', text: both('0.278.0-preview.1: Trophies, Parental Controls, Content Manager and game manuals open from the original home screen.', '0.278.0-preview.1: Troféus, Controle dos Pais, Gerenciador de Conteúdo e manuais dos jogos abrem pela tela inicial original.') },
       { date: '2026-12-27', text: both('On main, the console sleeps and wakes, and almost every Settings page opens.', 'Na main, o console entra em repouso e desperta, e quase todas as páginas das Configurações abrem.') },
       { date: '2026-12-25', text: both('First release: technical preview 0.276.0-preview.1 for Windows x64, with game controllers and the analog sticks.', 'Primeira release: prévia técnica 0.276.0-preview.1 para Windows x64, com controles e os dois analógicos.') },
       { date: '2026-12-24', text: both('First retail game: LEGO The Hobbit starts from the original LiveArea and reaches its first level, with a new Vulkan renderer. The new launcher installs its own tools and guides the console setup.', 'Primeiro jogo comercial: LEGO The Hobbit inicia pela LiveArea original e chega à primeira fase, com um novo renderizador Vulkan. O novo launcher instala as próprias ferramentas e guia a preparação do console.') },
@@ -1531,19 +1538,19 @@ export const projects: Project[] = [
       'Recompilação estática de MIPS com o código de inicialização original dos cartuchos.',
     ),
     summary: both(
-      'CPU and RSP code is compiled offline with N64Recomp and runs on one independently written runtime, with the original RDP drawing through paraLLEl-RDP on Vulkan. Ocarina of Time, Star Fox 64 and Super Mario 64 kept 99 to 100% of console speed in windowed tests on 22 Dec, with sound and scripted input. There is little margin when other programs use the CPU, and a physical controller is not verified. The first alpha is prepared but not published.',
-      'O código da CPU e do RSP é compilado offline com o N64Recomp e roda num runtime escrito do zero, com o RDP original desenhando pelo paraLLEl-RDP em Vulkan. Ocarina of Time, Star Fox 64 e Super Mario 64 mantiveram 99 a 100% da velocidade do console em testes em janela em 22/12, com som e entrada roteirizada. Há pouca margem quando outros programas usam a CPU, e o controle físico não foi verificado. A primeira alpha está preparada, mas não foi publicada.',
+      'CPU and RSP code is compiled offline with N64Recomp and runs on one independently written runtime, with the original RDP drawing through paraLLEl-RDP on Vulkan. Ocarina of Time, Star Fox 64 and Super Mario 64 kept 99 to 100% of console speed in windowed tests on 22 Dec, with sound and scripted input. There is little margin when other programs use the CPU, and a physical controller is not verified. The first alpha is out for Windows x64.',
+      'O código da CPU e do RSP é compilado offline com o N64Recomp e roda num runtime escrito do zero, com o RDP original desenhando pelo paraLLEl-RDP em Vulkan. Ocarina of Time, Star Fox 64 e Super Mario 64 mantiveram 99 a 100% da velocidade do console em testes em janela em 22/12, com som e entrada roteirizada. Há pouca margem quando outros programas usam a CPU, e o controle físico não foi verificado. A primeira alpha saiu para Windows x64.',
     ),
     reached: both(
       'Ocarina of Time and Star Fox 64 at console speed in a window; Turok 3 Chapter 1',
       'Ocarina of Time e Star Fox 64 na velocidade do console em janela; Capítulo 1 de Turok 3',
     ),
     tech: both('N64Recomp offline AOT · RSP translated offline · paraLLEl-RDP on Vulkan · SDL', 'AOT offline com N64Recomp · RSP traduzido offline · paraLLEl-RDP em Vulkan · SDL'),
-    status: { label: both('Research · four games run · no release', 'Pesquisa · quatro jogos rodam · sem release'), tone: 'research' },
+    status: { label: both('Experimental · alpha release', 'Experimental · release alpha'), tone: 'release' },
     stage: {
-      release: null,
+      release: { en: '0.26.1-alpha.1 (28 Dec), the first public package, is for Windows x64. It includes Python and the graphics shaders, and the launcher gets the other tools during the first preparation. Battery saves work, and RetroAchievements is optional. The graphics card must support direct host memory import. A test package prepared and started Super Mario 64 on 22 Dec; no game test with this one is documented.', pt: 'A 0.26.1-alpha.1 (28/12), primeiro pacote público, é para Windows x64. Já inclui o Python e os shaders gráficos, e o launcher obtém as outras ferramentas na primeira preparação. Os saves de bateria funcionam, e o RetroAchievements é opcional. A placa de vídeo precisa aceitar a importação direta de memória do host. Um pacote de teste preparou e iniciou Super Mario 64 em 22/12; não há teste de jogo documentado com este.' },
       main: { en: 'On an idle Ryzen 7 5700X3D with an RTX 4070, windowed runs with sound and scripted input held 100.0% speed in Ocarina of Time (6,000 fields) and Star Fox 64 (3,600), and 99.3% in Super Mario 64 (3,600). Ocarina of Time restores an in-game save in a new process, and Turok 3 reaches Chapter 1 headless. The launcher prepared and started Super Mario 64 from an extracted package.', pt: 'Num Ryzen 7 5700X3D ocioso com uma RTX 4070, execuções em janela com som e entrada roteirizada mantiveram 100,0% da velocidade em Ocarina of Time (6.000 campos) e Star Fox 64 (3.600), e 99,3% em Super Mario 64 (3.600). Ocarina of Time restaura num processo novo um save feito no jogo, e Turok 3 chega ao Capítulo 1 sem janela. O launcher preparou e iniciou Super Mario 64 a partir de um pacote extraído.' },
-      research: { en: 'Speed under load: with other builds running, the same Ocarina of Time route fell to 84.4%, and to 43.8% in its heaviest part. Physical controllers, sound quality, long sessions, other cartridges and the first published release are open.', pt: 'Velocidade com carga: com outras compilações rodando, a mesma rota de Ocarina of Time caiu para 84,4%, e para 43,8% no trecho mais pesado. Controles físicos, qualidade do som, sessões longas, outros cartuchos e a primeira release publicada estão em aberto.' },
+      research: { en: 'Speed under load: with other builds running, the same Ocarina of Time route fell to 84.4%, and to 43.8% in its heaviest part. Physical controllers, sound quality, long sessions and other cartridges are open.', pt: 'Velocidade com carga: com outras compilações rodando, a mesma rota de Ocarina of Time caiu para 84,4%, e para 43,8% no trecho mais pesado. Controles físicos, qualidade do som, sessões longas e outros cartuchos estão em aberto.' },
     },
     intro: [
       both(
@@ -1621,7 +1628,8 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
-      { date: '2026-12-22', text: both('Ocarina of Time and Star Fox 64 hold full speed in a window on an idle PC. The first alpha, 0.25.3-alpha.1 for Windows x64, is prepared but not published.', 'Ocarina of Time e Star Fox 64 mantêm a velocidade total em janela num PC ocioso. A primeira alpha, 0.25.3-alpha.1 para Windows x64, está preparada, mas não foi publicada.') },
+      { date: '2026-12-28', text: both('First release: 0.26.1-alpha.1 for Windows x64, with a launcher that prepares and starts your own cartridges.', 'Primeira release: 0.26.1-alpha.1 para Windows x64, com um launcher que prepara e inicia os seus próprios cartuchos.') },
+      { date: '2026-12-22', text: both('Ocarina of Time and Star Fox 64 hold full speed in a window on an idle PC.', 'Ocarina of Time e Star Fox 64 mantêm a velocidade total em janela num PC ocioso.') },
       { date: '2026-12-20', text: both('Turok 3 reaches Chapter 1 through its original menus, with first-person play under scripted input (headless). A Qt launcher replaces the Win32 one.', 'Turok 3 chega ao Capítulo 1 pelos menus originais, com jogo em primeira pessoa sob entrada roteirizada (sem janela). Um launcher Qt substitui o Win32.') },
       { date: '2026-12-18', text: both('Ocarina of Time saves in-game (“Game saved”) and a fresh process restores Link at home. Windowed A/B runs under heavy host load took 385–601 s for 331 s of console time: sustained real time is not established.', 'Ocarina of Time salva no jogo (“Game saved”) e um processo novo restaura o Link em casa. Execuções A/B em janela com muita carga no host levaram 385–601 s para 331 s de tempo do console: o tempo real sustentado não está comprovado.') },
       { date: '2026-12-17', text: both('Ocarina of Time in a window: 331.2 s for 330.9 s of console time; with competing workloads, 352.3 and 360.8 s. Windowed timing varies by up to 30% between runs.', 'Ocarina of Time numa janela: 331,2 s para 330,9 s de tempo do console; com outras cargas concorrentes, 352,3 e 360,8 s. O tempo em janela varia até 30% entre execuções.') },
@@ -1648,7 +1656,7 @@ export const projects: Project[] = [
       },
     ],
     platforms: [
-      { name: 'Windows x64', state: 'evidence', note: both('Ocarina of Time title and save creation; built from source', 'Título e criação de save do Ocarina of Time; compilado a partir do código') },
+      { name: 'Windows x64', state: 'evidence', note: both('Four games with scripted input, in development builds', 'Quatro jogos com entrada roteirizada, em builds de desenvolvimento') },
       { name: 'Windows ARM64', state: 'ci' },
       { name: 'Linux x64 / ARM64', state: 'ci' },
       { name: 'macOS Intel / Apple Silicon', state: 'ci' },
@@ -1696,8 +1704,8 @@ export const projects: Project[] = [
       'Recompilação offline de R3000A, com jogos iniciados pelo menu original do console.',
     ),
     summary: both(
-      'Its own translator turns your console’s firmware and discs into native code before they start, with no interpreter in the product. Crash Bandicoot, Tetris Plus, Stuart Little 2 and Driver 2 start from the original menu; only their first parts have been tried. The second alpha is out for Windows, Linux and macOS, now with two controllers, and brings its own compiler on Windows and Linux.',
-      'Um tradutor próprio transforma o firmware e os discos do seu console em código nativo antes de iniciar, sem interpretador no produto. Crash Bandicoot, Tetris Plus, Stuart Little 2 e Driver 2 iniciam pelo menu original; só as primeiras partes foram testadas. A segunda alpha saiu para Windows, Linux e macOS, agora com dois controles, e já traz o compilador no Windows e no Linux.',
+      'Its own translator turns your console’s firmware and discs into native code before they start, with no interpreter in the product. Crash Bandicoot, Tetris Plus, Stuart Little 2 and Driver 2 start from the original menu; only their first parts have been tried. The alpha for Windows, Linux and macOS now has widescreen, 60 and 120 FPS modes and DualShock sticks and vibration, and it brings its own compiler on Windows and Linux.',
+      'Um tradutor próprio transforma o firmware e os discos do seu console em código nativo antes de iniciar, sem interpretador no produto. Crash Bandicoot, Tetris Plus, Stuart Little 2 e Driver 2 iniciam pelo menu original; só as primeiras partes foram testadas. A alpha para Windows, Linux e macOS agora tem widescreen, modos de 60 e 120 FPS e analógicos e vibração do DualShock, e já traz o compilador no Windows e no Linux.',
     ),
     reached: both(
       'Crash Bandicoot’s first level, Driver 2 in Chicago, Stuart Little 2’s training and Tetris Plus',
@@ -1706,8 +1714,8 @@ export const projects: Project[] = [
     tech: both('R3000A AOT → C++ · GTE, GPU and SPU adapted from ares · SDL 3', 'AOT R3000A → C++ · GTE, GPU e SPU adaptados do ares · SDL 3'),
     status: { label: both('Experimental · alpha release', 'Experimental · release alpha'), tone: 'release' },
     stage: {
-      release: { en: '0.1.0-alpha.2 (25 Dec) for Windows x64, Linux x64 and ARM64, and macOS on Apple silicon. It adds a second controller and smooth textures in Enhanced. Firmware 3.0 A and Crash Bandicoot were prepared and started from the package on Windows 11 and on Ubuntu 26.04 (WSL). Linux ARM64 and macOS ran automated tests, with no game. Controllers are digital, and the programs are not signed.', pt: '0.1.0-alpha.2 (25/12) para Windows x64, Linux x64 e ARM64 e macOS em Apple Silicon. Traz o segundo controle e texturas suaves na imagem Enhanced. O firmware 3.0 A e o Crash Bandicoot foram preparados e iniciados pelo pacote no Windows 11 e no Ubuntu 26.04 (WSL). O Linux ARM64 e o macOS rodaram testes automatizados, sem nenhum jogo. Os controles são digitais, e os programas não são assinados.' },
-      main: { en: 'Since the alpha: DualShock sticks and vibration, widescreen (16:9, 21:9 and 32:9), smooth edges, cleaner films, 16 times the resolution, and options for a faster disc drive and processor. With virtual gamepads, the stick walks in Stuart Little 2 and steers in Driver 2, which also starts the motors in a crash. Crash Bandicoot goes back to 4:3 by itself. All of it was tried in scripted runs on Windows x64 with one NVIDIA card.', pt: 'Depois da alpha: analógicos e vibração do DualShock, widescreen (16:9, 21:9 e 32:9), bordas suaves, vídeos mais limpos, 16 vezes a resolução e opções de leitor de disco e processador mais rápidos. Com controles virtuais, o analógico anda em Stuart Little 2 e dirige em Driver 2, que também aciona os motores numa batida. Crash Bandicoot volta sozinho para 4:3. Tudo foi testado em execuções roteirizadas no Windows x64 com uma placa NVIDIA.' },
+      release: { en: '0.12.0-alpha.1 (28 Dec) for Windows x64, Linux x64 and ARM64, and macOS on Apple silicon. It adds widescreen, 60 and 120 FPS modes, up to 16 times the resolution, smooth edges, DualShock sticks and vibration, and options for a faster disc drive and processor. These were tried in scripted runs on Windows x64 with one NVIDIA card. No game test with this package is documented, and none has run on Linux ARM64 or macOS. The programs are not signed.', pt: '0.12.0-alpha.1 (28/12) para Windows x64, Linux x64 e ARM64 e macOS em Apple Silicon. Traz widescreen, modos de 60 e 120 FPS, até 16 vezes a resolução, bordas suaves, analógicos e vibração do DualShock e opções de leitor de disco e processador mais rápidos. Tudo isso foi testado em execuções roteirizadas no Windows x64 com uma placa NVIDIA. Não há teste de jogo documentado com este pacote, e nenhum jogo rodou no Linux ARM64 ou no macOS. Os programas não são assinados.' },
+      main: { en: 'Since the alpha, the pictures made for 60 and 120 FPS show fewer flashes and broken shapes. In the tested scenes of Crash Bandicoot, Driver 2 and Stuart Little 2, shapes that share corners no longer come apart. In 16:9, some menu text is still cut for a moment, and the new sides can show the background where the game draws no scenery. Crash Bandicoot goes back to 4:3 by itself.', pt: 'Depois da alpha, as imagens criadas para 60 e 120 FPS mostram menos clarões e formas quebradas. Nas cenas testadas de Crash Bandicoot, Driver 2 e Stuart Little 2, as formas que dividem vértices não se separam mais. Em 16:9, alguns textos de menu ainda aparecem cortados por um instante, e as novas laterais podem mostrar o fundo onde o jogo não desenha cenário. Crash Bandicoot volta sozinho para 4:3.' },
       research: { en: 'Playing any game to its end, European and Japanese games, and games that compress their code. Real gamepads, HDR screens and slower graphics cards have not been tried. Timing is approximate and has not been compared with a real console.', pt: 'Jogar qualquer jogo até o fim, jogos europeus e japoneses e jogos que comprimem o código. Controles reais, telas HDR e placas de vídeo mais lentas não foram testados. O timing é aproximado e não foi comparado com um console real.' },
     },
     intro: [
@@ -1720,8 +1728,8 @@ export const projects: Project[] = [
         'O trabalho parte do firmware original, e não de uma BIOS substituta. O launcher adiciona sua BIOS e seus jogos, prepara cada um uma única vez e liga o console com ou sem disco. No menu original dá para inserir um disco, gerenciar os memory cards ou abrir o CD Player.',
       ),
       both(
-        'The Fidelity picture is the original one. Enhanced draws the game’s own commands again on your graphics card, at 2, 4 or 8 times the resolution, with steady shapes and straight, smooth textures. A tube television effect works with either. A separate interpreter, used only in tests, matched the native code in all four games, over 6 billion instructions; it shares the device code, so this validates the translator.',
-        'A imagem Fidelity é a original. A Enhanced desenha de novo os comandos do próprio jogo na sua placa de vídeo, a 2, 4 ou 8 vezes a resolução, com formas estáveis e texturas retas e suaves. Um efeito de TV de tubo funciona com as duas. Um interpretador separado, usado só nos testes, bateu com o código nativo nos quatro jogos, em mais de 6 bilhões de instruções; ele usa o mesmo código de dispositivos, então isso valida o tradutor.',
+        'The Fidelity picture is the original one. Enhanced draws the game’s own commands again on your graphics card, at up to 16 times the resolution, with steady shapes and straight, smooth textures. A tube television effect works with either. A separate interpreter, used only in tests, matched the native code in all four games, over 6 billion instructions; it shares the device code, so this validates the translator.',
+        'A imagem Fidelity é a original. A Enhanced desenha de novo os comandos do próprio jogo na sua placa de vídeo, a até 16 vezes a resolução, com formas estáveis e texturas retas e suaves. Um efeito de TV de tubo funciona com as duas. Um interpretador separado, usado só nos testes, bateu com o código nativo nos quatro jogos, em mais de 6 bilhões de instruções; ele usa o mesmo código de dispositivos, então isso valida o tradutor.',
       ),
     ],
     goals: [
@@ -1776,21 +1784,27 @@ export const projects: Project[] = [
       },
       {
         area: both('Enhanced picture and tube TV', 'Imagem Enhanced e TV de tubo'),
-        done: both('2, 4 or 8 times the resolution in 24-bit colour, with smooth textures, tried on one NVIDIA card. Original frames and memory cards stayed identical with and without them. Composite and RGB cable effects. On main: 16 times, smooth edges, cleaner films, FSR 1, sharpness, glow and HDR', '2, 4 ou 8 vezes a resolução em cor de 24 bits, com texturas suaves, testada numa placa NVIDIA. Os quadros originais e os memory cards ficaram idênticos com e sem elas. Efeitos de cabo composto e RGB. Na main: 16 vezes, bordas suaves, vídeos mais limpos, FSR 1, nitidez, brilho e HDR'),
+        done: both('2, 4, 8 or 16 times the resolution in 24-bit colour, with smooth textures and edges, tried on one NVIDIA card. Original frames and memory cards stayed identical with and without them. Composite and RGB cable effects. Also cleaner films, FSR 1, sharpness, glow and HDR', '2, 4, 8 ou 16 vezes a resolução em cor de 24 bits, com texturas e bordas suaves, testada numa placa NVIDIA. Os quadros originais e os memory cards ficaram idênticos com e sem elas. Efeitos de cabo composto e RGB. Também vídeos mais limpos, FSR 1, nitidez, brilho e HDR'),
         next: both('Slower graphics cards and a real HDR screen', 'Placas de vídeo mais lentas e uma tela HDR real'),
       },
       {
         area: both('Widescreen', 'Widescreen'),
-        done: both('On main, off by default. Stuart Little 2 and Driver 2 draw the new sides themselves, and their letters and maps keep their proportions. Menus and films stay 4:3', 'Na main, desligado por padrão. Stuart Little 2 e Driver 2 desenham eles mesmos as novas laterais, e as letras e os mapas mantêm a proporção. Menus e vídeos ficam em 4:3'),
+        done: both('Off by default. Stuart Little 2 and Driver 2 draw the new sides themselves, and their letters and maps keep their proportions. Menus and films stay 4:3', 'Desligado por padrão. Stuart Little 2 e Driver 2 desenham eles mesmos as novas laterais, e as letras e os mapas mantêm a proporção. Menus e vídeos ficam em 4:3'),
         next: both('Games that draw only what a 4:3 screen shows, such as Crash Bandicoot', 'Jogos que só desenham o que cabe em 4:3, como Crash Bandicoot'),
       },
       {
+        area: both('60 and 120 FPS', '60 e 120 FPS'),
+        done: both('Off by default. Enhanced draws extra pictures between those of the game, which keeps its speed. At 120 in a window, Crash Bandicoot took 3.5 ms of work per frame on an RTX 4070', 'Desligado por padrão. A Enhanced desenha imagens extras entre as do jogo, que mantém a velocidade. A 120 em janela, Crash Bandicoot levou 3,5 ms de trabalho por quadro numa RTX 4070'),
+        next: both('Other graphics cards, and Linux and macOS in a window', 'Outras placas de vídeo, e Linux e macOS em janela'),
+      },
+      {
         area: both('Controllers', 'Controles'),
-        done: both('Two controllers in the package; a VS match in Tetris Plus ran with scripted input for both. On main, both are DualShocks with sticks and vibration', 'Dois controles no pacote; uma partida VS em Tetris Plus rodou com entrada roteirizada para os dois. Na main, os dois são DualShock, com analógicos e vibração'),
+        done: both('Two DualShocks with sticks and vibration, tried with virtual gamepads; a VS match in Tetris Plus ran with scripted input for both', 'Dois DualShock com analógicos e vibração, testados com controles virtuais; uma partida VS em Tetris Plus rodou com entrada roteirizada para os dois'),
         next: both('Real gamepads; Linux and macOS', 'Controles reais; Linux e macOS'),
       },
     ],
     highlights: [
+      { date: '2026-12-28', text: both('0.12.0-alpha.1 adds widescreen, 60 and 120 FPS modes and DualShock support.', 'A 0.12.0-alpha.1 traz widescreen, modos de 60 e 120 FPS e suporte a DualShock.') },
       { date: '2026-12-27', text: both('On main: DualShock sticks and vibration, widescreen, smooth edges, and options for loading, processor speed and sound.', 'Na main: analógicos e vibração do DualShock, widescreen, bordas suaves e opções de carregamento, velocidade do processador e som.') },
       { date: '2026-12-25', text: both('0.1.0-alpha.2 adds a second controller and smooth textures in the Enhanced picture.', 'A 0.1.0-alpha.2 traz o segundo controle e texturas suaves na imagem Enhanced.') },
       { date: '2026-12-24', text: both('First release: 0.1.0-alpha.1 for Windows, Linux and macOS. Nothing else has to be installed on Windows and Linux. A tube television effect was added.', 'Primeira release: 0.1.0-alpha.1 para Windows, Linux e macOS. No Windows e no Linux não é preciso instalar mais nada. Entrou um efeito de TV de tubo.') },
@@ -1835,80 +1849,91 @@ export const projects: Project[] = [
     accent: '#c6f432',
     accentSoft: '#4c5f0a',
     tagline: both(
-      'Offline recompilation for the original Xbox, in its first steps.',
-      'Recompilação offline para o Xbox original, nos primeiros passos.',
+      'Offline x86 recompilation, already reaching the original dashboard.',
+      'Recompilação offline de x86, que já chega à dashboard original.',
     ),
     summary: both(
-      'Started on 27 Dec 2026. A command-line tool creates a library for your games and BIOS dumps and identifies original Xbox executables, in a folder or on a disc image. Booting the console, preparing executables and playing games are still ahead.',
-      'Começou em 27/12/2026. Uma ferramenta de linha de comando cria uma biblioteca para os seus jogos e BIOS e identifica executáveis do Xbox original, numa pasta ou numa imagem de disco. Iniciar o console, preparar executáveis e rodar jogos ainda estão por fazer.',
+      'Translates original Xbox executables to native code on your PC. In development builds on Windows x64, the original dashboard runs at about 56 to 60 fps, and Half-Life 2, Mortal Kombat: Shaolin Monks and Need for Speed Underground 2 reach gameplay from their own discs. The first preview is a command-line tool, slower than the current code. Starting a game from the dashboard is not verified yet.',
+      'Traduz executáveis do Xbox original para código nativo no seu PC. Em builds de desenvolvimento no Windows x64, a dashboard original roda a cerca de 56 a 60 fps, e Half-Life 2, Mortal Kombat: Shaolin Monks e Need for Speed Underground 2 chegam ao gameplay a partir dos próprios discos. A primeira prévia é uma ferramenta de linha de comando, mais lenta que o código atual. Iniciar um jogo pela dashboard ainda não foi verificado.',
     ),
     reached: both(
-      'Identifies games on disc or in a folder; nothing runs yet',
-      'Identifica jogos no disco ou na pasta; nada roda ainda',
+      'Original dashboard at 56–60 fps; Half-Life 2, Shaolin Monks and NFS Underground 2 in gameplay on main',
+      'Dashboard original a 56–60 fps; Half-Life 2, Shaolin Monks e NFS Underground 2 em gameplay na main',
     ),
-    tech: both('C++20 · XBE and XDVDFS readers · no execution backend chosen yet', 'C++20 · leitores de XBE e XDVDFS · backend de execução ainda não escolhido'),
-    status: { label: both('Early development · no release', 'Desenvolvimento inicial · sem release'), tone: 'research' },
+    tech: both('x86 AOT → C · xboxrecomp fork · Direct3D 11', 'AOT x86 → C · fork do xboxrecomp · Direct3D 11'),
+    status: { label: both('Early development · technical preview', 'Desenvolvimento inicial · prévia técnica'), tone: 'release' },
     stage: {
-      release: null,
-      main: { en: 'The library and the read-only identification of standalone XBEs, extracted games and uncompressed XDVDFS images. The tool reads the title, ID, version, region mask and section count, and gives the SHA-256 of the executable, which is the same in a folder or on a disc.', pt: 'A biblioteca e a identificação somente leitura de XBEs avulsos, jogos extraídos e imagens XDVDFS sem compressão. A ferramenta lê título, ID, versão, máscara de região e número de seções e informa o SHA-256 do executável, que é o mesmo na pasta ou no disco.' },
-      research: { en: 'A generic way to prepare executables offline, tested with independent games before a backend is adopted. The original dashboard, gameplay and performance are unverified on every platform.', pt: 'Uma forma genérica de preparar executáveis offline, testada com jogos independentes antes de adotar um backend. A dashboard original, o gameplay e o desempenho não foram verificados em nenhuma plataforma.' },
+      release: { en: '0.9.0-preview.1 (28 Dec) for Windows x64 is a command-line tool that inspects discs and executables and prepares them, with the translator and compiler included. With the code of this version, dashboards 4034, 4817 and 4920 reached their original menus, below real time, and 5659 still showed black frames. A disc reached its opening 3D scene and then stopped. There is no graphical launcher.', pt: 'A 0.9.0-preview.1 (28/12) para Windows x64 é uma ferramenta de linha de comando que examina discos e executáveis e os prepara, já com o tradutor e o compilador. Com o código desta versão, as dashboards 4034, 4817 e 4920 chegaram aos menus originais, abaixo do tempo real, e a 5659 ainda mostrava quadros pretos. Um disco chegou à cena 3D de abertura e parou. Não há launcher gráfico.' },
+      main: { en: 'After the preview, a new graphics backend took dashboards 4817 and 5659 to their menus at about 56 to 60 fps. Half-Life 2 reached the train and answered to the camera, at 27 to 29 fps over 45 seconds. Mortal Kombat: Shaolin Monks reached controllable gameplay at about 53 fps, and Need for Speed Underground 2 reached a race at about 29 fps. These were short runs with scripted input.', pt: 'Depois da prévia, um novo backend gráfico levou as dashboards 4817 e 5659 aos menus a cerca de 56 a 60 fps. Half-Life 2 chegou ao trem e respondeu à câmera, a 27 a 29 fps durante 45 segundos. Mortal Kombat: Shaolin Monks chegou ao gameplay controlável a cerca de 53 fps, e Need for Speed Underground 2 chegou a uma corrida a cerca de 29 fps. Foram execuções curtas, com entrada roteirizada.' },
+      research: { en: 'Starting a game from the original dashboard and returning to it, full games, sound without gaps and even frame times. Nothing from the console runs on Linux or macOS.', pt: 'Iniciar um jogo pela dashboard original e voltar para ela, jogos completos, som sem falhas e tempos de quadro regulares. Nada do console roda no Linux ou no macOS.' },
     },
     intro: [
       both(
-        'xbox-native aims to start games from the original Xbox dashboard, preserve saves and return to the same session. It follows the same structure as the other projects: code is prepared offline, and the rest of the console is provided by one shared runtime.',
-        'O xbox-native quer iniciar os jogos pela dashboard original do Xbox, preservar os saves e voltar à mesma sessão. Ele segue a mesma estrutura dos outros projetos: o código é preparado offline, e o resto do console fica por conta de um runtime compartilhado.',
+        'xbox-native aims to start games from the original Xbox dashboard, preserve saves and return to the same session. It follows the same structure as the other projects: code is prepared offline, and one shared runtime provides the rest of the console.',
+        'O xbox-native quer iniciar os jogos pela dashboard original do Xbox, preservar os saves e voltar à mesma sessão. Ele segue a mesma estrutura dos outros projetos: o código é preparado offline, e um runtime compartilhado cuida do resto do console.',
       ),
       both(
-        'For now it only looks at files. Your originals are read in place and never changed, and nothing is extracted from the disc. Identifying a game does not mean that it is playable.',
-        'Por enquanto, ele só examina arquivos. Os seus originais são lidos onde estão e nunca são alterados, e nada é extraído do disco. Identificar um jogo não significa que ele roda.',
+        'Preparation reads your disc image or extracted folder, finds its code with short test runs and compiles it. Your originals are not changed. A finished preparation does not mean that the game is playable.',
+        'A preparação lê a sua imagem de disco ou pasta extraída, encontra o código com execuções curtas de teste e o compila. Os seus originais não são alterados. Uma preparação concluída não significa que o jogo roda bem.',
       ),
     ],
     goals: [
-      both('Compare ways to prepare x86 code offline and choose a backend.', 'Comparar formas de preparar código x86 offline e escolher um backend.'),
-      both('Boot the original dashboard.', 'Iniciar a dashboard original.'),
-      both('Start a game from it, keep the saves and return to the same session.', 'Iniciar um jogo por ela, manter os saves e voltar à mesma sessão.'),
+      both('Start a game from the original dashboard, keep the saves and return to the same session.', 'Iniciar um jogo pela dashboard original, manter os saves e voltar à mesma sessão.'),
+      both('Steadier frame times and sound without gaps.', 'Tempos de quadro mais estáveis e som sem falhas.'),
+      both('Longer sessions, more games and a graphical launcher.', 'Sessões mais longas, mais jogos e um launcher gráfico.'),
     ],
     pipeline: [
       {
-        title: both('Create the library', 'Criar a biblioteca'),
-        body: both('init makes one folder for games and one for BIOS dumps. Running it again keeps what is already there.', 'O init cria uma pasta para os jogos e outra para as BIOS. Repetir o comando mantém o que já existe.'),
-      },
-      {
         title: both('Inspect', 'Examinar'),
-        body: both('inspect reads an XBE, a folder with default.xbe or an uncompressed XDVDFS image, and checks the certificate and the limits of each section.', 'O inspect lê um XBE, uma pasta com default.xbe ou uma imagem XDVDFS sem compressão e confere o certificado e os limites de cada seção.'),
+        body: both('inspect reads an XBE, a folder with default.xbe or an uncompressed XDVDFS image. identify gives the SHA-256 of the executable.', 'O inspect lê um XBE, uma pasta com default.xbe ou uma imagem XDVDFS sem compressão. O identify informa o SHA-256 do executável.'),
       },
       {
-        title: both('Identify', 'Identificar'),
-        body: both('identify gives the SHA-256 of the executable alone, so the same game revision is recognized in any container.', 'O identify informa o SHA-256 só do executável, para reconhecer a mesma revisão do jogo em qualquer formato.'),
+        title: both('Prepare offline', 'Preparar offline'),
+        body: both('Every executable at the root of the disc is translated from x86 to C and compiled with the included Clang.', 'Cada executável na raiz do disco é traduzido de x86 para C e compilado com o Clang incluído.'),
       },
       {
-        title: both('Prepare and run (planned)', 'Preparar e rodar (planejado)'),
-        body: both('Offline preparation and the runtime do not exist yet.', 'A preparação offline e o runtime ainda não existem.'),
+        title: both('Run', 'Rodar'),
+        body: both('run checks the computer, the runtime and the disc before it starts, and keeps saves apart from the originals.', 'O run confere o computador, o runtime e o disco antes de iniciar e guarda os saves separados dos originais.'),
+      },
+      {
+        title: both('Quick reboot', 'Reinício rápido'),
+        body: both('Many discs start one program from another. The runtime follows that restart and keeps the cache partition.', 'Muitos discos iniciam um programa a partir de outro. O runtime acompanha esse reinício e mantém a partição de cache.'),
       },
     ],
     matrix: [
       {
-        area: both('Library', 'Biblioteca'),
-        done: both('Folders for games and BIOS dumps, in the project or in any path you choose', 'Pastas para jogos e BIOS, no projeto ou em qualquer caminho que você escolher'),
-        next: both('A launcher', 'Um launcher'),
+        area: both('Original dashboard', 'Dashboard original'),
+        done: both('Development, Windows x64: 4817 and 5659 reach their menus and answer to scripted USB input, at about 56 to 60 fps', 'Desenvolvimento, Windows x64: a 4817 e a 5659 chegam aos menus e respondem à entrada USB roteirizada, a cerca de 56 a 60 fps'),
+        next: both('Starting a game from it and returning', 'Iniciar um jogo por ela e voltar'),
       },
       {
-        area: both('Executables and discs', 'Executáveis e discos'),
-        done: both('XBE metadata and SHA-256 from a file, an extracted game or an uncompressed XDVDFS image', 'Metadados e SHA-256 do XBE a partir de um arquivo, de um jogo extraído ou de uma imagem XDVDFS sem compressão'),
-        next: both('Executables are not authenticated', 'Os executáveis não são autenticados'),
+        area: both('Half-Life 2', 'Half-Life 2'),
+        done: both('Development: from the disc’s own loader to the train, with camera input. Two 45-second runs measured 28.9 and 27.3 fps; a third fell to 17.1 during other builds', 'Desenvolvimento: do carregador do próprio disco até o trem, com controle da câmera. Duas execuções de 45 segundos mediram 28,9 e 27,3 fps; uma terceira caiu para 17,1 durante outras compilações'),
+        next: both('Play beyond the opening', 'Jogar além da abertura'),
       },
       {
-        area: both('Dashboard and games', 'Dashboard e jogos'),
-        done: both('Nothing runs yet', 'Nada roda ainda'),
-        next: both('Offline preparation, then the original dashboard', 'Preparação offline e, depois, a dashboard original'),
+        area: both('Mortal Kombat: Shaolin Monks', 'Mortal Kombat: Shaolin Monks'),
+        done: both('Development: controllable gameplay at about 53 fps over 30 seconds', 'Desenvolvimento: gameplay controlável a cerca de 53 fps durante 30 segundos'),
+        next: both('Longer sessions', 'Sessões mais longas'),
+      },
+      {
+        area: both('Need for Speed Underground 2', 'Need for Speed Underground 2'),
+        done: both('Development: full menu and a race with steering and acceleration, 28.9 fps over 45 seconds', 'Desenvolvimento: menu completo e uma corrida com direção e aceleração, 28,9 fps durante 45 segundos'),
+        next: both('Frame-time spikes and sound gaps', 'Picos no tempo de quadro e falhas no som'),
+      },
+      {
+        area: both('Discs and system disks', 'Discos e discos do sistema'),
+        done: both('XBE files, extracted games, uncompressed XDVDFS images and the dashboard inside a QCOW2 v3 disk', 'Arquivos XBE, jogos extraídos, imagens XDVDFS sem compressão e a dashboard dentro de um disco QCOW2 v3'),
+        next: both('Encrypted or compressed disks are not supported', 'Discos criptografados ou comprimidos não são aceitos'),
       },
     ],
     highlights: [
-      { date: '2026-12-27', text: both('Repository created. The tool creates the library and identifies Xbox executables on disk or in disc images.', 'Repositório criado. A ferramenta cria a biblioteca e identifica executáveis do Xbox no computador ou em imagens de disco.') },
+      { date: '2026-12-28', text: both('First release: 0.9.0-preview.1, a command-line tool for Windows x64. Later the same day, on main, the dashboard reached 56 to 60 fps and three games reached gameplay.', 'Primeira release: 0.9.0-preview.1, ferramenta de linha de comando para Windows x64. No mesmo dia, na main, a dashboard chegou a 56 a 60 fps e três jogos chegaram ao gameplay.') },
+      { date: '2026-12-27', text: both('Repository created. By the end of the day, original system software was starting through offline-translated code.', 'Repositório criado. No fim do dia, software original do sistema já iniciava por código traduzido offline.') },
     ],
     platforms: [
-      { name: 'Windows / Linux', state: 'ci', note: both('Command-line tool builds and passes its tests; no console code runs', 'A ferramenta de linha de comando compila e passa nos testes; nenhum código do console roda') },
-      { name: 'macOS', state: 'ci', note: both('Library creation passed; the identification commands had not finished testing on 27 Dec', 'A criação da biblioteca passou; os comandos de identificação ainda não tinham terminado os testes em 27/12') },
+      { name: 'Windows x64', state: 'evidence', note: both('Dashboard and three games in development builds', 'Dashboard e três jogos em builds de desenvolvimento') },
+      { name: 'Linux / macOS', state: 'ci', note: both('Automated tests of the inspection tool only', 'Só testes automatizados da ferramenta de inspeção') },
     ],
     shots: [],
     videos: [],
@@ -1919,8 +1944,8 @@ export const projects: Project[] = [
       { label: both('Set up a library', 'Criar a biblioteca'), path: '#set-up-a-library' },
     ],
     contributing: null,
-    license: both('BSD-3-Clause. No games, BIOS files or system software are distributed.', 'BSD-3-Clause. Nenhum jogo, BIOS ou software do sistema é distribuído.'),
-    credits: both('No third-party execution code has been adopted yet. Linux builds use OpenSSL’s libcrypto for SHA-256.', 'Nenhum código de execução de terceiros foi adotado até agora. No Linux, o SHA-256 usa a libcrypto do OpenSSL.'),
+    license: both('BSD-3-Clause. The translator and runtime from xboxrecomp keep their own terms and include LGPL components. No games, BIOS files or system software are distributed.', 'BSD-3-Clause. O tradutor e o runtime do xboxrecomp mantêm os próprios termos e incluem componentes LGPL. Nenhum jogo, BIOS ou software do sistema é distribuído.'),
+    credits: both('Execution is based on xboxrecomp by sp00nznet, now through a fork by apexJCL.', 'A execução é baseada no xboxrecomp, de sp00nznet, agora por um fork de apexJCL.'),
   },
 ];
 

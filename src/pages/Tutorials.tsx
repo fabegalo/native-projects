@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Check, Copy, Download, External } from '../components/Icons';
+import { HubDownload } from '../components/HubDownload';
 import { Notice, SectionHeader, accentStyle } from '../components/ui';
 import { latestRelease } from '../data/github';
 import { fullConsole, projectBySlug, repoLink, type Project } from '../data/projects';
@@ -169,6 +170,13 @@ export function Tutorials() {
     <div className="page">
       <section className="container page__head">
         <SectionHeader level={1} eyebrow={t.tutorials.eyebrow} title={t.tutorials.title} intro={t.tutorials.intro} />
+        <div className="guide-hub">
+          <div>
+            <h2 className="h4">{t.tutorials.hubTitle}</h2>
+            <p>{t.tutorials.hubBody}</p>
+          </div>
+          <HubDownload />
+        </div>
         <nav aria-label={t.tutorials.jump} className="guide-jump">
           {items.map(({ project }) => (
             <a key={project.slug} href={`#${project.slug}`} className="chip" style={accentStyle(project)}>
