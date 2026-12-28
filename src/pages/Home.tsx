@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, GitHubIcon } from '../components/Icons';
+import { ArrowRight } from '../components/Icons';
+import { HubDownload } from '../components/HubDownload';
 import { ProjectCard } from '../components/ProjectCard';
 import { accentStyle, asset } from '../components/ui';
 import { latestRelease, projectsWithReleases, repo, snapshotDate } from '../data/github';
 import { mediaFor, projectBySlug, projects, type Slug } from '../data/projects';
 import { useI18n } from '../i18n/context';
-import { GITHUB_PROFILE } from '../lib/site';
 
 /** Real captures from the project repositories. The first one is shown large. */
 const HERO_SHOTS: { slug: Slug; id: string }[] = [
@@ -221,12 +221,10 @@ export function Home() {
             <h1 id="hero-title" className="hero__title">{t.home.title}</h1>
             <p className="hero__lead">{t.home.lead}</p>
             <div className="hero__actions">
-              <Link to={to('/#projects')} className="btn btn--primary">
+              <HubDownload />
+              <Link to={to('/#projects')} className="btn btn--ghost">
                 {t.home.seeProjects} <ArrowRight size={16} />
               </Link>
-              <a href={GITHUB_PROFILE} className="btn btn--ghost" target="_blank" rel="noopener">
-                <GitHubIcon size={16} /> {t.home.github}
-              </a>
             </div>
             <HeroStats />
           </div>

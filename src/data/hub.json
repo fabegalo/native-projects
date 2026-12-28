@@ -1,0 +1,4 @@
+{
+  "tag": "v0.1.1-preview.1",
+  "platforms": ["windows-x64", "windows-arm64", "macos-arm64", "macos-x64", "linux-x64", "linux-arm64"]
+}

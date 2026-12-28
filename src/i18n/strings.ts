@@ -46,7 +46,11 @@ const en = {
   home: {
     title: 'Console games, recompiled to run natively on PC.',
     lead:
-      'Choose a console to see what runs, which files you need and how to start.',
+      'Install, update and open console launchers with Native Hub. No extra tools are needed to run the Hub.',
+    hubDownload: 'Download Native Hub',
+    hubInstall: 'Choose your system and processor. Extract the whole archive, then open Native Hub.',
+    hubNotes: 'Release notes',
+    hubClose: 'Close',
     seeProjects: 'See the projects',
     github: 'Source on GitHub',
     shotsCaption: 'Repository screenshots taken on the maintainer’s PC.',
@@ -311,7 +315,11 @@ const pt: Strings = {
   home: {
     title: 'Jogos de console recompilados para rodar nativamente no PC.',
     lead:
-      'Escolha um console para ver o que já roda, quais arquivos usar e como começar.',
+      'Instale, atualize e abra os launchers dos consoles pelo Native Hub. O Hub já vem com tudo para funcionar.',
+    hubDownload: 'Baixar Native Hub',
+    hubInstall: 'Escolha o sistema e o processador. Extraia o arquivo inteiro e abra o Native Hub.',
+    hubNotes: 'Notas da versão',
+    hubClose: 'Fechar',
     seeProjects: 'Ver os projetos',
     github: 'Código no GitHub',
     shotsCaption: 'Capturas dos repositórios feitas no PC do mantenedor.',

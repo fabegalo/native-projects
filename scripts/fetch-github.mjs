@@ -78,6 +78,27 @@ try {
 }
 
 const repos = {};
+// Keep the manager separate from console counts. Keep the last verified links if GitHub is down.
+try {
+  const releases = await api('/repos/fabegalo/native-hub/releases?per_page=20');
+  const published = releases.filter((r) => !r.draft && /^v\d+\.\d+\.\d+(-[a-z]+\.\d+)?$/.test(r.tag_name));
+  const current = published.find((r) => !r.prerelease) ?? published[0];
+  if (current) {
+    const tag = current.tag_name;
+    const platforms = ['windows-x64', 'windows-arm64', 'macos-arm64', 'macos-x64', 'linux-x64', 'linux-arm64']
+      .filter((id) => {
+        const ext = id.startsWith('linux-') ? 'tar.gz' : 'zip';
+        const asset = `native-hub-${tag.slice(1)}-${id}.${ext}`;
+        return current.assets.some((a) => a.name === asset && a.state === 'uploaded' && a.size > 0 &&
+          a.browser_download_url === `https://github.com/fabegalo/native-hub/releases/download/${tag}/${asset}`);
+      });
+    if (platforms.length) {
+      await writeFile(path.join(path.dirname(file), 'hub.json'), JSON.stringify({ tag, platforms }, null, 2) + '\n');
+    }
+  }
+} catch (err) {
+  console.warn(`[github] native-hub: ${err.message}; keeping previous links`);
+}
 let fresh = 0;
 for (const name of REPOS) {
   try {
