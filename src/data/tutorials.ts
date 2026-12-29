@@ -1,6 +1,6 @@
 /**
  * Getting-started tutorials. Every step and command comes from the project's
- * own README and guides on `main` (reviewed 28 Dec 2026). Do not add steps, platforms or
+ * own README and guides on `main` (reviewed 29 Dec 2026). Do not add steps, platforms or
  * expectations the repositories do not document.
  */
 import type { L, Slug } from './projects';
@@ -417,7 +417,7 @@ export const tutorials: Tutorial[] = [
       },
     ],
     expect: [
-      both('LEGO The Hobbit (PCSB00503) is the only retail game tried, up to its first level, mostly at 30 frames per second. It was tested in development builds, not with this package.', 'LEGO The Hobbit (PCSB00503) é o único jogo comercial testado, até a primeira fase, quase sempre a 30 quadros por segundo. O teste usou builds de desenvolvimento, e não este pacote.'),
+      both('LEGO The Hobbit (PCSB00503) reached its first level, mostly at 30 frames per second, in development builds. God of War Collection and Bullet Girls 2 need code newer than this package.', 'LEGO The Hobbit (PCSB00503) chegou à primeira fase, quase sempre a 30 quadros por segundo, em builds de desenvolvimento. God of War Collection e Bullet Girls 2 precisam de um código mais novo que este pacote.'),
       both('Other games may stop and show the reason. Trophies, Parental Controls, Content Manager and game manuals open, but the Browser and the Notifications page stop.', 'Outros jogos podem parar e mostrar o motivo. Troféus, Controle dos Pais, Gerenciador de Conteúdo e manuais dos jogos abrem, mas o Browser e a página de Notificações param.'),
       both('The rear touch pad, motion sensors, cameras, microphone and network are not connected, and controls cannot be changed.', 'O painel de toque traseiro, os sensores de movimento, as câmeras, o microfone e a rede não estão ligados, e os controles não podem ser alterados.'),
     ],
@@ -583,7 +583,7 @@ export const tutorials: Tutorial[] = [
     ],
     docs: [
       { label: both('Development status', 'Estado do projeto'), path: 'blob/main/STATUS.md' },
-      { label: both('Build from source (README)', 'Compilar a partir do código (README)'), path: '#set-up-a-library' },
+      { label: both('Build from source (README)', 'Compilar a partir do código (README)'), path: '#build-from-source' },
     ],
   },
 ];
