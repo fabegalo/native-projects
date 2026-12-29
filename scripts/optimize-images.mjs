@@ -1,75 +1,60 @@
-// One-shot media import: converts the official banners and real captures that
-// live in the project repositories into web-optimized assets. Only the slugs
-// listed in `sources` are (re)imported; other manifest entries are kept.
-//
-// Usage: node scripts/optimize-images.mjs <dir-with-the-clones> [project ...]
-//
-// The output (public/media/**) and its manifest (src/data/media.json) are
-// committed, so the regular build never needs this script or network access.
+// Rebuild repository screenshots and banners for the static site.
+// npm run images -- <clones-dir> [--shots-only] [project ...]
+// src/data/media.json lists the sources relative to each repository.
+// Normal builds use the committed assets and require no local clones.
+import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
 
-const src = process.argv[2];
-if (!src) {
-  console.error('usage: node scripts/optimize-images.mjs <clones-dir>');
+const args = process.argv.slice(2);
+const shotsOnly = args.includes('--shots-only');
+const [src, ...projects] = args.filter(arg => arg !== '--shots-only');
+const root = path.resolve(import.meta.dirname, '..');
+const manifestPath = path.join(root, 'src', 'data', 'media.json');
+const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
+if (!src || projects.some(slug => !Object.hasOwn(manifest, slug))) {
+  console.error('usage: node scripts/optimize-images.mjs <clones-dir> [--shots-only] [project ...]');
   process.exit(1);
 }
 
-const root = path.resolve(import.meta.dirname, '..');
-const out = path.join(root, 'public', 'media');
-
-/** Every image here exists in the named repository; nothing is generated. */
-const sources = {
-  'xbox-native': { banner: 'docs/assets/xbox-native-banner.png', shots: {} },
-  'ps1-native': { banner: 'docs/assets/ps1-native-banner.png', shots: {} },
-  'x360-native': { banner: 'docs/assets/x360-native-banner.png', shots: {} },
-  'ps2-native': { banner: 'docs/assets/ps2-native-banner.png', shots: {} },
-  'xone-native': { banner: 'docs/assets/xone-native-banner.png', shots: {} },
-  'ps3-native': { banner: 'docs/assets/ps3-native-banner.png', shots: {} },
-  'megadrive-native': { banner: 'docs/assets/megadrive-native-banner.png', shots: {} },
-  'snes-native': { banner: 'docs/assets/snes-native-banner.png', shots: {} },
-  'psp-native': { banner: 'docs/assets/psp-native-banner.png', shots: {} },
-  'psvita-native': { banner: 'docs/assets/psvita-native-banner.png', shots: {} },
-};
-
-// Entries for projects not listed above are kept as they are.
-const manifestPath = path.join(root, 'src', 'data', 'media.json');
-const manifest = JSON.parse(await readFile(manifestPath, 'utf8'));
-
-for (const [slug, def] of Object.entries(sources)) {
-  if (process.argv.length > 3 && !process.argv.slice(3).includes(slug)) continue;
-  const dir = path.join(out, slug);
+for (const [slug, entry] of Object.entries(manifest)) {
+  if (projects.length && !projects.includes(slug)) continue;
+  const repo = path.join(src, slug === 'x360-native' && existsSync(path.join(src, 'x360')) ? 'x360' : slug);
+  const dir = path.join(root, 'public', 'media', slug);
   await mkdir(dir, { recursive: true });
-  // Captures not listed in `shots` keep their existing manifest entries.
-  const entry = { banner: null, shots: { ...(manifest[slug]?.shots ?? {}) } };
 
-  const bannerIn = path.join(src, slug, def.banner);
-  const meta = await sharp(bannerIn).metadata();
-  const full = Math.min(meta.width, 2000);
-  await sharp(bannerIn).resize({ width: full }).webp({ quality: 88 }).toFile(path.join(dir, 'banner.webp'));
-  await sharp(bannerIn).resize({ width: 960 }).webp({ quality: 84 }).toFile(path.join(dir, 'banner-960.webp'));
-  // Social preview: the banner letterboxed (never cropped) into 1200x630.
-  await sharp(bannerIn)
-    .resize({ width: 1200, height: 630, fit: 'contain', background: '#05070a' })
-    .jpeg({ quality: 86, mozjpeg: true })
-    .toFile(path.join(dir, 'og.jpg'));
-  entry.banner = {
-    width: full,
-    height: Math.round((meta.height * full) / meta.width),
-    source: def.banner,
-  };
-
-  for (const [name, rel] of Object.entries(def.shots)) {
-    const input = path.join(src, slug, rel);
-    const m = await sharp(input).metadata();
-    const w = Math.min(m.width, 1920);
-    await sharp(input).resize({ width: w }).webp({ quality: 86 }).toFile(path.join(dir, `${name}.webp`));
-    await sharp(input).resize({ width: 640 }).webp({ quality: 80 }).toFile(path.join(dir, `${name}-640.webp`));
-    entry.shots[name] = { width: w, height: Math.round((m.height * w) / m.width), source: rel };
+  if (!shotsOnly && entry.banner) {
+    const input = path.join(repo, entry.banner.source);
+    const { width, height } = await sharp(input)
+      .resize({ width: 2000, withoutEnlargement: true })
+      .webp({ quality: 88 }).toFile(path.join(dir, 'banner.webp'));
+    await sharp(input).resize({ width: 960 }).webp({ quality: 84 }).toFile(path.join(dir, 'banner-960.webp'));
+    await sharp(input)
+      .resize({ width: 1200, height: 630, fit: 'contain', background: '#05070a' })
+      .jpeg({ quality: 86, mozjpeg: true })
+      .toFile(path.join(dir, 'og.jpg'));
+    Object.assign(entry.banner, { width, height });
   }
-  manifest[slug] = entry;
-  console.log(`${slug}: banner ${meta.width}x${meta.height}, ${Object.keys(def.shots).length} capture(s)`);
+
+  for (const [id, shot] of Object.entries(entry.shots)) {
+    const input = path.join(repo, shot.source);
+    // Only raw console frames with non-square pixels need display correction.
+    // Keep the entire frame, including the original borders.
+    const resize = shot.displayAspect === '4:3'
+      ? { width: 1280, height: 960, fit: 'fill', kernel: sharp.kernel.nearest }
+      : { width: 1920, withoutEnlargement: true };
+    const image = sharp(input).resize(resize);
+    const { width, height } = await image.clone().webp({ quality: 86 }).toFile(path.join(dir, `${id}.webp`));
+    if (width > 640) {
+      const preview = shot.displayAspect === '4:3'
+        ? { width: 640, height: 480, fit: 'fill', kernel: sharp.kernel.nearest }
+        : { width: 640 };
+      await sharp(input).resize(preview).webp({ quality: 80 }).toFile(path.join(dir, `${id}-640.webp`));
+    }
+    Object.assign(shot, { width, height });
+  }
+  console.log(`${slug}: ${Object.keys(entry.shots).length} captures`);
 }
 
 await writeFile(manifestPath, JSON.stringify(manifest, null, 2) + '\n');

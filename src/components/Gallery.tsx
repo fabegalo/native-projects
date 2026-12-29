@@ -59,9 +59,9 @@ export function Gallery({ project }: { project: Project }) {
             <li key={s.id} className={`gallery__item gallery__item--${s.kind}`}>
               <button type="button" className="gallery__btn" onClick={(e) => open(i, e.currentTarget)} aria-label={t.a11y.openImage(l(s.title))}>
                 <img
-                  src={asset(`media/${project.slug}/${s.id}${s.originalPng ? '.png' : '-640.webp'}`)}
-                  width={640}
-                  height={Math.round((m.height * 640) / m.width)}
+                  src={asset(`media/${project.slug}/${s.id}${m.width > 640 ? '-640' : ''}.webp`)}
+                  width={m.width}
+                  height={m.height}
                   alt=""
                   loading="lazy"
                   decoding="async"
@@ -82,7 +82,7 @@ export function Gallery({ project }: { project: Project }) {
         {current && index !== null && (
           <figure className="lightbox__figure">
             <img
-              src={asset(`media/${project.slug}/${current.id}${current.originalPng ? '.png' : '.webp'}`)}
+              src={asset(`media/${project.slug}/${current.id}.webp`)}
               width={media[current.id].width}
               height={media[current.id].height}
               alt={`${l(current.title)}. ${l(current.caption)}`}

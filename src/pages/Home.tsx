@@ -10,12 +10,12 @@ import { useI18n } from '../i18n/context';
 
 /** Real captures from the project repositories. The first one is shown large. */
 const HERO_SHOTS: { slug: Slug; id: string }[] = [
-  { slug: 'ps2-native', id: 'shadow-of-the-colossus' },
-  { slug: 'x360-native', id: 'forza-horizon-driving' },
-  { slug: 'ps3-native', id: 'angry-birds-clear' },
-  { slug: 'xone-native', id: 'sonic-mania-title' },
-  { slug: 'snes-native', id: 'gothicvania' },
-  { slug: 'x360-native', id: 'minecraft-tutorial-world' },
+  { slug: 'ps3-native', id: 'ascension' },
+  { slug: 'xone-native', id: 'forza-horizon-2-coast' },
+  { slug: 'psp-native', id: 'lego-batman' },
+  { slug: 'x360-native', id: 'keflings-gameplay' },
+  { slug: 'snes-native', id: 'donkey-kong-country-2' },
+  { slug: 'n64-native', id: 'ocarina-of-time' },
 ];
 
 function HeroShots() {
@@ -32,7 +32,7 @@ function HeroShots() {
             <li key={id} className={big ? 'wall__big' : undefined} style={accentStyle(p)}>
               <Link to={to(`/projects/${slug}/`)} className="wall__item">
                 <img
-                  src={asset(`media/${slug}/${id}${big ? '' : '-640'}.webp`)}
+                  src={asset(`media/${slug}/${id}${big || m.width <= 640 ? '' : '-640'}.webp`)}
                   width={m.width}
                   height={m.height}
                   alt={l(shot.title)}

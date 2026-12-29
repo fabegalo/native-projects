@@ -6,30 +6,20 @@
       "source": "docs/assets/x360-native-banner.png"
     },
     "shots": {
-      "dashboard-home": {
+      "keflings-gameplay": {
         "width": 1280,
         "height": 720,
-        "source": "docs/evidence/native-n2-2026-10-14/xenos-home.png"
+        "source": "docs/assets/screenshots/keflings-gameplay.png"
       },
-      "dashboard-games": {
+      "most-wanted": {
         "width": 1280,
         "height": 720,
-        "source": "docs/evidence/native-n2-2026-10-14/native-games.png"
-      },
-      "castle-crashers-menu": {
-        "width": 1280,
-        "height": 720,
-        "source": "docs/assets/screenshots/castle-crashers-menu.jpg"
+        "source": "docs/assets/screenshots/most-wanted.png"
       },
       "forza-horizon-driving": {
         "width": 1280,
         "height": 720,
         "source": "docs/assets/screenshots/forza-horizon-driving.jpg"
-      },
-      "forza-horizon-2-title": {
-        "width": 1280,
-        "height": 720,
-        "source": "docs/assets/screenshots/forza-horizon-2-title.jpg"
       },
       "minecraft-tutorial-world": {
         "width": 1280,
@@ -45,25 +35,15 @@
       "source": "docs/assets/ps2-native-banner.png"
     },
     "shots": {
-      "god-of-war-title": {
-        "width": 640,
-        "height": 448,
-        "source": "docs/assets/screens/god-of-war-title.png"
+      "god-of-war-gameplay": {
+        "width": 656,
+        "height": 487,
+        "source": "docs/assets/screens/god-of-war-gameplay.png"
       },
-      "god-of-war-intro": {
+      "browser": {
         "width": 640,
         "height": 448,
-        "source": "docs/assets/screens/god-of-war-intro.png"
-      },
-      "shadow-of-the-colossus": {
-        "width": 640,
-        "height": 448,
-        "source": "docs/assets/screens/shadow-of-the-colossus.png"
-      },
-      "super-bust-a-move": {
-        "width": 640,
-        "height": 448,
-        "source": "docs/assets/screens/super-bust-a-move.png"
+        "source": "docs/assets/screens/browser.png"
       }
     }
   },
@@ -74,15 +54,15 @@
       "source": "docs/assets/xone-native-banner.png"
     },
     "shots": {
-      "sonic-mania-title": {
+      "forza-horizon-2-coast": {
         "width": 1920,
-        "height": 1091,
-        "source": "docs/assets/screenshots/sonic-mania-title.png"
+        "height": 1061,
+        "source": "docs/assets/screenshots/forza-horizon-2-coast.png"
       },
-      "forza-horizon-2-title": {
+      "sonic-mania-angel-island": {
         "width": 1920,
-        "height": 1091,
-        "source": "docs/assets/screenshots/forza-horizon-2-title.webp"
+        "height": 1061,
+        "source": "docs/assets/screenshots/sonic-mania-angel-island.png"
       }
     }
   },
@@ -93,10 +73,15 @@
       "source": "docs/assets/ps3-native-banner.png"
     },
     "shots": {
-      "angry-birds-clear": {
+      "ascension": {
         "width": 1280,
         "height": 720,
-        "source": "docs/assets/angry-birds-trilogy-level-cleared.png"
+        "source": "docs/assets/ascension.png"
+      },
+      "ascension-combo": {
+        "width": 1280,
+        "height": 720,
+        "source": "docs/assets/ascension-combo.png"
       }
     }
   },
@@ -107,9 +92,15 @@
       "source": "docs/assets/megadrive-native-banner.png"
     },
     "shots": {
+      "golden-axe": {
+        "width": 1280,
+        "height": 960,
+        "source": "docs/assets/golden-axe.png",
+        "displayAspect": "4:3"
+      },
       "launcher-library": {
-        "width": 1180,
-        "height": 660,
+        "width": 1360,
+        "height": 860,
         "source": "docs/launcher-library.png"
       }
     }
@@ -121,10 +112,16 @@
       "source": "docs/assets/snes-native-banner.png"
     },
     "shots": {
-      "gothicvania": {
-        "width": 564,
-        "height": 242,
-        "source": "docs/gothicvania-native.png"
+      "donkey-kong-country-2": {
+        "width": 1280,
+        "height": 960,
+        "source": "docs/assets/donkey-kong-country-2.png",
+        "displayAspect": "4:3"
+      },
+      "launcher-library": {
+        "width": 1360,
+        "height": 860,
+        "source": "docs/launcher-library.png"
       }
     }
   },
@@ -135,10 +132,15 @@
       "source": "docs/assets/psp-native-banner.png"
     },
     "shots": {
-      "launcher-home": {
-        "width": 1280,
-        "height": 800,
-        "source": "docs/assets/screenshots/launcher-home.en.png"
+      "lego-batman": {
+        "width": 480,
+        "height": 272,
+        "source": "docs/assets/screenshots/lego-batman.png"
+      },
+      "chains-of-olympus": {
+        "width": 480,
+        "height": 272,
+        "source": "docs/assets/screenshots/chains-of-olympus.png"
       }
     }
   },
@@ -149,10 +151,15 @@
       "source": "docs/assets/psvita-native-banner.png"
     },
     "shots": {
-      "sceshell-374": {
+      "lego-the-hobbit": {
         "width": 960,
         "height": 544,
-        "source": "docs/assets/sceshell-374.png"
+        "source": "docs/assets/lego-the-hobbit.png"
+      },
+      "home-screen": {
+        "width": 960,
+        "height": 544,
+        "source": "docs/assets/home-screen.png"
       }
     }
   },
@@ -163,10 +170,16 @@
       "source": "docs/assets/n64-native-banner.webp"
     },
     "shots": {
-      "super-mario-64": {
-        "width": 640,
-        "height": 240,
-        "source": "docs/assets/super-mario-64.png"
+      "ocarina-of-time": {
+        "width": 1280,
+        "height": 960,
+        "source": "docs/assets/ocarina-of-time.png",
+        "displayAspect": "4:3"
+      },
+      "launcher-library": {
+        "width": 1360,
+        "height": 860,
+        "source": "docs/launcher-library.png"
       }
     }
   },
@@ -176,7 +189,13 @@
       "height": 667,
       "source": "docs/assets/ps1-native-banner.png"
     },
-    "shots": {}
+    "shots": {
+      "driver-2": {
+        "width": 1280,
+        "height": 720,
+        "source": "docs/assets/driver-2.png"
+      }
+    }
   },
   "xbox-native": {
     "banner": {
@@ -184,6 +203,17 @@
       "height": 667,
       "source": "docs/assets/xbox-native-banner.png"
     },
-    "shots": {}
+    "shots": {
+      "half-life-2-train": {
+        "width": 640,
+        "height": 480,
+        "source": "docs/assets/screenshots/half-life-2-train.png"
+      },
+      "underground-2-race": {
+        "width": 640,
+        "height": 480,
+        "source": "docs/assets/screenshots/underground-2-race.png"
+      }
+    }
   }
 }

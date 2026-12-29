@@ -14,7 +14,6 @@ export type Slug = 'x360-native' | 'ps2-native' | 'xone-native' | 'ps3-native' |
 export type PlatformState = 'evidence' | 'package' | 'ci' | 'planned';
 
 export interface Shot {
-  originalPng?: boolean;
   id: string;
   kind: 'capture' | 'local-recreation';
   title: L;
@@ -252,40 +251,28 @@ export const projects: Project[] = [
     ],
     shots: [
       {
-        id: 'dashboard-home',
+        id: 'keflings-gameplay',
         kind: 'capture',
-        title: both('Original Dashboard 17559 · Home', 'Dashboard 17559 original · Home'),
-        caption: both('Xenos D3D12 backend, local test session, October 2026.', 'Backend Xenos D3D12, sessão de teste local, outubro de 2026.'),
+        title: both('A World of Keflings', 'A World of Keflings'),
+        caption: both('Building on the ice.', 'Construção no gelo.'),
       },
       {
-        id: 'dashboard-games',
+        id: 'most-wanted',
         kind: 'capture',
-        title: both('Dashboard 17559 · Games tab', 'Dashboard 17559 · aba Games'),
-        caption: both('My Games tile, captured with the experimental Native D3D12 backend.', 'Bloco My Games, capturado com o backend experimental Native D3D12.'),
-      },
-      {
-        id: 'castle-crashers-menu',
-        kind: 'capture',
-        title: both('Castle Crashers · main menu', 'Castle Crashers · menu principal'),
-        caption: both('Launched from Dashboard 17559. A reached state, not certified gameplay.', 'Iniciado pela Dashboard 17559. Um estado alcançado, não gameplay certificado.'),
+        title: both('Need for Speed Most Wanted', 'Need for Speed Most Wanted'),
+        caption: both('Green car under the lights.', 'Carro verde sob os refletores.'),
       },
       {
         id: 'forza-horizon-driving',
         kind: 'capture',
-        title: both('Forza Horizon · open road with HUD', 'Forza Horizon · estrada com HUD'),
-        caption: both('Driving with input and audio. Campaign and save/load are not certified.', 'Direção com entrada e áudio. Campanha e save/load não são certificados.'),
-      },
-      {
-        id: 'forza-horizon-2-title',
-        kind: 'capture',
-        title: both('Forza Horizon 2 · title screen', 'Forza Horizon 2 · tela de título'),
-        caption: both('Generic AOT path.', 'Caminho de AOT genérico.'),
+        title: both('Forza Horizon', 'Forza Horizon'),
+        caption: both('Driving along a mountain road.', 'Pilotagem em uma estrada de montanha.'),
       },
       {
         id: 'minecraft-tutorial-world',
         kind: 'capture',
-        title: both('Minecraft · tutorial world', 'Minecraft · mundo tutorial'),
-        caption: both('Generic AOT path, trial tutorial.', 'Caminho de AOT genérico, tutorial da versão trial.'),
+        title: both('Minecraft', 'Minecraft'),
+        caption: both('Exploring the tutorial world.', 'Exploração do mundo do tutorial.'),
       },
     ],
     videos: [
@@ -483,28 +470,16 @@ export const projects: Project[] = [
     ],
     shots: [
       {
-        id: 'god-of-war-title',
+        id: 'god-of-war-gameplay',
         kind: 'capture',
-        title: both('God of War · title screen', 'God of War · tela de título'),
-        caption: both('Native executable built by ps2n from the user’s own disc (SCUS-97399), Windows x64, Fidelity mode.', 'Executável nativo gerado pelo ps2n a partir do disco do próprio usuário (SCUS-97399), Windows x64, modo Fidelity.'),
+        title: both('God of War', 'God of War'),
+        caption: both('First fight on the ship.', 'Primeiro combate no navio.'),
       },
       {
-        id: 'god-of-war-intro',
+        id: 'browser',
         kind: 'capture',
-        title: both('God of War · opening cinematic', 'God of War · cinemática de abertura'),
-        caption: both('Rendered by paraLLEl-GS with VU1 on the PCSX2 microVU.', 'Renderizada pelo paraLLEl-GS com a VU1 no microVU do PCSX2.'),
-      },
-      {
-        id: 'shadow-of-the-colossus',
-        kind: 'capture',
-        title: both('Shadow of the Colossus · gameplay', 'Shadow of the Colossus · gameplay'),
-        caption: both('SCUS-97472 reaching gameplay, including the overlay modules the game links itself. Not a certification of the whole game.', 'SCUS-97472 chegando ao gameplay, incluindo os módulos overlay que o próprio jogo liga. Não é certificação do jogo inteiro.'),
-      },
-      {
-        id: 'super-bust-a-move',
-        kind: 'capture',
-        title: both('Super Bust-A-Move · match', 'Super Bust-A-Move · partida'),
-        caption: both('SLUS-20115: title, menus and matches at full speed.', 'SLUS-20115: título, menus e partidas em velocidade total.'),
+        title: both('PS2 Browser', 'Navegador do PS2'),
+        caption: both('Memory Card manager.', 'Gerenciador de cartões de memória.'),
       },
     ],
     videos: [],
@@ -673,16 +648,16 @@ export const projects: Project[] = [
     ],
     shots: [
       {
-        id: 'sonic-mania-title',
+        id: 'forza-horizon-2-coast',
         kind: 'capture',
-        title: both('Sonic Mania · original title screen', 'Sonic Mania · tela de título original'),
-        caption: both('Rendered by the ERA runtime, Windows x64, 15 Nov 2026. Gameplay not certified.', 'Renderizada pelo runtime ERA, Windows x64, 15/11/2026. Gameplay não certificado.'),
+        title: both('Forza Horizon 2', 'Forza Horizon 2'),
+        caption: both('Driving along the coast.', 'Pilotagem na estrada costeira.'),
       },
       {
-        id: 'forza-horizon-2-title',
+        id: 'sonic-mania-angel-island',
         kind: 'capture',
-        title: both('Forza Horizon 2 · original title screen', 'Forza Horizon 2 · tela de título original'),
-        caption: both('Shown in the xone-era window on Windows x64, with the game set to Brazilian Portuguese. Gameplay not certified.', 'Exibida na janela do xone-era no Windows x64, com o jogo em português do Brasil. Gameplay não certificado.'),
+        title: both('Sonic Mania', 'Sonic Mania'),
+        caption: both('Sonic and Tails on Angel Island.', 'Sonic e Tails em Angel Island.'),
       },
     ],
     videos: [],
@@ -843,10 +818,16 @@ export const projects: Project[] = [
     ],
     shots: [
       {
-        id: 'angry-birds-clear',
+        id: 'ascension',
         kind: 'capture',
-        title: both('Angry Birds Trilogy · Classic 1-1 cleared', 'Angry Birds Trilogy · Classic 1-1 concluída'),
-        caption: both('Real local GPU capture: Windows x64, RTX 4070, RSX/D3D12, virtual controller, 29,850 points. The full campaign is not certified.', 'Captura real de GPU local: Windows x64, RTX 4070, RSX/D3D12, controle virtual, 29.850 pontos. A campanha completa não é certificada.'),
+        title: both('God of War: Ascension', 'God of War: Ascension'),
+        caption: both('Fighting on the ramparts.', 'Combate nas muralhas.'),
+      },
+      {
+        id: 'ascension-combo',
+        kind: 'capture',
+        title: both('God of War: Ascension', 'God of War: Ascension'),
+        caption: both('Nine-hit combo in the prison.', 'Combo de nove golpes na prisão.'),
       },
     ],
     videos: [],
@@ -991,13 +972,20 @@ export const projects: Project[] = [
       { name: 'Linux x64 / ARM64', state: 'ci', note: both('CI candidates with an SDL 3 adapter; not run interactively, not published', 'Candidatos da CI com adaptador SDL 3; sem sessão interativa, não publicados') },
       { name: 'macOS Intel / Apple Silicon', state: 'ci', note: both('CI candidates with an SDL 3 adapter; not run interactively, not published', 'Candidatos da CI com adaptador SDL 3; sem sessão interativa, não publicados') },
     ],
-    shots: [{
-      id: 'launcher-library',
-      kind: 'capture',
-      originalPng: true,
-      title: both('Launcher library', 'Biblioteca do aplicativo'),
-      caption: both('A Windows x64 launcher session with four test entries for Mega Drive, Mega-CD and 32X.', 'Biblioteca no Windows x64 com quatro itens de teste de Mega Drive, Mega-CD e 32X.'),
-    }],
+    shots: [
+      {
+        id: 'golden-axe',
+        kind: 'capture',
+        title: both('Golden Axe', 'Golden Axe'),
+        caption: both('Magic attack in the forest.', 'Ataque mágico na floresta.'),
+      },
+      {
+        id: 'launcher-library',
+        kind: 'capture',
+        title: both('Game library', 'Biblioteca de jogos'),
+        caption: both('Cartridges with cover art.', 'Cartuchos com capas.'),
+      },
+    ],
     videos: [],
     bannerAlt: both('Official megadrive-native banner: concept art of a stylized 16-bit console and 68000 chip linked by circuit traces to a modern monitor; not a game screenshot.', 'Banner oficial do megadrive-native: arte conceitual de um console estilizado de 16 bits e um chip 68000 ligados por trilhas de circuito a um monitor moderno; não é uma captura de jogo.'),
     bannerIsConcept: true,
@@ -1150,13 +1138,16 @@ export const projects: Project[] = [
     ],
     shots: [
       {
-        id: 'gothicvania',
+        id: 'donkey-kong-country-2',
         kind: 'capture',
-        title: both('Gothicvania (homebrew)', 'Gothicvania (homebrew)'),
-        caption: both(
-          'Gothicvania v1.0.0, a homebrew by Tom D with CC0 art adapted from ansimuz, in a Windows x64 session with recorded input. Not a commercial game.',
-          'Gothicvania v1.0.0, um homebrew de Tom D com arte CC0 adaptada de ansimuz, numa sessão no Windows x64 com entrada gravada. Não é um jogo comercial.',
-        ),
+        title: both('Donkey Kong Country 2', 'Donkey Kong Country 2'),
+        caption: both('Diddy Kong on the pirate ship.', 'Diddy Kong no navio pirata.'),
+      },
+      {
+        id: 'launcher-library',
+        kind: 'capture',
+        title: both('Game library', 'Biblioteca de jogos'),
+        caption: both('Super Nintendo covers.', 'Capas de Super Nintendo.'),
       },
     ],
     videos: [],
@@ -1322,10 +1313,16 @@ export const projects: Project[] = [
     ],
     shots: [
       {
-        id: 'launcher-home',
+        id: 'lego-batman',
         kind: 'capture',
-        title: both('Launcher · home', 'Launcher · início'),
-        caption: both('psp-native launcher from the release package, with the project’s own synthetic test content.', 'Launcher do psp-native a partir do pacote de release, com conteúdo de teste sintético do próprio projeto.'),
+        title: both('LEGO Batman', 'LEGO Batman'),
+        caption: both('On the streets of Gotham.', 'Nas ruas de Gotham.'),
+      },
+      {
+        id: 'chains-of-olympus',
+        kind: 'capture',
+        title: both('God of War: Chains of Olympus', 'God of War: Chains of Olympus'),
+        caption: both('The battle in Attica.', 'A batalha na Ática.'),
       },
     ],
     videos: [],
@@ -1493,13 +1490,20 @@ export const projects: Project[] = [
       { name: 'Linux x64', state: 'evidence', note: both('Built from source, in WSL, up to the level’s introduction video', 'Compilado a partir do código, no WSL, até o vídeo de introdução da fase') },
       { name: 'macOS, Linux ARM64, Windows ARM64', state: 'planned', note: both('Compiles; nothing executed', 'Compila; nada foi executado') },
     ],
-    shots: [{
-      id: 'sceshell-374',
-      kind: 'capture',
-      originalPng: true,
-      title: both('SceShell 3.74 boot', 'Inicialização do SceShell 3.74'),
-      caption: both('Direct entry into the original system shell on Windows x64 reaches the startup logo. Later builds reach the home screen and LiveArea.', 'A entrada direta no sistema original mostra o logotipo no Windows x64. Builds posteriores chegam à tela inicial e à LiveArea.'),
-    }],
+    shots: [
+      {
+        id: 'lego-the-hobbit',
+        kind: 'capture',
+        title: both('LEGO The Hobbit', 'LEGO The Hobbit'),
+        caption: both('Exploring the village.', 'Exploração da vila.'),
+      },
+      {
+        id: 'home-screen',
+        kind: 'capture',
+        title: both('PS Vita home screen', 'Tela inicial do PS Vita'),
+        caption: both('Original system app icons.', 'Ícones dos aplicativos originais do sistema.'),
+      },
+    ],
     videos: [],
     bannerAlt: both('Official psvita-native banner: concept art of a PS Vita handheld, an ARM chip and an offline AOT flow; not a screenshot of firmware, LiveArea or a game.', 'Banner oficial do psvita-native: arte conceitual de um portátil PS Vita, um chip ARM e um fluxo de AOT offline; não é uma captura de firmware, LiveArea ou jogo.'),
     bannerIsConcept: true,
@@ -1662,13 +1666,20 @@ export const projects: Project[] = [
       { name: 'macOS Intel / Apple Silicon', state: 'ci' },
       { name: 'Steam Deck', state: 'planned', note: both('Via Linux x64; no device session yet', 'Via Linux x64; ainda sem sessão no aparelho') },
     ],
-    shots: [{
-      id: 'super-mario-64',
-      kind: 'capture',
-      originalPng: true,
-      title: both('Super Mario 64', 'Super Mario 64'),
-      caption: both('Video output from a local run of the US cartridge, revision 0, after 800 million instructions.', 'Saída de vídeo do cartucho americano, revisão 0, após 800 milhões de instruções em uma execução local.'),
-    }],
+    shots: [
+      {
+        id: 'ocarina-of-time',
+        kind: 'capture',
+        title: both('Zelda: Ocarina of Time', 'Zelda: Ocarina of Time'),
+        caption: both('Inside Link’s house.', 'Na casa do Link.'),
+      },
+      {
+        id: 'launcher-library',
+        kind: 'capture',
+        title: both('Game library', 'Biblioteca de jogos'),
+        caption: both('Nintendo 64 covers.', 'Capas de Nintendo 64.'),
+      },
+    ],
     videos: [],
     bannerAlt: both('Official n64-native banner: concept art of a Nintendo 64, MIPS and RSP code passing through static recompilation into native x86-64/ARM64 code; not a gameplay screenshot.', 'Banner oficial do n64-native: arte conceitual de um Nintendo 64 e de código MIPS e RSP passando pela recompilação estática até código nativo x86-64/ARM64; não é uma captura de gameplay.'),
     bannerIsConcept: true,
@@ -1818,7 +1829,14 @@ export const projects: Project[] = [
       { name: 'Linux ARM64', state: 'package', note: both('Automated tests only', 'Só testes automatizados') },
       { name: 'macOS Apple Silicon', state: 'package', note: both('Automated tests only', 'Só testes automatizados') },
     ],
-    shots: [],
+    shots: [
+      {
+        id: 'driver-2',
+        kind: 'capture',
+        title: both('Driver 2', 'Driver 2'),
+        caption: both('Four scenes in Enhanced widescreen mode.', 'Quatro cenas no modo Enhanced em tela ampla.'),
+      },
+    ],
     videos: [],
     bannerAlt: both('A PlayStation connected by light trails to a PC processor through the AOT compiler.', 'Um PlayStation ligado por trilhas de luz ao processador de um PC pelo compilador AOT.'),
     bannerIsConcept: true,
@@ -1935,7 +1953,20 @@ export const projects: Project[] = [
       { name: 'Windows x64', state: 'evidence', note: both('Dashboard and three games in development builds', 'Dashboard e três jogos em builds de desenvolvimento') },
       { name: 'Linux / macOS', state: 'ci', note: both('Automated tests of the inspection tool only', 'Só testes automatizados da ferramenta de inspeção') },
     ],
-    shots: [],
+    shots: [
+      {
+        id: 'half-life-2-train',
+        kind: 'capture',
+        title: both('Half-Life 2', 'Half-Life 2'),
+        caption: both('Train to City 17.', 'Trem para a Cidade 17.'),
+      },
+      {
+        id: 'underground-2-race',
+        kind: 'capture',
+        title: both('Need for Speed Underground 2', 'Need for Speed Underground 2'),
+        caption: both('Night race through the city.', 'Corrida noturna pela cidade.'),
+      },
+    ],
     videos: [],
     bannerAlt: both('An original Xbox and its controller beside the xbox-native name, in green light.', 'Um Xbox original e seu controle ao lado do nome xbox-native, em luz verde.'),
     bannerIsConcept: true,
