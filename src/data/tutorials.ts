@@ -374,15 +374,20 @@ export const tutorials: Tutorial[] = [
       },
       {
         title: both('Add the PSP system', 'Adicione o sistema do PSP'),
-        body: both('In Console, select the official 6.61 update file. The first start installs the PSP system from it.', 'Em Console, selecione o arquivo oficial de atualização 6.61. O primeiro início instala o sistema do PSP a partir dele.'),
+        body: both('In Console, select the official 6.61 update file. The first start installs the PSP system from it. The PSP Go has its own file, which the published version does not accept yet: it needs newer code from the repository.', 'Em Console, selecione o arquivo oficial de atualização 6.61. O primeiro início instala o sistema do PSP a partir dele. O PSP Go tem um arquivo próprio, que a versão publicada ainda não aceita: ele exige o código mais novo do repositório.'),
         links: [
           {
-            label: both('EBOOT.PBP', 'EBOOT.PBP'),
+            label: both('PSP 6.61 · EBOOT.PBP', 'PSP 6.61 · EBOOT.PBP'),
             href: 'http://du01.psp.update.playstation.org/update/psp/image/us/2014_1212_6be8878f475ac5b1a499b95ab2f7d301/EBOOT.PBP',
-            meta: both('Direct from Sony · 6.61 for every model except the PSP Go · about 33 MB', 'Direto da Sony · 6.61 para todos os modelos, menos o PSP Go · cerca de 33 MB'),
+            meta: both('Direct from Sony · every model except the PSP Go · about 33 MB', 'Direto da Sony · todos os modelos, menos o PSP Go · cerca de 33 MB'),
+          },
+          {
+            label: both('PSP Go 6.61 · EBOOT.PBP', 'PSP Go 6.61 · EBOOT.PBP'),
+            href: 'http://du01.psp.update.playstation.org/update/psp/image2/us/2014_1212_fd0f7d0798b4f6e6d32ef95836740527/EBOOT.PBP',
+            meta: both('Direct from Sony · PSP Go only · about 28 MB', 'Direto da Sony · só para o PSP Go · cerca de 28 MB'),
           },
         ],
-        note: both('Sony’s support page for this update is gone, but the file is still on its server, which has no HTTPS. The browser may ask you to confirm the download. This site hosts no firmware.', 'A página de suporte da Sony para esta atualização saiu do ar, mas o arquivo continua no servidor dela, que não tem HTTPS. O navegador pode pedir que você confirme o download. Este site não hospeda firmware.'),
+        note: both('Sony’s support page for these updates is gone, but the files are still on its server, which has no HTTPS. The browser may ask you to confirm the download. This site hosts no firmware.', 'A página de suporte da Sony para estas atualizações saiu do ar, mas os arquivos continuam no servidor dela, que não tem HTTPS. O navegador pode pedir que você confirme o download. Este site não hospeda firmware.'),
       },
       {
         title: both('Import and prepare a game', 'Importe e prepare um jogo'),
