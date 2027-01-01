@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T22:12:30.984Z",
+  "generatedAt": "2027-01-01T22:36:27.171Z",
   "repos": {
     "x360-native": {
       "name": "x360-native",
@@ -24,8 +24,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-29T21:27:49Z",
-      "lastCommitAt": "2026-12-29T21:27:45Z",
+      "pushedAt": "2026-12-30T06:11:45Z",
+      "lastCommitAt": "2026-12-30T06:11:28Z",
       "releases": [
         {
           "tag": "v1.66.4",
@@ -126,8 +126,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-29T21:27:35Z",
-      "lastCommitAt": "2026-12-29T21:27:32Z",
+      "pushedAt": "2026-12-31T02:23:44Z",
+      "lastCommitAt": "2026-12-31T02:23:24Z",
       "releases": [
         {
           "tag": "v0.15.1-alpha.1",
@@ -232,8 +232,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-29T21:23:35Z",
-      "lastCommitAt": "2026-12-29T21:23:11Z",
+      "pushedAt": "2026-12-31T02:23:50Z",
+      "lastCommitAt": "2026-12-31T02:23:26Z",
       "releases": [
         {
           "tag": "v0.94.0-preview.1",
@@ -256,7 +256,7 @@
       "name": "ps3-native",
       "url": "https://github.com/fabegalo/ps3-native",
       "description": "An open-source PlayStation 3 recompilation project bringing original games and the authentic XMB to modern PCs. Experimental and actively developed.",
-      "stars": 5,
+      "stars": 6,
       "forks": 0,
       "openIssues": 0,
       "language": "C++",
@@ -277,8 +277,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-29T21:27:53Z",
-      "lastCommitAt": "2026-12-29T21:27:50Z",
+      "pushedAt": "2027-01-01T21:12:25Z",
+      "lastCommitAt": "2027-01-01T21:12:07Z",
       "releases": [
         {
           "tag": "v0.47.1-preview.1",
@@ -334,8 +334,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-29T21:22:28Z",
-      "lastCommitAt": "2026-12-29T21:22:25Z",
+      "pushedAt": "2026-12-31T02:23:39Z",
+      "lastCommitAt": "2026-12-31T02:23:23Z",
       "releases": [
         {
           "tag": "v0.9.1-alpha.1",
@@ -391,8 +391,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-29T21:22:22Z",
-      "lastCommitAt": "2026-12-29T21:22:19Z",
+      "pushedAt": "2026-12-31T02:23:47Z",
+      "lastCommitAt": "2026-12-31T02:23:25Z",
       "releases": [
         {
           "tag": "v0.6.1-beta.1",
@@ -527,8 +527,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-29T21:24:47Z",
-      "lastCommitAt": "2026-12-29T21:24:43Z",
+      "pushedAt": "2026-12-31T02:23:43Z",
+      "lastCommitAt": "2026-12-31T02:23:24Z",
       "releases": [
         {
           "tag": "v0.53.3-preview.1",
@@ -624,8 +624,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-29T21:24:58Z",
-      "lastCommitAt": "2026-12-29T21:24:54Z",
+      "pushedAt": "2026-12-29T22:20:25Z",
+      "lastCommitAt": "2026-12-29T22:19:40Z",
       "releases": [
         {
           "tag": "v0.278.0-preview.1",
@@ -671,8 +671,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-29T21:22:17Z",
-      "lastCommitAt": "2026-12-29T21:22:13Z",
+      "pushedAt": "2026-12-31T02:23:39Z",
+      "lastCommitAt": "2026-12-31T02:23:23Z",
       "releases": [
         {
           "tag": "v0.26.1-alpha.1",
@@ -704,8 +704,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-29T21:03:43Z",
-      "lastCommitAt": "2026-12-29T21:03:38Z",
+      "pushedAt": "2026-12-31T02:23:39Z",
+      "lastCommitAt": "2026-12-31T02:23:23Z",
       "releases": [
         {
           "tag": "v0.12.0-alpha.1",
@@ -810,8 +810,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-29T21:23:29Z",
-      "lastCommitAt": "2026-12-29T21:23:10Z",
+      "pushedAt": "2026-12-31T02:23:47Z",
+      "lastCommitAt": "2026-12-31T02:23:25Z",
       "releases": [
         {
           "tag": "v0.9.0-preview.1",

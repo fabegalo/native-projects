@@ -93,8 +93,8 @@ function Guide({ tutorial, project }: { tutorial: Tutorial; project: Project }) 
                   {s.links && (
                     <ul className="step__links">
                       {s.links.map((lk) => (
-                        <li key={lk.href}>
-                          <a href={lk.href} className="step__link" target="_blank" rel="noopener noreferrer">
+                        <li key={lk.label.en}>
+                          <a href={typeof lk.href === 'string' ? lk.href : l(lk.href)} className="step__link" target="_blank" rel="noopener noreferrer">
                             <span className="step__link-text">
                               <strong>{l(lk.label)}</strong>
                               <small>{l(lk.meta)}</small>

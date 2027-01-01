@@ -1,6 +1,6 @@
 /**
  * Getting-started tutorials. Every step and command comes from the project's
- * own README and guides on `main` (reviewed 29 Dec 2026). Do not add steps, platforms or
+ * own README and guides on `main` (reviewed 1 Jan 2027). Do not add steps, platforms or
  * expectations the repositories do not document.
  */
 import type { L, Slug } from './projects';
@@ -12,8 +12,8 @@ export interface Code {
 }
 export interface StepLink {
   label: L;
-  /** Official source only: never a mirror or a rehosted copy. */
-  href: string;
+  /** Official source only: never a mirror or a rehosted copy. Per language when the source has one page for each. */
+  href: string | L;
   meta: L;
 }
 export interface Step {
@@ -171,6 +171,7 @@ export const tutorials: Tutorial[] = [
       {
         title: both('Import a BIOS and a disc, then Play', 'Importe uma BIOS e um disco e aperte Play'),
         body: both('Match the console profile to your BIOS, then use Play or the console actions. The first compilation can take several minutes and several GiB.', 'Escolha o perfil de console correspondente à BIOS e use Play ou as ações do console. A primeira compilação pode levar vários minutos e ocupar vários GiB.'),
+        note: both('There is no official download of the PS2 BIOS. It has to come from your own console.', 'Não existe download oficial da BIOS do PS2. Ela precisa vir do seu próprio console.'),
       },
     ],
     expect: [
@@ -202,6 +203,7 @@ export const tutorials: Tutorial[] = [
       {
         title: both('Prepare the original dashboard', 'Prepare a dashboard original'),
         body: both('Under Original dashboard, choose Prepare and select the extracted console folder. It takes a few minutes, once.', 'Em Dash original, escolha Preparar e selecione a pasta extraída do console. Leva alguns minutos, uma única vez.'),
+        note: both('Microsoft’s offline system update does not replace this folder: its contents are encrypted, and the project cannot open them.', 'A atualização offline da Microsoft não substitui essa pasta: o conteúdo dela é criptografado, e o projeto não consegue abrir.'),
       },
       {
         title: both('Create a profile and add games', 'Crie um perfil e adicione jogos'),
@@ -227,7 +229,7 @@ export const tutorials: Tutorial[] = [
     docs: [
       { label: both('Original dashboard (README)', 'Dashboard original (README)'), path: '#original-dashboard' },
       { label: both('Project status', 'Status do projeto'), path: 'blob/main/STATUS.md' },
-      { label: both('File inspector and build (README)', 'Inspetor de arquivos e compilação (README)'), path: '#try-the-current-m0-inspector' },
+      { label: both('File inspector and build (README)', 'Inspetor de arquivos e compilação (README)'), path: '#build-from-source' },
       { label: both('Contributing', 'Como contribuir'), path: 'blob/main/CONTRIBUTING.md' },
     ],
   },
@@ -251,6 +253,19 @@ export const tutorials: Tutorial[] = [
       {
         title: both('Add the firmware and the game', 'Adicione o firmware e o jogo'),
         body: both('Add PS3UPDAT.PUP under Firmware, then import the game folder. Preparation requires a verified title profile.', 'Adicione PS3UPDAT.PUP em Firmware e importe a pasta do jogo. A preparação exige um perfil verificado do título.'),
+        links: [
+          {
+            label: both('How to update the PS3 system software', 'Como atualizar o software do sistema do PS3'),
+            href: both('https://www.playstation.com/en-us/support/hardware/ps3/system-software/', 'https://www.playstation.com/pt-br/support/hardware/ps3/system-software/'),
+            meta: both('PlayStation Support · version 4.93', 'Suporte PlayStation · versão 4.93'),
+          },
+          {
+            label: both('PS3UPDAT.PUP', 'PS3UPDAT.PUP'),
+            href: 'http://dus01.ps3.update.playstation.net/update/ps3/image/us/2026_0318_a2b60b6ac1d2e49e230144345616927c/PS3UPDAT.PUP',
+            meta: both('Direct from Sony · 4.93 · about 206 MB', 'Direto da Sony · 4.93 · cerca de 206 MB'),
+          },
+        ],
+        note: both('The file comes straight from Sony. Its server has no HTTPS, so the browser may ask you to confirm the download. This site hosts no firmware.', 'O arquivo vem direto da Sony. O servidor dela não tem HTTPS, então o navegador pode pedir que você confirme o download. Este site não hospeda firmware.'),
       },
       {
         title: both('Choose the modules folder and Prepare', 'Escolha a pasta de módulos e Prepare'),
@@ -289,6 +304,7 @@ export const tutorials: Tutorial[] = [
       {
         title: both('BIOS, only for Mega-CD and 32X', 'BIOS, só para Mega-CD e 32X'),
         body: both('Mega-CD wants an unmodified 128 KiB Model 1 BIOS (USA 1.10, Japan 1.00p or Europe 1.00). 32X wants the 68000 vector ROM and both SH-2 boot ROMs in one folder.', 'O Mega-CD pede uma BIOS Model 1 de 128 KiB sem modificação (USA 1.10, Japan 1.00p ou Europe 1.00). O 32X pede a ROM de vetores do 68000 e as duas ROMs de boot do SH-2 numa mesma pasta.'),
+        note: both('There is no official download for this. The files have to come from your own console.', 'Não existe download oficial. Os arquivos precisam vir do seu próprio console.'),
       },
       {
         title: both('Library → Prepare → Play', 'Library → Prepare → Play'),
@@ -322,6 +338,7 @@ export const tutorials: Tutorial[] = [
       {
         title: both('Firmware → Library → Prepare → Play', 'Firmware → Library → Prepare → Play'),
         body: both('Add the IPL under Firmware and the cartridges under Library. After Prepare and Play, press Escape or close the window to end the session and save.', 'Adicione o IPL em Firmware e os cartuchos em Library. Use Prepare e Play. Para encerrar e salvar, pressione Esc ou feche a janela.'),
+        note: both('There is no official download of the IPL. It has to come from your own console.', 'Não existe download oficial do IPL. Ele precisa vir do seu próprio console.'),
       },
     ],
     expect: [
@@ -358,6 +375,14 @@ export const tutorials: Tutorial[] = [
       {
         title: both('Add the PSP system', 'Adicione o sistema do PSP'),
         body: both('In Console, select the official 6.61 update file. The first start installs the PSP system from it.', 'Em Console, selecione o arquivo oficial de atualização 6.61. O primeiro início instala o sistema do PSP a partir dele.'),
+        links: [
+          {
+            label: both('EBOOT.PBP', 'EBOOT.PBP'),
+            href: 'http://du01.psp.update.playstation.org/update/psp/image/us/2014_1212_6be8878f475ac5b1a499b95ab2f7d301/EBOOT.PBP',
+            meta: both('Direct from Sony · 6.61 for every model except the PSP Go · about 33 MB', 'Direto da Sony · 6.61 para todos os modelos, menos o PSP Go · cerca de 33 MB'),
+          },
+        ],
+        note: both('Sony’s support page for this update is gone, but the file is still on its server, which has no HTTPS. The browser may ask you to confirm the download. This site hosts no firmware.', 'A página de suporte da Sony para esta atualização saiu do ar, mas o arquivo continua no servidor dela, que não tem HTTPS. O navegador pode pedir que você confirme o download. Este site não hospeda firmware.'),
       },
       {
         title: both('Import and prepare a game', 'Importe e prepare um jogo'),
@@ -405,7 +430,30 @@ export const tutorials: Tutorial[] = [
       },
       {
         title: both('Create the console', 'Crie o console'),
-        body: both('The Console page links to the firmware files at Sony. Choose the files you downloaded, and it creates a console with a memory card.', 'A página Console aponta para os arquivos de firmware na Sony. Escolha os arquivos que você baixou, e ela cria um console com cartão de memória.'),
+        body: both('Download the firmware files below, which are the same ones the Console page links to. They all have the same name, so save each one in its own folder. Then choose them together, in any order, and the launcher creates a console with a memory card.', 'Baixe os arquivos de firmware abaixo, os mesmos para os quais a página Console aponta. Todos têm o mesmo nome, então salve cada um numa pasta. Depois escolha todos juntos, em qualquer ordem, e o launcher cria um console com cartão de memória.'),
+        links: [
+          {
+            label: both('System software 3.74 · PSP2UPDAT.PUP', 'Software do sistema 3.74 · PSP2UPDAT.PUP'),
+            href: 'http://dus01.psp2.update.playstation.net/update/psp2/image/2022_0209/rel_f2c7b12fe85496ec88a0391b514d6e3b/PSP2UPDAT.PUP',
+            meta: both('Direct from Sony · about 134 MB', 'Direto da Sony · cerca de 134 MB'),
+          },
+          {
+            label: both('Fonts and dictionaries · PSP2UPDAT.PUP', 'Fontes e dicionários · PSP2UPDAT.PUP'),
+            href: 'http://dus01.psp2.update.playstation.net/update/psp2/image/2022_0209/sd_59dcf059d3328fb67be7e51f8aa33418/PSP2UPDAT.PUP',
+            meta: both('Direct from Sony · about 57 MB', 'Direto da Sony · cerca de 57 MB'),
+          },
+          {
+            label: both('System music, optional · PSP2UPDAT.PUP', 'Músicas do sistema, opcional · PSP2UPDAT.PUP'),
+            href: 'http://dus01.psp2.update.playstation.net/update/psp2/image/2022_0209/pre_efd1ef6c1cc2fe92e72e9e783e421237/PSP2UPDAT.PUP',
+            meta: both('Direct from Sony · about 129 MB', 'Direto da Sony · cerca de 129 MB'),
+          },
+          {
+            label: both('PS Vita system software', 'Software do sistema do PS Vita'),
+            href: both('https://www.playstation.com/en-us/support/hardware/psvita/system-software/', 'https://www.playstation.com/pt-br/support/hardware/psvita/system-software/'),
+            meta: both('PlayStation Support · version 3.74', 'Suporte PlayStation · versão 3.74'),
+          },
+        ],
+        note: both('The files come straight from Sony. Its server has no HTTPS, so the browser may ask you to confirm the downloads. This site hosts no firmware.', 'Os arquivos vêm direto da Sony. O servidor dela não tem HTTPS, então o navegador pode pedir que você confirme os downloads. Este site não hospeda firmware.'),
       },
       {
         title: both('Add a game', 'Adicione um jogo'),
@@ -505,6 +553,7 @@ export const tutorials: Tutorial[] = [
       {
         title: both('Add your BIOS', 'Adicione sua BIOS'),
         body: both('Choose Add BIOS and pick your firmware file. Then choose Prepare the console, which takes about a minute, once.', 'Escolha Adicionar BIOS e selecione o arquivo de firmware. Depois escolha Preparar o console, o que leva cerca de um minuto, uma única vez.'),
+        note: both('There is no official download of this file. It has to come from your own console.', 'Não existe download oficial desse arquivo. Ele precisa vir do seu próprio console.'),
       },
       {
         title: both('Add and prepare a game', 'Adicione e prepare um jogo'),
@@ -578,7 +627,7 @@ export const tutorials: Tutorial[] = [
     ],
     expect: [
       both('With the code of this preview, some dashboard versions reached their menus below real time, and a game stopped at its opening 3D scene. The faster results on the project page come from newer code.', 'Com o código desta prévia, algumas versões da dashboard chegaram aos menus abaixo do tempo real, e um jogo parou na cena 3D de abertura. Os resultados mais rápidos da página do projeto são de um código mais novo.'),
-      both('Starting a game from the dashboard is not verified yet.', 'Iniciar um jogo pela dashboard ainda não foi verificado.'),
+      both('Starting a game from the dashboard and returning to it needs code newer than this preview.', 'Iniciar um jogo pela dashboard e voltar para ela exige um código mais novo que esta prévia.'),
       both('Your original files are not changed.', 'Os seus arquivos originais não são alterados.'),
     ],
     docs: [

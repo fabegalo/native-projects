@@ -2,7 +2,7 @@
  * Project content.
  *
  * Every statement below is taken from the projects' own README, STATUS and
- * docs on `main` (reviewed 29 Dec 2026). Do not add compatibility, gameplay,
+ * docs on `main` (reviewed 1 Jan 2027). Do not add compatibility, gameplay,
  * FPS or platform claims that those documents do not make. Live numbers
  * (stars, releases, dates) come from the build-time GitHub snapshot instead.
  */
@@ -339,14 +339,14 @@ export const projects: Project[] = [
       'Traduz antecipadamente o código do Emotion Engine para C++20 com um PS2Recomp fixado e com patches, e o liga a um runtime compartilhado: HLE de kernel/IOP, paraLLEl-GS no Vulkan, núcleo VU0/VU1 próprio com recompilador VU offline, SPU2 e IPU. Três jogos comerciais rodam com imagem, som e controle; a compatibilidade ainda é restrita.',
     ),
     reached: both(
-      'God of War, Shadow of the Colossus and Super Bust-A-Move in gameplay; God Hand and Black on main',
-      'God of War, Shadow of the Colossus e Super Bust-A-Move em gameplay; God Hand e Black na main',
+      'Eight games at the console’s speed on main, such as God of War, Black and Shadow of the Colossus',
+      'Oito jogos na velocidade do console na main, como God of War, Black e Shadow of the Colossus',
     ),
     tech: both('EE AOT · PS2Recomp · paraLLEl-GS (Vulkan) · own VU recompiler', 'AOT do EE · PS2Recomp · paraLLEl-GS (Vulkan) · recompilador VU próprio'),
     status: { label: both('Experimental · alpha release', 'Experimental · release alpha'), tone: 'release' },
     stage: {
       release: { en: '0.15.1-alpha.1 (28 Dec) has packages for Windows, Linux and macOS on x64 and ARM64 and brings its own Python, CMake and Ninja. It is the first release with the project’s own VU recompiler. Games were tested in development builds on Windows x64; no game test with this package is documented.', pt: 'A 0.15.1-alpha.1 (28/12) traz pacotes para Windows, Linux e macOS em x64 e ARM64, já com Python, CMake e Ninja. É a primeira release com o recompilador VU do próprio projeto. Os jogos foram testados em builds de desenvolvimento no Windows x64; não há teste de jogo documentado com este pacote.' },
-      main: { en: 'Work since the alpha brought Black’s first mission back to about 30 fps from a savestate, after more exact console arithmetic had cut it to 15. God Hand reaches gameplay, and SWAT: Global Strike Team, which plays its movies with a second program from the disc, can be prepared. Killzone gameplay was confirmed by the maintainer, below original speed. The original Browser completes first-boot setup and opens a memory card.', pt: 'O trabalho feito depois da alpha levou a primeira missão do Black de volta a cerca de 30 fps a partir de um savestate, depois que a aritmética mais fiel ao console a tinha baixado para 15. God Hand chega ao gameplay, e SWAT: Global Strike Team, que toca os vídeos com um segundo programa do disco, já pode ser preparado. O gameplay do Killzone foi confirmado pelo mantenedor, abaixo da velocidade original. O Browser original conclui a configuração inicial e abre um memory card.' },
+      main: { en: 'On 30 Dec, eight prepared games held 59 to 60 fields per second in play, which is the console’s own speed: Black, God Hand, God of War, Killzone, The Simpsons: Hit & Run, Super Bust-A-Move, Shadow of the Colossus and the start of SWAT: Global Strike Team. The computer was otherwise idle and the input was scripted. Short drops remain while games start and load, and SWAT’s shootouts, slower before, were not measured again. The original Browser completes first-boot setup and opens a memory card.', pt: 'Em 30/12, oito jogos preparados mantiveram 59 a 60 campos por segundo em jogo, que é a velocidade do próprio console: Black, God Hand, God of War, Killzone, The Simpsons: Hit & Run, Super Bust-A-Move, Shadow of the Colossus e o começo de SWAT: Global Strike Team. O computador estava livre, e a entrada era roteirizada. Ainda há quedas curtas ao iniciar e carregar, e os tiroteios do SWAT, antes mais lentos, não foram medidos de novo. O Browser original conclui a configuração inicial e abre um memory card.' },
       research: { en: 'Full campaigns and broad compatibility, VU1 without interpreted pairs, D3D12/Metal, and platforms beyond Windows x64.', pt: 'Campanhas completas e compatibilidade ampla, VU1 sem pares interpretados, D3D12/Metal e plataformas além do Windows x64.' },
     },
     intro: [
@@ -422,6 +422,7 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
+      { date: '2026-12-30', text: both('On main, eight prepared games held 59 to 60 fields per second in play, with the computer otherwise idle.', 'Na main, oito jogos preparados mantiveram 59 a 60 campos por segundo em jogo, com o computador livre.') },
       { date: '2026-12-28', text: both('On main, God Hand reaches gameplay, and Black’s first mission is back to about 30 fps from a savestate.', 'Na main, God Hand chega ao gameplay, e a primeira missão do Black voltou a cerca de 30 fps a partir de um savestate.') },
       { date: '2026-12-28', text: both('0.15.1-alpha.1 for six systems. The launcher sets up the missing tools on Windows, Ubuntu 24.04 and macOS.', '0.15.1-alpha.1 para seis sistemas. O launcher configura as ferramentas que faltam no Windows, no Ubuntu 24.04 e no macOS.') },
       { date: '2026-12-22', text: both('VU and EE float arithmetic now matches measurements from real consoles; 21 of 22 ps2autotests programs give the console’s result. The exact path is slower for now: Black’s first mission fell from 28.5 to 15 fps.', 'A aritmética de ponto flutuante da VU e do EE agora bate com medidas de consoles reais; 21 de 22 programas do ps2autotests dão o resultado do console. O caminho exato está mais lento por enquanto: a primeira missão do Black caiu de 28,5 para 15 fps.') },
@@ -710,7 +711,7 @@ export const projects: Project[] = [
     status: { label: both('Experimental · preview release', 'Experimental · release preview'), tone: 'release' },
     stage: {
       release: { en: '0.47.1-preview.1 (28 Dec) for Windows x64. The launcher offers to install the missing Microsoft tools, HDMI audio routing was corrected, and the Cell and RSX runtimes are newer. The documented game results come from the previous preview: Angry Birds Trilogy completed Classic 1-1 and kept its save across a restart, and God of War I reached controllable combat at about 3 FPS on an RTX 4070.', pt: '0.47.1-preview.1 (28/12) para Windows x64. O launcher oferece a instalação das ferramentas da Microsoft que faltarem, o roteamento do áudio HDMI foi corrigido, e os runtimes de Cell e RSX são mais novos. Os resultados documentados com jogos são do preview anterior: Angry Birds Trilogy concluiu a Classic 1-1 e manteve o save depois de reiniciar, e God of War I chegou ao combate controlável a cerca de 3 FPS numa RTX 4070.' },
-      main: { en: 'The original 4.93 XMB opens as a development diagnostic in about 33 seconds: it finishes the cold boot, shows its wave, clock, categories, lists and settings, and plays its sound. It does not start titles. In God of War: Ascension, the opening fight now runs and answers to the controller at about 8 FPS. What comes after it is not verified.', pt: 'A XMB 4.93 original abre como diagnóstico de desenvolvimento em cerca de 33 segundos: conclui a inicialização a frio, mostra a onda, o relógio, as categorias, as listas e os ajustes, e toca o som. Ela não inicia jogos. Em God of War: Ascension, a luta de abertura agora roda e responde ao controle a cerca de 8 FPS. O que vem depois dela não foi verificado.' },
+      main: { en: 'The original 4.93 XMB opens as a development diagnostic in about 33 seconds: it finishes the cold boot, shows its wave, clock, categories, lists and settings, and plays its sound. It does not start titles. In God of War: Ascension, the opening fight runs and answers to the controller. One 30-second test on 31 Dec averaged 26 FPS, and shorter ones 21 to 24. A steady 30 is not reached yet, and what comes after the fight is not verified.', pt: 'A XMB 4.93 original abre como diagnóstico de desenvolvimento em cerca de 33 segundos: conclui a inicialização a frio, mostra a onda, o relógio, as categorias, as listas e os ajustes, e toca o som. Ela não inicia jogos. Em God of War: Ascension, a luta de abertura roda e responde ao controle. Um teste de 30 segundos em 31/12 teve média de 26 FPS, e outros mais curtos, de 21 a 24. Os 30 constantes ainda não foram alcançados, e o que vem depois da luta não foi verificado.' },
       research: { en: 'Starting a game from the original XMB and returning to it, full campaigns, audio fidelity and game evidence outside Windows.', pt: 'Iniciar um jogo pela XMB original e voltar para ela, campanhas completas, fidelidade de áudio e evidência com jogos fora do Windows.' },
     },
     intro: [
@@ -761,7 +762,7 @@ export const projects: Project[] = [
       },
       {
         area: both('God of War: Ascension', 'God of War: Ascension'),
-        done: both('Development builds only, not in the preview: the opening fight runs and answers to the controller, at about 8 FPS', 'Só em builds de desenvolvimento, fora do preview: a luta de abertura roda e responde ao controle, a cerca de 8 FPS'),
+        done: both('Development builds only, not in the preview: the opening fight runs and answers to the controller, at 21 to 26 FPS in short tests', 'Só em builds de desenvolvimento, fora do preview: a luta de abertura roda e responde ao controle, a 21 a 26 FPS em testes curtos'),
         next: both('Speed, which varies during combat, and gameplay after the opening; no release profile', 'Velocidade, que varia durante o combate, e o gameplay depois da abertura; sem perfil de release'),
       },
       {
@@ -781,6 +782,7 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
+      { date: '2026-12-31', text: both('On main, the opening fight of God of War: Ascension averaged 26 FPS over 30 seconds.', 'Na main, a luta de abertura de God of War: Ascension teve média de 26 FPS em 30 segundos.') },
       { date: '2026-12-29', text: both('On main, the opening fight of God of War: Ascension runs and answers to the controller, at about 8 FPS.', 'Na main, a luta de abertura de God of War: Ascension roda e responde ao controle, a cerca de 8 FPS.') },
       { date: '2026-12-28', text: both('0.47.1-preview.1 for Windows x64: Prepare can now install the missing C++ tools and then continue.', '0.47.1-preview.1 para Windows x64: o Prepare agora consegue instalar as ferramentas C++ que faltam e continuar.') },
       { date: '2026-12-22', text: both('The original 4.93 XMB runs as a diagnostic, with its wave, categories, settings and sound. Reaching it takes about 33 seconds, down from 125. It does not start games yet.', 'A XMB 4.93 original roda como diagnóstico, com a onda, as categorias, os ajustes e o som. Chegar a ela leva cerca de 33 segundos, antes 125. Ela ainda não inicia jogos.') },
@@ -1203,13 +1205,13 @@ export const projects: Project[] = [
     status: { label: both('Experimental · technical preview', 'Experimental · preview técnica'), tone: 'release' },
     stage: {
       release: { en: '0.53.3-preview.1 (28 Dec) only adds missing Windows icon sizes to 0.53.2. There are packages for Windows, Linux and macOS on x64 and ARM64, and the launcher installs the tools a preparation needs. CI installed each package, then prepared and ran the project’s own test module. On Windows x64, the same code took God of War: Ghost of Sparta from the original XMB to its first scene. Results with other games come from earlier builds.', pt: 'A 0.53.3-preview.1 (28/12) só acrescenta tamanhos de ícone que faltavam no Windows em relação à 0.53.2. Há pacotes para Windows, Linux e macOS em x64 e ARM64, e o launcher instala as ferramentas que a preparação exige. A CI instalou cada pacote e depois preparou e rodou o módulo de teste do próprio projeto. No Windows x64, o mesmo código levou God of War: Ghost of Sparta da XMB original até a primeira cena. Os resultados com outros jogos vêm de builds anteriores.' },
-      main: { en: 'On Windows x64, the original 6.61 XMB starts from an official update file and launches LEGO Batman, Chains of Olympus, Ghost of Sparta and GTA: Vice City Stories, which return through the original HOME screen. The first 27 seconds of LEGO Batman’s Chemical Works held 29–31 fps with a Release preparation. On main, the opening fight of Ghost of Sparta went from 35–39 to 77–83 drawn frames per second. On Linux x64, the XMB reached Initial Setup at 60 frames per second and LEGO Batman played its opening movie.', pt: 'No Windows x64, a XMB 6.61 original inicia a partir de um arquivo oficial de atualização e abre LEGO Batman, Chains of Olympus, Ghost of Sparta e GTA: Vice City Stories, que voltam pela tela HOME original. Os primeiros 27 segundos de Chemical Works em LEGO Batman ficaram em 29–31 fps com uma preparação Release. Na main, a luta de abertura de Ghost of Sparta passou de 35–39 para 77–83 quadros desenhados por segundo. No Linux x64, a XMB chegou à Configuração Inicial a 60 quadros por segundo e LEGO Batman tocou o vídeo de abertura.' },
-      research: { en: 'A complete game, long hand-played sessions, a POWER ON boot and other PSP models. On Linux and macOS, saving through the original dialog and protected disc files are not available yet. macOS and both ARM64 systems have only run automated tests.', pt: 'Um jogo completo, sessões longas jogadas à mão, o boot por POWER ON e outros modelos de PSP. No Linux e no macOS, salvar pela caixa de diálogo original e arquivos protegidos do disco ainda não estão disponíveis. O macOS e os dois sistemas ARM64 só rodaram testes automatizados.' },
+      main: { en: 'On Windows x64, the original 6.61 XMB starts from an official update file and launches LEGO Batman, Chains of Olympus, Ghost of Sparta and GTA: Vice City Stories, which return through the original HOME screen. The first 27 seconds of LEGO Batman’s Chemical Works held 29–31 fps with a Release preparation. On main, the PSP-2000, PSP-3000 and PSP Street also open their own XMB, start LEGO Batman and return from it. The PSP Go opens its XMB, but starts no games from it. Also on main, the opening fight of Ghost of Sparta went from 35–39 to 77–83 drawn frames per second. On Linux x64, the XMB reached Initial Setup at 60 frames per second and LEGO Batman played its opening movie.', pt: 'No Windows x64, a XMB 6.61 original inicia a partir de um arquivo oficial de atualização e abre LEGO Batman, Chains of Olympus, Ghost of Sparta e GTA: Vice City Stories, que voltam pela tela HOME original. Os primeiros 27 segundos de Chemical Works em LEGO Batman ficaram em 29–31 fps com uma preparação Release. Na main, o PSP-2000, o PSP-3000 e o PSP Street também abrem a própria XMB, iniciam LEGO Batman e voltam dele. O PSP Go abre a XMB dele, mas não inicia jogos por ela. Também na main, a luta de abertura de Ghost of Sparta passou de 35–39 para 77–83 quadros desenhados por segundo. No Linux x64, a XMB chegou à Configuração Inicial a 60 quadros por segundo e LEGO Batman tocou o vídeo de abertura.' },
+      research: { en: 'A complete game, long hand-played sessions, a POWER ON boot and starting games on the PSP Go. On Linux and macOS, saving through the original dialog and protected disc files are not available yet. macOS and both ARM64 systems have only run automated tests.', pt: 'Um jogo completo, sessões longas jogadas à mão, o boot por POWER ON e iniciar jogos no PSP Go. No Linux e no macOS, salvar pela caixa de diálogo original e arquivos protegidos do disco ainda não estão disponíveis. O macOS e os dois sistemas ARM64 só rodaram testes automatizados.' },
     },
     intro: [
       both(
-        'psp-native prepares original PSP modules offline into compiled native code, with no JIT and no silent interpreter fallback; an unknown executable variant stops the session. The runtime implements the kernel, threads, GE display lists, audio, controls and a virtual Memory Stick for the PSP-1000 profile.',
-        'O psp-native prepara offline os módulos originais do PSP em código nativo compilado, sem JIT e sem fallback silencioso para interpretador; uma variante de executável desconhecida interrompe a sessão. O runtime implementa kernel, threads, display lists do GE, áudio, controles e um Memory Stick virtual para o perfil PSP-1000.',
+        'psp-native prepares original PSP modules offline into compiled native code, with no JIT and no silent interpreter fallback; an unknown executable variant stops the session. The runtime implements the kernel, threads, GE display lists, audio, controls and a virtual Memory Stick for the PSP-1000 and, on main, for the other PSP models.',
+        'O psp-native prepara offline os módulos originais do PSP em código nativo compilado, sem JIT e sem fallback silencioso para interpretador; uma variante de executável desconhecida interrompe a sessão. O runtime implementa kernel, threads, display lists do GE, áudio, controles e um Memory Stick virtual para o PSP-1000 e, na main, para os outros modelos de PSP.',
       ),
       both(
         'The launcher’s Start PSP goes straight into the original 6.61 system software, which shows the Sony Computer Entertainment opening, Initial Setup and the original XMB. Choosing Game → UMD starts the inserted disc, and the original HOME screen exits back to the XMB. This is not a POWER ON boot yet, and long hand-played sessions in that flow are unverified. The launcher manages content and never imitates the XMB.',
@@ -1220,7 +1222,7 @@ export const projects: Project[] = [
       both('POWER ON → original firmware → original XMB → game → HOME → original XMB.', 'POWER ON → firmware original → XMB original → jogo → HOME → XMB original.'),
       both('God of War: Chains of Olympus as the second game: its first-level combat runs in development builds, without saves and without sustained hand-played sessions.', 'God of War: Chains of Olympus como segundo jogo: o combate da primeira fase roda em builds de desenvolvimento, sem saves e sem sessões contínuas jogadas à mão.'),
       both('Save/reload and suspend/resume verified, and more games beyond LEGO Batman.', 'Save/reload e suspender/retomar verificados, e mais jogos além de LEGO Batman.'),
-      both('PSP-2000, 3000, Go and Street profiles; only PSP-1000 works today.', 'Perfis PSP-2000, 3000, Go e Street; hoje só o PSP-1000 funciona.'),
+      both('More games on the PSP-2000, 3000 and Street, and games on the PSP Go.', 'Mais jogos no PSP-2000, 3000 e Street, e jogos no PSP Go.'),
       both('Games running on Linux and macOS, beyond the automated tests.', 'Jogos rodando no Linux e no macOS, além dos testes automatizados.'),
     ],
     pipeline: [
@@ -1259,8 +1261,8 @@ export const projects: Project[] = [
       },
       {
         area: both('Models', 'Modelos'),
-        done: both('PSP-1000 profile working', 'Perfil PSP-1000 funcionando'),
-        next: both('PSP-2000, 3000, Go and Street', 'PSP-2000, 3000, Go e Street'),
+        done: both('PSP-1000. On main, the PSP-2000, PSP-3000 and PSP Street also start LEGO Batman from their own XMB, and the PSP Go opens its XMB', 'PSP-1000. Na main, o PSP-2000, o PSP-3000 e o PSP Street também iniciam LEGO Batman pela própria XMB, e o PSP Go abre a dele'),
+        next: both('Other games on the new models; starting games on the PSP Go', 'Outros jogos nos modelos novos; iniciar jogos no PSP Go'),
       },
       {
         area: both('Release', 'Release'),
@@ -1274,6 +1276,7 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
+      { date: '2026-12-30', text: both('On main, the original XMB runs on the PSP-2000, PSP-3000, PSP Go and PSP Street, and every XMB menu opens, including Music, Video and the browser.', 'Na main, a XMB original roda no PSP-2000, PSP-3000, PSP Go e PSP Street, e todos os menus da XMB abrem, incluindo Música, Vídeo e o navegador.') },
       { date: '2026-12-29', text: both('On main, common 3D shapes draw four pixels at a time, which about doubled the speed of the opening fight in Ghost of Sparta. RetroAchievements also enters Linux and macOS builds.', 'Na main, as formas 3D comuns são desenhadas quatro pixels por vez, o que quase dobrou a velocidade da luta de abertura de Ghost of Sparta. O RetroAchievements também entra nos builds para Linux e macOS.') },
       { date: '2026-12-22', text: both('Technical previews for six systems, up to 0.53.2-preview.1. The launcher installs the preparation tools, and Linux and macOS decode H.264 movies. God of War: Ghost of Sparta now finishes preparing and reaches its first scene.', 'Previews técnicas para seis sistemas, até a 0.53.2-preview.1. O launcher instala as ferramentas de preparação, e Linux e macOS decodificam vídeos H.264. God of War: Ghost of Sparta agora termina a preparação e chega à primeira cena.') },
       { date: '2026-12-21', text: both('The launcher installs the PSP system from the official 6.61 update file, so an extracted flash0 is no longer needed. Sessions now run on Linux, macOS and Windows ARM64 too; on Linux x64 the original XMB reached Initial Setup.', 'O launcher instala o sistema do PSP a partir do arquivo oficial de atualização 6.61, então não é mais preciso ter um flash0 extraído. As sessões agora também rodam no Linux, no macOS e no Windows ARM64; no Linux x64, a XMB original chegou à Configuração Inicial.') },
@@ -1890,8 +1893,8 @@ export const projects: Project[] = [
       'Recompilação offline de x86, que já chega à dashboard original.',
     ),
     summary: both(
-      'Translates original Xbox executables to native code on your PC. In development builds on Windows x64, the original dashboard runs at about 56 to 60 fps, and Half-Life 2, Mortal Kombat: Shaolin Monks and Need for Speed Underground 2 reach gameplay from their own discs. The first preview is a command-line tool, slower than the current code. Starting a game from the dashboard is not verified yet.',
-      'Traduz executáveis do Xbox original para código nativo no seu PC. Em builds de desenvolvimento no Windows x64, a dashboard original roda a cerca de 56 a 60 fps, e Half-Life 2, Mortal Kombat: Shaolin Monks e Need for Speed Underground 2 chegam ao gameplay a partir dos próprios discos. A primeira prévia é uma ferramenta de linha de comando, mais lenta que o código atual. Iniciar um jogo pela dashboard ainda não foi verificado.',
+      'Translates original Xbox executables to native code on your PC. In development builds on Windows x64, the original dashboard runs at about 56 to 60 fps, and Half-Life 2, Mortal Kombat: Shaolin Monks and Need for Speed Underground 2 reach gameplay from their own discs. The first preview is a command-line tool, slower than the current code. On main, the dashboard also starts a prepared game and comes back when you eject the disc.',
+      'Traduz executáveis do Xbox original para código nativo no seu PC. Em builds de desenvolvimento no Windows x64, a dashboard original roda a cerca de 56 a 60 fps, e Half-Life 2, Mortal Kombat: Shaolin Monks e Need for Speed Underground 2 chegam ao gameplay a partir dos próprios discos. A primeira prévia é uma ferramenta de linha de comando, mais lenta que o código atual. Na main, a dashboard também inicia um jogo preparado e volta quando você ejeta o disco.',
     ),
     reached: both(
       'Original dashboard at 56–60 fps; Half-Life 2, Shaolin Monks and NFS Underground 2 in gameplay on main',
@@ -1901,8 +1904,8 @@ export const projects: Project[] = [
     status: { label: both('Early development · technical preview', 'Desenvolvimento inicial · prévia técnica'), tone: 'release' },
     stage: {
       release: { en: '0.9.0-preview.1 (28 Dec) for Windows x64 is a command-line tool that inspects discs and executables and prepares them, with the translator and compiler included. With the code of this version, dashboards 4034, 4817 and 4920 reached their original menus, below real time, and 5659 still showed black frames. A disc reached its opening 3D scene and then stopped. This package has no graphical launcher.', pt: 'A 0.9.0-preview.1 (28/12) para Windows x64 é uma ferramenta de linha de comando que examina discos e executáveis e os prepara, já com o tradutor e o compilador. Com o código desta versão, as dashboards 4034, 4817 e 4920 chegaram aos menus originais, abaixo do tempo real, e a 5659 ainda mostrava quadros pretos. Um disco chegou à cena 3D de abertura e parou. Este pacote não tem launcher gráfico.' },
-      main: { en: 'After the preview, a new graphics backend took dashboards 4817 and 5659 to their menus at about 56 to 60 fps. Half-Life 2 reached the train and answered to the camera, at 27 to 29 fps over 45 seconds. Mortal Kombat: Shaolin Monks reached controllable gameplay at about 53 fps, and Need for Speed Underground 2 reached a race at about 29 fps. These were short runs with scripted input. A graphical launcher with a library and covers now exists and will come in the next packages.', pt: 'Depois da prévia, um novo backend gráfico levou as dashboards 4817 e 5659 aos menus a cerca de 56 a 60 fps. Half-Life 2 chegou ao trem e respondeu à câmera, a 27 a 29 fps durante 45 segundos. Mortal Kombat: Shaolin Monks chegou ao gameplay controlável a cerca de 53 fps, e Need for Speed Underground 2 chegou a uma corrida a cerca de 29 fps. Foram execuções curtas, com entrada roteirizada. Já existe um launcher gráfico, com biblioteca e capas, que virá nos próximos pacotes.' },
-      research: { en: 'Starting a game from the original dashboard and returning to it, full games, sound without gaps and even frame times. Nothing from the console runs on Linux or macOS.', pt: 'Iniciar um jogo pela dashboard original e voltar para ela, jogos completos, som sem falhas e tempos de quadro regulares. Nada do console roda no Linux ou no macOS.' },
+      main: { en: 'After the preview, a new graphics backend took dashboards 4817 and 5659 to their menus at about 56 to 60 fps. Half-Life 2 reached the train and answered to the camera, at 27 to 29 fps over 45 seconds. Mortal Kombat: Shaolin Monks reached controllable gameplay at about 53 fps, and Need for Speed Underground 2 reached a race at about 29 fps. Dashboards 4034, 4817, 4920 and 5659 start Half-Life 2 when its disc goes in and return when it is ejected. These were short runs with scripted input. A graphical launcher with a library and covers now exists and will come in the next packages.', pt: 'Depois da prévia, um novo backend gráfico levou as dashboards 4817 e 5659 aos menus a cerca de 56 a 60 fps. Half-Life 2 chegou ao trem e respondeu à câmera, a 27 a 29 fps durante 45 segundos. Mortal Kombat: Shaolin Monks chegou ao gameplay controlável a cerca de 53 fps, e Need for Speed Underground 2 chegou a uma corrida a cerca de 29 fps. As dashboards 4034, 4817, 4920 e 5659 iniciam Half-Life 2 quando o disco entra e voltam quando ele é ejetado. Foram execuções curtas, com entrada roteirizada. Já existe um launcher gráfico, com biblioteca e capas, que virá nos próximos pacotes.' },
+      research: { en: 'Returning to the dashboard from a game’s own menu, full games, sound without gaps and even frame times. Nothing from the console runs on Linux or macOS.', pt: 'Voltar à dashboard pelo menu do próprio jogo, jogos completos, som sem falhas e tempos de quadro regulares. Nada do console roda no Linux ou no macOS.' },
     },
     intro: [
       both(
@@ -1915,7 +1918,7 @@ export const projects: Project[] = [
       ),
     ],
     goals: [
-      both('Start a game from the original dashboard, keep the saves and return to the same session.', 'Iniciar um jogo pela dashboard original, manter os saves e voltar à mesma sessão.'),
+      both('Return to the original dashboard from a game’s own menu, keeping the saves.', 'Voltar à dashboard original pelo menu do próprio jogo, mantendo os saves.'),
       both('Steadier frame times and sound without gaps.', 'Tempos de quadro mais estáveis e som sem falhas.'),
       both('Longer sessions and more games.', 'Sessões mais longas e mais jogos.'),
     ],
@@ -1941,7 +1944,7 @@ export const projects: Project[] = [
       {
         area: both('Original dashboard', 'Dashboard original'),
         done: both('Development, Windows x64: 4817 and 5659 reach their menus and answer to scripted USB input, at about 56 to 60 fps', 'Desenvolvimento, Windows x64: a 4817 e a 5659 chegam aos menus e respondem à entrada USB roteirizada, a cerca de 56 a 60 fps'),
-        next: both('Starting a game from it and returning', 'Iniciar um jogo por ela e voltar'),
+        next: both('Returning from a game’s own menu. Starting a game and ejecting it already work with Half-Life 2 on four dashboards', 'Voltar pelo menu do próprio jogo. Iniciar um jogo e ejetar já funcionam com Half-Life 2 em quatro dashboards'),
       },
       {
         area: both('Half-Life 2', 'Half-Life 2'),
@@ -1965,6 +1968,7 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
+      { date: '2026-12-30', text: both('On main, four original dashboards start Half-Life 2 from its disc and come back when it is ejected. The keyboard now works as the first controller.', 'Na main, quatro dashboards originais iniciam Half-Life 2 pelo disco e voltam quando ele é ejetado. O teclado agora funciona como o primeiro controle.') },
       { date: '2026-12-29', text: both('On main: a graphical launcher that keeps your library, fetches covers, prepares games and starts them.', 'Na main: um launcher gráfico que guarda a biblioteca, busca capas, prepara os jogos e os inicia.') },
       { date: '2026-12-28', text: both('First release: 0.9.0-preview.1, a command-line tool for Windows x64. Later the same day, on main, the dashboard reached 56 to 60 fps and three games reached gameplay.', 'Primeira release: 0.9.0-preview.1, ferramenta de linha de comando para Windows x64. No mesmo dia, na main, a dashboard chegou a 56 a 60 fps e três jogos chegaram ao gameplay.') },
       { date: '2026-12-27', text: both('Repository created. By the end of the day, original system software was starting through offline-translated code.', 'Repositório criado. No fim do dia, software original do sistema já iniciava por código traduzido offline.') },
