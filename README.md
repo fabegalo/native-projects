@@ -1,6 +1,6 @@
 # Native Projects
 
-Official site for eleven experimental, open-source console research projects:
+Official site for fourteen experimental, open-source console research projects:
 
 | Project | Console | Approach |
 |---|---|---|
@@ -15,6 +15,9 @@ Official site for eleven experimental, open-source console research projects:
 | [n64-native](https://github.com/fabegalo/n64-native) | Nintendo 64 | VR4300/RSP offline AOT via N64Recomp, paraLLEl-RDP on Vulkan, original IPL3 boot |
 | [ps1-native](https://github.com/fabegalo/ps1-native) | PlayStation | R3000A offline AOT with its own translator, hardware code adapted from ares, games started from the original menu |
 | [xbox-native](https://github.com/fabegalo/xbox-native) | Xbox | x86 offline AOT with a fork of xboxrecomp on Direct3D 11, original dashboard and first games on Windows x64 |
+| [nes-native](https://github.com/fabegalo/nes-native) | NES / Famicom | Just started: read-only check of iNES and NES 2.0 files, AOT planned |
+| [dreamcast-native](https://github.com/fabegalo/dreamcast-native) | Dreamcast | Just started: read-only check of GDI and CUE discs, AOT planned |
+| [neogeo-native](https://github.com/fabegalo/neogeo-native) | Neo Geo AES / MVS | Just started: read-only check of NeoSD files and ROM sets, AOT planned |
 
 **Live site:** https://fabegalo.github.io/native-projects/ (English) · https://fabegalo.github.io/native-projects/pt-br/ (Português)
 
@@ -62,7 +65,7 @@ npm run preview
 
 Content must match what the project repositories document. Do not add compatibility, gameplay, FPS, platform or release claims that the repositories do not make; real captures only; a screen drawn by a project itself must be labelled as a recreation. Banners and captures come from the project repositories; game and system imagery belongs to its respective owners.
 
-Not affiliated with Microsoft, Sony, Sega or Nintendo. Console names and marks belong to their owners.
+Not affiliated with Microsoft, Sony, Sega, Nintendo or SNK. Console names and marks belong to their owners.
 
 ## License
 

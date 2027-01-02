@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-01T22:36:27.171Z",
+  "generatedAt": "2027-01-02T05:02:04.137Z",
   "repos": {
     "x360-native": {
       "name": "x360-native",
@@ -24,8 +24,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-30T06:11:45Z",
-      "lastCommitAt": "2026-12-30T06:11:28Z",
+      "pushedAt": "2027-01-02T01:33:42Z",
+      "lastCommitAt": "2027-01-02T01:33:13Z",
       "releases": [
         {
           "tag": "v1.66.4",
@@ -126,8 +126,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-31T02:23:44Z",
-      "lastCommitAt": "2026-12-31T02:23:24Z",
+      "pushedAt": "2027-01-02T03:24:10Z",
+      "lastCommitAt": "2027-01-02T03:24:03Z",
       "releases": [
         {
           "tag": "v0.15.1-alpha.1",
@@ -232,8 +232,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-31T02:23:50Z",
-      "lastCommitAt": "2026-12-31T02:23:26Z",
+      "pushedAt": "2027-01-02T03:44:47Z",
+      "lastCommitAt": "2027-01-02T03:44:31Z",
       "releases": [
         {
           "tag": "v0.94.0-preview.1",
@@ -277,8 +277,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2027-01-01T21:12:25Z",
-      "lastCommitAt": "2027-01-01T21:12:07Z",
+      "pushedAt": "2027-01-02T03:35:16Z",
+      "lastCommitAt": "2027-01-02T03:34:57Z",
       "releases": [
         {
           "tag": "v0.47.1-preview.1",
@@ -334,8 +334,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-31T02:23:39Z",
-      "lastCommitAt": "2026-12-31T02:23:23Z",
+      "pushedAt": "2027-01-02T03:23:03Z",
+      "lastCommitAt": "2027-01-02T03:22:42Z",
       "releases": [
         {
           "tag": "v0.9.1-alpha.1",
@@ -391,8 +391,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-31T02:23:47Z",
-      "lastCommitAt": "2026-12-31T02:23:25Z",
+      "pushedAt": "2027-01-02T03:30:21Z",
+      "lastCommitAt": "2027-01-02T03:29:53Z",
       "releases": [
         {
           "tag": "v0.6.1-beta.1",
@@ -527,8 +527,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-31T02:23:43Z",
-      "lastCommitAt": "2026-12-31T02:23:24Z",
+      "pushedAt": "2027-01-02T03:34:46Z",
+      "lastCommitAt": "2027-01-02T03:34:29Z",
       "releases": [
         {
           "tag": "v0.53.3-preview.1",
@@ -624,8 +624,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-29T22:20:25Z",
-      "lastCommitAt": "2026-12-29T22:19:40Z",
+      "pushedAt": "2027-01-02T03:39:47Z",
+      "lastCommitAt": "2027-01-02T03:36:30Z",
       "releases": [
         {
           "tag": "v0.278.0-preview.1",
@@ -671,8 +671,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-31T02:23:39Z",
-      "lastCommitAt": "2026-12-31T02:23:23Z",
+      "pushedAt": "2027-01-02T03:27:41Z",
+      "lastCommitAt": "2027-01-02T03:27:34Z",
       "releases": [
         {
           "tag": "v0.26.1-alpha.1",
@@ -704,8 +704,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-31T02:23:39Z",
-      "lastCommitAt": "2026-12-31T02:23:23Z",
+      "pushedAt": "2027-01-02T03:43:00Z",
+      "lastCommitAt": "2027-01-02T03:42:50Z",
       "releases": [
         {
           "tag": "v0.12.0-alpha.1",
@@ -810,8 +810,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2026-12-31T02:23:47Z",
-      "lastCommitAt": "2026-12-31T02:23:25Z",
+      "pushedAt": "2027-01-02T03:43:57Z",
+      "lastCommitAt": "2027-01-02T03:43:42Z",
       "releases": [
         {
           "tag": "v0.9.0-preview.1",
@@ -828,6 +828,60 @@
           ]
         }
       ],
+      "stale": false
+    },
+    "nes-native": {
+      "name": "nes-native",
+      "url": "https://github.com/fabegalo/nes-native",
+      "description": "Nintendo Entertainment System native project.",
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "language": "Python",
+      "license": "BSD-3-Clause",
+      "topics": [],
+      "hasIssues": true,
+      "hasDiscussions": false,
+      "defaultBranch": "main",
+      "pushedAt": "2027-01-02T04:33:11Z",
+      "lastCommitAt": "2027-01-02T04:33:05Z",
+      "releases": [],
+      "stale": false
+    },
+    "dreamcast-native": {
+      "name": "dreamcast-native",
+      "url": "https://github.com/fabegalo/dreamcast-native",
+      "description": "Sega Dreamcast native project.",
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "language": "Python",
+      "license": "BSD-3-Clause",
+      "topics": [],
+      "hasIssues": true,
+      "hasDiscussions": false,
+      "defaultBranch": "main",
+      "pushedAt": "2027-01-02T04:33:16Z",
+      "lastCommitAt": "2027-01-02T04:33:10Z",
+      "releases": [],
+      "stale": false
+    },
+    "neogeo-native": {
+      "name": "neogeo-native",
+      "url": "https://github.com/fabegalo/neogeo-native",
+      "description": "Neo Geo AES and MVS native project.",
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "language": "Python",
+      "license": "BSD-3-Clause",
+      "topics": [],
+      "hasIssues": true,
+      "hasDiscussions": false,
+      "defaultBranch": "main",
+      "pushedAt": "2027-01-02T04:33:06Z",
+      "lastCommitAt": "2027-01-02T04:32:59Z",
+      "releases": [],
       "stale": false
     }
   }

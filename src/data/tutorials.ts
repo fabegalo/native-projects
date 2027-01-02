@@ -1,6 +1,6 @@
 /**
  * Getting-started tutorials. Every step and command comes from the project's
- * own README and guides on `main` (reviewed 1 Jan 2027). Do not add steps, platforms or
+ * own README and guides on `main` (reviewed 2 Jan 2027). Do not add steps, platforms or
  * expectations the repositories do not document.
  */
 import type { L, Slug } from './projects';
@@ -43,6 +43,68 @@ export interface Tutorial {
 }
 
 const both = (en: string, pt: string): L => ({ en, pt });
+
+/** nes, dreamcast and neogeo share the same build steps and only check files for now. */
+const fileCheckGuide = (slug: Slug, files: L, example: string, note: L): Tutorial => ({
+  slug,
+  audience: 'developers',
+  platform: both('Windows, Linux and macOS 14.4 or later · checks files, does not run games', 'Windows, Linux e macOS 14.4 ou mais novo · verifica arquivos, não roda jogos'),
+  requirements: [
+    both('Git, Python 3.12 or later and curl. The scripts download CMake 4.5.2 and Qt 6.12.1.', 'Git, Python 3.12 ou mais novo e curl. Os scripts baixam o CMake 4.5.2 e o Qt 6.12.1.'),
+    both('On Windows, Visual Studio with the C++ desktop tools and the Windows SDK. On Linux and macOS, a C++20 compiler and bsdtar.', 'No Windows, o Visual Studio com as ferramentas de C++ para desktop e o Windows SDK. No Linux e no macOS, um compilador C++20 e o bsdtar.'),
+    files,
+  ],
+  steps: [
+    {
+      title: both('Get the code', 'Baixe o código'),
+      body: both('On Windows, use a Visual Studio developer PowerShell for this step and the next one.', 'No Windows, use o PowerShell de desenvolvedor do Visual Studio neste passo e no próximo.'),
+      code: [{ label: 'git', text: `git clone https://github.com/fabegalo/${slug}\ncd ${slug}` }],
+    },
+    {
+      title: both('Build', 'Compile'),
+      body: both('The README also covers Windows ARM64. On Linux ARM64 or macOS, change the first line to linux-arm64, macos-x64 or macos-arm64.', 'O README também explica o Windows ARM64. No Linux ARM64 ou no macOS, troque a primeira linha por linux-arm64, macos-x64 ou macos-arm64.'),
+      code: [
+        {
+          label: 'Windows x64 (PowerShell)',
+          text: [
+            '$tools = python scripts/bootstrap_cmake.py',
+            'python scripts/bootstrap_qt.py windows-x64 --root .local/qt --cache .local/downloads',
+            '& "$tools/cmake.exe" -S . -B build -A x64 "-DCMAKE_PREFIX_PATH=$PWD/.local/qt/windows-x64"',
+            '& "$tools/cmake.exe" --build build --config Release --parallel 2',
+            '& "$tools/cmake.exe" --install build --config Release --prefix stage',
+          ].join('\n'),
+        },
+        {
+          label: 'Linux / macOS',
+          text: [
+            'kit=linux-x64',
+            'tools="$(python3 scripts/bootstrap_cmake.py)"',
+            'python3 scripts/bootstrap_qt.py "$kit" --root .local/qt --cache .local/downloads',
+            '"$tools/cmake" -S . -B build -DCMAKE_BUILD_TYPE=Release "-DCMAKE_PREFIX_PATH=$PWD/.local/qt/$kit"',
+            '"$tools/cmake" --build build --parallel 2',
+            '"$tools/cmake" --install build --prefix stage',
+          ].join('\n'),
+        },
+      ],
+    },
+    {
+      title: both('Check a file', 'Verifique um arquivo'),
+      body: both(
+        `Open the ${slug} program in the stage folder, select Choose file and pick ${example}. The result appears in the window.`,
+        `Abra o programa ${slug} na pasta stage, clique em Selecionar arquivo e escolha ${example}. O resultado aparece na janela.`,
+      ),
+      note,
+    },
+  ],
+  expect: [
+    both('You see what the file contains. No game starts yet.', 'Você vê o que há no arquivo. Nenhum jogo inicia ainda.'),
+    both('Your files are only read, never changed.', 'Os seus arquivos são apenas lidos, nunca alterados.'),
+  ],
+  docs: [
+    { label: both('Development status', 'Estado do projeto'), path: 'blob/main/STATUS.md' },
+    { label: both('Build from source (README)', 'Compilar a partir do código (README)'), path: '#build-from-source' },
+  ],
+});
 
 export const tutorials: Tutorial[] = [
   {
@@ -640,4 +702,22 @@ export const tutorials: Tutorial[] = [
       { label: both('Build from source (README)', 'Compilar a partir do código (README)'), path: '#build-from-source' },
     ],
   },
+  fileCheckGuide(
+    'nes-native',
+    both('Your own cartridge as a .nes file, in iNES 1.0 or NES 2.0 format.', 'Seu próprio cartucho em arquivo .nes, no formato iNES 1.0 ou NES 2.0.'),
+    '.nes',
+    both('Cartridges need no BIOS.', 'Cartuchos não precisam de BIOS.'),
+  ),
+  fileCheckGuide(
+    'dreamcast-native',
+    both('Your own disc as .gdi or .cue, in one folder with its original track names. A CUE needs density markers and one 2352-byte-sector BIN file per track.', 'Seu próprio disco em .gdi ou .cue, numa pasta com os nomes originais das faixas. Um CUE precisa de marcadores de densidade e de um arquivo BIN de setores de 2352 bytes por faixa.'),
+    '.gdi / .cue',
+    both('No BIOS is needed to check a disc. There is no official download of the Dreamcast BIOS: when the project starts using it, it has to come from your own console.', 'Verificar um disco não precisa de BIOS. Não existe download oficial da BIOS do Dreamcast: quando o projeto passar a usá-la, ela precisa vir do seu próprio console.'),
+  ),
+  fileCheckGuide(
+    'neogeo-native',
+    both('Your own cartridge as a NeoSD .neo file, or as separate .rom chips that share the same name prefix, such as demo_p1.rom.', 'Seu próprio cartucho em arquivo .neo do NeoSD, ou em chips .rom separados com o mesmo prefixo no nome, como demo_p1.rom.'),
+    '.neo / .rom',
+    both('No BIOS is needed to check a cartridge. There is no official download of the Neo Geo BIOS: when the project starts using it, it has to come from your own console.', 'Verificar um cartucho não precisa de BIOS. Não existe download oficial da BIOS do Neo Geo: quando o projeto passar a usá-la, ela precisa vir do seu próprio console.'),
+  ),
 ];

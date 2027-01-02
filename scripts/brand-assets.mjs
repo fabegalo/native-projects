@@ -47,13 +47,14 @@ await writeFile(
 );
 
 // Home OG image: the official banners, each letterboxed (never cropped), in a
-// 3 + 4 + 4 grid under a title band.
+// 3 + 3 + 4 + 4 grid under a title band.
 const W = 1200, H = 630, PAD = 28, GAP = 12, TOP = 150;
-const rowH = (H - TOP - PAD - GAP * 2) / 3;
+const rowH = (H - TOP - PAD - GAP * 3) / 4;
 const rows = [
   ['x360-native', 'ps2-native', 'xone-native'],
-  ['ps3-native', 'megadrive-native', 'snes-native', 'n64-native'],
-  ['psp-native', 'psvita-native', 'ps1-native', 'xbox-native'],
+  ['ps3-native', 'psp-native', 'xbox-native'],
+  ['megadrive-native', 'snes-native', 'n64-native', 'nes-native'],
+  ['psvita-native', 'ps1-native', 'dreamcast-native', 'neogeo-native'],
 ];
 const layout = rows.flatMap((slugs, row) => slugs.map((slug, col) => ({ slug, cols: slugs.length, col, row }))).map((t) => {
   const w = (W - PAD * 2 - GAP * (t.cols - 1)) / t.cols;

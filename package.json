@@ -2,7 +2,7 @@
   "name": "native-projects",
   "private": true,
   "version": "1.0.0",
-  "description": "Official site for the x360-native, ps2-native, xone-native and ps3-native research projects.",
+  "description": "Official site for the Native Projects console recompilation projects.",
   "type": "module",
   "license": "BSD-3-Clause",
   "engines": {

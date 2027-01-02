@@ -2,14 +2,14 @@
  * Project content.
  *
  * Every statement below is taken from the projects' own README, STATUS and
- * docs on `main` (reviewed 1 Jan 2027). Do not add compatibility, gameplay,
+ * docs on `main` (reviewed 2 Jan 2027). Do not add compatibility, gameplay,
  * FPS or platform claims that those documents do not make. Live numbers
  * (stars, releases, dates) come from the build-time GitHub snapshot instead.
  */
 import media from './media.json';
 
 export type L = { en: string; pt: string };
-export type Slug = 'x360-native' | 'ps2-native' | 'xone-native' | 'ps3-native' | 'megadrive-native' | 'snes-native' | 'psp-native' | 'psvita-native' | 'n64-native' | 'ps1-native' | 'xbox-native';
+export type Slug = 'x360-native' | 'ps2-native' | 'xone-native' | 'ps3-native' | 'megadrive-native' | 'snes-native' | 'psp-native' | 'psvita-native' | 'n64-native' | 'ps1-native' | 'xbox-native' | 'nes-native' | 'dreamcast-native' | 'neogeo-native';
 
 export type PlatformState = 'evidence' | 'package' | 'ci' | 'planned';
 
@@ -33,7 +33,7 @@ export interface Project {
   slug: Slug;
   name: string;
   console: string;
-  maker: 'Microsoft' | 'Sony' | 'Sega' | 'Nintendo';
+  maker: 'Microsoft' | 'Sony' | 'Sega' | 'Nintendo' | 'SNK';
   year: number;
   silicon: string;
   /** Short code shown on the hero die (architecture family). */
@@ -183,7 +183,7 @@ export const projects: Project[] = [
       },
       {
         area: both('Native D3D12 / Vulkan', 'Native D3D12 / Vulkan'),
-        done: both('Experimental. Forza Horizon 2 played by hand on the same route: 29.9 FPS on Xenos D3D12 against 21.1 on Native D3D12 (1% lows 18.7 and 1.9); after a fix, Native measured 27.9 on a different route', 'Experimental. Forza Horizon 2 jogado à mão na mesma rota: 29,9 FPS no Xenos D3D12 contra 21,1 no Native D3D12 (1% low de 18,7 e 1,9); depois de uma correção, o Native mediu 27,9 numa rota diferente'),
+        done: both('Experimental. Forza Horizon 2 played by hand on the same route: 29.9 FPS on Xenos D3D12 against 21.1 on Native D3D12 (1% lows 18.7 and 1.9); after a fix, Native measured 27.9 on a different route. On 30 Dec, a recorded scene of the same game went from 31.9 to 28.7 ms per frame (median) on Native, and Motocross Madness held its 30 FPS on both renderers after the first use', 'Experimental. Forza Horizon 2 jogado à mão na mesma rota: 29,9 FPS no Xenos D3D12 contra 21,1 no Native D3D12 (1% low de 18,7 e 1,9); depois de uma correção, o Native mediu 27,9 numa rota diferente. Em 30/12, uma cena gravada do mesmo jogo foi de 31,9 para 28,7 ms por quadro (mediana) no Native, e Motocross Madness manteve seus 30 FPS nos dois renderizadores depois do primeiro uso'),
         next: both('Gameplay performance is not certified and Xenos results do not transfer; an A/A check on 17 Dec found the Forza Horizon 2 replay sample unstable; stutter from first-time pipeline creation', 'Desempenho em gameplay não certificado, e resultados do Xenos não valem para ele; uma checagem A/A em 17/12 achou instável a amostra de replay do Forza Horizon 2; travadas na primeira criação de pipelines'),
       },
       {
@@ -208,6 +208,7 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
+      { date: '2026-12-30', text: both('On main, the experimental Native renderer draws a recorded Forza Horizon 2 scene in 28.7 ms per frame instead of 31.9. It still pauses longer than Xenos the first time a scene appears.', 'Na main, o renderizador experimental Native desenha uma cena gravada de Forza Horizon 2 em 28,7 ms por quadro, em vez de 31,9. Ele ainda trava mais que o Xenos na primeira vez que uma cena aparece.') },
       { date: '2026-12-29', text: both('On main, the launcher installs a game’s original title update. Your copy of the game and its saves are kept.', 'Na main, o launcher instala a atualização original de um jogo. A sua cópia do jogo e os saves são mantidos.') },
       { date: '2026-12-28', text: both('Stable 1.66.4: ReXGlue v0.16.1, graphics corrections in both renderers and a fix for imported games that stopped during preparation, such as Motocross Madness.', 'Stable 1.66.4: ReXGlue v0.16.1, correções gráficas nos dois renderizadores e uma correção para jogos importados que paravam na preparação, como Motocross Madness.') },
       { date: '2026-12-21', text: both('Multi-disc games work like on the console: one library entry, a disc tray and disc changes requested by the game itself. Forza Motorsport 3’s road textures are fixed on Xenos.', 'Jogos de vários discos funcionam como no console: uma entrada na biblioteca, uma bandeja de disco e trocas pedidas pelo próprio jogo. As texturas do asfalto do Forza Motorsport 3 foram corrigidas no Xenos.') },
@@ -1385,7 +1386,7 @@ export const projects: Project[] = [
     status: { label: both('Experimental · technical preview', 'Experimental · prévia técnica'), tone: 'release' },
     stage: {
       release: { en: '0.278.0-preview.1 (28 Dec) for Windows x64. The original home screen now opens Trophies, Parental Controls, Content Manager and game manuals, more Settings pages work and the console can sleep. The launcher downloads its own tools, creates the console from Sony’s firmware files and installs your package. LEGO The Hobbit was tested in development builds, and no game test with this package is documented. The program is not signed.', pt: '0.278.0-preview.1 (28/12) para Windows x64. A tela inicial original agora abre Troféus, Controle dos Pais, Gerenciador de Conteúdo e os manuais dos jogos, mais páginas das Configurações funcionam e o console pode entrar em repouso. O launcher baixa as próprias ferramentas, cria o console a partir dos arquivos de firmware da Sony e instala o seu pacote. LEGO The Hobbit foi testado em builds de desenvolvimento, e não há teste de jogo documentado com este pacote. O programa não é assinado.' },
-      main: { en: 'God of War Collection starts either game from its own menu, and the first fight of each averaged 29.9 frames per second. With other programs using the processor, the same God of War II fight fell to 23. Bullet Girls 2 reached its first tutorial mission at 59.5 frames per second, saves by itself and resumes after the PS button. LEGO The Hobbit held 30 in one 150-second run of its first level. All runs used scripted input on Windows x64, and nobody has checked how the two new games sound.', pt: 'God of War Collection inicia os dois jogos pelo próprio menu, e a primeira luta de cada um teve média de 29,9 quadros por segundo. Com outros programas usando o processador, a mesma luta de God of War II caiu para 23. Bullet Girls 2 chegou à primeira missão de tutorial a 59,5 quadros por segundo, salva sozinho e continua depois do botão PS. LEGO The Hobbit manteve 30 numa execução de 150 segundos da primeira fase. Todas as execuções usaram entrada roteirizada no Windows x64, e o som dos dois jogos novos não foi conferido.' },
+      main: { en: 'The original home screen now runs on a virtual PCH-2000 and a virtual PlayStation TV too, and LEGO The Hobbit reached its first level on both. God of War Collection starts either game from its own menu, and the first fight of each averaged 29.9 frames per second. With other programs using the processor, the same God of War II fight fell to 23. Bullet Girls 2 reached its first tutorial mission at 59.5 frames per second, saves by itself and resumes after the PS button. LEGO The Hobbit held 30 in one 150-second run of its first level. All runs used scripted input on Windows x64, and nobody has checked how the two new games sound.', pt: 'A tela inicial original agora também roda num PCH-2000 e num PlayStation TV virtuais, e LEGO The Hobbit chegou à primeira fase nos dois. God of War Collection inicia os dois jogos pelo próprio menu, e a primeira luta de cada um teve média de 29,9 quadros por segundo. Com outros programas usando o processador, a mesma luta de God of War II caiu para 23. Bullet Girls 2 chegou à primeira missão de tutorial a 59,5 quadros por segundo, salva sozinho e continua depois do botão PS. LEGO The Hobbit manteve 30 numa execução de 150 segundos da primeira fase. Todas as execuções usaram entrada roteirizada no Windows x64, e o som dos dois jogos novos não foi conferido.' },
       research: { en: 'The rest of these three games and any other retail game, a full power-on sequence, network services, a full session with a real controller, other models, and execution on macOS and ARM64.', pt: 'O resto desses três jogos e qualquer outro jogo comercial, a sequência completa de energização, serviços de rede, uma sessão completa com um controle real, outros modelos e execução no macOS e em ARM64.' },
     },
     intro: [
@@ -1403,7 +1404,7 @@ export const projects: Project[] = [
       both('A full power-on sequence through the original firmware.', 'A sequência completa de energização pelo firmware original.'),
       both('Network services and the system applications that do not open yet.', 'Serviços de rede e os aplicativos do sistema que ainda não abrem.'),
       both('A full game session with a real controller and speakers.', 'Uma sessão completa de jogo com controle e alto-falantes reais.'),
-      both('PCH-2000, PlayStation TV and macOS.', 'PCH-2000, PlayStation TV e macOS.'),
+      both('Finishing the first setup on the PlayStation TV, and macOS.', 'Concluir a primeira configuração no PlayStation TV, e macOS.'),
     ],
     pipeline: [
       {
@@ -1456,8 +1457,8 @@ export const projects: Project[] = [
       },
       {
         area: both('Models and platforms', 'Modelos e plataformas'),
-        done: both('PCH-1000 semantics. Windows x64: published package, launcher, shell and game. Linux x64: the same path from the command line, in WSL with a software Vulkan driver', 'Semântica do PCH-1000. Windows x64: pacote publicado, launcher, shell e jogo. Linux x64: o mesmo caminho pela linha de comando, no WSL com um driver Vulkan em software'),
-        next: both('PCH-2000 and PS TV; macOS and ARM64 only compile', 'PCH-2000 e PS TV; macOS e ARM64 só compilam'),
+        done: both('PCH-1000. On main, also PCH-2000 and PlayStation TV, where LEGO The Hobbit reached its first level. Windows x64: published package, launcher, shell and game. Linux x64: the same path from the command line, in WSL with a software Vulkan driver', 'PCH-1000. Na main, também PCH-2000 e PlayStation TV, em que LEGO The Hobbit chegou à primeira fase. Windows x64: pacote publicado, launcher, shell e jogo. Linux x64: o mesmo caminho pela linha de comando, no WSL com um driver Vulkan em software'),
+        next: both('First setup on the PlayStation TV, which shows 960×544; macOS and ARM64 only compile', 'Primeira configuração no PlayStation TV, que mostra 960×544; macOS e ARM64 só compilam'),
       },
       {
         area: both('Controllers', 'Controles'),
@@ -1466,6 +1467,7 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
+      { date: '2026-12-29', text: both('On main, you can create a virtual PCH-2000 or PlayStation TV. LEGO The Hobbit starts from the original home screen of both and reaches its first level.', 'Na main, dá para criar um PCH-2000 ou um PlayStation TV virtual. LEGO The Hobbit inicia pela tela inicial original dos dois e chega à primeira fase.') },
       { date: '2026-12-29', text: both('On main, God of War Collection and Bullet Girls 2 reach gameplay from the original LiveArea.', 'Na main, God of War Collection e Bullet Girls 2 chegam ao gameplay pela LiveArea original.') },
       { date: '2026-12-28', text: both('0.278.0-preview.1: Trophies, Parental Controls, Content Manager and game manuals open from the original home screen.', '0.278.0-preview.1: Troféus, Controle dos Pais, Gerenciador de Conteúdo e manuais dos jogos abrem pela tela inicial original.') },
       { date: '2026-12-27', text: both('On main, the console sleeps and wakes, and almost every Settings page opens.', 'Na main, o console entra em repouso e desperta, e quase todas as páginas das Configurações abrem.') },
@@ -2001,6 +2003,273 @@ export const projects: Project[] = [
     contributing: null,
     license: both('BSD-3-Clause. The translator and runtime from xboxrecomp keep their own terms and include LGPL components. No games, BIOS files or system software are distributed.', 'BSD-3-Clause. O tradutor e o runtime do xboxrecomp mantêm os próprios termos e incluem componentes LGPL. Nenhum jogo, BIOS ou software do sistema é distribuído.'),
     credits: both('Execution is based on xboxrecomp by sp00nznet, now through a fork by apexJCL.', 'A execução é baseada no xboxrecomp, de sp00nznet, agora por um fork de apexJCL.'),
+  },
+  {
+    slug: 'nes-native',
+    name: 'nes-native',
+    console: 'NES',
+    maker: 'Nintendo',
+    year: 1983,
+    silicon: '2A03 · PPU · APU',
+    isa: '6502',
+    accent: '#ff4d5a',
+    accentSoft: '#6e141c',
+    tagline: both('Just started: it checks NES cartridge files.', 'Recém-iniciado: verifica arquivos de cartucho de NES.'),
+    summary: both(
+      'A new project for the Nintendo Entertainment System and Famicom. For now, its launcher opens a .nes file and shows the mapper, the PRG and CHR sizes and the trainer length. It does not run games yet, and there is no download.',
+      'Um projeto novo para o Nintendo Entertainment System e o Famicom. Por enquanto, o launcher abre um arquivo .nes e mostra o mapper, os tamanhos de PRG e CHR e o tamanho do trainer. Ele ainda não roda jogos e não tem download.',
+    ),
+    reached: both('Reads iNES and NES 2.0 cartridge files; no game runs yet', 'Lê arquivos de cartucho iNES e NES 2.0; nenhum jogo roda ainda'),
+    tech: both('iNES / NES 2.0 reader · Qt launcher · AOT planned', 'Leitor iNES / NES 2.0 · launcher Qt · AOT planejado'),
+    status: { label: both('Just started · checks files only', 'Recém-iniciado · só verifica arquivos'), tone: 'research' },
+    stage: {
+      release: null,
+      main: { en: 'On 2 Jan, the launcher read iNES 1.0 and NES 2.0 files and refused damaged ones. It only reads: your file is not changed. The tests used files made for the project, not games.', pt: 'Em 02/01, o launcher leu arquivos iNES 1.0 e NES 2.0 e recusou os danificados. Ele só lê: o seu arquivo não é alterado. Os testes usaram arquivos criados para o projeto, não jogos.' },
+      research: { en: 'Everything that runs a game: processor, graphics, sound, mappers and Famicom Disk System disks.', pt: 'Tudo o que faz um jogo rodar: processador, gráficos, som, mappers e discos do Famicom Disk System.' },
+    },
+    intro: [
+      both('nes-native is at its first step: reading your files correctly. The plan is the same as in the other projects, with the game’s code translated before launch.', 'O nes-native está no primeiro passo: ler os seus arquivos corretamente. O plano é o mesmo dos outros projetos, com o código do jogo traduzido antes de iniciar.'),
+      both('Cartridges need no BIOS. A Famicom Disk System BIOS has its own folder, but starting disks is not done yet.', 'Cartuchos não precisam de BIOS. A BIOS do Famicom Disk System tem uma pasta própria, mas iniciar discos ainda não foi feito.'),
+    ],
+    goals: [
+      both('A repeatable offline preparation test for the first processor, with a result checked separately.', 'Um teste repetível de preparação offline para o primeiro processador, com resultado conferido à parte.'),
+      both('Then graphics, sound and the first game.', 'Depois, gráficos, som e o primeiro jogo.'),
+    ],
+    pipeline: [
+      {
+        title: both('Check your file', 'Verificar o arquivo'),
+        body: both('Available now. The launcher reads the file and shows what it contains, without changing it.', 'Já disponível. O launcher lê o arquivo e mostra o que há nele, sem alterá-lo.'),
+      },
+      {
+        title: both('Prepare offline', 'Preparar offline'),
+        body: both('Next step. The game’s code will be translated and compiled before launch.', 'Próximo passo. O código do jogo será traduzido e compilado antes de iniciar.'),
+      },
+      {
+        title: both('Run', 'Rodar'),
+        body: both('Not started. It needs graphics, sound and controls.', 'Ainda não começou. Depende de gráficos, som e controles.'),
+      },
+    ],
+    matrix: [
+      {
+        area: both('Cartridge check', 'Verificação do cartucho'),
+        done: both('iNES 1.0 and NES 2.0 with linear sizes: format, mapper, PRG, CHR and trainer. Files with the wrong length are refused', 'iNES 1.0 e NES 2.0 com tamanhos lineares: formato, mapper, PRG, CHR e trainer. Arquivos com tamanho errado são recusados'),
+        next: both('Other NES 2.0 size encodings', 'Outras codificações de tamanho do NES 2.0'),
+      },
+      {
+        area: both('Launcher', 'Launcher'),
+        done: both('A window to choose a file and see the result, plus the same result as JSON on the command line', 'Uma janela para escolher o arquivo e ver o resultado, e o mesmo resultado em JSON pela linha de comando'),
+        next: both('A published package', 'Um pacote publicado'),
+      },
+      {
+        area: both('Games', 'Jogos'),
+        done: both('None yet', 'Nenhum ainda'),
+        next: both('Processor, graphics and sound', 'Processador, gráficos e som'),
+      },
+    ],
+    highlights: [
+      { date: '2027-01-02', text: both('Repository created. The first launcher checks .nes files, and CI builds it for Windows, Linux and macOS.', 'Repositório criado. O primeiro launcher verifica arquivos .nes, e a CI o compila para Windows, Linux e macOS.') },
+    ],
+    platforms: [
+      { name: 'Windows x64 / ARM64', state: 'ci', note: both('File check only', 'Só a verificação de arquivos') },
+      { name: 'Linux x64 / ARM64', state: 'ci', note: both('File check only', 'Só a verificação de arquivos') },
+      { name: 'macOS 14.4+', state: 'ci', note: both('Intel and Apple silicon; file check only', 'Intel e Apple silicon; só a verificação de arquivos') },
+    ],
+    shots: [
+      {
+        id: 'launcher-inspection',
+        kind: 'capture',
+        title: both('Launcher', 'Launcher'),
+        caption: both('Checking a test file made for the project, in Portuguese.', 'Verificação de um arquivo de teste criado para o projeto.'),
+      },
+    ],
+    videos: [],
+    bannerAlt: both('A Nintendo Entertainment System and its controller beside the nes-native name, in red light.', 'Um Nintendo Entertainment System e seu controle ao lado do nome nes-native, em luz vermelha.'),
+    bannerIsConcept: true,
+    docs: [
+      { label: both('Development status', 'Estado do projeto'), path: 'blob/main/STATUS.md' },
+      { label: both('Build from source', 'Compilar a partir do código'), path: '#build-from-source' },
+    ],
+    contributing: null,
+    license: both('BSD-3-Clause. The launcher uses Qt under its own license. No games, BIOS files or system software are included.', 'BSD-3-Clause. O launcher usa o Qt, com licença própria. Nenhum jogo, BIOS ou software do sistema é incluído.'),
+    credits: both('Format reference: NESdev Wiki.', 'Referência do formato: NESdev Wiki.'),
+  },
+  {
+    slug: 'dreamcast-native',
+    name: 'dreamcast-native',
+    console: 'Dreamcast',
+    maker: 'Sega',
+    year: 1998,
+    silicon: 'SH-4 · PowerVR2 · AICA',
+    isa: 'SH-4',
+    accent: '#ff8a3d',
+    accentSoft: '#7a3405',
+    tagline: both('Just started: it checks Dreamcast disc images.', 'Recém-iniciado: verifica imagens de disco do Dreamcast.'),
+    summary: both(
+      'A new project for the Sega Dreamcast. For now, its launcher opens a .gdi or .cue file and shows how many data tracks, audio tracks and sectors the disc has. It does not run games yet, and there is no download.',
+      'Um projeto novo para o Sega Dreamcast. Por enquanto, o launcher abre um arquivo .gdi ou .cue e mostra quantas faixas de dados, faixas de áudio e setores o disco tem. Ele ainda não roda jogos e não tem download.',
+    ),
+    reached: both('Reads GDI and CUE disc layouts; no game runs yet', 'Lê a estrutura de discos GDI e CUE; nenhum jogo roda ainda'),
+    tech: both('GDI / CUE reader · Qt launcher · AOT planned', 'Leitor GDI / CUE · launcher Qt · AOT planejado'),
+    status: { label: both('Just started · checks files only', 'Recém-iniciado · só verifica arquivos'), tone: 'research' },
+    stage: {
+      release: null,
+      main: { en: 'On 2 Jan, the launcher read GDI and GD-ROM CUE discs, checked that the track files were there and refused damaged layouts. It only reads: your files are not changed. The tests used files made for the project, not games.', pt: 'Em 02/01, o launcher leu discos GDI e CUE de GD-ROM, conferiu se os arquivos das faixas estavam lá e recusou estruturas danificadas. Ele só lê: os seus arquivos não são alterados. Os testes usaram arquivos criados para o projeto, não jogos.' },
+      research: { en: 'Everything that runs a game: starting the console, processor, graphics, sound and disc playback.', pt: 'Tudo o que faz um jogo rodar: início do console, processador, gráficos, som e leitura do disco em jogo.' },
+    },
+    intro: [
+      both('dreamcast-native is at its first step: reading your files correctly. The plan is the same as in the other projects, with the game’s code translated before launch.', 'O dreamcast-native está no primeiro passo: ler os seus arquivos corretamente. O plano é o mesmo dos outros projetos, com o código do jogo traduzido antes de iniciar.'),
+      both('The console’s boot ROM and flash have their own folders, but nothing starts from them yet. Checking a disc does not need them.', 'A boot ROM e a flash do console têm pastas próprias, mas nada inicia por elas ainda. Verificar um disco não precisa delas.'),
+    ],
+    goals: [
+      both('A repeatable offline preparation test for the first processor, with a result checked separately.', 'Um teste repetível de preparação offline para o primeiro processador, com resultado conferido à parte.'),
+      both('Then graphics, sound and the first game.', 'Depois, gráficos, som e o primeiro jogo.'),
+    ],
+    pipeline: [
+      {
+        title: both('Check your file', 'Verificar o arquivo'),
+        body: both('Available now. The launcher reads the file and shows what it contains, without changing it.', 'Já disponível. O launcher lê o arquivo e mostra o que há nele, sem alterá-lo.'),
+      },
+      {
+        title: both('Prepare offline', 'Preparar offline'),
+        body: both('Next step. The game’s code will be translated and compiled before launch.', 'Próximo passo. O código do jogo será traduzido e compilado antes de iniciar.'),
+      },
+      {
+        title: both('Run', 'Rodar'),
+        body: both('Not started. It needs graphics, sound and controls.', 'Ainda não começou. Depende de gráficos, som e controles.'),
+      },
+    ],
+    matrix: [
+      {
+        area: both('Disc check', 'Verificação do disco'),
+        done: both('GDI, and CUE with density markers and one 2352-byte-sector BIN file per track: data tracks, audio tracks and sectors', 'GDI, e CUE com marcadores de densidade e um arquivo BIN de setores de 2352 bytes por faixa: faixas de dados, faixas de áudio e setores'),
+        next: both('Playing the disc', 'Rodar o disco'),
+      },
+      {
+        area: both('Launcher', 'Launcher'),
+        done: both('A window to choose a file and see the result, plus the same result as JSON on the command line', 'Uma janela para escolher o arquivo e ver o resultado, e o mesmo resultado em JSON pela linha de comando'),
+        next: both('A published package', 'Um pacote publicado'),
+      },
+      {
+        area: both('Games', 'Jogos'),
+        done: both('None yet', 'Nenhum ainda'),
+        next: both('Processor, graphics and sound', 'Processador, gráficos e som'),
+      },
+    ],
+    highlights: [
+      { date: '2027-01-02', text: both('Repository created. The first launcher checks .gdi and .cue discs, and CI builds it for Windows, Linux and macOS.', 'Repositório criado. O primeiro launcher verifica discos .gdi e .cue, e a CI o compila para Windows, Linux e macOS.') },
+    ],
+    platforms: [
+      { name: 'Windows x64 / ARM64', state: 'ci', note: both('File check only', 'Só a verificação de arquivos') },
+      { name: 'Linux x64 / ARM64', state: 'ci', note: both('File check only', 'Só a verificação de arquivos') },
+      { name: 'macOS 14.4+', state: 'ci', note: both('Intel and Apple silicon; file check only', 'Intel e Apple silicon; só a verificação de arquivos') },
+    ],
+    shots: [
+      {
+        id: 'launcher-inspection',
+        kind: 'capture',
+        title: both('Launcher', 'Launcher'),
+        caption: both('Checking a test file made for the project, in Portuguese.', 'Verificação de um arquivo de teste criado para o projeto.'),
+      },
+    ],
+    videos: [],
+    bannerAlt: both('A Sega Dreamcast and its controller beside the dreamcast-native name, in orange and blue light.', 'Um Sega Dreamcast e seu controle ao lado do nome dreamcast-native, em luz laranja e azul.'),
+    bannerIsConcept: true,
+    docs: [
+      { label: both('Development status', 'Estado do projeto'), path: 'blob/main/STATUS.md' },
+      { label: both('Build from source', 'Compilar a partir do código'), path: '#build-from-source' },
+    ],
+    contributing: null,
+    license: both('BSD-3-Clause. The launcher uses Qt under its own license. No games, BIOS files or system software are included.', 'BSD-3-Clause. O launcher usa o Qt, com licença própria. Nenhum jogo, BIOS ou software do sistema é incluído.'),
+    credits: both('Format references: Flycast and MAME.', 'Referências do formato: Flycast e MAME.'),
+  },
+  {
+    slug: 'neogeo-native',
+    name: 'neogeo-native',
+    console: 'Neo Geo',
+    maker: 'SNK',
+    year: 1990,
+    silicon: '68000 · Z80 · YM2610',
+    isa: '68K',
+    accent: '#dba642',
+    accentSoft: '#5f430c',
+    tagline: both('Just started: it checks Neo Geo cartridge files.', 'Recém-iniciado: verifica arquivos de cartucho de Neo Geo.'),
+    summary: both(
+      'A new project for the Neo Geo AES and MVS. For now, its launcher opens a NeoSD .neo file or a set of .rom chips and shows what is inside. It does not run games yet, and there is no download.',
+      'Um projeto novo para o Neo Geo AES e MVS. Por enquanto, o launcher abre um arquivo .neo do NeoSD ou um conjunto de chips .rom e mostra o que há dentro. Ele ainda não roda jogos e não tem download.',
+    ),
+    reached: both('Reads NeoSD files and split ROM sets; no game runs yet', 'Lê arquivos NeoSD e conjuntos de ROM separados; nenhum jogo roda ainda'),
+    tech: both('NeoSD / ROM set reader · Qt launcher · AOT planned', 'Leitor de NeoSD / conjuntos de ROM · launcher Qt · AOT planejado'),
+    status: { label: both('Just started · checks files only', 'Recém-iniciado · só verifica arquivos'), tone: 'research' },
+    stage: {
+      release: null,
+      main: { en: 'On 2 Jan, the launcher read NeoSD v1 files and sets of separate chips, checked the numbering and the pairs of C chips, and refused incomplete ones. It only reads: your files are not changed. The tests used files made for the project, not games.', pt: 'Em 02/01, o launcher leu arquivos NeoSD v1 e conjuntos de chips separados, conferiu a numeração e os pares de chips C e recusou os incompletos. Ele só lê: os seus arquivos não são alterados. Os testes usaram arquivos criados para o projeto, não jogos.' },
+      research: { en: 'Everything that runs a game: starting the console, both processors, graphics and sound.', pt: 'Tudo o que faz um jogo rodar: início do console, os dois processadores, gráficos e som.' },
+    },
+    intro: [
+      both('neogeo-native is at its first step: reading your files correctly. The plan is the same as in the other projects, with the game’s code translated before launch.', 'O neogeo-native está no primeiro passo: ler os seus arquivos corretamente. O plano é o mesmo dos outros projetos, com o código do jogo traduzido antes de iniciar.'),
+      both('AES and MVS BIOS images have separate folders, but nothing starts from them yet. The number of chips does not tell which board revision a set comes from, or whether the dump is good.', 'As BIOS do AES e do MVS têm pastas separadas, mas nada inicia por elas ainda. A quantidade de chips não diz de qual revisão de placa o conjunto veio, nem se a cópia está boa.'),
+    ],
+    goals: [
+      both('A repeatable offline preparation test for the first processor, with a result checked separately.', 'Um teste repetível de preparação offline para o primeiro processador, com resultado conferido à parte.'),
+      both('Then graphics, sound and the first game.', 'Depois, gráficos, som e o primeiro jogo.'),
+    ],
+    pipeline: [
+      {
+        title: both('Check your file', 'Verificar o arquivo'),
+        body: both('Available now. The launcher reads the file and shows what it contains, without changing it.', 'Já disponível. O launcher lê o arquivo e mostra o que há nele, sem alterá-lo.'),
+      },
+      {
+        title: both('Prepare offline', 'Preparar offline'),
+        body: both('Next step. The game’s code will be translated and compiled before launch.', 'Próximo passo. O código do jogo será traduzido e compilado antes de iniciar.'),
+      },
+      {
+        title: both('Run', 'Rodar'),
+        body: both('Not started. It needs graphics, sound and controls.', 'Ainda não começou. Depende de gráficos, som e controles.'),
+      },
+    ],
+    matrix: [
+      {
+        area: both('Cartridge check', 'Verificação do cartucho'),
+        done: both('NeoSD v1 files, and split sets that share a name prefix: P, M, V, S and paired C chips', 'Arquivos NeoSD v1 e conjuntos separados com o mesmo prefixo no nome: chips P, M, V, S e pares de C'),
+        next: both('Identifying the board revision', 'Identificar a revisão da placa'),
+      },
+      {
+        area: both('Launcher', 'Launcher'),
+        done: both('A window to choose a file and see the result, plus the same result as JSON on the command line', 'Uma janela para escolher o arquivo e ver o resultado, e o mesmo resultado em JSON pela linha de comando'),
+        next: both('A published package', 'Um pacote publicado'),
+      },
+      {
+        area: both('Games', 'Jogos'),
+        done: both('None yet', 'Nenhum ainda'),
+        next: both('Processor, graphics and sound', 'Processador, gráficos e som'),
+      },
+    ],
+    highlights: [
+      { date: '2027-01-02', text: both('Repository created. The first launcher checks .neo files and split ROM sets, and CI builds it for Windows, Linux and macOS.', 'Repositório criado. O primeiro launcher verifica arquivos .neo e conjuntos de ROM separados, e a CI o compila para Windows, Linux e macOS.') },
+    ],
+    platforms: [
+      { name: 'Windows x64 / ARM64', state: 'ci', note: both('File check only', 'Só a verificação de arquivos') },
+      { name: 'Linux x64 / ARM64', state: 'ci', note: both('File check only', 'Só a verificação de arquivos') },
+      { name: 'macOS 14.4+', state: 'ci', note: both('Intel and Apple silicon; file check only', 'Intel e Apple silicon; só a verificação de arquivos') },
+    ],
+    shots: [
+      {
+        id: 'launcher-inspection',
+        kind: 'capture',
+        title: both('Launcher', 'Launcher'),
+        caption: both('Checking a test file made for the project, in Portuguese.', 'Verificação de um arquivo de teste criado para o projeto.'),
+      },
+    ],
+    videos: [],
+    bannerAlt: both('A Neo Geo AES and its arcade stick beside the neogeo-native name, in gold light.', 'Um Neo Geo AES e seu controle arcade ao lado do nome neogeo-native, em luz dourada.'),
+    bannerIsConcept: true,
+    docs: [
+      { label: both('Development status', 'Estado do projeto'), path: 'blob/main/STATUS.md' },
+      { label: both('Build from source', 'Compilar a partir do código'), path: '#build-from-source' },
+    ],
+    contributing: null,
+    license: both('BSD-3-Clause. The launcher uses Qt under its own license. No games, BIOS files or system software are included.', 'BSD-3-Clause. O launcher usa o Qt, com licença própria. Nenhum jogo, BIOS ou software do sistema é incluído.'),
+    credits: both('Format reference: the Neo Geo loader in MiSTer.', 'Referência do formato: o carregador de Neo Geo do MiSTer.'),
   },
 ];
 

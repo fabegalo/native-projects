@@ -12,7 +12,7 @@ import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
 const OWNER = 'fabegalo';
-const REPOS = ['x360-native', 'ps2-native', 'xone-native', 'ps3-native', 'megadrive-native', 'snes-native', 'psp-native', 'psvita-native', 'n64-native', 'ps1-native', 'xbox-native'];
+const REPOS = ['x360-native', 'ps2-native', 'xone-native', 'ps3-native', 'megadrive-native', 'snes-native', 'psp-native', 'psvita-native', 'n64-native', 'ps1-native', 'xbox-native', 'nes-native', 'dreamcast-native', 'neogeo-native'];
 const file = path.resolve(import.meta.dirname, '..', 'src', 'data', 'github-snapshot.json');
 const TIMEOUT_MS = 15_000;
 
