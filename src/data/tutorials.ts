@@ -44,7 +44,43 @@ export interface Tutorial {
 
 const both = (en: string, pt: string): L => ({ en, pt });
 
-/** nes, dreamcast and neogeo share the same build steps and only check files for now. */
+/** Clone and build steps that nes, dreamcast and neogeo share. */
+const sourceSteps = (slug: Slug, submodules = false): Step[] => [
+  {
+    title: both('Get the code', 'Baixe o código'),
+    body: both('On Windows, use a Visual Studio developer PowerShell for this step and the next one.', 'No Windows, use o PowerShell de desenvolvedor do Visual Studio neste passo e no próximo.'),
+    code: [{ label: 'git', text: `git clone ${submodules ? '--recurse-submodules ' : ''}https://github.com/fabegalo/${slug}\ncd ${slug}` }],
+  },
+  {
+    title: both('Build', 'Compile'),
+    body: both('The README also covers Windows ARM64. On Linux ARM64 or macOS, change the first line to linux-arm64, macos-x64 or macos-arm64.', 'O README também explica o Windows ARM64. No Linux ARM64 ou no macOS, troque a primeira linha por linux-arm64, macos-x64 ou macos-arm64.'),
+    code: [
+      {
+        label: 'Windows x64 (PowerShell)',
+        text: [
+          '$tools = python scripts/bootstrap_cmake.py',
+          'python scripts/bootstrap_qt.py windows-x64 --root .local/qt --cache .local/downloads',
+          '& "$tools/cmake.exe" -S . -B build -A x64 "-DCMAKE_PREFIX_PATH=$PWD/.local/qt/windows-x64"',
+          '& "$tools/cmake.exe" --build build --config Release --parallel 2',
+          '& "$tools/cmake.exe" --install build --config Release --prefix stage',
+        ].join('\n'),
+      },
+      {
+        label: 'Linux / macOS',
+        text: [
+          'kit=linux-x64',
+          'tools="$(python3 scripts/bootstrap_cmake.py)"',
+          'python3 scripts/bootstrap_qt.py "$kit" --root .local/qt --cache .local/downloads',
+          '"$tools/cmake" -S . -B build -DCMAKE_BUILD_TYPE=Release "-DCMAKE_PREFIX_PATH=$PWD/.local/qt/$kit"',
+          '"$tools/cmake" --build build --parallel 2',
+          '"$tools/cmake" --install build --prefix stage',
+        ].join('\n'),
+      },
+    ],
+  },
+];
+
+/** dreamcast and neogeo only check files for now. */
 const fileCheckGuide = (slug: Slug, files: L, example: string, note: L): Tutorial => ({
   slug,
   audience: 'developers',
@@ -55,43 +91,12 @@ const fileCheckGuide = (slug: Slug, files: L, example: string, note: L): Tutoria
     files,
   ],
   steps: [
-    {
-      title: both('Get the code', 'Baixe o código'),
-      body: both('On Windows, use a Visual Studio developer PowerShell for this step and the next one.', 'No Windows, use o PowerShell de desenvolvedor do Visual Studio neste passo e no próximo.'),
-      code: [{ label: 'git', text: `git clone https://github.com/fabegalo/${slug}\ncd ${slug}` }],
-    },
-    {
-      title: both('Build', 'Compile'),
-      body: both('The README also covers Windows ARM64. On Linux ARM64 or macOS, change the first line to linux-arm64, macos-x64 or macos-arm64.', 'O README também explica o Windows ARM64. No Linux ARM64 ou no macOS, troque a primeira linha por linux-arm64, macos-x64 ou macos-arm64.'),
-      code: [
-        {
-          label: 'Windows x64 (PowerShell)',
-          text: [
-            '$tools = python scripts/bootstrap_cmake.py',
-            'python scripts/bootstrap_qt.py windows-x64 --root .local/qt --cache .local/downloads',
-            '& "$tools/cmake.exe" -S . -B build -A x64 "-DCMAKE_PREFIX_PATH=$PWD/.local/qt/windows-x64"',
-            '& "$tools/cmake.exe" --build build --config Release --parallel 2',
-            '& "$tools/cmake.exe" --install build --config Release --prefix stage',
-          ].join('\n'),
-        },
-        {
-          label: 'Linux / macOS',
-          text: [
-            'kit=linux-x64',
-            'tools="$(python3 scripts/bootstrap_cmake.py)"',
-            'python3 scripts/bootstrap_qt.py "$kit" --root .local/qt --cache .local/downloads',
-            '"$tools/cmake" -S . -B build -DCMAKE_BUILD_TYPE=Release "-DCMAKE_PREFIX_PATH=$PWD/.local/qt/$kit"',
-            '"$tools/cmake" --build build --parallel 2',
-            '"$tools/cmake" --install build --prefix stage',
-          ].join('\n'),
-        },
-      ],
-    },
+    ...sourceSteps(slug),
     {
       title: both('Check a file', 'Verifique um arquivo'),
       body: both(
-        `Open the ${slug} program in the stage folder, select Choose file and pick ${example}. The result appears in the window.`,
-        `Abra o programa ${slug} na pasta stage, clique em Selecionar arquivo e escolha ${example}. O resultado aparece na janela.`,
+        `Open the ${slug} program in the stage folder, choose Add files and pick ${example}. It enters the library, and its details show what was found.`,
+        `Abra o programa ${slug} na pasta stage, clique em Adicionar arquivos e escolha ${example}. Ele entra na biblioteca, e os detalhes mostram o que foi encontrado.`,
       ),
       note,
     },
@@ -702,12 +707,48 @@ export const tutorials: Tutorial[] = [
       { label: both('Build from source (README)', 'Compilar a partir do código (README)'), path: '#build-from-source' },
     ],
   },
-  fileCheckGuide(
-    'nes-native',
-    both('Your own cartridge as a .nes file, in iNES 1.0 or NES 2.0 format.', 'Seu próprio cartucho em arquivo .nes, no formato iNES 1.0 ou NES 2.0.'),
-    '.nes',
-    both('Cartridges need no BIOS.', 'Cartuchos não precisam de BIOS.'),
-  ),
+  {
+    slug: 'nes-native',
+    audience: 'developers',
+    platform: both('Windows x64 (Linux, macOS and ARM64 only compile in CI)', 'Windows x64 (Linux, macOS e ARM64 só compilam na CI)'),
+    requirements: [
+      both('Git, Python 3.12 or later, Ninja and curl. The scripts download CMake 4.5.2, Qt 6.12.1 and, on Windows, the LLVM compiler.', 'Git, Python 3.12 ou mais novo, Ninja e curl. Os scripts baixam o CMake 4.5.2, o Qt 6.12.1 e, no Windows, o compilador LLVM.'),
+      both('On Windows, Visual Studio Build Tools with the C++ and CMake tools. On Linux and macOS, a C++20 compiler, bsdtar and SDL 3.2 or later.', 'No Windows, o Visual Studio Build Tools com as ferramentas de C++ e de CMake. No Linux e no macOS, um compilador C++20, o bsdtar e o SDL 3.2 ou mais novo.'),
+      both('Your own cartridges as .nes or disks as .fds. Disks also need your own disksys.rom BIOS.', 'Seus próprios cartuchos em .nes ou discos em .fds. Discos também precisam da sua própria BIOS disksys.rom.'),
+    ],
+    steps: [
+      ...sourceSteps('nes-native', true),
+      {
+        title: both('Add your files', 'Adicione seus arquivos'),
+        body: both('Put games in content/games/ and, for disks, the BIOS at content/firmware/fds/disksys.rom. They enter the library when you first open the launcher.', 'Coloque os jogos em content/games/ e, para usar discos, a BIOS em content/firmware/fds/disksys.rom. Eles entram na biblioteca quando você abre o launcher pela primeira vez.'),
+        note: both('Cartridges need no BIOS. There is no official download of the disk system BIOS. It has to come from your own console.', 'Cartuchos não precisam de BIOS. Não existe download oficial da BIOS do sistema de disco. Ela precisa vir do seu próprio console.'),
+      },
+      {
+        title: both('Play', 'Jogue'),
+        body: both('Open nes-native in the stage/bin folder, inside the source folder. Select a game and then Play. The first use prepares it. If the session stops at code that was not prepared, choose Play again.', 'Abra o nes-native na pasta stage/bin, dentro da pasta do código. Escolha um jogo e clique em Jogar. O primeiro uso prepara o jogo. Se a sessão parar em um código que não foi preparado, clique em Jogar de novo.'),
+      },
+    ],
+    expect: [
+      both('The first stages of Donkey Kong and Kirby’s Adventure run with sound and controls. No game has been played to its end.', 'As primeiras fases de Donkey Kong e Kirby’s Adventure rodam com som e controles. Nenhum jogo foi jogado até o fim.'),
+      both('Commercial disks are not verified yet. Files with a trainer, Vs. System and PlayChoice-10 are refused.', 'Discos comerciais ainda não foram verificados. Arquivos com trainer, Vs. System e PlayChoice-10 são recusados.'),
+      both('Your files are only read. Saves stay in .local/state/.', 'Os seus arquivos são apenas lidos. Os saves ficam em .local/state/.'),
+    ],
+    extra: {
+      title: both('Default keyboard', 'Teclado padrão'),
+      rows: [
+        { key: '← ↑ ↓ →', value: both('D-pad', 'Direcional') },
+        { key: 'X / Z', value: both('A / B', 'A / B') },
+        { key: 'Enter / Shift', value: both('Start / Select', 'Start / Select') },
+        { key: 'F1', value: both('Reset', 'Reset') },
+        { key: 'F2', value: both('Change disk side', 'Trocar o lado do disco') },
+        { key: 'Esc', value: both('Quit', 'Sair') },
+      ],
+    },
+    docs: [
+      { label: both('Development status', 'Estado do projeto'), path: 'blob/main/STATUS.md' },
+      { label: both('Build from source (README)', 'Compilar a partir do código (README)'), path: '#build-from-source' },
+    ],
+  },
   fileCheckGuide(
     'dreamcast-native',
     both('Your own disc as .gdi or .cue, in one folder with its original track names. A CUE needs density markers and one 2352-byte-sector BIN file per track.', 'Seu próprio disco em .gdi ou .cue, numa pasta com os nomes originais das faixas. Um CUE precisa de marcadores de densidade e de um arquivo BIN de setores de 2352 bytes por faixa.'),

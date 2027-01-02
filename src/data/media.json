@@ -224,8 +224,8 @@
     },
     "shots": {
       "launcher-inspection": {
-        "width": 840,
-        "height": 590,
+        "width": 1320,
+        "height": 860,
         "source": "docs/launcher-inspection.png"
       }
     }
@@ -238,8 +238,8 @@
     },
     "shots": {
       "launcher-inspection": {
-        "width": 840,
-        "height": 590,
+        "width": 1320,
+        "height": 860,
         "source": "docs/launcher-inspection.png"
       }
     }
@@ -252,8 +252,8 @@
     },
     "shots": {
       "launcher-inspection": {
-        "width": 840,
-        "height": 590,
+        "width": 1320,
+        "height": 860,
         "source": "docs/launcher-inspection.png"
       }
     }

@@ -1037,8 +1037,8 @@ export const projects: Project[] = [
     status: { label: both('Experimental · beta release', 'Experimental · release beta'), tone: 'release' },
     stage: {
       release: { en: '0.6.1-beta.1 (28 Dec) has packages for Windows, Linux and macOS on x64 and ARM64, all with Python, CMake and Ninja, and the launcher asks before installing what is missing. The documented game results come from the previous beta on Windows x64: Super Mario World, both Donkey Kong Country games, Yoshi’s Island (Super FX) and A Link to the Past reached gameplay. SA-1 and DSP-1 games and PAL cartridges are not validated.', pt: 'A 0.6.1-beta.1 (28/12) traz pacotes para Windows, Linux e macOS em x64 e ARM64, todos com Python, CMake e Ninja, e o launcher pergunta antes de instalar o que faltar. Os resultados documentados com jogos são da beta anterior no Windows x64: Super Mario World, os dois Donkey Kong Country, Yoshi’s Island (Super FX) e A Link to the Past chegaram ao gameplay. Jogos com SA-1 e DSP-1 e cartuchos PAL não estão validados.' },
-      main: { en: 'Since the first beta: a Super Mario World recheck found no save progression, Zelda reached the Lamp and the outdoor guard, BS-X routines built in download RAM are prepared offline, and optional RetroAchievements arrived for cartridges. NTSC and PAL frame rates were measured on the owned test cartridge (60.16 and 50.07 fps in a window).', pt: 'Depois da primeira beta: uma nova checagem do Super Mario World não achou progresso no save, o Zelda chegou à Lamparina e ao guarda lá fora, as rotinas do BS-X montadas na RAM de download são preparadas offline, e chegou o RetroAchievements opcional para cartuchos. As taxas de quadros NTSC e PAL foram medidas no cartucho de teste próprio (60,16 e 50,07 fps em janela).' },
-      research: { en: 'SA-1, DSP-1 and other coprocessor games, PAL cartridges, Super Mario World showing its save in-game, Yoshi’s Island past the first level, and Linux and macOS outside CI.', pt: 'Jogos com SA-1, DSP-1 e outros coprocessadores, cartuchos PAL, Super Mario World mostrando o save dentro do jogo, Yoshi’s Island além da primeira fase, e Linux e macOS fora da CI.' },
+      main: { en: 'Since the first beta: a Super Mario World recheck found no save progression, Zelda reached the Lamp and the outdoor guard, BS-X routines built in download RAM are prepared offline, and optional RetroAchievements arrived for cartridges. NTSC and PAL frame rates were measured on the owned test cartridge (60.16 and 50.07 fps in a window). On 2 Jan, with scripted input, Super Mario Kart reached a race and Super Mario All-Stars + Super Mario World reached World 1-1; before, both stopped at startup.', pt: 'Depois da primeira beta: uma nova checagem do Super Mario World não achou progresso no save, o Zelda chegou à Lamparina e ao guarda lá fora, as rotinas do BS-X montadas na RAM de download são preparadas offline, e chegou o RetroAchievements opcional para cartuchos. As taxas de quadros NTSC e PAL foram medidas no cartucho de teste próprio (60,16 e 50,07 fps em janela). Em 02/01, com entrada roteirizada, Super Mario Kart chegou a uma corrida e Super Mario All-Stars + Super Mario World chegou ao World 1-1; antes, os dois paravam ao iniciar.' },
+      research: { en: 'SA-1 and other coprocessor games, Super Mario Kart (DSP-1) beyond its first race, PAL cartridges, Super Mario World showing its save in-game, Yoshi’s Island past the first level, and Linux and macOS outside CI.', pt: 'Jogos com SA-1 e outros coprocessadores, Super Mario Kart (DSP-1) além da primeira corrida, cartuchos PAL, Super Mario World mostrando o save dentro do jogo, Yoshi’s Island além da primeira fase, e Linux e macOS fora da CI.' },
     },
     intro: [
       both(
@@ -1092,14 +1092,19 @@ export const projects: Project[] = [
         next: both('Longer play sessions', 'Sessões de jogo mais longas'),
       },
       {
+        area: both('More cartridges', 'Mais cartuchos'),
+        done: both('On main (2 Jan), with scripted input and sound: a race in Super Mario Kart, World 1-1 in Super Mario All-Stars + Super Mario World, the first pitch in Super Baseball Simulator 1.000 and the maze in Ms. Pac-Man. SimCity 2000 reached map selection', 'Na main (02/01), com entrada roteirizada e som: uma corrida em Super Mario Kart, o World 1-1 em Super Mario All-Stars + Super Mario World, o primeiro arremesso em Super Baseball Simulator 1.000 e o labirinto em Ms. Pac-Man. SimCity 2000 chegou à seleção de mapa'),
+        next: both('Longer sessions and a speed test; The Mask still stops at startup', 'Sessões mais longas e um teste de velocidade; The Mask ainda para ao iniciar'),
+      },
+      {
         area: both('Adapters', 'Adaptadores'),
         done: both('BS-X (Japan) Rev 1 name registration and town, kept in a new session; Sufami Turbo BIOS to a slot-A match', 'BS-X (Japão) Rev 1 com registro de nome e cidade, mantidos numa nova sessão; BIOS do Sufami Turbo até uma partida no slot A'),
         next: both('BS-X memory packs and broadcasts, Sufami Turbo slot B, Super Game Boy with original firmware', 'Memory packs e transmissões do BS-X, slot B do Sufami Turbo, Super Game Boy com firmware original'),
       },
       {
         area: both('Coprocessors', 'Coprocessadores'),
-        done: both('Super FX runs a commercial game (Yoshi’s Island); uPD7725 (DSP-1 family) and SA-1 are bound to offline operations but checked only with the project’s own test programs', 'O Super FX roda um jogo comercial (Yoshi’s Island); uPD7725 (família DSP-1) e SA-1 estão ligados a operações offline, mas só foram verificados com programas de teste do próprio projeto'),
-        next: both('A validated commercial game for DSP-1 and SA-1; CX4, S-DD1, SPC7110 and others', 'Um jogo comercial validado para DSP-1 e SA-1; CX4, S-DD1, SPC7110 e outros'),
+        done: both('Super FX runs a commercial game (Yoshi’s Island); on main, DSP-1 runs a race in Super Mario Kart. SA-1 is bound to offline operations but checked only with the project’s own test programs', 'O Super FX roda um jogo comercial (Yoshi’s Island); na main, o DSP-1 roda uma corrida em Super Mario Kart. O SA-1 está ligado a operações offline, mas só foi verificado com programas de teste do próprio projeto'),
+        next: both('A commercial game with SA-1; CX4, S-DD1, SPC7110 and others', 'Um jogo comercial com SA-1; CX4, S-DD1, SPC7110 e outros'),
       },
       {
         area: both('Platforms', 'Plataformas'),
@@ -1113,6 +1118,7 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
+      { date: '2027-01-02', text: both('On main, games that stopped while loading their sound now start. Super Mario Kart reached a race, and Super Mario All-Stars + Super Mario World reached World 1-1.', 'Na main, jogos que paravam ao carregar o som agora iniciam. Super Mario Kart chegou a uma corrida, e Super Mario All-Stars + Super Mario World chegou ao World 1-1.') },
       { date: '2026-12-29', text: both('On main, the launcher fetches missing covers and keeps them for offline use, and RetroAchievements also works in Linux and macOS builds.', 'Na main, o launcher busca as capas que faltam e as guarda para uso offline, e o RetroAchievements também entra nos builds para Linux e macOS.') },
       { date: '2026-12-28', text: both('0.6.1-beta.1 for six systems. The launcher requests the missing compiler on Windows, Linux and macOS.', '0.6.1-beta.1 para seis sistemas. O launcher solicita o compilador que faltar no Windows, no Linux e no macOS.') },
       { date: '2026-12-19', text: both('A Link to the Past reaches the Lamp and the rainy outdoor guard dialogue; only the name registration persists on reload.', 'A Link to the Past chega à Lamparina e ao diálogo do guarda na chuva lá fora; só o registro do nome persiste ao recarregar.') },
@@ -2014,72 +2020,88 @@ export const projects: Project[] = [
     isa: '6502',
     accent: '#ff4d5a',
     accentSoft: '#6e141c',
-    tagline: both('Just started: it checks NES cartridge files.', 'Recém-iniciado: verifica arquivos de cartucho de NES.'),
+    tagline: both('6502 code translated offline, on hardware from ares.', 'Código 6502 traduzido offline, sobre o hardware do ares.'),
     summary: both(
-      'A new project for the Nintendo Entertainment System and Famicom. For now, its launcher opens a .nes file and shows the mapper, the PRG and CHR sizes and the trainer length. It does not run games yet, and there is no download.',
-      'Um projeto novo para o Nintendo Entertainment System e o Famicom. Por enquanto, o launcher abre um arquivo .nes e mostra o mapper, os tamanhos de PRG e CHR e o tamanho do trainer. Ele ainda não roda jogos e não tem download.',
+      'Translates NES and Famicom games to native code before launch and runs them on hardware from ares. On Windows x64, the first stages of Donkey Kong and Kirby’s Adventure run at 60 frames per second with sound and controls, and the Famicom Disk System starts from its original BIOS. There is no download yet: you build it from source.',
+      'Traduz jogos de NES e Famicom para código nativo antes de iniciar e os roda sobre o hardware do ares. No Windows x64, as primeiras fases de Donkey Kong e Kirby’s Adventure rodam a 60 quadros por segundo, com som e controles, e o Famicom Disk System inicia pela BIOS original. Ainda não há download: é preciso compilar pelo código.',
     ),
-    reached: both('Reads iNES and NES 2.0 cartridge files; no game runs yet', 'Lê arquivos de cartucho iNES e NES 2.0; nenhum jogo roda ainda'),
-    tech: both('iNES / NES 2.0 reader · Qt launcher · AOT planned', 'Leitor iNES / NES 2.0 · launcher Qt · AOT planejado'),
-    status: { label: both('Just started · checks files only', 'Recém-iniciado · só verifica arquivos'), tone: 'research' },
+    reached: both('First stages of Donkey Kong and Kirby’s Adventure; the Famicom Disk System BIOS starts', 'Primeiras fases de Donkey Kong e Kirby’s Adventure; a BIOS do Famicom Disk System inicia'),
+    tech: both('6502 AOT → C++ · ares hardware', 'AOT 6502 → C++ · hardware do ares'),
+    status: { label: both('Early development · source only', 'Desenvolvimento inicial · só pelo código'), tone: 'research' },
     stage: {
       release: null,
-      main: { en: 'On 2 Jan, the launcher read iNES 1.0 and NES 2.0 files and refused damaged ones. It only reads: your file is not changed. The tests used files made for the project, not games.', pt: 'Em 02/01, o launcher leu arquivos iNES 1.0 e NES 2.0 e recusou os danificados. Ele só lê: o seu arquivo não é alterado. Os testes usaram arquivos criados para o projeto, não jogos.' },
-      research: { en: 'Everything that runs a game: processor, graphics, sound, mappers and Famicom Disk System disks.', pt: 'Tudo o que faz um jogo rodar: processador, gráficos, som, mappers e discos do Famicom Disk System.' },
+      main: { en: 'On Windows x64, Donkey Kong and Kirby’s Adventure reach their first stages from the launcher window at 60 frames per second, with sound and scripted controls. The Famicom Disk System BIOS starts and asks for a disk, as on the console.', pt: 'No Windows x64, Donkey Kong e Kirby’s Adventure chegam às primeiras fases na janela do jogo a 60 quadros por segundo, com som e controles roteirizados. A BIOS do Famicom Disk System inicia e pede um disco, como no console.' },
+      research: { en: 'Commercial disks, complete games, other cartridge boards and sessions on Linux, macOS and ARM64.', pt: 'Discos comerciais, jogos completos, outras placas de cartucho e sessões no Linux, no macOS e em ARM64.' },
     },
     intro: [
-      both('nes-native is at its first step: reading your files correctly. The plan is the same as in the other projects, with the game’s code translated before launch.', 'O nes-native está no primeiro passo: ler os seus arquivos corretamente. O plano é o mesmo dos outros projetos, com o código do jogo traduzido antes de iniciar.'),
-      both('Cartridges need no BIOS. A Famicom Disk System BIOS has its own folder, but starting disks is not done yet.', 'Cartuchos não precisam de BIOS. A BIOS do Famicom Disk System tem uma pasta própria, mas iniciar discos ainda não foi feito.'),
+      both('nes-native runs NES and Famicom cartridges, and the Famicom Disk System from its original BIOS. The game’s code is translated before launch, with no interpreter.', 'O nes-native roda cartuchos de NES e Famicom, e o Famicom Disk System pela BIOS original. O código do jogo é traduzido antes de iniciar, sem interpretador.'),
+      both('Cartridges need no BIOS. Disks need your own disksys.rom. Saves and written disks are kept apart from your files.', 'Cartuchos não precisam de BIOS. Discos precisam do seu próprio disksys.rom. Saves e discos gravados ficam separados dos seus arquivos.'),
     ],
     goals: [
-      both('A repeatable offline preparation test for the first processor, with a result checked separately.', 'Um teste repetível de preparação offline para o primeiro processador, com resultado conferido à parte.'),
-      both('Then graphics, sound and the first game.', 'Depois, gráficos, som e o primeiro jogo.'),
+      both('Commercial Famicom Disk System disks.', 'Discos comerciais do Famicom Disk System.'),
+      both('Cartridges with other boards.', 'Cartuchos com outras placas.'),
     ],
     pipeline: [
       {
-        title: both('Check your file', 'Verificar o arquivo'),
-        body: both('Available now. The launcher reads the file and shows what it contains, without changing it.', 'Já disponível. O launcher lê o arquivo e mostra o que há nele, sem alterá-lo.'),
+        title: both('Import', 'Importar'),
+        body: both('The launcher identifies .nes cartridges, .fds disks and the disk system BIOS. Your files are only read.', 'O launcher identifica cartuchos .nes, discos .fds e a BIOS do sistema de disco. Os seus arquivos são apenas lidos.'),
       },
       {
         title: both('Prepare offline', 'Preparar offline'),
-        body: both('Next step. The game’s code will be translated and compiled before launch.', 'Próximo passo. O código do jogo será traduzido e compilado antes de iniciar.'),
+        body: both('The first use of a game translates its 6502 code and compiles it.', 'O primeiro uso de um jogo traduz o código 6502 dele e o compila.'),
       },
       {
         title: both('Run', 'Rodar'),
-        body: both('Not started. It needs graphics, sound and controls.', 'Ainda não começou. Depende de gráficos, som e controles.'),
+        body: both('The native code runs with picture, sound, controls and saves on hardware from ares.', 'O código nativo roda com imagem, som, controles e saves sobre o hardware do ares.'),
+      },
+      {
+        title: both('Stop and include', 'Parar e incluir'),
+        body: both('If a game reaches code that was not prepared, the session stops and records it. Choosing Play again includes it.', 'Se um jogo chega a um código que não foi preparado, a sessão para e o registra. Clicar em Jogar de novo o inclui.'),
       },
     ],
     matrix: [
       {
-        area: both('Cartridge check', 'Verificação do cartucho'),
-        done: both('iNES 1.0 and NES 2.0 with linear sizes: format, mapper, PRG, CHR and trainer. Files with the wrong length are refused', 'iNES 1.0 e NES 2.0 com tamanhos lineares: formato, mapper, PRG, CHR e trainer. Arquivos com tamanho errado são recusados'),
-        next: both('Other NES 2.0 size encodings', 'Outras codificações de tamanho do NES 2.0'),
+        area: both('Kirby’s Adventure (USA, Rev 1)', 'Kirby’s Adventure (USA, Rev 1)'),
+        done: both('Title, save menu and the first stage of Vegetable Valley with scripted input, at 60 frames per second. The first session stops once, and the next preparation fixes it', 'Título, menu de saves e a primeira fase de Vegetable Valley com entrada roteirizada, a 60 quadros por segundo. A primeira sessão para uma vez, e a preparação seguinte resolve'),
+        next: both('The rest of the game', 'O resto do jogo'),
+      },
+      {
+        area: both('Donkey Kong (World, Rev 1)', 'Donkey Kong (World, Rev 1)'),
+        done: both('From the launcher: title and first stage, with movement and a barrel collision, at 60 frames per second', 'Pelo launcher: título e primeira fase, com movimento e colisão com um barril, a 60 quadros por segundo'),
+        next: both('A complete game', 'Uma partida completa'),
+      },
+      {
+        area: both('Famicom Disk System', 'Famicom Disk System'),
+        done: both('The original BIOS starts, shows its screen asking for a disk and plays its sound. A disk made for the tests starts and changes sides', 'A BIOS original inicia, mostra a tela que pede um disco e toca o som dela. Um disco criado para os testes inicia e troca de lado'),
+        next: both('Commercial disks', 'Discos comerciais'),
+      },
+      {
+        area: both('Cartridge boards', 'Placas de cartucho'),
+        done: both('NROM, MMC1 and MMC3 were tested, and battery saves work in the project’s own test', 'NROM, MMC1 e MMC3 foram testadas, e os saves por bateria funcionam no teste do próprio projeto'),
+        next: both('Other boards. Files with a trainer, Vs. System and PlayChoice-10 are refused', 'Outras placas. Arquivos com trainer, Vs. System e PlayChoice-10 são recusados'),
       },
       {
         area: both('Launcher', 'Launcher'),
-        done: both('A window to choose a file and see the result, plus the same result as JSON on the command line', 'Uma janela para escolher o arquivo e ver o resultado, e o mesmo resultado em JSON pela linha de comando'),
-        next: both('A published package', 'Um pacote publicado'),
-      },
-      {
-        area: both('Games', 'Jogos'),
-        done: both('None yet', 'Nenhum ainda'),
-        next: both('Processor, graphics and sound', 'Processador, gráficos e som'),
+        done: both('Library with covers, Play, key settings, and Portuguese and English. XInput controllers work on Windows', 'Biblioteca com capas, Jogar, ajuste das teclas, e português e inglês. Controles XInput funcionam no Windows'),
+        next: both('A package that runs outside the source folder, second controller and Zapper', 'Um pacote que rode fora da pasta do código, segundo controle e Zapper'),
       },
     ],
     highlights: [
+      { date: '2027-01-02', text: both('NES games run for the first time: Donkey Kong and Kirby’s Adventure reach their first stages at 60 frames per second, and the Famicom Disk System starts from its original BIOS.', 'Jogos de NES rodam pela primeira vez: Donkey Kong e Kirby’s Adventure chegam às primeiras fases a 60 quadros por segundo, e o Famicom Disk System inicia pela BIOS original.') },
       { date: '2027-01-02', text: both('Repository created. The first launcher checks .nes files, and CI builds it for Windows, Linux and macOS.', 'Repositório criado. O primeiro launcher verifica arquivos .nes, e a CI o compila para Windows, Linux e macOS.') },
     ],
     platforms: [
-      { name: 'Windows x64 / ARM64', state: 'ci', note: both('File check only', 'Só a verificação de arquivos') },
-      { name: 'Linux x64 / ARM64', state: 'ci', note: both('File check only', 'Só a verificação de arquivos') },
-      { name: 'macOS 14.4+', state: 'ci', note: both('Intel and Apple silicon; file check only', 'Intel e Apple silicon; só a verificação de arquivos') },
+      { name: 'Windows x64', state: 'evidence', note: both('Two games and the disk system BIOS', 'Dois jogos e a BIOS do sistema de disco') },
+      { name: 'Windows ARM64', state: 'ci' },
+      { name: 'Linux x64 / ARM64', state: 'ci' },
+      { name: 'macOS 14.4+', state: 'ci', note: both('Intel and Apple silicon', 'Intel e Apple silicon') },
     ],
     shots: [
       {
         id: 'launcher-inspection',
         kind: 'capture',
         title: both('Launcher', 'Launcher'),
-        caption: both('Checking a test file made for the project, in Portuguese.', 'Verificação de um arquivo de teste criado para o projeto.'),
+        caption: both('Library with test games made for the project, in Portuguese.', 'Biblioteca com jogos de teste criados para o projeto.'),
       },
     ],
     videos: [],
@@ -2090,8 +2112,8 @@ export const projects: Project[] = [
       { label: both('Build from source', 'Compilar a partir do código'), path: '#build-from-source' },
     ],
     contributing: null,
-    license: both('BSD-3-Clause. The launcher uses Qt under its own license. No games, BIOS files or system software are included.', 'BSD-3-Clause. O launcher usa o Qt, com licença própria. Nenhum jogo, BIOS ou software do sistema é incluído.'),
-    credits: both('Format reference: NESdev Wiki.', 'Referência do formato: NESdev Wiki.'),
+    license: both('BSD-3-Clause. Hardware code from ares is under the ISC license, and Qt keeps its own. No games, BIOS files or system software are included.', 'BSD-3-Clause. O código de hardware do ares usa a licença ISC, e o Qt tem licença própria. Nenhum jogo, BIOS ou software do sistema é incluído.'),
+    credits: both('Hardware based on ares. Format reference: NESdev Wiki. Cover names from Libretro.', 'Hardware baseado no ares. Referência do formato: NESdev Wiki. Nomes das capas do Libretro.'),
   },
   {
     slug: 'dreamcast-native',
@@ -2146,7 +2168,7 @@ export const projects: Project[] = [
       },
       {
         area: both('Launcher', 'Launcher'),
-        done: both('A window to choose a file and see the result, plus the same result as JSON on the command line', 'Uma janela para escolher o arquivo e ver o resultado, e o mesmo resultado em JSON pela linha de comando'),
+        done: both('Library with covers, firmware page and settings, in Portuguese and English. Play does not start games yet', 'Biblioteca com capas, página de firmware e configurações, em português e inglês. Jogar ainda não inicia jogos'),
         next: both('A published package', 'Um pacote publicado'),
       },
       {
@@ -2156,6 +2178,7 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
+      { date: '2027-01-02', text: both('New launcher with a library, covers, a firmware page and settings. It does not start games yet.', 'Novo launcher com biblioteca, capas, página de firmware e configurações. Ele ainda não inicia jogos.') },
       { date: '2027-01-02', text: both('Repository created. The first launcher checks .gdi and .cue discs, and CI builds it for Windows, Linux and macOS.', 'Repositório criado. O primeiro launcher verifica discos .gdi e .cue, e a CI o compila para Windows, Linux e macOS.') },
     ],
     platforms: [
@@ -2168,7 +2191,7 @@ export const projects: Project[] = [
         id: 'launcher-inspection',
         kind: 'capture',
         title: both('Launcher', 'Launcher'),
-        caption: both('Checking a test file made for the project, in Portuguese.', 'Verificação de um arquivo de teste criado para o projeto.'),
+        caption: both('Library with test games made for the project, in Portuguese.', 'Biblioteca com jogos de teste criados para o projeto.'),
       },
     ],
     videos: [],
@@ -2235,7 +2258,7 @@ export const projects: Project[] = [
       },
       {
         area: both('Launcher', 'Launcher'),
-        done: both('A window to choose a file and see the result, plus the same result as JSON on the command line', 'Uma janela para escolher o arquivo e ver o resultado, e o mesmo resultado em JSON pela linha de comando'),
+        done: both('Library with covers, firmware page and settings, in Portuguese and English. Play does not start games yet', 'Biblioteca com capas, página de firmware e configurações, em português e inglês. Jogar ainda não inicia jogos'),
         next: both('A published package', 'Um pacote publicado'),
       },
       {
@@ -2245,6 +2268,7 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
+      { date: '2027-01-02', text: both('New launcher with a library, covers, a firmware page and settings. It does not start games yet.', 'Novo launcher com biblioteca, capas, página de firmware e configurações. Ele ainda não inicia jogos.') },
       { date: '2027-01-02', text: both('Repository created. The first launcher checks .neo files and split ROM sets, and CI builds it for Windows, Linux and macOS.', 'Repositório criado. O primeiro launcher verifica arquivos .neo e conjuntos de ROM separados, e a CI o compila para Windows, Linux e macOS.') },
     ],
     platforms: [
@@ -2257,7 +2281,7 @@ export const projects: Project[] = [
         id: 'launcher-inspection',
         kind: 'capture',
         title: both('Launcher', 'Launcher'),
-        caption: both('Checking a test file made for the project, in Portuguese.', 'Verificação de um arquivo de teste criado para o projeto.'),
+        caption: both('Library with test games made for the project, in Portuguese.', 'Biblioteca com jogos de teste criados para o projeto.'),
       },
     ],
     videos: [],
