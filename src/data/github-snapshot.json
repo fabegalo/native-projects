@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2027-01-02T06:20:10.049Z",
+  "generatedAt": "2027-01-02T17:48:15.979Z",
   "repos": {
     "x360-native": {
       "name": "x360-native",
@@ -24,8 +24,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2027-01-02T01:33:42Z",
-      "lastCommitAt": "2027-01-02T01:33:13Z",
+      "pushedAt": "2027-01-02T17:32:59Z",
+      "lastCommitAt": "2027-01-02T17:32:47Z",
       "releases": [
         {
           "tag": "v1.66.4",
@@ -277,8 +277,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2027-01-02T06:02:27Z",
-      "lastCommitAt": "2027-01-02T05:55:46Z",
+      "pushedAt": "2027-01-02T16:52:18Z",
+      "lastCommitAt": "2027-01-02T09:42:59Z",
       "releases": [
         {
           "tag": "v0.47.1-preview.1",
@@ -391,8 +391,8 @@
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2027-01-02T06:10:23Z",
-      "lastCommitAt": "2027-01-02T06:10:16Z",
+      "pushedAt": "2027-01-02T07:01:44Z",
+      "lastCommitAt": "2027-01-02T07:01:36Z",
       "releases": [
         {
           "tag": "v0.6.1-beta.1",
@@ -837,7 +837,7 @@
       "stars": 0,
       "forks": 0,
       "openIssues": 0,
-      "language": "Python",
+      "language": "C++",
       "license": "BSD-3-Clause",
       "topics": [],
       "hasIssues": true,
@@ -855,14 +855,14 @@
       "stars": 0,
       "forks": 0,
       "openIssues": 0,
-      "language": "Python",
+      "language": "C++",
       "license": "BSD-3-Clause",
       "topics": [],
       "hasIssues": true,
       "hasDiscussions": false,
       "defaultBranch": "main",
-      "pushedAt": "2027-01-02T06:02:29Z",
-      "lastCommitAt": "2027-01-02T05:34:12Z",
+      "pushedAt": "2027-01-02T07:17:20Z",
+      "lastCommitAt": "2027-01-02T07:17:13Z",
       "releases": [],
       "stale": false
     },
@@ -873,7 +873,7 @@
       "stars": 0,
       "forks": 0,
       "openIssues": 0,
-      "language": "Python",
+      "language": "QML",
       "license": "BSD-3-Clause",
       "topics": [],
       "hasIssues": true,
@@ -881,6 +881,24 @@
       "defaultBranch": "main",
       "pushedAt": "2027-01-02T06:02:28Z",
       "lastCommitAt": "2027-01-02T05:34:11Z",
+      "releases": [],
+      "stale": false
+    },
+    "switch-native": {
+      "name": "switch-native",
+      "url": "https://github.com/fabegalo/switch-native",
+      "description": "Nintendo Switch native project.",
+      "stars": 0,
+      "forks": 0,
+      "openIssues": 0,
+      "language": "QML",
+      "license": "BSD-3-Clause",
+      "topics": [],
+      "hasIssues": true,
+      "hasDiscussions": false,
+      "defaultBranch": "main",
+      "pushedAt": "2027-01-02T17:43:06Z",
+      "lastCommitAt": "2027-01-02T17:40:12Z",
       "releases": [],
       "stale": false
     }

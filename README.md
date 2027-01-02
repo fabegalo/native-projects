@@ -1,6 +1,6 @@
 # Native Projects
 
-Official site for fourteen experimental, open-source console research projects:
+Official site for fifteen experimental, open-source console research projects:
 
 | Project | Console | Approach |
 |---|---|---|
@@ -16,8 +16,9 @@ Official site for fourteen experimental, open-source console research projects:
 | [ps1-native](https://github.com/fabegalo/ps1-native) | PlayStation | R3000A offline AOT with its own translator, hardware code adapted from ares, games started from the original menu |
 | [xbox-native](https://github.com/fabegalo/xbox-native) | Xbox | x86 offline AOT with a fork of xboxrecomp on Direct3D 11, original dashboard and first games on Windows x64 |
 | [nes-native](https://github.com/fabegalo/nes-native) | NES / Famicom | 6502 offline AOT with an ares hardware runtime, first cartridges and the original Disk System BIOS on Windows x64 |
-| [dreamcast-native](https://github.com/fabegalo/dreamcast-native) | Dreamcast | Just started: read-only check of GDI and CUE discs, AOT planned |
+| [dreamcast-native](https://github.com/fabegalo/dreamcast-native) | Dreamcast | SH-4 and ARM7 offline AOT, the original boot ROM and a first game on Windows x64 |
 | [neogeo-native](https://github.com/fabegalo/neogeo-native) | Neo Geo AES / MVS | Just started: read-only check of NeoSD files and ROM sets, AOT planned |
+| [switch-native](https://github.com/fabegalo/switch-native) | Nintendo Switch | Just started: library and read-only check of NRO, NSO, NSP and XCI files, AOT planned |
 
 **Live site:** https://fabegalo.github.io/native-projects/ (English) · https://fabegalo.github.io/native-projects/pt-br/ (Português)
 

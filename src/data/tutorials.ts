@@ -44,8 +44,8 @@ export interface Tutorial {
 
 const both = (en: string, pt: string): L => ({ en, pt });
 
-/** Clone and build steps that nes, dreamcast and neogeo share. */
-const sourceSteps = (slug: Slug, submodules = false): Step[] => [
+/** Clone and build steps that nes, dreamcast, neogeo and switch share. */
+const sourceSteps = (slug: Slug, { submodules = false, ninja = false } = {}): Step[] => [
   {
     title: both('Get the code', 'Baixe o código'),
     body: both('On Windows, use a Visual Studio developer PowerShell for this step and the next one.', 'No Windows, use o PowerShell de desenvolvedor do Visual Studio neste passo e no próximo.'),
@@ -60,7 +60,7 @@ const sourceSteps = (slug: Slug, submodules = false): Step[] => [
         text: [
           '$tools = python scripts/bootstrap_cmake.py',
           'python scripts/bootstrap_qt.py windows-x64 --root .local/qt --cache .local/downloads',
-          '& "$tools/cmake.exe" -S . -B build -A x64 "-DCMAKE_PREFIX_PATH=$PWD/.local/qt/windows-x64"',
+          `& "$tools/cmake.exe" -S . -B build ${ninja ? '-G Ninja "-DCMAKE_TOOLCHAIN_FILE=scripts/windows_llvm.cmake"' : '-A x64'} "-DCMAKE_PREFIX_PATH=$PWD/.local/qt/windows-x64"`,
           '& "$tools/cmake.exe" --build build --config Release --parallel 2',
           '& "$tools/cmake.exe" --install build --config Release --prefix stage',
         ].join('\n'),
@@ -80,18 +80,20 @@ const sourceSteps = (slug: Slug, submodules = false): Step[] => [
   },
 ];
 
-/** dreamcast and neogeo only check files for now. */
-const fileCheckGuide = (slug: Slug, files: L, example: string, note: L): Tutorial => ({
+/** neogeo and switch only check files for now. */
+const fileCheckGuide = (slug: Slug, files: L, example: string, note: L, ninja = false): Tutorial => ({
   slug,
   audience: 'developers',
   platform: both('Windows, Linux and macOS 14.4 or later · checks files, does not run games', 'Windows, Linux e macOS 14.4 ou mais novo · verifica arquivos, não roda jogos'),
   requirements: [
-    both('Git, Python 3.12 or later and curl. The scripts download CMake 4.5.2 and Qt 6.12.1.', 'Git, Python 3.12 ou mais novo e curl. Os scripts baixam o CMake 4.5.2 e o Qt 6.12.1.'),
+    ninja
+      ? both('Git, Python 3.12 or later and curl, plus Ninja on Windows. The scripts download CMake 4.5.2, Qt 6.12.1 and, on Windows, the LLVM compiler.', 'Git, Python 3.12 ou mais novo e curl, e também o Ninja no Windows. Os scripts baixam o CMake 4.5.2, o Qt 6.12.1 e, no Windows, o compilador LLVM.')
+      : both('Git, Python 3.12 or later and curl. The scripts download CMake 4.5.2 and Qt 6.12.1.', 'Git, Python 3.12 ou mais novo e curl. Os scripts baixam o CMake 4.5.2 e o Qt 6.12.1.'),
     both('On Windows, Visual Studio with the C++ desktop tools and the Windows SDK. On Linux and macOS, a C++20 compiler and bsdtar.', 'No Windows, o Visual Studio com as ferramentas de C++ para desktop e o Windows SDK. No Linux e no macOS, um compilador C++20 e o bsdtar.'),
     files,
   ],
   steps: [
-    ...sourceSteps(slug),
+    ...sourceSteps(slug, { ninja }),
     {
       title: both('Check a file', 'Verifique um arquivo'),
       body: both(
@@ -717,7 +719,7 @@ export const tutorials: Tutorial[] = [
       both('Your own cartridges as .nes or disks as .fds. Disks also need your own disksys.rom BIOS.', 'Seus próprios cartuchos em .nes ou discos em .fds. Discos também precisam da sua própria BIOS disksys.rom.'),
     ],
     steps: [
-      ...sourceSteps('nes-native', true),
+      ...sourceSteps('nes-native', { submodules: true }),
       {
         title: both('Add your files', 'Adicione seus arquivos'),
         body: both('Put games in content/games/ and, for disks, the BIOS at content/firmware/fds/disksys.rom. They enter the library when you first open the launcher.', 'Coloque os jogos em content/games/ e, para usar discos, a BIOS em content/firmware/fds/disksys.rom. Eles entram na biblioteca quando você abre o launcher pela primeira vez.'),
@@ -749,16 +751,61 @@ export const tutorials: Tutorial[] = [
       { label: both('Build from source (README)', 'Compilar a partir do código (README)'), path: '#build-from-source' },
     ],
   },
-  fileCheckGuide(
-    'dreamcast-native',
-    both('Your own disc as .gdi or .cue, in one folder with its original track names. A CUE needs density markers and one 2352-byte-sector BIN file per track.', 'Seu próprio disco em .gdi ou .cue, numa pasta com os nomes originais das faixas. Um CUE precisa de marcadores de densidade e de um arquivo BIN de setores de 2352 bytes por faixa.'),
-    '.gdi / .cue',
-    both('No BIOS is needed to check a disc. There is no official download of the Dreamcast BIOS: when the project starts using it, it has to come from your own console.', 'Verificar um disco não precisa de BIOS. Não existe download oficial da BIOS do Dreamcast: quando o projeto passar a usá-la, ela precisa vir do seu próprio console.'),
-  ),
+  {
+    slug: 'dreamcast-native',
+    audience: 'developers',
+    platform: both('Windows x64 (Linux, macOS and ARM64 were only tested in CI, without games)', 'Windows x64 (Linux, macOS e ARM64 só foram testados na CI, sem jogos)'),
+    requirements: [
+      both('Git, Python 3.12 or later and curl. The scripts download CMake 4.5.2 and Qt 6.12.1, and the first preparation downloads LLVM.', 'Git, Python 3.12 ou mais novo e curl. Os scripts baixam o CMake 4.5.2 e o Qt 6.12.1, e a primeira preparação baixa o LLVM.'),
+      both('On Windows, Visual Studio with the C++ desktop tools and the Windows SDK. On Linux and macOS, a C++20 compiler and bsdtar.', 'No Windows, o Visual Studio com as ferramentas de C++ para desktop e o Windows SDK. No Linux e no macOS, um compilador C++20 e o bsdtar.'),
+      both('dc_boot.bin and dc_flash.bin from your own console.', 'O dc_boot.bin e o dc_flash.bin do seu próprio console.'),
+      both('Your own disc as .gdi or .cue, in one folder with its original track names. A CUE needs density markers and one 2352-byte-sector BIN file per track.', 'Seu próprio disco em .gdi ou .cue, numa pasta com os nomes originais das faixas. Um CUE precisa de marcadores de densidade e de um arquivo BIN de setores de 2352 bytes por faixa.'),
+    ],
+    steps: [
+      ...sourceSteps('dreamcast-native'),
+      {
+        title: both('Add your files', 'Adicione seus arquivos'),
+        body: both('Put dc_boot.bin in content/firmware/boot/, dc_flash.bin in content/firmware/flash/ and each disc in its own folder inside content/games/. They enter the library when you first open the launcher.', 'Coloque o dc_boot.bin em content/firmware/boot/, o dc_flash.bin em content/firmware/flash/ e cada disco numa pasta própria dentro de content/games/. Eles entram na biblioteca quando você abre o launcher pela primeira vez.'),
+        note: both('There is no official download of the Dreamcast BIOS. Both files have to come from your own console.', 'Não existe download oficial da BIOS do Dreamcast. Os dois arquivos precisam vir do seu próprio console.'),
+      },
+      {
+        title: both('Play', 'Jogue'),
+        body: both('Open dreamcast-native in the stage/bin folder, inside the source folder, select a disc and then Play. You can also start the system menu without a disc. The first preparation takes some minutes. If the session ends with a notice about missing code, start it again.', 'Abra o dreamcast-native na pasta stage/bin, dentro da pasta do código, escolha um disco e clique em Jogar. Também dá para abrir o menu do sistema sem disco. A primeira preparação leva alguns minutos. Se a sessão terminar com um aviso de código que falta, abra de novo.'),
+      },
+    ],
+    expect: [
+      both('The original system and Rayman 2 run. No other game was tested, and none was played to its end.', 'O sistema original e Rayman 2 rodam. Nenhum outro jogo foi testado, e nenhum foi jogado até o fim.'),
+      both('Your files are only read. The clock, settings and VMU saves stay in .local/state/.', 'Os seus arquivos são apenas lidos. O relógio, os ajustes e os saves do VMU ficam em .local/state/.'),
+    ],
+    extra: {
+      title: both('Default keyboard', 'Teclado padrão'),
+      rows: [
+        { key: '← ↑ ↓ →', value: both('D-pad', 'Direcional') },
+        { key: 'I J K L', value: both('Analog stick', 'Analógico') },
+        { key: 'Z X A S', value: both('A B X Y', 'A B X Y') },
+        { key: 'Q / W', value: both('Triggers', 'Gatilhos') },
+        { key: 'Enter', value: both('Start', 'Start') },
+        { key: 'F11', value: both('Full screen', 'Tela cheia') },
+        { key: 'Pause', value: both('Pause', 'Pausar') },
+        { key: 'Esc', value: both('End the session', 'Encerrar a sessão') },
+      ],
+    },
+    docs: [
+      { label: both('Development status', 'Estado do projeto'), path: 'blob/main/STATUS.md' },
+      { label: both('Build from source (README)', 'Compilar a partir do código (README)'), path: '#build-from-source' },
+    ],
+  },
   fileCheckGuide(
     'neogeo-native',
     both('Your own cartridge as a NeoSD .neo file, or as separate .rom chips that share the same name prefix, such as demo_p1.rom.', 'Seu próprio cartucho em arquivo .neo do NeoSD, ou em chips .rom separados com o mesmo prefixo no nome, como demo_p1.rom.'),
     '.neo / .rom',
     both('No BIOS is needed to check a cartridge. There is no official download of the Neo Geo BIOS: when the project starts using it, it has to come from your own console.', 'Verificar um cartucho não precisa de BIOS. Não existe download oficial da BIOS do Neo Geo: quando o projeto passar a usá-la, ela precisa vir do seu próprio console.'),
+  ),
+  fileCheckGuide(
+    'switch-native',
+    both('Your own files from an original Nintendo Switch: .nro, .nso, .nsp or .xci.', 'Seus próprios arquivos de um Nintendo Switch original: .nro, .nso, .nsp ou .xci.'),
+    '.nro / .nso / .nsp / .xci',
+    both('No firmware or keys are needed. The check reads only the outer structure and does not confirm that a package holds a game.', 'Não precisa de firmware nem de chaves. A verificação lê só a estrutura externa e não confirma que um pacote contém um jogo.'),
+    true,
   ),
 ];

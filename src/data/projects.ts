@@ -9,7 +9,7 @@
 import media from './media.json';
 
 export type L = { en: string; pt: string };
-export type Slug = 'x360-native' | 'ps2-native' | 'xone-native' | 'ps3-native' | 'megadrive-native' | 'snes-native' | 'psp-native' | 'psvita-native' | 'n64-native' | 'ps1-native' | 'xbox-native' | 'nes-native' | 'dreamcast-native' | 'neogeo-native';
+export type Slug = 'x360-native' | 'ps2-native' | 'xone-native' | 'ps3-native' | 'megadrive-native' | 'snes-native' | 'psp-native' | 'psvita-native' | 'n64-native' | 'ps1-native' | 'xbox-native' | 'nes-native' | 'dreamcast-native' | 'neogeo-native' | 'switch-native';
 
 export type PlatformState = 'evidence' | 'package' | 'ci' | 'planned';
 
@@ -783,6 +783,7 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
+      { date: '2027-01-02', text: both('On main, textures that did not change are checked with less work. One title scene went from 24.8–27.0 to 27.9–28.6 FPS.', 'Na main, texturas que não mudaram são conferidas com menos trabalho. Uma cena de tela de título passou de 24,8–27,0 para 27,9–28,6 FPS.') },
       { date: '2026-12-31', text: both('On main, the opening fight of God of War: Ascension averaged 26 FPS over 30 seconds.', 'Na main, a luta de abertura de God of War: Ascension teve média de 26 FPS em 30 segundos.') },
       { date: '2026-12-29', text: both('On main, the opening fight of God of War: Ascension runs and answers to the controller, at about 8 FPS.', 'Na main, a luta de abertura de God of War: Ascension roda e responde ao controle, a cerca de 8 FPS.') },
       { date: '2026-12-28', text: both('0.47.1-preview.1 for Windows x64: Prepare can now install the missing C++ tools and then continue.', '0.47.1-preview.1 para Windows x64: o Prepare agora consegue instalar as ferramentas C++ que faltam e continuar.') },
@@ -1037,8 +1038,8 @@ export const projects: Project[] = [
     status: { label: both('Experimental · beta release', 'Experimental · release beta'), tone: 'release' },
     stage: {
       release: { en: '0.6.1-beta.1 (28 Dec) has packages for Windows, Linux and macOS on x64 and ARM64, all with Python, CMake and Ninja, and the launcher asks before installing what is missing. The documented game results come from the previous beta on Windows x64: Super Mario World, both Donkey Kong Country games, Yoshi’s Island (Super FX) and A Link to the Past reached gameplay. SA-1 and DSP-1 games and PAL cartridges are not validated.', pt: 'A 0.6.1-beta.1 (28/12) traz pacotes para Windows, Linux e macOS em x64 e ARM64, todos com Python, CMake e Ninja, e o launcher pergunta antes de instalar o que faltar. Os resultados documentados com jogos são da beta anterior no Windows x64: Super Mario World, os dois Donkey Kong Country, Yoshi’s Island (Super FX) e A Link to the Past chegaram ao gameplay. Jogos com SA-1 e DSP-1 e cartuchos PAL não estão validados.' },
-      main: { en: 'Since the first beta: a Super Mario World recheck found no save progression, Zelda reached the Lamp and the outdoor guard, BS-X routines built in download RAM are prepared offline, and optional RetroAchievements arrived for cartridges. NTSC and PAL frame rates were measured on the owned test cartridge (60.16 and 50.07 fps in a window). On 2 Jan, with scripted input, Super Mario Kart reached a race and Super Mario All-Stars + Super Mario World reached World 1-1; before, both stopped at startup.', pt: 'Depois da primeira beta: uma nova checagem do Super Mario World não achou progresso no save, o Zelda chegou à Lamparina e ao guarda lá fora, as rotinas do BS-X montadas na RAM de download são preparadas offline, e chegou o RetroAchievements opcional para cartuchos. As taxas de quadros NTSC e PAL foram medidas no cartucho de teste próprio (60,16 e 50,07 fps em janela). Em 02/01, com entrada roteirizada, Super Mario Kart chegou a uma corrida e Super Mario All-Stars + Super Mario World chegou ao World 1-1; antes, os dois paravam ao iniciar.' },
-      research: { en: 'SA-1 and other coprocessor games, Super Mario Kart (DSP-1) beyond its first race, PAL cartridges, Super Mario World showing its save in-game, Yoshi’s Island past the first level, and Linux and macOS outside CI.', pt: 'Jogos com SA-1 e outros coprocessadores, Super Mario Kart (DSP-1) além da primeira corrida, cartuchos PAL, Super Mario World mostrando o save dentro do jogo, Yoshi’s Island além da primeira fase, e Linux e macOS fora da CI.' },
+      main: { en: 'Since the first beta: a Super Mario World recheck found no save progression, Zelda reached the Lamp and the outdoor guard, BS-X routines built in download RAM are prepared offline, and optional RetroAchievements arrived for cartridges. NTSC and PAL frame rates were measured on the owned test cartridge (60.16 and 50.07 fps in a window). On 2 Jan, with scripted input, Super Mario Kart reached a race and Super Mario All-Stars + Super Mario World reached World 1-1; before, both stopped at startup. The same day, with help from memory captured in earlier runs, Doom and The Mask reached a level, Chrono Trigger its opening dialogue and Super Mario RPG (SA-1) its opening castle, where Mario moves.', pt: 'Depois da primeira beta: uma nova checagem do Super Mario World não achou progresso no save, o Zelda chegou à Lamparina e ao guarda lá fora, as rotinas do BS-X montadas na RAM de download são preparadas offline, e chegou o RetroAchievements opcional para cartuchos. As taxas de quadros NTSC e PAL foram medidas no cartucho de teste próprio (60,16 e 50,07 fps em janela). Em 02/01, com entrada roteirizada, Super Mario Kart chegou a uma corrida e Super Mario All-Stars + Super Mario World chegou ao World 1-1; antes, os dois paravam ao iniciar. No mesmo dia, com a ajuda de memória capturada em execuções anteriores, Doom e The Mask chegaram a uma fase, Chrono Trigger ao diálogo de abertura e Super Mario RPG (SA-1) ao castelo da abertura, onde Mario se move.' },
+      research: { en: 'Super Mario RPG (SA-1) past its opening, other coprocessors, Super Mario Kart (DSP-1) beyond its first race, PAL cartridges, Super Mario World showing its save in-game, Yoshi’s Island past the first level, and Linux and macOS outside CI.', pt: 'Super Mario RPG (SA-1) além da abertura, outros coprocessadores, Super Mario Kart (DSP-1) além da primeira corrida, cartuchos PAL, Super Mario World mostrando o save dentro do jogo, Yoshi’s Island além da primeira fase, e Linux e macOS fora da CI.' },
     },
     intro: [
       both(
@@ -1093,8 +1094,8 @@ export const projects: Project[] = [
       },
       {
         area: both('More cartridges', 'Mais cartuchos'),
-        done: both('On main (2 Jan), with scripted input and sound: a race in Super Mario Kart, World 1-1 in Super Mario All-Stars + Super Mario World, the first pitch in Super Baseball Simulator 1.000 and the maze in Ms. Pac-Man. SimCity 2000 reached map selection', 'Na main (02/01), com entrada roteirizada e som: uma corrida em Super Mario Kart, o World 1-1 em Super Mario All-Stars + Super Mario World, o primeiro arremesso em Super Baseball Simulator 1.000 e o labirinto em Ms. Pac-Man. SimCity 2000 chegou à seleção de mapa'),
-        next: both('Longer sessions and a speed test; The Mask still stops at startup', 'Sessões mais longas e um teste de velocidade; The Mask ainda para ao iniciar'),
+        done: both('On main (2 Jan), with scripted input and sound: a race in Super Mario Kart, World 1-1 in Super Mario All-Stars + Super Mario World, the first pitch in Super Baseball Simulator 1.000 and the maze in Ms. Pac-Man. SimCity 2000 reached map selection. With captured memory: a level in Doom and The Mask, and the opening of Chrono Trigger', 'Na main (02/01), com entrada roteirizada e som: uma corrida em Super Mario Kart, o World 1-1 em Super Mario All-Stars + Super Mario World, o primeiro arremesso em Super Baseball Simulator 1.000 e o labirinto em Ms. Pac-Man. SimCity 2000 chegou à seleção de mapa. Com memória capturada: uma fase em Doom e The Mask, e a abertura de Chrono Trigger'),
+        next: both('Longer sessions, a speed test, and first starts without captured memory', 'Sessões mais longas, um teste de velocidade e primeiras aberturas sem memória capturada'),
       },
       {
         area: both('Adapters', 'Adaptadores'),
@@ -1103,8 +1104,8 @@ export const projects: Project[] = [
       },
       {
         area: both('Coprocessors', 'Coprocessadores'),
-        done: both('Super FX runs a commercial game (Yoshi’s Island); on main, DSP-1 runs a race in Super Mario Kart. SA-1 is bound to offline operations but checked only with the project’s own test programs', 'O Super FX roda um jogo comercial (Yoshi’s Island); na main, o DSP-1 roda uma corrida em Super Mario Kart. O SA-1 está ligado a operações offline, mas só foi verificado com programas de teste do próprio projeto'),
-        next: both('A commercial game with SA-1; CX4, S-DD1, SPC7110 and others', 'Um jogo comercial com SA-1; CX4, S-DD1, SPC7110 e outros'),
+        done: both('Super FX runs a commercial game (Yoshi’s Island); on main, DSP-1 runs a race in Super Mario Kart, and SA-1 runs the opening of Super Mario RPG', 'O Super FX roda um jogo comercial (Yoshi’s Island); na main, o DSP-1 roda uma corrida em Super Mario Kart, e o SA-1 roda a abertura de Super Mario RPG'),
+        next: both('Super Mario RPG from a first start, without captured memory; CX4, S-DD1, SPC7110 and others', 'Super Mario RPG desde a primeira abertura, sem memória capturada; CX4, S-DD1, SPC7110 e outros'),
       },
       {
         area: both('Platforms', 'Plataformas'),
@@ -1118,6 +1119,7 @@ export const projects: Project[] = [
       },
     ],
     highlights: [
+      { date: '2027-01-02', text: both('On main, Doom and The Mask reached a level and Super Mario RPG reached its opening castle, using memory captured in earlier runs.', 'Na main, Doom e The Mask chegaram a uma fase e Super Mario RPG chegou ao castelo da abertura, usando memória capturada em execuções anteriores.') },
       { date: '2027-01-02', text: both('On main, games that stopped while loading their sound now start. Super Mario Kart reached a race, and Super Mario All-Stars + Super Mario World reached World 1-1.', 'Na main, jogos que paravam ao carregar o som agora iniciam. Super Mario Kart chegou a uma corrida, e Super Mario All-Stars + Super Mario World chegou ao World 1-1.') },
       { date: '2026-12-29', text: both('On main, the launcher fetches missing covers and keeps them for offline use, and RetroAchievements also works in Linux and macOS builds.', 'Na main, o launcher busca as capas que faltam e as guarda para uso offline, e o RetroAchievements também entra nos builds para Linux e macOS.') },
       { date: '2026-12-28', text: both('0.6.1-beta.1 for six systems. The launcher requests the missing compiler on Windows, Linux and macOS.', '0.6.1-beta.1 para seis sistemas. O launcher solicita o compilador que faltar no Windows, no Linux e no macOS.') },
@@ -2125,66 +2127,82 @@ export const projects: Project[] = [
     isa: 'SH-4',
     accent: '#ff8a3d',
     accentSoft: '#7a3405',
-    tagline: both('Just started: it checks Dreamcast disc images.', 'Recém-iniciado: verifica imagens de disco do Dreamcast.'),
+    tagline: both('The original system and a first game, translated offline.', 'O sistema original e um primeiro jogo, traduzidos offline.'),
     summary: both(
-      'A new project for the Sega Dreamcast. For now, its launcher opens a .gdi or .cue file and shows how many data tracks, audio tracks and sectors the disc has. It does not run games yet, and there is no download.',
-      'Um projeto novo para o Sega Dreamcast. Por enquanto, o launcher abre um arquivo .gdi ou .cue e mostra quantas faixas de dados, faixas de áudio e setores o disco tem. Ele ainda não roda jogos e não tem download.',
+      'Translates Dreamcast code to native code before launch. On Windows x64, the console’s original boot ROM starts with its animation and menu, and Rayman 2 runs from it, completes the first level and loads the second. There is no download yet: you build it from source.',
+      'Traduz o código do Dreamcast para código nativo antes de iniciar. No Windows x64, a boot ROM original do console inicia com a animação e o menu, e Rayman 2 roda a partir dela, conclui a primeira fase e carrega a segunda. Ainda não há download: é preciso compilar pelo código.',
     ),
-    reached: both('Reads GDI and CUE disc layouts; no game runs yet', 'Lê a estrutura de discos GDI e CUE; nenhum jogo roda ainda'),
-    tech: both('GDI / CUE reader · Qt launcher · AOT planned', 'Leitor GDI / CUE · launcher Qt · AOT planejado'),
-    status: { label: both('Just started · checks files only', 'Recém-iniciado · só verifica arquivos'), tone: 'research' },
+    reached: both('The original boot ROM starts; Rayman 2 completes its first level', 'A boot ROM original inicia; Rayman 2 conclui a primeira fase'),
+    tech: both('SH-4 and ARM7 AOT → C++ · PowerVR2 on the processor', 'AOT SH-4 e ARM7 → C++ · PowerVR2 no processador'),
+    status: { label: both('Early development · source only', 'Desenvolvimento inicial · só pelo código'), tone: 'research' },
     stage: {
       release: null,
-      main: { en: 'On 2 Jan, the launcher read GDI and GD-ROM CUE discs, checked that the track files were there and refused damaged layouts. It only reads: your files are not changed. The tests used files made for the project, not games.', pt: 'Em 02/01, o launcher leu discos GDI e CUE de GD-ROM, conferiu se os arquivos das faixas estavam lá e recusou estruturas danificadas. Ele só lê: os seus arquivos não são alterados. Os testes usaram arquivos criados para o projeto, não jogos.' },
-      research: { en: 'Everything that runs a game: starting the console, processor, graphics, sound and disc playback.', pt: 'Tudo o que faz um jogo rodar: início do console, processador, gráficos, som e leitura do disco em jogo.' },
+      main: { en: 'On Windows x64, the original boot ROM shows its animation and menu and starts a disc. Rayman 2 makes a save on the VMU, completes the first level and loads the second, in a test with scripted input. The window holds 50 frames per second in 30-second runs. Nobody has listened to the sound yet.', pt: 'No Windows x64, a boot ROM original mostra a animação e o menu e inicia um disco. Rayman 2 cria um save no VMU, conclui a primeira fase e carrega a segunda, num teste com entrada roteirizada. A janela mantém 50 quadros por segundo em execuções de 30 segundos. Ninguém ouviu o som ainda.' },
+      research: { en: 'Other games, a game played to its end, the sound, and sessions on Linux, macOS and ARM64.', pt: 'Outros jogos, um jogo até o fim, o som, e sessões no Linux, no macOS e em ARM64.' },
     },
     intro: [
-      both('dreamcast-native is at its first step: reading your files correctly. The plan is the same as in the other projects, with the game’s code translated before launch.', 'O dreamcast-native está no primeiro passo: ler os seus arquivos corretamente. O plano é o mesmo dos outros projetos, com o código do jogo traduzido antes de iniciar.'),
-      both('The console’s boot ROM and flash have their own folders, but nothing starts from them yet. Checking a disc does not need them.', 'A boot ROM e a flash do console têm pastas próprias, mas nada inicia por elas ainda. Verificar um disco não precisa delas.'),
+      both('dreamcast-native starts the console’s original boot ROM, alone or with a disc. All the code is translated before the session, with no interpreter.', 'O dreamcast-native inicia a boot ROM original do console, sozinha ou com um disco. Todo o código é traduzido antes da sessão, sem interpretador.'),
+      both('You need dc_boot.bin and dc_flash.bin from your own console. Both are only read: the clock, settings and VMU saves of a session are kept apart.', 'Você precisa do dc_boot.bin e do dc_flash.bin do seu próprio console. Os dois são apenas lidos: o relógio, os ajustes e os saves do VMU da sessão ficam separados.'),
     ],
     goals: [
-      both('A repeatable offline preparation test for the first processor, with a result checked separately.', 'Um teste repetível de preparação offline para o primeiro processador, com resultado conferido à parte.'),
-      both('Then graphics, sound and the first game.', 'Depois, gráficos, som e o primeiro jogo.'),
+      both('Play Rayman 2 further in the window.', 'Avançar mais em Rayman 2 na janela.'),
+      both('A second disc, fixing what it shows in the shared devices.', 'Um segundo disco, corrigindo o que ele mostrar nos dispositivos compartilhados.'),
     ],
     pipeline: [
       {
-        title: both('Check your file', 'Verificar o arquivo'),
-        body: both('Available now. The launcher reads the file and shows what it contains, without changing it.', 'Já disponível. O launcher lê o arquivo e mostra o que há nele, sem alterá-lo.'),
+        title: both('Import', 'Importar'),
+        body: both('The launcher reads .gdi and .cue discs, and your boot ROM and flash. Your files are not changed.', 'O launcher lê discos .gdi e .cue, e a sua boot ROM e flash. Os seus arquivos não são alterados.'),
       },
       {
         title: both('Prepare offline', 'Preparar offline'),
-        body: both('Next step. The game’s code will be translated and compiled before launch.', 'Próximo passo. O código do jogo será traduzido e compilado antes de iniciar.'),
+        body: both('SH-4 and ARM7 code is found, translated to C++ and compiled. The first preparation takes some minutes.', 'O código SH-4 e ARM7 é encontrado, traduzido para C++ e compilado. A primeira preparação leva alguns minutos.'),
       },
       {
         title: both('Run', 'Rodar'),
-        body: both('Not started. It needs graphics, sound and controls.', 'Ainda não começou. Depende de gráficos, som e controles.'),
+        body: both('The session loads only prepared code, with picture, controls and VMU.', 'A sessão carrega só código preparado, com imagem, controles e VMU.'),
+      },
+      {
+        title: both('Stop and include', 'Parar e incluir'),
+        body: both('If the session reaches code that was not prepared, it ends with a notice. The next start adds that code first.', 'Se a sessão chega a um código que não foi preparado, ela termina com um aviso. A próxima abertura adiciona esse código antes.'),
       },
     ],
     matrix: [
       {
-        area: both('Disc check', 'Verificação do disco'),
-        done: both('GDI, and CUE with density markers and one 2352-byte-sector BIN file per track: data tracks, audio tracks and sectors', 'GDI, e CUE com marcadores de densidade e um arquivo BIN de setores de 2352 bytes por faixa: faixas de dados, faixas de áudio e setores'),
-        next: both('Playing the disc', 'Rodar o disco'),
+        area: both('Original system', 'Sistema original'),
+        done: both('The boot ROM runs from its first instruction: animation, date screen, main menu and starting a disc', 'A boot ROM roda desde a primeira instrução: animação, tela de data, menu principal e início de um disco'),
+        next: both('Two small picture faults: pale shapes behind the logo and a sheared button on the date screen', 'Duas pequenas falhas de imagem: formas claras atrás do logo e um botão torto na tela de data'),
+      },
+      {
+        area: both('Rayman 2 (USA)', 'Rayman 2 (USA)'),
+        done: both('Menu, a save on the VMU, the opening and the first level, and the second level loads. Checked with scripted input and no window', 'Menu, um save no VMU, a abertura e a primeira fase, e a segunda fase carrega. Verificado com entrada roteirizada e sem janela'),
+        next: both('The rest of the game, and listening to the sound', 'O resto do jogo, e ouvir o som'),
+      },
+      {
+        area: both('Speed', 'Velocidade'),
+        done: both('The window holds 50 frames per second in 30-second runs, the console’s rate with the European flash used. Without a window it reaches about 125', 'A janela mantém 50 quadros por segundo em execuções de 30 segundos, a taxa do console com a flash europeia usada. Sem janela, chega a cerca de 125'),
+        next: both('Longer sessions', 'Sessões mais longas'),
+      },
+      {
+        area: both('Hardware', 'Hardware'),
+        done: both('SH-4, ARM7, PowerVR2 graphics on the processor, AICA sound chip, disc drive, controller and VMU', 'SH-4, ARM7, gráficos do PowerVR2 no processador, chip de som AICA, leitor de disco, controle e VMU'),
+        next: both('MMU, modem, dithering and a few graphics and sound transfers', 'MMU, modem, dithering e algumas transferências de gráficos e som'),
       },
       {
         area: both('Launcher', 'Launcher'),
-        done: both('Library with covers, firmware page and settings, in Portuguese and English. Play does not start games yet', 'Biblioteca com capas, página de firmware e configurações, em português e inglês. Jogar ainda não inicia jogos'),
+        done: both('Library with covers, firmware page and Play for discs and the system menu, in Portuguese and English', 'Biblioteca com capas, página de firmware e Jogar para discos e para o menu do sistema, em português e inglês'),
         next: both('A published package', 'Um pacote publicado'),
-      },
-      {
-        area: both('Games', 'Jogos'),
-        done: both('None yet', 'Nenhum ainda'),
-        next: both('Processor, graphics and sound', 'Processador, gráficos e som'),
       },
     ],
     highlights: [
+      { date: '2027-01-02', text: both('The original boot ROM and a first game run: Rayman 2 completes its first level and loads the second.', 'A boot ROM original e um primeiro jogo rodam: Rayman 2 conclui a primeira fase e carrega a segunda.') },
       { date: '2027-01-02', text: both('New launcher with a library, covers, a firmware page and settings. It does not start games yet.', 'Novo launcher com biblioteca, capas, página de firmware e configurações. Ele ainda não inicia jogos.') },
       { date: '2027-01-02', text: both('Repository created. The first launcher checks .gdi and .cue discs, and CI builds it for Windows, Linux and macOS.', 'Repositório criado. O primeiro launcher verifica discos .gdi e .cue, e a CI o compila para Windows, Linux e macOS.') },
     ],
     platforms: [
-      { name: 'Windows x64 / ARM64', state: 'ci', note: both('File check only', 'Só a verificação de arquivos') },
-      { name: 'Linux x64 / ARM64', state: 'ci', note: both('File check only', 'Só a verificação de arquivos') },
-      { name: 'macOS 14.4+', state: 'ci', note: both('Intel and Apple silicon; file check only', 'Intel e Apple silicon; só a verificação de arquivos') },
+      { name: 'Windows x64', state: 'evidence', note: both('Original system and one game', 'Sistema original e um jogo') },
+      { name: 'Windows ARM64', state: 'ci' },
+      { name: 'Linux x64 / ARM64', state: 'ci' },
+      { name: 'macOS 14.4+', state: 'ci', note: both('Intel and Apple silicon', 'Intel e Apple silicon') },
     ],
     shots: [
       {
@@ -2203,7 +2221,7 @@ export const projects: Project[] = [
     ],
     contributing: null,
     license: both('BSD-3-Clause. The launcher uses Qt under its own license. No games, BIOS files or system software are included.', 'BSD-3-Clause. O launcher usa o Qt, com licença própria. Nenhum jogo, BIOS ou software do sistema é incluído.'),
-    credits: both('Format references: Flycast and MAME.', 'Referências do formato: Flycast e MAME.'),
+    credits: both('Format references: Flycast and MAME. Sound chip tables from MAME, and the game window uses SDL 3.', 'Referências do formato: Flycast e MAME. Tabelas do chip de som do MAME, e a janela do jogo usa SDL 3.'),
   },
   {
     slug: 'neogeo-native',
@@ -2294,6 +2312,95 @@ export const projects: Project[] = [
     contributing: null,
     license: both('BSD-3-Clause. The launcher uses Qt under its own license. No games, BIOS files or system software are included.', 'BSD-3-Clause. O launcher usa o Qt, com licença própria. Nenhum jogo, BIOS ou software do sistema é incluído.'),
     credits: both('Format reference: the Neo Geo loader in MiSTer.', 'Referência do formato: o carregador de Neo Geo do MiSTer.'),
+  },
+  {
+    slug: 'switch-native',
+    name: 'switch-native',
+    console: 'Switch',
+    maker: 'Nintendo',
+    year: 2017,
+    silicon: 'Tegra X1 · Cortex-A57 · Maxwell',
+    isa: 'ARM64',
+    accent: '#22c7e6',
+    accentSoft: '#0b5263',
+    tagline: both('Just started: it organizes and checks Switch files.', 'Recém-iniciado: organiza e verifica arquivos de Switch.'),
+    summary: both(
+      'A new project for the original Nintendo Switch. For now, its launcher keeps a local library of .nro, .nso, .nsp and .xci files and checks their structure. It does not run games yet, and there is no download.',
+      'Um projeto novo para o Nintendo Switch original. Por enquanto, o launcher mantém uma biblioteca local de arquivos .nro, .nso, .nsp e .xci e confere a estrutura deles. Ele ainda não roda jogos e não tem download.',
+    ),
+    reached: both('Library that recognizes NRO, NSO, NSP and XCI; no game runs yet', 'Biblioteca que reconhece NRO, NSO, NSP e XCI; nenhum jogo roda ainda'),
+    tech: both('NRO / NSO / NSP / XCI reader · Qt launcher · AOT planned', 'Leitor NRO / NSO / NSP / XCI · launcher Qt · AOT planejado'),
+    status: { label: both('Just started · checks files only', 'Recém-iniciado · só verifica arquivos'), tone: 'research' },
+    stage: {
+      release: null,
+      main: { en: 'On 2 Jan, the installed launcher on Windows x64 read NRO, NSO, NSP and XCI files, refused damaged ones and left the originals unchanged. The tests used files made for the project, not games.', pt: 'Em 02/01, o launcher instalado no Windows x64 leu arquivos NRO, NSO, NSP e XCI, recusou os danificados e manteve os originais intactos. Os testes usaram arquivos criados para o projeto, não jogos.' },
+      research: { en: 'Everything that runs a game: offline preparation, system startup, graphics, sound and controls.', pt: 'Tudo o que faz um jogo rodar: preparação offline, início do sistema, gráficos, som e controles.' },
+    },
+    intro: [
+      both('switch-native is at its first step: a library that recognizes your files. The plan is the same as in the other projects, with the code translated before launch.', 'O switch-native está no primeiro passo: uma biblioteca que reconhece os seus arquivos. O plano é o mesmo dos outros projetos, com o código traduzido antes de iniciar.'),
+      both('Checking a file needs no firmware or keys. It only reads the outer structure: nothing is decrypted, and it does not confirm that a package holds a game.', 'Verificar um arquivo não precisa de firmware nem de chaves. A leitura alcança só a estrutura externa: nada é descriptografado, e ela não confirma que um pacote contém um jogo.'),
+    ],
+    goals: [
+      both('Check a small ARM64 homebrew program of the project’s own, before offline preparation is turned on.', 'Verificar um pequeno programa homebrew ARM64 do próprio projeto, antes de ligar a preparação offline.'),
+      both('Then system startup, graphics and the first sessions.', 'Depois, a inicialização do sistema, os gráficos e as primeiras sessões.'),
+    ],
+    pipeline: [
+      {
+        title: both('Check your file', 'Verificar o arquivo'),
+        body: both('Available now. The launcher reads the file and shows what it contains, without changing it.', 'Já disponível. O launcher lê o arquivo e mostra o que há nele, sem alterá-lo.'),
+      },
+      {
+        title: both('Prepare offline', 'Preparar offline'),
+        body: both('Next step. The game’s code will be translated and compiled before launch.', 'Próximo passo. O código do jogo será traduzido e compilado antes de iniciar.'),
+      },
+      {
+        title: both('Run', 'Rodar'),
+        body: both('Not started. It needs graphics, sound and controls.', 'Ainda não começou. Depende de gráficos, som e controles.'),
+      },
+    ],
+    matrix: [
+      {
+        area: both('File check', 'Verificação de arquivos'),
+        done: both('NRO programs, NSO modules, and the file tables of NSP packages and XCI images. Cut or damaged files are refused', 'Programas NRO, módulos NSO e as tabelas de arquivos de pacotes NSP e imagens XCI. Arquivos cortados ou danificados são recusados'),
+        next: both('Module identity and load ranges', 'Identidade dos módulos e faixas de carregamento'),
+      },
+      {
+        area: both('Launcher', 'Launcher'),
+        done: both('Library with your own cover images, firmware page and settings, in Portuguese and English. Play is turned off for now', 'Biblioteca com as suas próprias imagens de capa, página de firmware e configurações, em português e inglês. Jogar está desativado por enquanto'),
+        next: both('A published package', 'Um pacote publicado'),
+      },
+      {
+        area: both('Games', 'Jogos'),
+        done: both('None yet', 'Nenhum ainda'),
+        next: both('Processor, graphics and sound', 'Processador, gráficos e som'),
+      },
+    ],
+    highlights: [
+      { date: '2027-01-02', text: both('Repository created. The first launcher has a library that checks .nro, .nso, .nsp and .xci files, and CI builds it for Windows, Linux and macOS.', 'Repositório criado. O primeiro launcher tem uma biblioteca que verifica arquivos .nro, .nso, .nsp e .xci, e a CI o compila para Windows, Linux e macOS.') },
+    ],
+    platforms: [
+      { name: 'Windows x64 / ARM64', state: 'ci', note: both('File check only', 'Só a verificação de arquivos') },
+      { name: 'Linux x64 / ARM64', state: 'ci', note: both('File check only', 'Só a verificação de arquivos') },
+      { name: 'macOS 14.4+', state: 'ci', note: both('Intel and Apple silicon; file check only', 'Intel e Apple silicon; só a verificação de arquivos') },
+    ],
+    shots: [
+      {
+        id: 'launcher-inspection',
+        kind: 'capture',
+        title: both('Launcher', 'Launcher'),
+        caption: both('Home page with test files made for the project, in Portuguese.', 'Página inicial com arquivos de teste criados para o projeto.'),
+      },
+    ],
+    videos: [],
+    bannerAlt: both('A Nintendo Switch with blue and red controllers beside the switch-native name, in red light.', 'Um Nintendo Switch com controles azul e vermelho ao lado do nome switch-native, em luz vermelha.'),
+    bannerIsConcept: true,
+    docs: [
+      { label: both('Development status', 'Estado do projeto'), path: 'blob/main/STATUS.md' },
+      { label: both('Build from source', 'Compilar a partir do código'), path: '#build-from-source' },
+    ],
+    contributing: null,
+    license: both('BSD-3-Clause. The launcher uses Qt under its own license. No games, firmware or keys are included.', 'BSD-3-Clause. O launcher usa o Qt, com licença própria. Nenhum jogo, firmware ou chave é incluído.'),
+    credits: both('Format references: libnx, switch-tools and hactool.', 'Referências do formato: libnx, switch-tools e hactool.'),
   },
 ];
 

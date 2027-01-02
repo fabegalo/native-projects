@@ -257,5 +257,19 @@
         "source": "docs/launcher-inspection.png"
       }
     }
+  },
+  "switch-native": {
+    "banner": {
+      "width": 2000,
+      "height": 667,
+      "source": "docs/assets/switch-native-banner.png"
+    },
+    "shots": {
+      "launcher-inspection": {
+        "width": 1360,
+        "height": 860,
+        "source": "docs/launcher-inspection.png"
+      }
+    }
   }
 }
